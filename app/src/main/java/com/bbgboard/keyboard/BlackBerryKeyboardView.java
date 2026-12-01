@@ -569,7 +569,7 @@ public class BlackBerryKeyboardView extends View {
 
             String doneLabel = isArabic ? "تم"
                     : KeyboardPreferences.LANG_ES.equals(currentLangCode) ? "Listo"
-                    : KeyboardPreferences.LANG_FA.equals(currentLangCode) ? "تم"
+                    : KeyboardPreferences.LANG_FA.equals(currentLangCode) ? "انجام شد"
                     : KeyboardPreferences.LANG_FR.equals(currentLangCode) ? "Terminé"
                     : KeyboardPreferences.LANG_HI.equals(currentLangCode) ? "हो गया"
                     : KeyboardPreferences.LANG_UR.equals(currentLangCode) ? "ہو گیا"

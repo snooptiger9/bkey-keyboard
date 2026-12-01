@@ -1058,7 +1058,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         String voiceLang = keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
         voice().toggle(KeyboardPreferences.LANG_AR.equals(voiceLang) ? "ar-SA"
                 : KeyboardPreferences.LANG_ES.equals(voiceLang) ? "es-ES"
-                : KeyboardPreferences.LANG_FA.equals(voiceLang) ? "fa-FA"
+                : KeyboardPreferences.LANG_FA.equals(voiceLang) ? "fa-IR"
                 : KeyboardPreferences.LANG_FR.equals(voiceLang) ? "fr-FR"
                 : KeyboardPreferences.LANG_HI.equals(voiceLang) ? "hi-IN"
                 : KeyboardPreferences.LANG_UR.equals(voiceLang) ? "ur-PK"
