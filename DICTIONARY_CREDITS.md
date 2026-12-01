@@ -1,9 +1,10 @@
 # Dictionary credits
-app/src/main/assets/dict_ar.txt, dict_en.txt, dict_es.txt, dict_fr.txt and dict_hi.txt are derived from the
+app/src/main/assets/dict_ar.txt, dict_en.txt, dict_es.txt, dict_fa.txt, dict_fr.txt and dict_hi.txt are derived from the
 OpenSubtitles-based frequency lists of hermitdave/FrequencyWords
 (https://github.com/hermitdave/FrequencyWords), licensed CC-BY-SA-4.0. Lists were filtered
 (length, characters) and re-ranked. dict_es.txt and dict_fr.txt (letters only, a short list of vulgar words removed) have not been fully filtered for profanity the way
-dict_ar.txt and dict_en.txt were. For dict_es.txt, 112 more vulgar and offensive words and their forms were removed by hand, using the
+dict_ar.txt and dict_en.txt were. dict_fa.txt also was profanity-checked using https://github.com/amirshnll/Persian-Swear-Words python script, but some words present in
+dict_fa.txt have been preserved as they were not vlugar in every context. For dict_es.txt, 112 more vulgar and offensive words and their forms were removed by hand, using the
 Spanish list of https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words (CC-BY-4.0) as a starting point;
 the list was used only as a filter and is not included.
 A further pass removed vulgar words, slurs and their forms by hand from dict_en.txt (89), dict_fr.txt (33), dict_hi.txt (13), dict_ar.txt (3) and dict_ur.txt (3); dict_id.txt and dict_bn.txt were checked and left unchanged. This is manual curation and not a complete filter.

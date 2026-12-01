@@ -50,12 +50,13 @@ public class KeyboardPreferences {
     public static final String LANG_EN = "en";
     public static final String LANG_ES = "es";
     public static final String LANG_HI = "hi";
+    public static final String LANG_FA = "fa";
     public static final String LANG_FR = "fr";
     public static final String LANG_UR = "ur";
     public static final String LANG_ID = "id";
     public static final String LANG_BN = "bn";
     // Every language the keyboard knows how to type in, in the order they're offered in settings.
-    public static final String[] ALL_LANGUAGES = {LANG_AR, LANG_EN, LANG_ES, LANG_HI, LANG_FR, LANG_UR, LANG_ID, LANG_BN};
+    public static final String[] ALL_LANGUAGES = {LANG_AR, LANG_EN, LANG_ES, LANG_HI, LANG_FA, LANG_FR, LANG_UR, LANG_ID, LANG_BN};
 
     public static final int SWIPE_SOUND_BB_AIR_FLICK = 0;
     public static final int SWIPE_SOUND_VELVET_BRUSH = 1;
@@ -1169,7 +1170,7 @@ public class KeyboardPreferences {
         }
     }
 
-    // Keyed by language code (LANG_AR/LANG_EN/LANG_ES/LANG_HI/LANG_FR) rather than a bare Arabic/not-Arabic
+    // Keyed by language code (LANG_AR/LANG_EN/LANG_ES/LANG_HI/LANG_FA/LANG_FR) rather than a bare Arabic/not-Arabic
     // boolean -- English and Spanish each need their own dismissed-default-words set, since
     // they're both "not Arabic" but otherwise unrelated languages.
     public java.util.Set<String> getDismissedDefaultWords(String languageCode) {

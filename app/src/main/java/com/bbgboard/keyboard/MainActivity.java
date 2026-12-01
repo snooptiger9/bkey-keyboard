@@ -133,7 +133,7 @@ public class MainActivity extends Activity {
     }
 
     /** The settings language: the phone's language, or the one chosen for bkey under the
-     *  system's per-app language setting (Android 13+). ar / es / fr / hi / ur, else en. */
+     *  system's per-app language setting (Android 13+). ar / es / fa / fr / hi / ur, else en. */
     private String uiLang() {
         return SettingsText.languageOf(this);
     }
@@ -1505,6 +1505,7 @@ public class MainActivity extends Activity {
         if (KeyboardPreferences.LANG_AR.equals(code)) return tr("العربية", "Arabic");
         if (KeyboardPreferences.LANG_ES.equals(code)) return tr("الإسبانية", "Spanish");
         if (KeyboardPreferences.LANG_HI.equals(code)) return tr("الهندية", "Hindi");
+        if (KeyboardPreferences.LANG_FA.equals(code)) return tr("الفارسیة", "Persian");
         if (KeyboardPreferences.LANG_FR.equals(code)) return tr("الفرنسية", "French");
         if (KeyboardPreferences.LANG_UR.equals(code)) return tr("الأردية", "Urdu");
         if (KeyboardPreferences.LANG_ID.equals(code)) return tr("الإندونيسية", "Indonesian");
@@ -4472,14 +4473,14 @@ public class MainActivity extends Activity {
         java.util.List<String> codeList = new java.util.ArrayList<>(java.util.Arrays.asList(
                 KeyboardPreferences.LANG_AR, KeyboardPreferences.LANG_EN, KeyboardPreferences.LANG_ES,
                 KeyboardPreferences.LANG_HI, KeyboardPreferences.LANG_FR, KeyboardPreferences.LANG_UR,
-                KeyboardPreferences.LANG_ID, KeyboardPreferences.LANG_BN));
+                KeyboardPreferences.LANG_ID, KeyboardPreferences.LANG_BN, KeyboardPreferences.LANG_FA));
         java.util.List<String> nameList = new java.util.ArrayList<>(java.util.Arrays.asList(tr(
-                new String[]{"العربية", "الإنجليزية", "الإسبانية", "الهندية", "الفرنسية", "الأردية", "الإندونيسية", "البنغالية"},
-                new String[]{"Arabic", "English", "Spanish", "Hindi", "French", "Urdu", "Indonesian", "Bangla"})));
+                new String[]{"العربية", "الإنجليزية", "الإسبانية", "الهندية", "الفرنسية", "الأردية", "الإندونيسية", "البنغالية", "الفارسیة"},
+                new String[]{"Arabic", "English", "Spanish", "Hindi", "French", "Urdu", "Indonesian", "Bangla", "Persian"})));
         java.util.List<Integer> colorList = new java.util.ArrayList<>(java.util.Arrays.asList(
                 Color.parseColor("#10B981"), Color.parseColor("#3B82F6"), Color.parseColor("#F59E0B"),
                 Color.parseColor("#EC4899"), Color.parseColor("#8B5CF6"), Color.parseColor("#14B8A6"),
-                Color.parseColor("#EF4444"), Color.parseColor("#F97316")));
+                Color.parseColor("#EF4444"), Color.parseColor("#F97316"), Color.parseColor("#79ff64")));
         // New languages get a bar only once enabled or used, so the other languages keep their chart.
         if (!prefs.getEnabledLanguages().contains(KeyboardPreferences.LANG_BN)
                 && prefs.getStat("stat_lang_" + KeyboardPreferences.LANG_BN) == 0) {

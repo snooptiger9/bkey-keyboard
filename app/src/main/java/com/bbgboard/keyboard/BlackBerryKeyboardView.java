@@ -99,6 +99,7 @@ public class BlackBerryKeyboardView extends View {
     // Hindi (Devanagari): left-to-right like Latin, but with its own letter layout, a Shift
     // layer instead of capitals, and no auto-capitalisation.
     private boolean isHindi = false;
+    private boolean isPersian = false;
     // Urdu: Arabic script (right-to-left text, ؟ ، ۔ punctuation) but its own layout and words.
     private boolean isUrdu = false;
     // Bangla: typed phonetically on the same plain Latin QWERTY as English (the service maps the
@@ -556,6 +557,7 @@ public class BlackBerryKeyboardView extends View {
 
             String resetLabel = isArabic ? "استعادة"
                     : KeyboardPreferences.LANG_ES.equals(currentLangCode) ? "Restablecer"
+                    : KeyboardPreferences.LANG_FA.equals(currentLangCode) ? "بازگردانی"
                     : KeyboardPreferences.LANG_FR.equals(currentLangCode) ? "Réinitialiser"
                     : KeyboardPreferences.LANG_HI.equals(currentLangCode) ? "रीसेट"
                     : KeyboardPreferences.LANG_UR.equals(currentLangCode) ? "ری سیٹ"
@@ -567,6 +569,7 @@ public class BlackBerryKeyboardView extends View {
 
             String doneLabel = isArabic ? "تم"
                     : KeyboardPreferences.LANG_ES.equals(currentLangCode) ? "Listo"
+                    : KeyboardPreferences.LANG_FA.equals(currentLangCode) ? "تم"
                     : KeyboardPreferences.LANG_FR.equals(currentLangCode) ? "Terminé"
                     : KeyboardPreferences.LANG_HI.equals(currentLangCode) ? "हो गया"
                     : KeyboardPreferences.LANG_UR.equals(currentLangCode) ? "ہو گیا"
@@ -1056,13 +1059,17 @@ public class BlackBerryKeyboardView extends View {
         return isArabic;
     }
 
+    public boolean isPersian() {
+        return isPersian;
+    }
+
     public boolean isUrdu() {
         return isUrdu;
     }
 
-    /** Right-to-left script (Arabic or Urdu): arrows and chip icons point the other way. */
+    /** Right-to-left script (Arabic, Persian or Urdu): arrows and chip icons point the other way. */
     public boolean isRtlScript() {
-        return isArabic || isUrdu;
+        return isArabic || isPersian || isUrdu;
     }
 
     public boolean isHindi() {
@@ -1254,7 +1261,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     public void updateAutoCapitalization(boolean shouldCapitalizeNext) {
-        if (isArabic || isHindi || isUrdu || isBangla || isSymbols || isCapsLock) return;
+        if (isArabic || isPersian || isHindi || isUrdu || isBangla || isSymbols || isCapsLock) return;
         if (prefs.isAutoCapitalizeSentences() && shouldCapitalizeNext != isShift) {
             isShift = shouldCapitalizeNext;
             rebuildKeys();
@@ -1454,6 +1461,8 @@ public class BlackBerryKeyboardView extends View {
                 rows.addAll(BstiLayout.rows(isShift || isCapsLock));
             } else if (isHindi) {
                 rows.addAll(buildHindiInscriptRows());
+            } else if (isPersian) {
+                rows.addAll(buildPersianRows());
             } else if (isUrdu) {
                 rows.addAll(buildUrduRows());
             } else if (KeyboardPreferences.LANG_FR.equals(currentLangCode) && prefs.isFrenchAzerty()) {
@@ -1677,6 +1686,48 @@ public class BlackBerryKeyboardView extends View {
         row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.35f));
         return Arrays.asList(row1, row2, row3);
     }
+    private List<List<KeyDef>> buildPersianRows() {
+        final boolean up = isShift || isCapsLock;
+        final String[] r1 = up ? new String[]{"ً", "ٌ", "ٍ", "ريال", "غ", "ه", "خ", "ح", "ج", "چ"}
+                               : new String[]{"ص", "ث", "ق", "ف", "ع", "ه", "خ", "ح", "ج", "چ"};
+        final String[] r2 = up ? new String[]{"َ", "ُ", "ِ", "ّ", "ۀ", "آ", "ت", "ن", "م", "پ"}
+                               : new String[]{"ش", "س", "ی", "ب", "ل", "ا", "ت", "ن", "م", "پ"};
+        final String[] r3 = up ? new String[]{"ظ", "ژ", "أ", "ذ", "ؤ", "ئ", "ء"}
+                               : new String[]{"ط", "ز", "ر", "د", "و", "ک", "گ"};
+        final String[] western = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0"};
+        final String[] persianDigits = {"۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹", "۰"};
+        final java.util.Map<String, List<String>> extra = new java.util.HashMap<>();
+        extra.put("ص", hi("ً")); extra.put("ث", hi("ٌ")); extra.put("ق", hi("ٍ")); 
+        extra.put("ف", hi("ريال")); extra.put("ع", hi("غ")); extra.put("ش", hi("َ")); 
+        extra.put("س", hi("ُ")); extra.put("ی", hi("ِ")); extra.put("ب", hi("ّ")); 
+        extra.put("ل", hi("ۀ")); extra.put("ا", hi("آ")); extra.put("ط", hi("ظ")); 
+        extra.put("ز", hi("ژ")); extra.put("ر", hi("أ")); extra.put("د", hi("ذ")); 
+        extra.put("و", hi("ؤ")); extra.put("ک", hi("ئ")); extra.put("گ", hi("ء")); 
+
+        List<KeyDef> row1 = new ArrayList<>();
+        for (int i = 0; i < r1.length; i++) {
+            List<String> alts = new ArrayList<>();
+            alts.add(western[i]);
+            alts.add(persianDigits[i]);
+            List<String> more = extra.get(r1[i]);
+            if (more != null) alts.addAll(more);
+            row1.add(new KeyDef(r1[i], "", alts));
+        }
+        List<KeyDef> row2 = new ArrayList<>();
+        for (String k : r2) {
+            List<String> more = extra.get(k);
+            row2.add(new KeyDef(k, "", more != null ? more : Collections.<String>emptyList()));
+        }
+        List<KeyDef> row3 = new ArrayList<>();
+        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.35f));
+        for (String k : r3) {
+            List<String> more = extra.get(k);
+            row3.add(new KeyDef(k, "", more != null ? more : Collections.<String>emptyList()));
+        }
+        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.35f));
+        return Arrays.asList(row1, row2, row3);
+    }
+
 
     /**
      * Urdu phonetic layout (the CRULP / Windows "Urdu phonetic" arrangement that Android Urdu
@@ -1687,11 +1738,11 @@ public class BlackBerryKeyboardView extends View {
     private List<List<KeyDef>> buildUrduRows() {
         final boolean up = isShift || isCapsLock;
         final String[] r1 = up ? new String[]{"\u0652", "\u0651", "\u0670", "ڑ", "ٹ", "\u064E", "ئ", "\u0650", "ۃ", "\u064F"}
-                : new String[]{"ق", "و", "ع", "ر", "ت", "ے", "ء", "ی", "ہ", "پ"};
+                               : new String[]{"ق", "و", "ع", "ر", "ت", "ے", "ء", "ی", "ہ", "پ"};
         final String[] r2 = up ? new String[]{"آ", "ص", "ڈ", "ف", "غ", "ھ", "ض", "خ", "ل"}
-                : new String[]{"ا", "س", "د", "ف", "گ", "ح", "ج", "ک", "ل"};
+                               : new String[]{"ا", "س", "د", "ف", "گ", "ح", "ج", "ک", "ل"};
         final String[] r3 = up ? new String[]{"ذ", "ژ", "ث", "ظ", "ب", "ں", "م"}
-                : new String[]{"ز", "ش", "چ", "ط", "ب", "ن", "م"};
+                               : new String[]{"ز", "ش", "چ", "ط", "ب", "ن", "م"};
         final String[] western = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0"};
         final String[] urduDigits = {"۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹", "۰"};
         final java.util.Map<String, List<String>> extra = new java.util.HashMap<>();
@@ -1804,14 +1855,15 @@ public class BlackBerryKeyboardView extends View {
 
         boolean arabicOff = !prefs.getEnabledLanguages().contains(KeyboardPreferences.LANG_AR);
         final boolean hindiOn = isHindi || prefs.getEnabledLanguages().contains(KeyboardPreferences.LANG_HI);
+        final boolean persianOn = isPersian || prefs.getEnabledLanguages().contains(KeyboardPreferences.LANG_FA);
         final boolean urduOn = isUrdu || prefs.getEnabledLanguages().contains(KeyboardPreferences.LANG_UR);
         final boolean banglaOn = isBangla || prefs.getEnabledLanguages().contains(KeyboardPreferences.LANG_BN);
         // Long-press digits follow the language being typed: ١٢٣ for Arabic, १२३ for Hindi, ۱۲۳ for
         // Urdu, ১২৩ for Bangla. A Latin language shows the digits of whichever of those is also
         // turned on.
-        String localDigits = isArabic ? "١٢٣٤٥٦٧٨٩٠" : isHindi ? "१२३४५६७८९०" : isUrdu ? "۱۲۳۴۵۶۷۸۹۰"
+        String localDigits = isArabic ? "١٢٣٤٥٦٧٨٩٠" : isHindi ? "१२३४५६७८९०" : isPersian || isUrdu ? "۱۲۳۴۵۶۷۸۹۰"
                 : isBangla ? "১২৩৪৫৬৭৮৯০"
-                : !arabicOff ? "١٢٣٤٥٦٧٨٩٠" : hindiOn ? "१२३४५६७८९०" : urduOn ? "۱۲۳۴۵۶۷۸۹۰"
+                : !arabicOff ? "١٢٣٤٥٦٧٨٩٠" : hindiOn ? "१२३४५६७८९०" : persianOn || urduOn ? "۱۲۳۴۵۶۷۸۹۰"
                 : banglaOn ? "১২৩৪৫৬৭৮৯০" : null;
         List<KeyDef> row1 = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
@@ -1892,7 +1944,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private List<KeyDef> buildBottomRow() {
-        String symLabel = isSymbols ? (isArabic ? "أبجد" : (isHindi ? "अआइ" : (isUrdu ? "ابپ"
+        String symLabel = isSymbols ? (isArabic ? "أبجد" : (isHindi ? "अआइ" : (isPersian || isUrdu ? "ابپ"
                 : (isBangla && prefs.getBanglaLayout() == 1 ? "অআই" : "ABC")))) : (isRtlScript() ? "؟123" : "?123");
 
         boolean showSwipeArrows = prefs.isSpaceSwipeLangEnabled()
@@ -1911,9 +1963,9 @@ public class BlackBerryKeyboardView extends View {
                     ? makeEmojiHostKey()
                     : new KeyDef("😀", "", Collections.<String>emptyList(), KeyType.EMOJI, 1.0f)),
             new KeyDef(spaceLabel, "", Collections.<String>emptyList(), KeyType.SPACE, 4.7f),
-            new KeyDef(isHindi ? "।" : (isUrdu ? "۔" : (isBangla ? "।" : ".")), isRtlScript() ? "؟" : "?",
+            new KeyDef(isHindi ? "।" : (isPersian || isUrdu ? "۔" : (isBangla ? "।" : ".")), isRtlScript() ? "؟" : "?",
                     isArabic ? Arrays.asList("؟", "،", "!", "؛", ":", "…")
-                            : isUrdu ? Arrays.asList("؟", "،", "!", "؛", ":", "…", ".")
+                            : isPersian || isUrdu ? Arrays.asList("؟", "،", "!", "؛", ":", "…", ".")
                             : isBangla ? Arrays.asList("?", ".", ",", "!", ";", ":", "…", "।।")
                             : (isHindi ? Arrays.asList("?", ".", ",", "!", ";", ":", "…", "॥")
                             : KeyboardPreferences.LANG_ES.equals(currentLangCode)
@@ -2381,7 +2433,7 @@ public class BlackBerryKeyboardView extends View {
                         mainTextPaint.setTextSize(prevSize * 0.9f);
                     }
                     String displayLabel = hindiDisplay(k.main);
-                    if (!isArabic && !isHindi && !isUrdu && !isBangla && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
+                    if (!isArabic && !isHindi && !isPersian && !isUrdu && !isBangla && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
                         displayLabel = k.main.toUpperCase(Locale.ROOT);
                     }
                     float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
@@ -2408,7 +2460,7 @@ public class BlackBerryKeyboardView extends View {
             drawStyledKeyCell(canvas, dup, dupBg);
             float prevSize = mainTextPaint.getTextSize();
             String displayLabel = hindiDisplay(dup.main);
-            if (!isArabic && !isHindi && !isUrdu && !isBangla && !isSymbols && prefs.isAlwaysShowUppercaseKeycapsEn()) {
+            if (!isArabic && !isHindi && !isPersian && !isUrdu && !isBangla && !isSymbols && prefs.isAlwaysShowUppercaseKeycapsEn()) {
                 displayLabel = dup.main.toUpperCase(Locale.ROOT);
             }
             float textY = dup.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
@@ -2925,6 +2977,7 @@ public class BlackBerryKeyboardView extends View {
     private String languageDisplayName(String code) {
         if (KeyboardPreferences.LANG_AR.equals(code)) return "العربية";
         if (KeyboardPreferences.LANG_ES.equals(code)) return "Español";
+        if (KeyboardPreferences.LANG_FA.equals(code)) return "فارسی";
         if (KeyboardPreferences.LANG_FR.equals(code)) return "Français";
         if (KeyboardPreferences.LANG_HI.equals(code)) return "हिन्दी";
         if (KeyboardPreferences.LANG_UR.equals(code)) return "اردو";
@@ -2937,6 +2990,7 @@ public class BlackBerryKeyboardView extends View {
         currentLangCode = code;
         isArabic = KeyboardPreferences.LANG_AR.equals(code);
         isHindi = KeyboardPreferences.LANG_HI.equals(code);
+        isPersian = KeyboardPreferences.LANG_FA.equals(code);
         isUrdu = KeyboardPreferences.LANG_UR.equals(code);
         isBangla = KeyboardPreferences.LANG_BN.equals(code);
     }

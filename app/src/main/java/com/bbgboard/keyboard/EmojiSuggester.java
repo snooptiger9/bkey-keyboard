@@ -10,6 +10,7 @@ final class EmojiSuggester {
     // Spanish-only: many of these words (no, sol, pan, mar...) are ordinary English words,
     // so they are only consulted while the Spanish layout is active.
     private static final Map<String, String> ES_MAP = new HashMap<>();
+    private static final Map<String, String> FA_MAP = new HashMap<>();
     // French-only, for the same reason (pain, mer, plat, sol...).
     private static final Map<String, String> FR_MAP = new HashMap<>();
     // Urdu words (Arabic script but different spellings: ک ی ہ), used only on the Urdu keyboard.
@@ -261,6 +262,10 @@ final class EmojiSuggester {
         String k = fold(word);
         if (KeyboardPreferences.LANG_ES.equals(langCode)) {
             String e = ES_MAP.get(k);
+            if (e != null) return e;
+        }
+        if (KeyboardPreferences.LANG_FA.equals(langCode)) {
+            String e = FA_MAP.get(k);
             if (e != null) return e;
         }
         if (KeyboardPreferences.LANG_FR.equals(langCode)) {
