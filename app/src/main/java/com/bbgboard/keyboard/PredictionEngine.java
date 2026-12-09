@@ -2118,6 +2118,7 @@ public class PredictionEngine {
             if (dist < 1 || dist > maxDist) return;
             if (dist == 2 && key.charAt(0) != prefixLower.charAt(0)) return;
         }
+        final boolean neighborSlip = dist == 1 && mode != 2 && isNeighborKeySlip(prefixLower, key);
         for (String w : words) {
             Integer cnt = wordCounts.get(w);
             if (cnt == null) continue;
@@ -2125,7 +2126,11 @@ public class PredictionEngine {
             if (mode == 1 && !latinWordAllowed(w)) continue;
             if (mode == 2 && (!scriptOk(w, true) || !arabicTagOk(w))) continue;
             int cur = scored.containsKey(w) ? scored.get(w) : 0;
-            scored.put(w, cur + baseScore + (dist == 1 ? 100000 : 0) + Math.min(cnt, 99999));
+            // A slip onto a neighbouring key ("tge" -> "the") is the most common way a word goes
+            // wrong, so such a word is ranked a little higher (x1.3) than an equally common word
+            // that differs by a letter far away on the keyboard.
+            int c = neighborSlip ? (int) Math.min(99999L, cnt * 13L / 10L) : cnt;
+            scored.put(w, cur + baseScore + (dist == 1 ? 100000 : 0) + Math.min(c, 99999));
         }
     }
 
