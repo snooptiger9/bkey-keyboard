@@ -3070,7 +3070,7 @@ public class BlackBerryKeyboardView extends View {
             return;
         }
         if (keyboardStyle == KeyboardPreferences.STYLE_OUTLINED) {
-            RectF r = insetRect(rawRect, 3.2f * density + gx, 4.2f * density + gy);
+            RectF r = insetRect(rawRect, 3.2f * density + gx, 5.0f * density + gy);
             float radius = 11f * density;
             if (pressed) {
                 canvas.drawRoundRect(r, radius, radius, fillPaint);
@@ -3664,7 +3664,7 @@ public class BlackBerryKeyboardView extends View {
             case KeyboardPreferences.STYLE_GBOARD_BORDERLESS:
                 return new float[]{3.0f * density + gx, 4.5f * density + gy, 13f * density};
             case KeyboardPreferences.STYLE_OUTLINED:
-                return new float[]{3.2f * density + gx, 4.2f * density + gy, 11f * density};
+                return new float[]{3.2f * density + gx, 5.0f * density + gy, 11f * density};
             case KeyboardPreferences.STYLE_KEYCAP_3D:
                 return new float[]{2.8f * density + gx, 3.2f * density + gy, 7.5f * density};
             case KeyboardPreferences.STYLE_SOFT_RAISED:
