@@ -3101,6 +3101,38 @@ public class MainActivity extends Activity {
         return seek.getPaddingLeft() - off + pos + thumbW / 2f;
     }
 
+    /** Saves a slider value at most every 60 ms while it is dragged; flush() saves it right away. */
+    private static final class SaveThrottle {
+        private final View host;
+        private final java.util.function.IntConsumer saver;
+        private int value;
+        private boolean queued;
+        private final Runnable run;
+
+        SaveThrottle(View host, java.util.function.IntConsumer saver) {
+            this.host = host;
+            this.saver = saver;
+            this.run = () -> {
+                queued = false;
+                saver.accept(value);
+            };
+        }
+
+        void set(int v) {
+            value = v;
+            if (!queued) {
+                queued = true;
+                host.postDelayed(run, 60);
+            }
+        }
+
+        void flush() {
+            if (!queued) return;
+            host.removeCallbacks(run);
+            run.run();
+        }
+    }
+
     private void attachValueBubble(final SeekBar seek, final IntLabelFormatter fmt) {
         seek.setScaleX(1.01f); // 1% bigger track and thumb; layout size is unchanged
         seek.setScaleY(1.01f);
@@ -4166,16 +4198,17 @@ public class MainActivity extends Activity {
         sizeSeek.setProgressTintList(white);
         sizeSeek.setThumbTintList(white);
         sizeSeek.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.argb(90, 255, 255, 255)));
+        final SaveThrottle emojiSave = new SaveThrottle(sizeSeek, prefs::setEmojiSizeLevel);
         sizeSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 int level = progress + 1;
-                prefs.setEmojiSizeLevel(level);
+                emojiSave.set(level);
                 sizeNum.setText(String.valueOf(level));
                 preview.setTextSize(TypedValue.COMPLEX_UNIT_SP, KeyboardPreferences.emojiSpForLevel(level));
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override public void onStopTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStopTrackingTouch(SeekBar seekBar) { emojiSave.flush(); }
         });
 
         // A small notch on the slider marks the default size (level 5).
@@ -5359,16 +5392,18 @@ public class MainActivity extends Activity {
         vibSeek.setProgress(prefs.getVibrationMs() == 0 ? 0 : prefs.getVibrationMs() - 4);
         vibSeek.setPadding(dp(14), dp(12), dp(14), dp(8));
         attachValueBubble(vibSeek, pr -> pr == 0 ? tr("افتراضي", "Default") : (pr + 4) + " ms");
+        final SaveThrottle vibSave = new SaveThrottle(vibSeek, prefs::setVibrationMs);
         vibSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 int ms = progress == 0 ? 0 : progress + 4;
-                prefs.setVibrationMs(ms);
+                vibSave.set(ms);
                 vibLabel.setText(vibrationLabel(ms));
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
+                vibSave.flush();
                 int ms = prefs.getVibrationMs();
                 try {
                     android.os.Vibrator vib = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);
@@ -5404,15 +5439,17 @@ public class MainActivity extends Activity {
         volSeek.setProgress(prefs.getSoundVolume());
         volSeek.setPadding(dp(14), dp(12), dp(14), dp(8));
         attachValueBubble(volSeek, pr -> pr + "%");
+        final SaveThrottle volSave = new SaveThrottle(volSeek, prefs::setSoundVolume);
         volSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                prefs.setSoundVolume(progress);
+                volSave.set(progress);
                 volLabel.setText(tr("قوة ومستوى الصوت: ", "Sound volume: ") + progress + "%");
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
+                volSave.flush();
                 soundController.playKeyClick();
             }
         });
@@ -5433,15 +5470,17 @@ public class MainActivity extends Activity {
         swipeVolSeek.setProgress(prefs.getSwipeSoundVolume());
         swipeVolSeek.setPadding(dp(14), dp(12), dp(14), dp(8));
         attachValueBubble(swipeVolSeek, pr -> pr + "%");
+        final SaveThrottle swipeVolSave = new SaveThrottle(swipeVolSeek, prefs::setSwipeSoundVolume);
         swipeVolSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                prefs.setSwipeSoundVolume(progress);
+                swipeVolSave.set(progress);
                 swipeVolLabel.setText(tr("مستوى صوت السحب والمسح: ", "Swipe/delete sound level: ") + progress + "%");
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
             @Override
             public void onStopTrackingTouch(SeekBar seekBar) {
+                swipeVolSave.flush();
                 soundController.playSwipeUpSound();
             }
         });
