@@ -25,6 +25,8 @@ final class EmojiSuggester {
     private static final Map<String, String> FIL_MAP = new HashMap<>();
     // Italian, used only on the Italian keyboard (some look like English words: "come", "pane").
     private static final Map<String, String> IT_MAP = new HashMap<>();
+    // Malay, used only on the Malay keyboard (some look like English words: "makan", "air").
+    private static final Map<String, String> MS_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -322,6 +324,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(MS_MAP,
+            "cinta|❤️ sayang|❤️ hati|❤️ cium|😘 peluk|🤗 gembira|😊 senyum|😊 ketawa|😂 lucu|😂 sedih|😢 menangis|😭 marah|😠 takut|😨 penat|😴 tidur|😴 sakit|🤒 kuat|💪 ok|👌 kasih|🙏 maaf|🙏 hai|👋 helo|👋 tahniah|🎉 hadiah|🎁 doa|🤲 kawan|🤝 keluarga|👨‍👩‍👧‍👦 ",
+            "makan|🍽️ lapar|🍽️ sarapan|🍳 kopi|☕ teh|🍵 air|💧 roti|🍞 nasi|🍚 ayam|🍗 ikan|🐟 daging|🥩 buah|🍎 epal|🍎 pisang|🍌 kek|🍰 durian|🥭 ",
+            "rumah|🏠 sekolah|🏫 kerja|💼 pejabat|🏢 hospital|🏥 doktor|👨‍⚕️ ubat|💊 duit|💰 wang|💰 kereta|🚗 keretapi|🚆 kapal|🚢 pantai|🏖️ gunung|⛰️ matahari|☀️ hujan|🌧️ panas|🥵 sejuk|🥶 bintang|⭐ bunga|🌸 api|🔥 ",
+            "kucing|🐱 burung|🐦 lagu|🎶 muzik|🎵 filem|🎬 buku|📚 gambar|📸 bola|⚽ menang|🏆 malaysia|🇲🇾 raya|🌙 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -363,6 +374,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_DE.equals(langCode)) {
             // German words only: many look like English words with another meaning ("gift", "rat").
             return DE_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_MS.equals(langCode)) {
+            // Malay words only: some look like English words with another meaning ("air", "bunga").
+            return MS_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_IT.equals(langCode)) {
             // Italian words only: some look like English words with another meaning ("come", "pane").

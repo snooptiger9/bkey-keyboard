@@ -1,0 +1,67 @@
+package com.bbgboard.keyboard;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Malay text for the keyboard's own drawers (clipboard, emoji, GIF, text editing), keyed by the
+ * English string the drawer code already carries. Anything missing falls back to the English text.
+ */
+final class MalayUi {
+    private MalayUi() {}
+
+    private static final Map<String, String> TEXT = new HashMap<>();
+    static {
+        TEXT.put("Screenshot copied — paste it here", "Tangkapan skrin disalin — tampalkannya di sini");
+        TEXT.put("Delete", "Padam");
+        TEXT.put("Screenshot", "Tangkapan skrin");
+        TEXT.put("Incognito mode is on\nClipboard is hidden and nothing new is being saved", "Mod inkognito dihidupkan\nPapan keratan disembunyikan dan tiada yang baharu disimpan");
+        TEXT.put("Nothing copied yet", "Belum ada yang disalin");
+        TEXT.put("Unpin", "Nyahsemat");
+        TEXT.put("Pin", "Semat");
+        TEXT.put("Expand", "Kembangkan");
+        TEXT.put("Collapse", "Runtuhkan");
+        TEXT.put("Powered by KLIPY", "Dikuasakan oleh KLIPY");
+        TEXT.put("Search KLIPY...", "Cari KLIPY...");
+        TEXT.put("Undo", "Buat asal");
+        TEXT.put("No recent emojis yet", "Belum ada emoji terbaharu");
+        TEXT.put("  •  Long-press any emoji to delete it", "  •  Tekan lama mana-mana emoji untuk memadamnya");
+        TEXT.put("  •  Long-press any GIF to delete it", "  •  Tekan lama mana-mana GIF untuk memadamnya");
+        TEXT.put("Loading...", "Memuatkan...");
+        TEXT.put("Couldn't load: ", "Tidak dapat dimuatkan: ");
+        TEXT.put("No results", "Tiada hasil");
+        TEXT.put("Recently used", "Digunakan baru-baru ini");
+        TEXT.put("Search results", "Hasil carian");
+        TEXT.put("Trending now", "Sohor kini");
+        TEXT.put("This app doesn't allow sending GIFs here", "Apl ini tidak membenarkan GIF dihantar di sini");
+        TEXT.put("This app doesn't allow sending screenshots here", "Apl ini tidak membenarkan tangkapan skrin dihantar di sini");
+        TEXT.put("Couldn't load GIF", "Tidak dapat memuatkan GIF");
+        TEXT.put("Microphone permission is needed", "Kebenaran mikrofon diperlukan");
+        TEXT.put("No internet connection for voice typing", "Tiada sambungan Internet untuk taipan suara");
+        TEXT.put("Voice typing failed", "Taipan suara gagal");
+        TEXT.put("Voice typing isn't available on this device", "Taipan suara tidak tersedia pada peranti ini");
+        TEXT.put("GIF copied — paste it here", "GIF disalin — tampalkannya di sini");
+        TEXT.put("Text editing", "Pengeditan teks");
+        TEXT.put("Select", "Pilih");
+        TEXT.put("Select all", "Pilih semua");
+        TEXT.put("Copy", "Salin");
+        TEXT.put("Paste", "Tampal");
+    }
+
+    /** Malay for the given English drawer text, or the English text itself if not translated yet. */
+    static String get(String english) {
+        String ms = TEXT.get(english);
+        return ms != null ? ms : english;
+    }
+
+    static final String[] EMOJI_CATEGORIES = {
+        "Digunakan baru-baru ini",
+        "Smiley dan emosi",
+        "Orang dan badan",
+        "Alam, acara dan Islam",
+        "Haiwan",
+        "Makanan dan minuman",
+        "Perjalanan dan tempat",
+        "Simbol dan bendera"
+    };
+}

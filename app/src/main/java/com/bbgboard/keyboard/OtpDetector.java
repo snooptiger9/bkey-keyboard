@@ -37,7 +37,9 @@ final class OtpDetector {
             // Turkish
             "doğrulama", "dogrulama", "kodunuz", "şifre", "sifre", "tek kullanımlık",
             // Italian ("password", "OTP" are above)
-            "codice", "di verifica"
+            "codice", "di verifica",
+            // Malay ("OTP" is above)
+            "kod", "pengesahan", "kata laluan"
     };
 
     private static final String[] NOT_CODE_HINTS = {
@@ -70,7 +72,9 @@ final class OtpDetector {
             // Turkish
             "kartın", "kartı", "tutar", "bakiye", "hesab", "hesap", "dakika", "saniye", "₺",
             // Italian ("saldo", "minuto", "telefono", "secondi", "€" are covered above)
-            "importo", "addebit", "accredit", "carta di"
+            "importo", "addebit", "accredit", "carta di",
+            // Malay
+            "akaun", "baki", "kad kredit", "kad debit", "minit"
     };
 
     private static final Pattern DIGIT_RUN = Pattern.compile("\\d+(?:[ \\-]\\d+)*");

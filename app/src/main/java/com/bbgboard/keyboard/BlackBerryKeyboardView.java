@@ -572,6 +572,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_TR.equals(currentLangCode) ? "Sıfırla"
                     : KeyboardPreferences.LANG_FIL.equals(currentLangCode) ? "I-reset"
                     : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Ripristina"
+                    : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Tetap semula"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "রিসেট"
                     : "Reset";
             drawResizePill(canvas, resizeResetButtonRect, resizeResetButtonPressed ? resizeResetBarPressedPaint : resizeResetBarPaint,
@@ -591,6 +592,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_TR.equals(currentLangCode) ? "Bitti"
                     : KeyboardPreferences.LANG_FIL.equals(currentLangCode) ? "Tapos na"
                     : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Fine"
+                    : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Selesai"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "হয়ে গেছে"
                     : "Done";
             drawResizePill(canvas, resizeDoneButtonRect, resizeDoneButtonPressed ? resizeBarPressedPaint : resizeBarPaint,
@@ -3390,6 +3392,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_TR.equals(code)) return "Türkçe";
         if (KeyboardPreferences.LANG_FIL.equals(code)) return "Filipino";
         if (KeyboardPreferences.LANG_IT.equals(code)) return "Italiano";
+        if (KeyboardPreferences.LANG_MS.equals(code)) return "Melayu";
         return "English";
     }
 

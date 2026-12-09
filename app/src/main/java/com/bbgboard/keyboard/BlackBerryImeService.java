@@ -538,6 +538,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (KeyboardPreferences.LANG_TR.equals(code)) return TurkishUi.EMOJI_CATEGORIES;
         if (KeyboardPreferences.LANG_FIL.equals(code)) return FilipinoUi.EMOJI_CATEGORIES;
         if (KeyboardPreferences.LANG_IT.equals(code)) return ItalianUi.EMOJI_CATEGORIES;
+        if (KeyboardPreferences.LANG_MS.equals(code)) return MalayUi.EMOJI_CATEGORIES;
         return EMOJI_CAT_TITLES_EN;
     }
 
@@ -1187,7 +1188,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 : KeyboardPreferences.LANG_FA.equals(voiceLang) ? "fa-IR"
                 : KeyboardPreferences.LANG_TR.equals(voiceLang) ? "tr-TR"
                 : KeyboardPreferences.LANG_FIL.equals(voiceLang) ? "fil-PH"
-                : KeyboardPreferences.LANG_IT.equals(voiceLang) ? "it-IT" : "en-US");
+                : KeyboardPreferences.LANG_IT.equals(voiceLang) ? "it-IT"
+                : KeyboardPreferences.LANG_MS.equals(voiceLang) ? "ms-MY" : "en-US");
     }
 
     private final ExecutorService predictionExecutor = Executors.newSingleThreadExecutor(r -> {
@@ -2325,6 +2327,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (KeyboardPreferences.LANG_TR.equals(code)) return TurkishUi.get(en);
         if (KeyboardPreferences.LANG_FIL.equals(code)) return FilipinoUi.get(en);
         if (KeyboardPreferences.LANG_IT.equals(code)) return ItalianUi.get(en);
+        if (KeyboardPreferences.LANG_MS.equals(code)) return MalayUi.get(en);
         return en;
     }
 

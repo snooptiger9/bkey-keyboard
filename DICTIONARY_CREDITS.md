@@ -200,3 +200,18 @@ except for the certain misspellings in ItalianTypos.java (for example "perchè" 
 "propio" -> "proprio"); each was checked twice, with Hunspell, wordfreq and dict_it.txt, then again
 by reading each pair. Words typed without their accent show the accented word as a suggestion.
 The Italian next-word pairs in PredictionEngine.java are everyday phrases.
+dict_ms.txt (Malay) comes from the Malay list of the same FrequencyWords project (CC-BY-SA-4.0),
+cleaned with the same three rules as Indonesian; any word the rules were unsure about was dropped,
+so the list keeps about 12,700 words:
+1. Form: plain Latin letters, 2 to 20 letters, seen at least 5 times, no letter three times in a row.
+2. Validity: accepted by the MyEja Malay Hunspell dictionary (https://github.com/xanda/MyEja,
+   GPL) and also found in the Malay frequencies of wordfreq (by Robyn Speer, data CC-BY-SA-4.0).
+   Indonesian-only and slang spellings that Hunspell rejects are not in the list. Three everyday
+   words missing from Hunspell were added back by hand (keretapi, temujanji, jom).
+3. Safety: vulgar, sexual and offensive words and the words built on them were dropped, using the
+   same lists as Indonesian plus Malay-only words; words that only contain such a stem by chance
+   ("ganjaran", "keizinan") were kept. English words that are more common in English than in Malay
+   were dropped. Country names and a few others are kept with their capital (Malaysia, Allah, Islam).
+These lists were used only as filters and are not included. Malay is not auto-corrected silently and
+has no typo list; words still show as suggestions. The Malay next-word pairs in PredictionEngine.java
+are everyday phrases.
