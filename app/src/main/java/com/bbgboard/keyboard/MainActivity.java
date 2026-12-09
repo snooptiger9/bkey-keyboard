@@ -2188,6 +2188,9 @@ public class MainActivity extends Activity {
         for (String code : KeyboardPreferences.ALL_LANGUAGES) {
             if (!enabled.contains(code) && !suggested.contains(code)) rest.add(code);
         }
+        // "All languages" in alphabetical order of the names shown.
+        final java.text.Collator collator = java.text.Collator.getInstance(new java.util.Locale(uiLang()));
+        java.util.Collections.sort(rest, (a, b) -> collator.compare(languageDisplayName(a), languageDisplayName(b)));
 
         EditText[] searchOut = new EditText[1];
         LinearLayout search = createFieldPill(ModernIconView.ICON_SEARCH, tr("ابحث عن لغة", "Search language"),
