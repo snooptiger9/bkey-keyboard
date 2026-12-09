@@ -398,6 +398,30 @@ public class PredictionEngine {
 
     /** Loads one language's bundled dictionary and fold index (once). The heavy work happens on a
      *  private copy and is swapped in under the engine lock, so suggestions never see half a list. */
+    // Per language: a slip onto a neighbouring key in one of its 100 most common everyday words
+    // (5+ letters), mapped to that word. Only for languages without "close word" correction.
+    // Each slip was kept only if it is not a word in any of the keyboard's dictionaries or in the
+    // language's Hunspell dictionary, is never seen as a word in wordfreq, and is not one letter
+    // away from any other word of the language (assets/keytypos_xx.txt).
+    private final java.util.concurrent.ConcurrentHashMap<String, Map<String, String>> keySlips =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    private void loadKeySlips(String lang) {
+        if (appContext == null || keySlips.containsKey(lang)) return;
+        Map<String, String> m = new HashMap<>();
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(
+                appContext.getAssets().open("keytypos_" + lang + ".txt"), "UTF-8"))) {
+            String line;
+            while ((line = r.readLine()) != null) {
+                int tab = line.indexOf('\t');
+                if (tab > 0) m.put(fold(line.substring(0, tab)), line.substring(tab + 1).trim());
+            }
+        } catch (java.io.IOException e) {
+            // No list for this language.
+        }
+        keySlips.put(lang, m);
+    }
+
     private void loadLanguage(String lang) {
         if (appContext == null || lang == null) return;
         String asset; Map<String, Integer> words; java.util.TreeMap<String, List<String>> idx;
@@ -420,6 +444,7 @@ public class PredictionEngine {
         else if (KeyboardPreferences.LANG_MS.equals(lang)) { asset = "dict_ms.txt"; words = baseMsWords; idx = baseMsByFold; }
         else return;
         if (!loadedLangs.add(lang)) return;
+        loadKeySlips(lang);
         try {
             Map<String, Integer> copy;
             synchronized (this) { copy = new HashMap<>(words); }
@@ -1735,6 +1760,12 @@ public class PredictionEngine {
                 : (EN_NOT_SURE.contains(wordLower) ? null : COMMON_EN_TYPOS.get(wordLower)));
         if (sure != null) return isArabic ? sure : latinIsTurkish ? matchCaseTurkish(word, sure) : matchCase(word, sure);
         if (isTrustedWord(word)) return null;
+        if (!isArabic) {
+            // A slip onto a neighbouring key in one of the language's everyday words.
+            Map<String, String> slips = keySlips.get(activeLatinTag());
+            String slip = slips != null ? slips.get(wordLower) : null;
+            if (slip != null) return latinIsTurkish ? matchCaseTurkish(word, slip) : matchCase(word, slip);
+        }
         // Hindi, Urdu, Bangla and Indonesian: their bundled lists leave out many real words, so a
         // real word they don't know must never be silently swapped for a "close" one. Only the
         // certain-typo map above corrects them on its own; everything else stays a suggestion.

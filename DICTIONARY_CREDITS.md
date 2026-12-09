@@ -215,3 +215,10 @@ so the list keeps about 12,700 words:
 These lists were used only as filters and are not included. Malay is not auto-corrected silently and
 has no typo list; words still show as suggestions. The Malay next-word pairs in PredictionEngine.java
 are everyday phrases.
+keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
+Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+(5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
+is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
+language's Hunspell dictionary (the Tagalog word list for Filipino) even with a capital letter, is
+never seen as a word in wordfreq (in the language or in English), is not one letter away from any
+other word of the language, and comes from one word only. The first letter is never changed.
