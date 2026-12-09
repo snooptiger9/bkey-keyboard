@@ -1041,16 +1041,16 @@ public class MainActivity extends Activity {
 
     private String getThemeAndStyleSummary() {
         String th = prefs.getRawThemeMode() == KeyboardPreferences.THEME_AUTO ? tr("السمة التلقائية", "Auto theme")
-                : prefs.getThemeMode() == KeyboardPreferences.THEME_GBOARD_WHITE ? tr("السمة البيضاء", "White theme")
+                : prefs.getThemeMode() == KeyboardPreferences.THEME_GBOARD_WHITE ? tr("السمة الافتراضية", "Default theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_MIDNIGHT_SLATE ? tr("السمة الكحلية", "Midnight theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_FOREST_GREEN ? tr("السمة الخضراء", "Forest theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_GRADIENT ? tr("السمة المتدرجة", "Gradient theme")
                 : tr("سمة bkey السوداء", "bkey black theme");
         String[] styleSummariesAr = {"شكل bkey الكلاسيكي", "شكل bkey الحديث", "شكل كبسولات عصرية",
-                "شكل bkey ماتيريال", "شكل bkey بدون إطار", "شكل كبسولات عصرية", "شكل بإطار خفيف", "شكل أزرار ثلاثية الأبعاد",
+                "الشكل الافتراضي", "شكل bkey بدون إطار", "شكل كبسولات عصرية", "شكل بإطار خفيف", "شكل أزرار ثلاثية الأبعاد",
                 "شكل بارز ناعم", "شكل دوائر", "شكل زجاجي"};
         String[] styleSummariesEn = {"Classic bkey", "bkey modern", "Modern pill",
-                "bkey material", "bkey borderless", "Modern pill", "Light outline", "3D keycaps",
+                "Default shape", "bkey borderless", "Modern pill", "Light outline", "3D keycaps",
                 "Soft raised", "Circles", "Glass"};
         String[] styleSummaries = tr(styleSummariesAr, styleSummariesEn);
         int styleIdx = prefs.getKeyboardStyle();
@@ -2978,14 +2978,14 @@ public class MainActivity extends Activity {
         themeCard.addView(sectionHeader(tr("لون السمة", "Theme color")));
 
         String[] themeNames = tr(
-                new String[]{"أسود مطفي", "أبيض ساطع", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج"},
-                new String[]{"Matte black", "Clean white", "Midnight slate", "Forest green", "Auto", "Gradient"});
+                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج"},
+                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient"});
         // Each tile is a tiny keyboard (like Gboard's): the theme's background, its space bar and
         // the chosen Enter color. Colors match the keyboard's own theme colors.
         final int curEnter = prefs.getEnterColor();
         List<View> themeTiles = new ArrayList<>();
-        // Auto first (leftmost), then the fixed themes in their usual order.
-        int[] themeOrder = {KeyboardPreferences.THEME_AUTO, 0, 1, 2, 3, KeyboardPreferences.THEME_GRADIENT};
+        // Auto first (leftmost), then Default (white) before Matte black, then the rest.
+        int[] themeOrder = {KeyboardPreferences.THEME_AUTO, 1, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT};
         for (int oi = 0; oi < themeOrder.length; oi++) {
             final int i = themeOrder[oi];
             final int idx = i;
@@ -3004,10 +3004,11 @@ public class MainActivity extends Activity {
         styleCard.addView(sectionHeader(tr("شكل أزرار الكيبورد", "Key shape")));
 
         String[] styleNames = tr(
-                new String[]{"bkey", "bkey حديث", "كبسولات", "bkey ماتيريال", "بدون إطار", "إطار خفيف", "بارز ناعم", "دوائر", "زجاجي"},
-                new String[]{"bkey", "bkey modern", "Pill", "bkey material", "Borderless", "Outline", "Soft raised", "Circles", "Glass"});
-        int[] styleIds = {0, 1, 2, 3, 4, 6, 8, 9, 10};
-        int[] styleRadii = {2, 10, 20, 14, 8, 10, 12, 24, 10};
+                new String[]{"افتراضي", "bkey", "bkey حديث", "كبسولات", "بدون إطار", "إطار خفيف", "بارز ناعم", "دوائر", "زجاجي"},
+                new String[]{"Default", "bkey", "bkey modern", "Pill", "Borderless", "Outline", "Soft raised", "Circles", "Glass"});
+        // Default (bkey material) first.
+        int[] styleIds = {3, 0, 1, 2, 4, 6, 8, 9, 10};
+        int[] styleRadii = {14, 2, 10, 20, 8, 10, 12, 24, 10};
         List<View> styleTiles = new ArrayList<>();
         for (int i = 0; i < styleNames.length; i++) {
             final int id = styleIds[i];
