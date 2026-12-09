@@ -1430,7 +1430,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 suggestion.inflate(this, size, getMainExecutor(), view -> {
                     if (view == null || gen != inlineGen || inlineStripRow == null) return;
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size.getWidth(), size.getHeight());
-                    lp.rightMargin = 0;
+                    // A small gap on each side so several chips don't touch.
+                    lp.leftMargin = dp(3);
+                    lp.rightMargin = dp(3);
                     inlineStripRow.addView(view, lp);
                     inlineHasSuggestions = true;
                     updateInlineStripVisibility();
