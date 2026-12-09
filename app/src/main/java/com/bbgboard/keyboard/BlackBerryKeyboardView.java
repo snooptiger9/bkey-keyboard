@@ -3101,7 +3101,7 @@ public class BlackBerryKeyboardView extends View {
         }
         if (keyboardStyle == KeyboardPreferences.STYLE_SOFT_RAISED) {
 
-            RectF r = insetRect(rawRect, 2.6f * density + gx, 3.6f * density + gy);
+            RectF r = insetRect(rawRect, 2.6f * density + gx, 5.0f * density + gy);
             float radius = 12f * density;
             RectF shadow = drawRectB;
             shadow.set(r.left, r.top + 1.6f * density, r.right, r.bottom + 1.6f * density);
@@ -3130,7 +3130,7 @@ public class BlackBerryKeyboardView extends View {
         }
         if (keyboardStyle == KeyboardPreferences.STYLE_GLASS) {
 
-            RectF r = insetRect(rawRect, 2.8f * density + gx, 3.8f * density + gy);
+            RectF r = insetRect(rawRect, 2.8f * density + gx, 5.0f * density + gy);
             float radius = 10f * density;
             int fillColor = fillPaint.getColor();
             stylePaint.setStyle(Paint.Style.FILL);
@@ -3150,7 +3150,7 @@ public class BlackBerryKeyboardView extends View {
         }
         if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_ROUNDED) {
             float insetX = 2.6f * density + gx;
-            float insetY = 3.6f * density + gy;
+            float insetY = 5.0f * density + gy;
             RectF cardRect = drawRectA;
             cardRect.set(
                     rawRect.left + insetX,
@@ -3668,11 +3668,11 @@ public class BlackBerryKeyboardView extends View {
             case KeyboardPreferences.STYLE_KEYCAP_3D:
                 return new float[]{2.8f * density + gx, 3.2f * density + gy, 7.5f * density};
             case KeyboardPreferences.STYLE_SOFT_RAISED:
-                return new float[]{2.6f * density + gx, 3.6f * density + gy, 12f * density};
+                return new float[]{2.6f * density + gx, 5.0f * density + gy, 12f * density};
             case KeyboardPreferences.STYLE_GLASS:
-                return new float[]{2.8f * density + gx, 3.8f * density + gy, 10f * density};
+                return new float[]{2.8f * density + gx, 5.0f * density + gy, 10f * density};
             case KeyboardPreferences.STYLE_GBOARD_ROUNDED:
-                return new float[]{2.6f * density + gx, 3.6f * density + gy, 6.5f * density};
+                return new float[]{2.6f * density + gx, 5.0f * density + gy, 6.5f * density};
             case KeyboardPreferences.STYLE_MODERN_PILL:
                 return new float[]{3.2f * density + gx, 4.5f * density + gy, 14f * density};
             default:
