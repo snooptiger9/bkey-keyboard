@@ -3051,7 +3051,7 @@ public class BlackBerryKeyboardView extends View {
                 || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
 
             boolean soft = (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND);
-            float hInset = (soft ? 2.6f : 2.25f) * density + gx;
+            float hInset = (soft ? 2.6f : 2.5f) * density + gx;
             float topInset = materialTopInsetDp(key.type, soft) * density + gy;
             float bottomInset = materialBottomInsetDp(key.type, soft) * density + gy;
             scratchKeyRect.set(rawRect.left + hInset, rawRect.top + topInset, rawRect.right - hInset, rawRect.bottom - bottomInset);
@@ -3632,15 +3632,15 @@ public class BlackBerryKeyboardView extends View {
         boolean bottomRowKey = type == KeyType.SYMBOLS || type == KeyType.EMOJI || type == KeyType.LANGUAGE
                 || type == KeyType.SPACE || type == KeyType.PERIOD || type == KeyType.ENTER;
 
-        if (letterRowKey) return 5.9f;
-        if (bottomRowKey) return 5.9f;
+        if (letterRowKey) return 5.8f;
+        if (bottomRowKey) return 5.8f;
         return 4.0f;
     }
 
     private float materialBottomInsetDp(KeyType type, boolean soft) {
         if (soft) return 4.0f;
         boolean letterRowKey = type == KeyType.CHAR || type == KeyType.SHIFT || type == KeyType.BACKSPACE;
-        return letterRowKey ? 5.9f : 4.0f;
+        return letterRowKey ? 5.8f : 4.0f;
     }
 
     /**
@@ -3658,7 +3658,7 @@ public class BlackBerryKeyboardView extends View {
         final float gy = tabletKeyGapY + (isNumericFieldMode ? -1.9f * density : 0f);
         switch (keyboardStyle) {
             case KeyboardPreferences.STYLE_GBOARD_MATERIAL:
-                return new float[]{2.25f * density + gx, materialTopInsetDp(type, false) * density + gy, 9.5f * density};
+                return new float[]{2.5f * density + gx, materialTopInsetDp(type, false) * density + gy, 9.5f * density};
             case KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND:
                 return new float[]{2.6f * density + gx, materialTopInsetDp(type, true) * density + gy, 17f * density};
             case KeyboardPreferences.STYLE_GBOARD_BORDERLESS:
