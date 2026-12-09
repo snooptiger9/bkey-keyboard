@@ -4063,7 +4063,7 @@ public class BlackBerryKeyboardView extends View {
     // A touch this close to the edge shared with the next key (part of the key width) can go to
     // that key when only its letter continues a known word. Kept narrow so a clear touch on a
     // key always types that key.
-    private static final float SMART_TOUCH_EDGE = 0.12f;
+    private static final float SMART_TOUCH_EDGE = 0.08f;
     // After a moved touch is deleted with Backspace, the next letter is typed exactly where it is
     // touched, so the person can always type the letter they meant.
     private boolean smartTouchJustMoved = false;
