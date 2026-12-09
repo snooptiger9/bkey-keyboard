@@ -1239,7 +1239,7 @@ public class BlackBerryKeyboardView extends View {
         return isSplitKeyboardActive(widthPx) ? widthPx * 0.03f : SIDE_MARGIN_DP * density;
     }
 
-    private static final float SIDE_MARGIN_DP = 1.5f;
+    private static final float SIDE_MARGIN_DP = 1.6f;
 
     private static final float ENGLISH_ROW2_INDENT_KEYS = 0.35f;
 
