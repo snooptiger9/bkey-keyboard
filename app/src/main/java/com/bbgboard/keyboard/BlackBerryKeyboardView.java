@@ -343,7 +343,7 @@ public class BlackBerryKeyboardView extends View {
                     // opens the drawer instead, so a different emoji is always reachable.
                     longPressConsumed = true;
                     activePreviewKey = null;
-                    vibrateTap(true);
+                    // The key already vibrated when pressed: no second vibration for the pop-up.
                     soundController.playKeyClick();
                     // A one-button emoji pop-up; lifting the finger opens the emoji panel.
                     KeyDef popupKey = new KeyDef("😀", "", Collections.singletonList("😀"), KeyType.EMOJI, 1.0f);
@@ -355,7 +355,7 @@ public class BlackBerryKeyboardView extends View {
                 if ((touchDownKey.type == KeyType.CHAR || touchDownKey.type == KeyType.PERIOD || touchDownKey.type == KeyType.LANGUAGE) && !touchDownKey.alts.isEmpty()) {
                     longPressConsumed = true;
                     activePreviewKey = null;
-                    vibrateTap(true);
+                    // The key already vibrated when pressed: the long-press pop-up opens without another one.
                     soundController.playKeyClick();
                     openLongPressPopupForKey(touchDownKey);
                 }
