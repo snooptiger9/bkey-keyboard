@@ -1448,12 +1448,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         inlineStrip.setBackgroundColor(Color.parseColor("#161920"));
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
+        // The row is at least as wide as the strip, so a few chips sit in the middle; more chips
+        // than fit still scroll sideways.
+        hs.setFillViewport(true);
         inlineStripRow = new LinearLayout(this);
         inlineStripRow.setOrientation(LinearLayout.HORIZONTAL);
-        inlineStripRow.setGravity(Gravity.CENTER_VERTICAL);
+        inlineStripRow.setGravity(Gravity.CENTER);
         inlineStripRow.setPadding(dp(2), 0, dp(2), 0);
         hs.addView(inlineStripRow, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         inlineStrip.addView(hs, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         inlineStrip.setVisibility(View.GONE);
