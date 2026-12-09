@@ -63,7 +63,10 @@ public class TurkishTyposTest {
     public void correctionsAreTurkishWords() throws Exception {
         Set<String> tr = dictionary("tr");
         for (String fix : TurkishTypos.all().values()) {
-            assertTrue(fix + " is not in the Turkish list", tr.contains(fix));
+            // "her şey": each word of a two-word fix is a Turkish word.
+            for (String part : fix.split(" ")) {
+                assertTrue(fix + " is not in the Turkish list", tr.contains(part));
+            }
         }
     }
 

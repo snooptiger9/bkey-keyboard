@@ -26,7 +26,15 @@ final class TurkishTypos {
             "süpriz", "sürpriz", "deyil", "değil", "rezarvasyon", "rezervasyon",
             "ünvan", "unvan", "sandoviç", "sandviç", "mütiş", "müthiş",
             "fotokobi", "fotokopi", "telivizyon", "televizyon", "proğram", "program",
-            "şöför", "şoför", "cimnastik", "jimnastik", "dinazor", "dinozor"
+            "şöför", "şoför", "cimnastik", "jimnastik", "dinazor", "dinozor",
+            "herşey", "her şey", "birşey", "bir şey", "hiçbirşey", "hiçbir şey", "hergün", "her gün",
+            "herzaman", "her zaman", "herhangibir", "herhangi bir", "birkez", "bir kez", "pekçok", "pek çok",
+            "ambülans", "ambulans", "eğzersiz", "egzersiz", "egsersiz", "egzersiz", "kıravat", "kravat",
+            "yanlızca", "yalnızca", "tabiki", "tabii ki", "aşşağı", "aşağı", "sürpiz", "sürpriz",
+            "yapmıyacak", "yapmayacak", "gelmiyecek", "gelmeyecek", "birsürü", "bir sürü", "birtane", "bir tane",
+            "hiçkimse", "hiç kimse", "herşeyi", "her şeyi", "birşeyi", "bir şeyi", "birşeyler", "bir şeyler",
+            "herşeyin", "her şeyin", "hiçbirşeyi", "hiçbir şeyi", "yanlızım", "yalnızım", "dinazorlar", "dinozorlar",
+            "eşşek", "eşek", "yalnışlıkla", "yanlışlıkla", "fotoğrafcı", "fotoğrafçı", "sandalya", "sandalye"
         };
         for (int i = 0; i + 1 < p.length; i += 2) MAP.put(p[i], p[i + 1]);
     }

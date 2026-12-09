@@ -1721,13 +1721,13 @@ public class PredictionEngine {
                 : latinIsFarsi ? FarsiTypos.get(wordLower)
                 // Turkish has its own certain-typo list: English fixes must never touch its words.
                 : latinIsTurkish ? TurkishTypos.get(wordLower)
-                // Filipino: no certain-typo list (spellings vary: "kasi/kase", "ngayon/ngaun"), and
-                // English fixes never apply ("teh" style lists would touch mixed-in words).
-                : latinIsFilipino ? null
+                // Filipino: a short list of certain slips only (spellings vary on purpose: "kasi/kase",
+                // "ngayon/ngaun"), and English fixes never apply.
+                : latinIsFilipino ? FilipinoTypos.get(wordLower)
                 // Italian has its own certain-typo list: English fixes must never touch its words.
                 : latinIsItalian ? ItalianTypos.get(wordLower)
-                // Malay has no typo list: English fixes must never touch its words.
-                : latinIsMalay ? null
+                // Malay has its own certain-typo list: English fixes must never touch its words.
+                : latinIsMalay ? MalayTypos.get(wordLower)
                 // Indonesian has its own certain-typo list: English fixes must never touch its words.
                 : latinIsIndonesian ? IndonesianTypos.get(wordLower)
                 // Portuguese: only a word typed without its accents ("nao" -> "não"); English fixes never apply.
@@ -2027,7 +2027,12 @@ public class PredictionEngine {
             "المسؤل","المسؤول", "اللة","الله", "لاكنه","لكنه", "لاكنها","لكنها", "هاكذا","هكذا", "هاذين","هذين",
             "لاكني","لكني", "لاكنني","لكنني", "هاذان","هذان", "لذالك","لذلك", "بذالك","بذلك", "وذالك","وذلك",
             "انشالله","إن شاء الله", "ماشالله","ما شاء الله", "هاؤلاء","هؤلاء",
-            "ايضن","أيضًا", "اهلن","أهلًا", "لاكنهم","لكنهم", "لاكنك","لكنك", "لاكننا","لكننا", "مشاءالله","ما شاء الله", "ماشاالله","ما شاء الله", "انشاالله","إن شاء الله", "ضروف","ظروف", "انتضر","انتظر", "انتضار","انتظار"
+            "ايضن","أيضًا", "اهلن","أهلًا", "لاكنهم","لكنهم", "لاكنك","لكنك", "لاكننا","لكننا", "مشاءالله","ما شاء الله", "ماشاالله","ما شاء الله", "انشاالله","إن شاء الله", "ضروف","ظروف", "انتضر","انتظر", "انتضار","انتظار",
+            "وهاذا","وهذا", "فهاذا","فهذا", "وهاذه","وهذه", "بهاذه","بهذه", "لهاذه","لهذه", "بهاذا","بهذا",
+            "لهاذا","لهذا", "مسؤلية","مسؤولية", "المسؤلية","المسؤولية", "مسؤلين","مسؤولين", "المسؤلين","المسؤولين", "انتضرك","انتظرك",
+            "بانتضار","بانتظار", "انتضرني","انتظرني", "عضيم","عظيم", "العضيم","العظيم", "عضيمة","عظيمة", "ضلام","ظلام",
+            "الضلام","الظلام", "نضيفة","نظيفة", "حافض","حافظ", "محافضة","محافظة", "ملاحضة","ملاحظة", "عضمة","عظمة",
+            "لحضة","لحظة", "ضهر","ظهر", "الضهر","الظهر", "مأخرا","مؤخرا", "ولاكن","ولكن"
         };
         for (int i = 0; i + 1 < ar.length; i += 2) {
             COMMON_AR_TYPOS.put(foldUncached(ar[i]), ar[i + 1]);

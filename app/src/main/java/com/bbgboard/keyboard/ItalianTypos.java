@@ -10,7 +10,10 @@ import java.util.Map;
  * dictionary and is not a word in dict_it.txt; the correction is accepted by Hunspell. Then by
  * reading each pair again: real words and accepted variants (cosi, pero, dò, sopratutto) were
  * left out, and so were two-letter ones (pò, fà), since words that short are never
- * corrected. Other words typed without their accent only show the accented word as a suggestion.
+ * corrected, and slips that are real words in another of the keyboard's languages (fara,
+ * verra, dira). Words that are never right without their final accent (future tense "andra",
+ * weekdays "lunedi", "citta", "caffe") are fixed; every other word typed without its accent only
+ * shows the accented word as a suggestion.
  */
 final class ItalianTypos {
     private ItalianTypos() {}
@@ -28,7 +31,17 @@ final class ItalianTypos {
             "stò", "sto", "quì", "qui",
             "quà", "qua", "blù", "blu", "grazzie", "grazie",
             "accellerare", "accelerare", "ingegniere", "ingegnere", "entusiamo", "entusiasmo", "propietario", "proprietario",
-            "cosidetto", "cosiddetto"
+            "cosidetto", "cosiddetto",
+            "prendera", "prenderà", "moriro", "morirò", "perdero", "perderò", "scrivero", "scriverò",
+            "chiedera", "chiederà", "smettero", "smetterò", "dovra", "dovrà", "andra", "andrà",
+            "avra", "avrà", "sapra", "saprà", "dovro", "dovrò", "andro", "andrò",
+            "lunedi", "lunedì", "martedi", "martedì", "mercoledi", "mercoledì", "giovedi", "giovedì",
+            "venerdi", "venerdì", "citta", "città", "virtu", "virtù", "universita", "università",
+            "societa", "società", "verita", "verità", "possibilita", "possibilità", "realta", "realtà",
+            "caffe", "caffè", "caffé", "caffè", "gioventu", "gioventù", "lassu", "lassù",
+            "laggiu", "laggiù", "quaggiu", "quaggiù", "piú", "più", "attivita", "attività",
+            "qualita", "qualità", "novita", "novità", "volonta", "volontà", "difficolta", "difficoltà",
+            "comunita", "comunità"
         };
         for (int i = 0; i + 1 < p.length; i += 2) MAP.put(p[i], p[i + 1]);
     }
