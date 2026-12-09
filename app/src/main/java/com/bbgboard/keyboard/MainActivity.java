@@ -786,7 +786,7 @@ public class MainActivity extends Activity {
         LinearLayout group4 = createGroupedWhiteCard();
         group4.addView(createMenuRow(
                 ModernIconView.ICON_INFO,
-                tr("حول التطبيق والصيانة", "About & maintenance"),
+                tr("حول التطبيق والنسخ الاحتياطي", "About & backup"),
                 trf("الإصدار %s", "Version %s", BuildConfig.VERSION_NAME.replace("-full", "")),
                 false,
                 this::openAboutScreen
@@ -4565,7 +4565,7 @@ public class MainActivity extends Activity {
     }
 
     private void openAboutScreen() {
-        LinearLayout root = createSubScreenTemplate(tr("حول التطبيق والصيانة", "About & maintenance"));
+        LinearLayout root = createSubScreenTemplate(tr("حول التطبيق والنسخ الاحتياطي", "About & backup"));
         layoutScreenOpen = true;
         updateFloatingFab();
         final String ver = BuildConfig.VERSION_NAME.replace("-full", "");

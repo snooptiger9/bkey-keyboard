@@ -193,7 +193,7 @@ Two builds — pick the one that fits you:
 </p>
 
 > [!NOTE]
-> bkey Plus can also update from inside the app (Settings → **About & maintenance** → **Update the app**). Add only one build to Obtainium (both share the same package name).
+> bkey Plus can also update from inside the app (Settings → **About & backup** → **Update the app**). Add only one build to Obtainium (both share the same package name).
 
 <br>
 
@@ -242,7 +242,7 @@ No — it's lightweight and runs fully on-device, with no background cloud proce
 
 ### Community & bug reports <img src="docs/icons/users.svg" width="24" height="24" align="absmiddle" alt="">
 
-Settings → **About & maintenance** → **Error log** → **"Email developer"** sends crash details straight to **lvl60me@gmail.com** — the same address for suggestions or feedback, and the only way to reach the developer.
+Settings → **About & backup** → **Error log** → **"Email developer"** sends crash details straight to **lvl60me@gmail.com** — the same address for suggestions or feedback, and the only way to reach the developer.
 
 <br>
 

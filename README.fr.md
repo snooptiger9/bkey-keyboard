@@ -193,7 +193,7 @@ Deux versions, choisissez celle qui vous convient :
 </p>
 
 > [!NOTE]
-> bkey Plus peut aussi se mettre à jour depuis l'application (Réglages → **À propos et maintenance** → **Mettre à jour l'application**). N'ajoutez qu'une seule version à Obtainium (les deux ont le même nom de paquet).
+> bkey Plus peut aussi se mettre à jour depuis l'application (Réglages → **À propos et sauvegarde** → **Mettre à jour l'application**). N'ajoutez qu'une seule version à Obtainium (les deux ont le même nom de paquet).
 
 <br>
 
@@ -242,7 +242,7 @@ Non : il est léger et fonctionne entièrement sur l'appareil, sans traitement e
 
 ### Communauté et rapports de bugs <img src="docs/icons/users.svg" width="24" height="24" align="absmiddle" alt="">
 
-Réglages → **À propos et maintenance** → **Journal d'erreurs** → **« Écrire au développeur »** envoie les détails du plantage directement à **lvl60me@gmail.com**, la même adresse pour les suggestions ou les retours, et le seul moyen de joindre le développeur.
+Réglages → **À propos et sauvegarde** → **Journal d'erreurs** → **« Écrire au développeur »** envoie les détails du plantage directement à **lvl60me@gmail.com**, la même adresse pour les suggestions ou les retours, et le seul moyen de joindre le développeur.
 
 <br>
 
