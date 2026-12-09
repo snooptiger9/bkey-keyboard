@@ -288,8 +288,13 @@ public class KeyboardPreferences {
         prefs.edit().putInt("suggestion_text_level", Math.max(0, Math.min(5, level))).apply();
     }
 
+    /** Key letter size shown as 100%. */
+    public static final float DEFAULT_KEY_FONT_SCALE = 1.02f;
+
     public float getKeyFontScale() {
-        return prefs.getFloat("key_font_scale", 1.0f);
+        float v = prefs.getFloat("key_font_scale", DEFAULT_KEY_FONT_SCALE);
+        // 1.0 was the old default (shown as 100%): keep those users on the default, now 1.02.
+        return Math.abs(v - 1.0f) < 0.0005f ? DEFAULT_KEY_FONT_SCALE : v;
     }
 
     public void setKeyFontScale(float scale) {

@@ -3041,8 +3041,8 @@ public class MainActivity extends Activity {
 
         root.addView(buildSizerCard(
                 tr("حجم الحروف داخل المربعات", "Key letter size"),
-                Math.round(prefs.getKeyFontScale() * 100), 100, 50, 150,
-                pct -> prefs.setKeyFontScale(pct / 100f),
+                Math.round(prefs.getKeyFontScale() / KeyboardPreferences.DEFAULT_KEY_FONT_SCALE * 100), 100, 50, 147,
+                pct -> prefs.setKeyFontScale(pct / 100f * KeyboardPreferences.DEFAULT_KEY_FONT_SCALE),
                 pct -> pct + "%"));
 
         root.addView(buildSizerCard(
@@ -3106,6 +3106,7 @@ public class MainActivity extends Activity {
         seek.setScaleY(1.01f);
         final PopupWindow[] pop = new PopupWindow[1];
         final TextView[] tv = new TextView[1];
+        final int[] lastShown = {-1};
         final Runnable dismiss = () -> {
             PopupWindow pw = pop[0];
             pop[0] = null;
@@ -3151,6 +3152,7 @@ public class MainActivity extends Activity {
             int a = e.getActionMasked();
             if (a == MotionEvent.ACTION_DOWN) {
                 dismiss.run();
+                lastShown[0] = -1;
                 TextView t = new TextView(this);
                 t.setTextColor(Color.WHITE);
                 t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
@@ -3176,7 +3178,13 @@ public class MainActivity extends Activity {
                 seek.removeCallbacks(watchdog);
                 seek.postDelayed(watchdog, 400);
             } else if (a == MotionEvent.ACTION_MOVE) {
-                seek.post(update);
+                // Move the bubble only when the value changed, not on every finger movement
+                // (checked after the slider has handled this movement).
+                seek.post(() -> {
+                    if (seek.getProgress() == lastShown[0]) return;
+                    lastShown[0] = seek.getProgress();
+                    update.run();
+                });
             } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
                 seek.removeCallbacks(watchdog);
                 dismiss.run();
@@ -3207,15 +3215,35 @@ public class MainActivity extends Activity {
         seek.setProgressTintList(blue);
         seek.setThumbTintList(blue);
         attachValueBubble(seek, pr -> formatter.format(min + pr));
+        // While dragging, the value is saved at most every 60 ms (each save makes an open
+        // keyboard rebuild), and once more when the finger lifts.
+        final int[] pending = {currentValue};
+        final boolean[] saveQueued = {false};
+        final Runnable save = () -> {
+            saveQueued[0] = false;
+            setter.set(pending[0]);
+        };
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 int value = min + progress;
-                setter.set(value);
                 valueLabel.setText(formatter.format(value));
+                pending[0] = value;
+                if (!fromUser) {
+                    seek.removeCallbacks(save);
+                    save.run();
+                    return;
+                }
+                if (!saveQueued[0]) {
+                    saveQueued[0] = true;
+                    seek.postDelayed(save, 60);
+                }
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override public void onStopTrackingTouch(SeekBar seekBar) {}
+            @Override public void onStopTrackingTouch(SeekBar seekBar) {
+                seek.removeCallbacks(save);
+                save.run();
+            }
         });
 
         final LinearLayout sliderRow = new LinearLayout(this);
