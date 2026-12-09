@@ -180,3 +180,23 @@ not used in Filipino or first names dropped. Any word the rules were unsure abou
 the list is about 11,800 words. A few country and place names are kept with their capital
 (Pilipinas, Maynila, Cebu). Both lists were used only as filters and are not included. Filipino is
 never silently auto-corrected: spellings vary a lot ("kasi/kase"), and English words are mixed in.
+dict_it.txt (Italian) comes from the Italian list of the same FrequencyWords project (CC-BY-SA-4.0),
+limited to the 25,000 most common words, and cleaned with the same three rules as Indonesian; any
+word the rules were unsure about was dropped:
+1. Form: Italian letters only (with à è é ì ò ù), 1 to 20 letters, seen at least 5 times, no letter
+   three times in a row. Single letters are kept only when they are words (a, e, è, i, o).
+2. Validity: accepted by the Italian Hunspell dictionary of LibreOffice (by Gianluca Turconi, Davide
+   Prina, Andrea Pescetti and LibreItalia, GPL-3.0) and also found in the Italian frequencies of
+   wordfreq (by Robyn Speer, data CC-BY-SA-4.0). Spellings without their accent ("perche", "piu")
+   are rejected by Hunspell, so they are not in the list.
+3. Safety: vulgar, sexual and offensive words and the words built on them were dropped, using the
+   Italian list of https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words
+   (CC-BY-4.0) as a starting point; ordinary words on that list ("pesce", "regina", "scopa") and
+   words that only contain such a stem by chance ("orecchioni", "stronzio") were not counted. English words
+   that are more common in English than in Italian were dropped, along with first names. Country
+   and city names and a few feasts are kept with their capital (Italia, Roma, Natale).
+These lists were used only as filters and are not included. Italian is not silently auto-corrected
+except for the certain misspellings in ItalianTypos.java (for example "perchè" -> "perché",
+"propio" -> "proprio"); each was checked twice, with Hunspell, wordfreq and dict_it.txt, then again
+by reading each pair. Words typed without their accent show the accented word as a suggestion.
+The Italian next-word pairs in PredictionEngine.java are everyday phrases.

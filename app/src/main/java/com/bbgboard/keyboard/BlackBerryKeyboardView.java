@@ -571,6 +571,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_DE.equals(currentLangCode) ? "Zurücksetzen"
                     : KeyboardPreferences.LANG_TR.equals(currentLangCode) ? "Sıfırla"
                     : KeyboardPreferences.LANG_FIL.equals(currentLangCode) ? "I-reset"
+                    : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Ripristina"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "রিসেট"
                     : "Reset";
             drawResizePill(canvas, resizeResetButtonRect, resizeResetButtonPressed ? resizeResetBarPressedPaint : resizeResetBarPaint,
@@ -589,6 +590,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_DE.equals(currentLangCode) ? "Fertig"
                     : KeyboardPreferences.LANG_TR.equals(currentLangCode) ? "Bitti"
                     : KeyboardPreferences.LANG_FIL.equals(currentLangCode) ? "Tapos na"
+                    : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Fine"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "হয়ে গেছে"
                     : "Done";
             drawResizePill(canvas, resizeDoneButtonRect, resizeDoneButtonPressed ? resizeBarPressedPaint : resizeBarPaint,
@@ -1707,8 +1709,19 @@ public class BlackBerryKeyboardView extends View {
         PORTUGUESE_ALTS.put("c", "ç");
     }
 
+    // Italian: à è é ì ò ù, as on an Italian keyboard.
+    private static final Map<String, String> ITALIAN_ALTS = new HashMap<>();
+    static {
+        ITALIAN_ALTS.put("a", "à");
+        ITALIAN_ALTS.put("e", "è,é");
+        ITALIAN_ALTS.put("i", "ì");
+        ITALIAN_ALTS.put("o", "ò");
+        ITALIAN_ALTS.put("u", "ù");
+    }
+
     private List<String> latinAlts(String letter, List<String> raw) {
         boolean french = KeyboardPreferences.LANG_FR.equals(currentLangCode);
+        boolean italian = KeyboardPreferences.LANG_IT.equals(currentLangCode);
         boolean portuguese = KeyboardPreferences.LANG_PT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_PT_BR.equals(currentLangCode);
         boolean spanish = KeyboardPreferences.LANG_ES.equals(currentLangCode) || french || portuguese;
@@ -1719,6 +1732,14 @@ public class BlackBerryKeyboardView extends View {
             if ("N".equalsIgnoreCase(letter)) fil.add(shifted ? "Ñ" : "ñ");
             if (!shifted) fil.add(letter.toUpperCase(Locale.ROOT));
             return fil;
+        }
+        if (italian) {
+            // Italian: its accents, then the capital. Digits stay on the numbers/symbols page.
+            List<String> it = new ArrayList<>();
+            String acc = ITALIAN_ALTS.get(letter.toLowerCase(Locale.ROOT));
+            if (acc != null) for (String a : acc.split(",")) it.add(shifted ? a.toUpperCase(Locale.ROOT) : a);
+            if (!shifted) it.add(letter.toUpperCase(Locale.ROOT));
+            return it;
         }
         // English: lowercase keys long-press to their capital only; the numbers show up only
         // while Shift/Caps is on.
@@ -2233,8 +2254,8 @@ public class BlackBerryKeyboardView extends View {
         // ﷼ is the Iranian rial too.
         if (isArabic || isFarsi) alts.add("﷼");
         alts.add("€"); alts.add("£"); alts.add("¥");
-        // German: € is the key itself, as on Gboard, and $ moves into its long-press.
-        if (isGerman) {
+        // German and Italian: € is the key itself, as on Gboard, and $ moves into its long-press.
+        if (isGerman || KeyboardPreferences.LANG_IT.equals(currentLangCode)) {
             alts.remove("€");
             alts.add(0, "$");
             return new KeyDef("€", alts.get(0), alts);
@@ -3368,6 +3389,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_FA.equals(code)) return "فارسی";
         if (KeyboardPreferences.LANG_TR.equals(code)) return "Türkçe";
         if (KeyboardPreferences.LANG_FIL.equals(code)) return "Filipino";
+        if (KeyboardPreferences.LANG_IT.equals(code)) return "Italiano";
         return "English";
     }
 

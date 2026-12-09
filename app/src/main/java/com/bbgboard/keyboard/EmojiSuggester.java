@@ -23,6 +23,8 @@ final class EmojiSuggester {
     private static final Map<String, String> TR_MAP = new HashMap<>();
     // Filipino, used only on the Filipino keyboard.
     private static final Map<String, String> FIL_MAP = new HashMap<>();
+    // Italian, used only on the Italian keyboard (some look like English words: "come", "pane").
+    private static final Map<String, String> IT_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -311,6 +313,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(IT_MAP,
+            "amore|❤️ cuore|❤️ bacio|😘 baci|😘 abbraccio|🤗 felice|😊 sorriso|😊 ridere|😂 risata|😂 triste|😢 piangere|😭 arrabbiato|😠 paura|😨 stanco|😴 sonno|😴 dormire|😴 malato|🤒 forte|💪 ok|👌 grazie|🙏 scusa|🙏 ciao|👋 buongiorno|☀️ buonanotte|🌙 auguri|🎉 compleanno|🎂 regalo|🎁 festa|🎉 natale|🎄 pregare|🙏 amico|🤝 amici|🤝 famiglia|👨‍👩‍👧‍👦 ",
+            "cibo|🍽️ fame|🍽️ colazione|🍳 caffè|☕ acqua|💧 pane|🍞 pizza|🍕 pasta|🍝 spaghetti|🍝 gelato|🍨 vino|🍷 birra|🍺 pollo|🍗 pesce|🐟 carne|🥩 frutta|🍎 mela|🍎 banana|🍌 torta|🍰 formaggio|🧀 ",
+            "casa|🏠 scuola|🏫 lavoro|💼 ufficio|🏢 ospedale|🏥 medico|👨‍⚕️ medicina|💊 soldi|💰 macchina|🚗 auto|🚗 treno|🚆 aereo|✈️ mare|🌊 spiaggia|🏖️ montagna|⛰️ sole|☀️ pioggia|🌧️ neve|❄️ caldo|🥵 freddo|🥶 stella|⭐ fiore|🌸 fiori|💐 fuoco|🔥 ",
+            "cane|🐶 gatto|🐱 uccello|🐦 musica|🎵 canzone|🎶 film|🎬 libro|📚 foto|📸 calcio|⚽ vittoria|🏆 italia|🇮🇹 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -352,6 +363,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_DE.equals(langCode)) {
             // German words only: many look like English words with another meaning ("gift", "rat").
             return DE_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_IT.equals(langCode)) {
+            // Italian words only: some look like English words with another meaning ("come", "pane").
+            return IT_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_FIL.equals(langCode)) {
             // Filipino words only: English emoji words never show here, and the other way round.
@@ -398,8 +413,8 @@ final class EmojiSuggester {
             else if (c == 'ñ') c = 'n';
             else if (c == 'è' || c == 'ê' || c == 'ë') c = 'e';
             else if (c == 'à' || c == 'â' || c == 'ã') c = 'a';
-            else if (c == 'î' || c == 'ï') c = 'i';
-            else if (c == 'ô' || c == 'õ') c = 'o';
+            else if (c == 'î' || c == 'ï' || c == 'ì') c = 'i';
+            else if (c == 'ô' || c == 'õ' || c == 'ò') c = 'o';
             else if (c == 'ù' || c == 'û') c = 'u';
             else if (c == 'ç') c = 'c';
             else if (c == 'œ') c = 'o';
