@@ -81,7 +81,7 @@ final class EnglishTypos {
             "daed dead daugher daughter debateable debatable decendants descendants decidely decidedly " +
             "decieved deceived decribe describe decribed described defendent defendant " +
             "defendents defendants definetly definitely definiton definition defintion definition " +
-            "deparment department dependance dependence dependancy dependency descibed described " +
+            "deparment department dependancy dependency descibed described " +
             "descision decision deside decide desireable desirable destory destroy detatched detached " +
             "devasted devastated develope develop developement development developped developed " +
             "develpment development devestated devastated devestating devastating devide divide " +

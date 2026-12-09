@@ -1863,7 +1863,7 @@ public class PredictionEngine {
     static {
         String[] p = {
             "teh","the", "hte","the", "taht","that", "thsi","this", "tihs","this", "nad","and", "adn","and",
-            "wiht","with", "waht","what", "jsut","just", "juts","just",
+            "wiht","with", "waht","what", "jsut","just",
             "becuase","because", "becasue","because", "beacuse","because", "recieve","receive",
             "recieved","received", "definately","definitely", "definitly","definitely",
             "seperate","separate", "occured","occurred", "occurence","occurrence",
@@ -2004,7 +2004,7 @@ public class PredictionEngine {
             "merci beaucoup","merci beaucoup", "beacoup","beaucoup", "beaucou","beaucoup", "baucoup","beaucoup", "vraiement","vraiment", "vraimant","vraiment",
             "evidement","évidemment", "evidemment","évidemment", "completement","complètement", "probleme","problème", "problemes","problèmes",
             "systeme","système", "theatre","théâtre", "arret","arrêt", "fenetre","fenêtre", "tete","tête", "fete","fête",
-            "foret","forêt", "interet","intérêt", "hopital","hôpital", "role","rôle", "plutot","plutôt", "bientot","bientôt",
+            "interet","intérêt", "hopital","hôpital", "role","rôle", "plutot","plutôt", "bientot","bientôt",
             "ca va","ça va", "francais","français", "francaise","française", "garcon","garçon", "lecon","leçon", "facon","façon",
             "recu","reçu", "decu","déçu", "ca","ça", "voila","voilà", "colere","colère", "mere","mère",
             "pere","père", "frere","frère", "soeur","sœur", "coeur","cœur", "oeuvre","œuvre", "oeil","œil",
@@ -2016,7 +2016,7 @@ public class PredictionEngine {
             "identite","identité", "activite","activité", "universite","université", "difficulte","difficulté", "possibilite","possibilité", "generalement","généralement",
             "reponse","réponse", "repondre","répondre", "message recu","message reçu", "desole","désolé", "desolee","désolée", 
             "mauvaie","mauvaise", "diférent","différent", "diferent","différent", "different","différent", "interessant","intéressant",
-            "interessante","intéressante", "enchante","enchanté", "ecouter","écouter", "ecrire","écrire", "ecrit","écrit", "eviter","éviter",
+            "interessante","intéressante", "ecouter","écouter", "ecrire","écrire", "ecrit","écrit", "eviter","éviter",
             "presenter","présenter", "preferer","préférer", "prefere","préféré", "premiere","première", "derniere","dernière", "entiere","entière",
             "maniere","manière", "matiere","matière", "lumiere","lumière", "riviere","rivière", "frontiere","frontière", "grace","grâce",
             "ame","âme", "gout","goût", "diner","dîner", "ile","île", "maitre","maître",

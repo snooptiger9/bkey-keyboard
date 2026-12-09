@@ -1651,7 +1651,6 @@ memintaku
 mengaku
 pekerja
 tentangmu
-sekedar
 nasib
 pendek
 tersesat
@@ -1986,7 +1985,6 @@ pandangan
 menyimpannya
 potongan
 sayap
-resiko
 ditambah
 harapkan
 memanggilnya
@@ -2611,7 +2609,6 @@ pejuang
 ucapan
 kamarnya
 ikatan
-ijin
 perkelahian
 sensitif
 bercerai
@@ -2692,7 +2689,6 @@ logam
 sejam
 mengajariku
 pagar
-karir
 pirang
 mengingatkanku
 mencurigakan
@@ -5469,7 +5465,6 @@ mendidih
 bidik
 duit
 mengemis
-nasehat
 faktor
 pengambilan
 efisien
@@ -6436,7 +6431,6 @@ biadab
 berminat
 didukung
 kasihanilah
-analisa
 pencuci
 panasnya
 hiasan
@@ -6550,7 +6544,6 @@ diseret
 kesempurnaan
 vital
 dipersiapkan
-aktifitas
 tergores
 konduktor
 dor
@@ -7419,7 +7412,6 @@ cekikikan
 penembaknya
 mengkilap
 syok
-atlit
 suplai
 remeh
 singkatan
@@ -11597,7 +11589,6 @@ selebar
 setahu
 pimpinannya
 kudengarkan
-apotik
 peliharaanku
 menabur
 kenegaraan
@@ -15283,7 +15274,6 @@ penahanannya
 kedalamannya
 dipan
 meneriakimu
-hipotesa
 rohmu
 melaluiku
 kedengkian
@@ -15726,7 +15716,6 @@ kancut
 visibilitas
 memboikot
 mempedulikannya
-kreatifitas
 memberdayakan
 bersel
 sekutuku
@@ -22735,7 +22724,6 @@ buklet
 bandang
 superkonduktor
 menyemai
-kwalitas
 kezaliman
 guma
 melayarkan
