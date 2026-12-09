@@ -1216,10 +1216,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // already moved on (Enter in a password field), when learning is allowed again.
         if (!predictionEngine.isLearningAllowed() || passwordFieldActive) return;
         final boolean start = arabic || learnedWordAtSentenceStart(word);
+        // The word-training box in settings always saves: the user is adding words on purpose,
+        // even with "Save new words automatically" turned off.
+        final boolean manual = noPasteField;
         try {
-            predictionExecutor.execute(() -> predictionEngine.learnWordAndTransition(word, prev, prev2, arabic, start));
+            predictionExecutor.execute(() -> predictionEngine.learnWordAndTransition(word, prev, prev2, arabic, start, manual));
         } catch (java.util.concurrent.RejectedExecutionException e) {
-            predictionEngine.learnWordAndTransition(word, prev, prev2, arabic, start);
+            predictionEngine.learnWordAndTransition(word, prev, prev2, arabic, start, manual);
         }
     }
 

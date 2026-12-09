@@ -1155,10 +1155,17 @@ public class PredictionEngine {
 
     /** {@code sentenceStart}: the word began a sentence (or its case is unknown), so its first
      *  letter isn't counted toward how the word is usually written. */
+    public void learnWordAndTransition(String currentWordRaw, String previousWordRaw, String previousWord2Raw,
+                                       boolean isArabic, boolean sentenceStart) {
+        learnWordAndTransition(currentWordRaw, previousWordRaw, previousWord2Raw, isArabic, sentenceStart, false);
+    }
+
+    /** {@code manual}: typed in the word-training box, so it is saved even when automatic
+     *  learning is off (never in incognito mode). */
     public synchronized void learnWordAndTransition(String currentWordRaw, String previousWordRaw, String previousWord2Raw,
-                                                    boolean isArabic, boolean sentenceStart) {
+                                                    boolean isArabic, boolean sentenceStart, boolean manual) {
         if (!ready) return;
-        if (!learningAllowed || !keyboardPrefs.isAutoLearnEnabled() || keyboardPrefs.isIncognitoMode()) return;
+        if (!learningAllowed || (!manual && !keyboardPrefs.isAutoLearnEnabled()) || keyboardPrefs.isIncognitoMode()) return;
         String curr = normalize(currentWordRaw);
         if (!isLearnable(curr)) return;
         // Never store a word under a language whose writing system it isn't in.
