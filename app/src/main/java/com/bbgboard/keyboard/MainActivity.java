@@ -787,7 +787,7 @@ public class MainActivity extends Activity {
         group4.addView(createMenuRow(
                 ModernIconView.ICON_INFO,
                 tr("حول التطبيق والنسخ الاحتياطي", "About & backup"),
-                trf("الإصدار %s", "Version %s", BuildConfig.VERSION_NAME.replace("-full", "")),
+                null,
                 false,
                 this::openAboutScreen
         ));
