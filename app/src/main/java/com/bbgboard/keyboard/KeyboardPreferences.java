@@ -533,7 +533,9 @@ public class KeyboardPreferences {
             if (am == null) return;
             int sys = am.getStreamVolume(android.media.AudioManager.STREAM_SYSTEM) > 0 ? 1 : 0;
             if (prefs.getInt("system_volume_on_seen", -1) == sys) return;
-            prefs.edit().putInt("system_volume_on_seen", sys).putBoolean("sound_enabled", sys == 1).apply();
+            // Typing and swipe sounds both follow the system sound switch together.
+            prefs.edit().putInt("system_volume_on_seen", sys).putBoolean("sound_enabled", sys == 1)
+                    .putBoolean("swipe_sound_enabled", sys == 1).apply();
         } catch (Exception e) {
             AppLogger.log("KeyboardPreferences", "syncSoundWithSystem()", e);
         }
