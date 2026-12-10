@@ -4702,7 +4702,7 @@ public class MainActivity extends Activity {
             appCard.addView(createMenuRow(
                     ModernIconView.ICON_REFRESH_UPDATE,
                     tr("تحديث التطبيق", "Update the app"),
-                    tr("اضغط لتنزيل أي تحديث جديد", "Tap to download the latest update"),
+                    null,
                     true,
                     this::checkForAppUpdate
             ));
@@ -4727,16 +4727,14 @@ public class MainActivity extends Activity {
         dataCard.addView(createMenuRow(
                 ModernIconView.ICON_BACKUP,
                 tr("النسخ الاحتياطي والاستعادة", "Backup & restore"),
-                tr("احفظ كلماتك واختصاراتك في ملف واستعدها في أي جهاز",
-                        "Save your words and shortcuts to a file and restore them on any device"),
+                null,
                 true,
                 this::openBackupScreen
         ));
         dataCard.addView(createMenuRow(
                 ModernIconView.ICON_SETTINGS_GEAR,
                 tr("سجل الأخطاء", "Error log"),
-                tr("لعرض أي خطأ صار بالتطبيق وإرساله مباشرة لإيميل المطوّر",
-                        "View any error the app ran into and send it straight to the developer's email"),
+                null,
                 false,
                 this::openErrorLogScreen
         ));
