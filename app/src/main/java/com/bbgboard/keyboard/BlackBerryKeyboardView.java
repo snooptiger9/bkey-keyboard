@@ -2672,7 +2672,11 @@ public class BlackBerryKeyboardView extends View {
 
         }
 
+        // The line under the suggestion bar is a touch softer than the theme's line color.
+        int fretAlpha = fretLinePaint.getAlpha();
+        fretLinePaint.setAlpha(Math.round(fretAlpha * 0.8f));
         canvas.drawLine(0f, sugBottom, getWidth(), sugBottom, fretLinePaint);
+        fretLinePaint.setAlpha(fretAlpha);
 
         for (int rIdx = 0; rIdx < rows.size(); rIdx++) {
             List<KeyDef> row = rows.get(rIdx);
