@@ -303,11 +303,11 @@ public class KeyboardPreferences {
     }
 
     /** The real default size. Settings shows it as 100%, so the slider maps shown % = scale / this. */
-    public static final float DEFAULT_KEYBOARD_SCALE = 1.1572f;
+    public static final float DEFAULT_KEYBOARD_SCALE = 1.1341f;
 
     public float getKeyboardScale() {
         float v = prefs.getFloat("keyboard_scale", DEFAULT_KEYBOARD_SCALE);
-        // 1.04 was the old default (shown as 100%): keep those users on the default, now 1.1572.
+        // 1.04 was the old default (shown as 100%): keep those users on the default, now 1.1341.
         return Math.abs(v - 1.04f) < 0.0005f ? DEFAULT_KEYBOARD_SCALE : v;
     }
 
@@ -316,8 +316,13 @@ public class KeyboardPreferences {
         prefs.edit().putFloat("keyboard_scale", clamped).apply();
     }
 
+    /** Suggestion bar height shown as 100%. */
+    public static final float DEFAULT_SUGGESTION_BAR_SCALE = 1.02f;
+
     public float getSuggestionBarScale() {
-        return prefs.getFloat("suggestion_bar_scale", 1.0f);
+        float v = prefs.getFloat("suggestion_bar_scale", DEFAULT_SUGGESTION_BAR_SCALE);
+        // 1.0 was the old default (shown as 100%): keep those users on the default, now 1.02.
+        return Math.abs(v - 1.0f) < 0.0005f ? DEFAULT_SUGGESTION_BAR_SCALE : v;
     }
 
     public void setSuggestionBarScale(float scale) {

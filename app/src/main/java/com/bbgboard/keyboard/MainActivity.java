@@ -3047,14 +3047,14 @@ public class MainActivity extends Activity {
 
         root.addView(buildSizerCard(
                 tr("ارتفاع الكيبورد العام", "Overall keyboard height"),
-                Math.round(prefs.getKeyboardScale() / KeyboardPreferences.DEFAULT_KEYBOARD_SCALE * 100), 100, 61, 125,
+                Math.round(prefs.getKeyboardScale() / KeyboardPreferences.DEFAULT_KEYBOARD_SCALE * 100), 100, 62, 127,
                 pct -> prefs.setKeyboardScale(pct / 100f * KeyboardPreferences.DEFAULT_KEYBOARD_SCALE),
                 pct -> pct + "%"));
 
         root.addView(buildSizerCard(
                 tr("ارتفاع صف الاقتراحات العلوي", "Suggestion bar height"),
-                Math.round(prefs.getSuggestionBarScale() * 100), 100, 70, 125,
-                pct -> prefs.setSuggestionBarScale(pct / 100f),
+                Math.round(prefs.getSuggestionBarScale() / KeyboardPreferences.DEFAULT_SUGGESTION_BAR_SCALE * 100), 100, 69, 122,
+                pct -> prefs.setSuggestionBarScale(pct / 100f * KeyboardPreferences.DEFAULT_SUGGESTION_BAR_SCALE),
                 pct -> pct + "%"));
 
         root.addView(buildSizerCard(
