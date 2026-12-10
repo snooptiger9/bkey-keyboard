@@ -63,9 +63,7 @@ tailored experience for each.
 - Press-and-hold + drag the space bar: move the cursor character by character.
 
   ![Press-and-hold + drag the space bar to move the cursor](docs/gifs/cursor_move.gif?v=2)
-- Swipe the space bar left/right: cycle through your enabled languages (Arabic/English/Spanish/Hindi/French/Urdu/Indonesian/Bangla/Portuguese/Russian/German/Persian/Turkish/Filipino/Italian/Malay) without a separate language button.
-- French uses the AZERTY layout by default; QWERTY is one tap away in Settings → Languages.
-- Hindi is typed with English letters by default (abc → हिन्दी: "kaise ho" becomes "कैसे हो", with the other spellings in the suggestion bar); InScript is in Settings → Languages. Urdu has an alphabetical layout there too.
+- Swipe the space bar left/right: cycle through your enabled languages without a separate language button.
 - Long-press any key: popup with alternate characters (capitals, accents and symbols that fit the active language).
 
 <br>
