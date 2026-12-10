@@ -3403,7 +3403,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (ic == null) return;
         String[] ctx = getTypingContext();
         if (!ctx[0].isEmpty() && !typedBeforeLanguageSwitch(ctx[0])) {
-            learnInBackground(ctx[0], ctx[1], ctx[2], keyboardView.isArabic());
+            // The last word gets the same auto-correction as with space, so a typo isn't sent
+            // or saved as a learned word.
+            String corrected = autoCorrectBeforeEnter(ic, ctx[0]);
+            learnInBackground(corrected != null ? corrected : ctx[0], ctx[1], ctx[2], keyboardView.isArabic());
             if (ctx[0].indexOf('@') > 0) lastLearnedEmail = ctx[0];
         }
         langSwitchWord = null;
@@ -3412,13 +3415,53 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int actionId = info != null ? (info.imeOptions & EditorInfo.IME_MASK_ACTION) : EditorInfo.IME_ACTION_NONE;
         boolean noEnterAction = info != null && (info.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) != 0;
 
-        if (!noEnterAction && actionId != EditorInfo.IME_ACTION_NONE && actionId != EditorInfo.IME_ACTION_UNSPECIFIED) {
+        if (!noEnterAction && info != null && info.actionLabel != null && info.actionId != 0) {
+            // The app gave Enter its own label ("Log in", "Post"...): run the app's own action.
+            ic.performEditorAction(info.actionId);
+        } else if (!noEnterAction && actionId != EditorInfo.IME_ACTION_NONE && actionId != EditorInfo.IME_ACTION_UNSPECIFIED) {
             ic.performEditorAction(actionId);
+        } else if (isMultiLineTextField(info)) {
+            // A new line is typed as text. A real Enter key press here is taken by messaging
+            // apps as a hardware keyboard's Enter, which sends the message.
+            ic.commitText("\n", 1);
         } else {
             ic.sendKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER));
             ic.sendKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER));
         }
         refreshPredictions();
+    }
+
+    /** A text field that takes several lines (chats, notes, mail bodies). Terminals (no input
+     *  type) and single-line fields keep the real Enter key press. */
+    private static boolean isMultiLineTextField(EditorInfo info) {
+        if (info == null) return false;
+        int type = info.inputType;
+        if ((type & android.text.InputType.TYPE_MASK_CLASS) != android.text.InputType.TYPE_CLASS_TEXT) return false;
+        return (type & (android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | android.text.InputType.TYPE_TEXT_FLAG_IME_MULTI_LINE)) != 0;
+    }
+
+    /** Auto-corrects the word before the cursor as space would, without adding a space.
+     *  Returns the correction, or null when the word stays as typed. */
+    private String autoCorrectBeforeEnter(InputConnection ic, String word) {
+        try {
+            if (keyboardView == null || !keyboardPrefs.isAutoCorrectEnabled() || noSuggestionsField || numericFieldActive
+                    || word.indexOf('@') >= 0
+                    || word.equalsIgnoreCase(rejectedAutoCorrectWord)
+                    || keyboardPrefs.isAutoCorrectException(word)) return null;
+            String correction = predictionEngine.findAutoCorrection(word, keyboardView.isArabic(), keyboardPrefs.isAutoCorrectStrong());
+            if (correction == null) return null;
+            correction = keepEdgePunctuation(word, correction);
+            ic.deleteSurroundingText(word.length(), 0);
+            ic.commitText(correction, 1);
+            invalidateTextCache();
+            keyboardPrefs.addStat("stat_autocorrects", 1);
+            if (!keyboardPrefs.isIncognitoMode() && !passwordFieldActive) keyboardPrefs.addTypo(word, 1);
+            return correction;
+        } catch (Exception e) {
+            AppLogger.log("BlackBerryImeService", "autoCorrectBeforeEnter()", e);
+            return null;
+        }
     }
 
     private int dp(int value) {
