@@ -2929,6 +2929,27 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** True when the phone's System volume (the one key sounds play on) is at zero. */
+    private boolean isSystemSoundMuted() {
+        try {
+            android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+            return am != null && am.getStreamVolume(android.media.AudioManager.STREAM_SYSTEM) == 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** The "Follow system sound" line shown on the sound sliders while the System volume is zero. */
+    private TextView createSystemSoundNote() {
+        TextView note = new TextView(this);
+        note.setText(tr("يتبع صوت النظام", "Follow system sound"));
+        note.setTextColor(Color.parseColor(dm("#6B7280")));
+        note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        note.setPadding(0, dp(4), 0, 0);
+        note.setVisibility(View.GONE);
+        return note;
+    }
+
     private String vibrationLabel(int ms) {
         return tr("قوة الاهتزاز: ", "Vibration strength: ")
                 + (ms == 0 ? tr("افتراضي النظام", "System default") : ms + " ms");
@@ -5350,25 +5371,99 @@ public class MainActivity extends Activity {
         prefs.syncSoundWithSystem();
         LinearLayout root = createSubScreenTemplate(tr("الصوت والاهتزاز", "Sound & vibration"));
 
+        // One switch for both sounds, with their two sliders right under it. The sliders are gray
+        // while sound is off, or while the phone's System volume is zero (sound follows it).
+        final View[] soundCards = new View[2];
+        final TextView[] systemNotes = new TextView[2];
+        final boolean systemMuted = isSystemSoundMuted();
+        final Runnable updateSoundCards = () -> {
+            boolean on = prefs.isSoundEnabled() || prefs.isSwipeSoundEnabled();
+            for (int i = 0; i < 2; i++) {
+                if (soundCards[i] != null) setVibrationSliderEnabled(soundCards[i], on && !systemMuted);
+                if (systemNotes[i] != null) systemNotes[i].setVisibility(systemMuted ? View.VISIBLE : View.GONE);
+            }
+        };
         root.addView(createSwitchTile(
-                tr("تفعيل صوت الكتابة", "Enable typing sound"),
-                tr("استجابة صوتية فورية مع 5 نغمات مختلفة", "Instant sound feedback with 5 tone profiles"),
-                prefs.isSoundEnabled(),
+                tr("تفعيل الصوت", "Enable sound"),
+                tr("صوت الكتابة وصوت السحب والمسح", "Typing sound and swipe/delete sound"),
+                prefs.isSoundEnabled() || prefs.isSwipeSoundEnabled(),
                 checked -> {
                     prefs.setSoundEnabled(checked);
+                    prefs.setSwipeSoundEnabled(checked);
+                    updateSoundCards.run();
                     if (checked) soundController.playKeyClick();
                 }
         ));
 
-        root.addView(createSwitchTile(
-                tr("تفعيل صوت السحب والمسح الواضح", "Enable clear swipe/delete sound"),
-                tr("نغمة سحب مسموعة بوضوح عند اختيار الكلمة المقترحة أو السحب للمسح", "A clearly audible swipe tone when picking a suggested word or swiping to delete"),
-                prefs.isSwipeSoundEnabled(),
-                checked -> {
-                    prefs.setSwipeSoundEnabled(checked);
-                    if (checked) soundController.playSwipeUpSound();
-                }
-        ));
+        LinearLayout volCard = createGroupedWhiteCard();
+        volCard.setPadding(dp(16), dp(16), dp(16), dp(16));
+        final TextView volLabel = new TextView(this);
+        volLabel.setText(tr("قوة ومستوى الصوت: ", "Sound volume: ") + prefs.getSoundVolume() + "%");
+        volLabel.setTextColor(Color.parseColor(dm("#111827")));
+        volLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        volLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        volCard.addView(volLabel);
+        systemNotes[0] = createSystemSoundNote();
+        volCard.addView(systemNotes[0]);
+
+        SeekBar volSeek = new SeekBar(this);
+        volSeek.setMax(100);
+        volSeek.setProgress(prefs.getSoundVolume());
+        volSeek.setPadding(dp(14), dp(12), dp(14), dp(8));
+        attachValueBubble(volSeek, pr -> pr + "%");
+        final SaveThrottle volSave = new SaveThrottle(volSeek, prefs::setSoundVolume);
+        volSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                volSave.set(progress);
+                volLabel.setText(tr("قوة ومستوى الصوت: ", "Sound volume: ") + progress + "%");
+            }
+            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+                volSave.flush();
+                soundController.playKeyClick();
+            }
+        });
+        volCard.addView(volSeek);
+        root.addView(volCard);
+
+        LinearLayout swipeVolCard = createGroupedWhiteCard();
+        swipeVolCard.setPadding(dp(16), dp(16), dp(16), dp(16));
+        final TextView swipeVolLabel = new TextView(this);
+        swipeVolLabel.setText(tr("مستوى صوت السحب والمسح: ", "Swipe/delete sound level: ") + prefs.getSwipeSoundVolume() + "%");
+        swipeVolLabel.setTextColor(Color.parseColor(dm("#111827")));
+        swipeVolLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        swipeVolLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        swipeVolCard.addView(swipeVolLabel);
+        systemNotes[1] = createSystemSoundNote();
+        swipeVolCard.addView(systemNotes[1]);
+
+        SeekBar swipeVolSeek = new SeekBar(this);
+        swipeVolSeek.setMax(100);
+        swipeVolSeek.setProgress(prefs.getSwipeSoundVolume());
+        swipeVolSeek.setPadding(dp(14), dp(12), dp(14), dp(8));
+        attachValueBubble(swipeVolSeek, pr -> pr + "%");
+        final SaveThrottle swipeVolSave = new SaveThrottle(swipeVolSeek, prefs::setSwipeSoundVolume);
+        swipeVolSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                swipeVolSave.set(progress);
+                swipeVolLabel.setText(tr("مستوى صوت السحب والمسح: ", "Swipe/delete sound level: ") + progress + "%");
+            }
+            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+                swipeVolSave.flush();
+                soundController.playSwipeUpSound();
+            }
+        });
+        swipeVolCard.addView(swipeVolSeek);
+        root.addView(swipeVolCard);
+        soundCards[0] = volCard;
+        soundCards[1] = swipeVolCard;
+        updateSoundCards.run();
+
 
         final View[] vibCardRef = new View[1];
         root.addView(createSwitchTile(
@@ -5426,68 +5521,6 @@ public class MainActivity extends Activity {
         root.addView(vibCard);
         vibCardRef[0] = vibCard;
         setVibrationSliderEnabled(vibCard, prefs.isVibrationEnabled());
-
-        LinearLayout volCard = createGroupedWhiteCard();
-        volCard.setPadding(dp(16), dp(16), dp(16), dp(16));
-        final TextView volLabel = new TextView(this);
-        volLabel.setText(tr("قوة ومستوى الصوت: ", "Sound volume: ") + prefs.getSoundVolume() + "%");
-        volLabel.setTextColor(Color.parseColor(dm("#111827")));
-        volLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-        volLabel.setTypeface(Typeface.DEFAULT_BOLD);
-        volCard.addView(volLabel);
-
-        SeekBar volSeek = new SeekBar(this);
-        volSeek.setMax(100);
-        volSeek.setProgress(prefs.getSoundVolume());
-        volSeek.setPadding(dp(14), dp(12), dp(14), dp(8));
-        attachValueBubble(volSeek, pr -> pr + "%");
-        final SaveThrottle volSave = new SaveThrottle(volSeek, prefs::setSoundVolume);
-        volSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                volSave.set(progress);
-                volLabel.setText(tr("قوة ومستوى الصوت: ", "Sound volume: ") + progress + "%");
-            }
-            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                volSave.flush();
-                soundController.playKeyClick();
-            }
-        });
-        volCard.addView(volSeek);
-        root.addView(volCard);
-
-        LinearLayout swipeVolCard = createGroupedWhiteCard();
-        swipeVolCard.setPadding(dp(16), dp(16), dp(16), dp(16));
-        final TextView swipeVolLabel = new TextView(this);
-        swipeVolLabel.setText(tr("مستوى صوت السحب والمسح: ", "Swipe/delete sound level: ") + prefs.getSwipeSoundVolume() + "%");
-        swipeVolLabel.setTextColor(Color.parseColor(dm("#111827")));
-        swipeVolLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-        swipeVolLabel.setTypeface(Typeface.DEFAULT_BOLD);
-        swipeVolCard.addView(swipeVolLabel);
-
-        SeekBar swipeVolSeek = new SeekBar(this);
-        swipeVolSeek.setMax(100);
-        swipeVolSeek.setProgress(prefs.getSwipeSoundVolume());
-        swipeVolSeek.setPadding(dp(14), dp(12), dp(14), dp(8));
-        attachValueBubble(swipeVolSeek, pr -> pr + "%");
-        final SaveThrottle swipeVolSave = new SaveThrottle(swipeVolSeek, prefs::setSwipeSoundVolume);
-        swipeVolSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                swipeVolSave.set(progress);
-                swipeVolLabel.setText(tr("مستوى صوت السحب والمسح: ", "Swipe/delete sound level: ") + progress + "%");
-            }
-            @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                swipeVolSave.flush();
-                soundController.playSwipeUpSound();
-            }
-        });
-        swipeVolCard.addView(swipeVolSeek);
-        root.addView(swipeVolCard);
 
         // Each tone list folds into a card showing the current tone; tap it to choose and preview.
         final int[] soundOrder = {10, 0, 1, 2, 3, 4, 5};
