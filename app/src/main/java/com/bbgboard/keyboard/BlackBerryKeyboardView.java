@@ -2830,7 +2830,7 @@ public class BlackBerryKeyboardView extends View {
                     if (k.type == KeyType.SYMBOLS) {
                         mainTextPaint.setTextSize(15f * scaledDensity);
                     } else if (k.type == KeyType.BACKSPACE) {
-                        mainTextPaint.setTextSize(prevSize * 0.9f);
+                        mainTextPaint.setTextSize(prevSize * 0.97f);
                     }
                     String displayLabel = hindiDisplay(k.main);
                     if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
@@ -3635,15 +3635,15 @@ public class BlackBerryKeyboardView extends View {
         boolean bottomRowKey = type == KeyType.SYMBOLS || type == KeyType.EMOJI || type == KeyType.LANGUAGE
                 || type == KeyType.SPACE || type == KeyType.PERIOD || type == KeyType.ENTER;
 
-        if (letterRowKey) return 5.8f;
-        if (bottomRowKey) return 5.8f;
+        if (letterRowKey) return 5.5f;
+        if (bottomRowKey) return 5.5f;
         return 4.0f;
     }
 
     private float materialBottomInsetDp(KeyType type, boolean soft) {
         if (soft) return 4.0f;
         boolean letterRowKey = type == KeyType.CHAR || type == KeyType.SHIFT || type == KeyType.BACKSPACE;
-        return letterRowKey ? 5.8f : 4.0f;
+        return letterRowKey ? 5.5f : 4.0f;
     }
 
     /**
@@ -3924,9 +3924,9 @@ public class BlackBerryKeyboardView extends View {
     private void drawShiftKeyIcon(Canvas canvas, RectF rect) {
         int prevColor = mainTextPaint.getColor();
         int color = (isCapsLock || isShift) ? 0xFF3B82F6 : prevColor;
-        float u = density;
+        float u = density * 1.08f;
         float cx = rect.centerX();
-        float cy = rect.centerY() + 1f * u;
+        float cy = rect.centerY() + 1f * density;
         Path arrow = iconScratchPath;
         arrow.reset();
         arrow.moveTo(cx, cy - 7.5f * u);
@@ -3938,7 +3938,7 @@ public class BlackBerryKeyboardView extends View {
         arrow.lineTo(cx - 7.5f * u, cy + 0.5f * u);
         arrow.close();
         Paint ap = shiftArrowPaint;
-        ap.setStrokeWidth(2.0f * u);
+        ap.setStrokeWidth(2.0f * density);
         ap.setColor(color);
         canvas.drawPath(arrow, ap);
 
