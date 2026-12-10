@@ -1187,16 +1187,16 @@ public class PredictionEngine {
 
     /** {@code manual}: typed in the word-training box, so it is saved even when automatic
      *  learning is off (never in incognito mode). */
-    public synchronized void learnWordAndTransition(String currentWordRaw, String previousWordRaw, String previousWord2Raw,
+    public synchronized boolean learnWordAndTransition(String currentWordRaw, String previousWordRaw, String previousWord2Raw,
                                                     boolean isArabic, boolean sentenceStart, boolean manual) {
-        if (!ready) return;
-        if (!learningAllowed || (!manual && !keyboardPrefs.isAutoLearnEnabled()) || keyboardPrefs.isIncognitoMode()) return;
+        if (!ready) return false;
+        if (!learningAllowed || (!manual && !keyboardPrefs.isAutoLearnEnabled()) || keyboardPrefs.isIncognitoMode()) return false;
         String curr = normalize(currentWordRaw);
-        if (!isLearnable(curr)) return;
+        if (!isLearnable(curr)) return false;
         // Never store a word under a language whose writing system it isn't in.
-        if (!scriptOk(curr, isArabic)) return;
+        if (!scriptOk(curr, isArabic)) return false;
         // Urdu-only letters never belong to an untagged Arabic word.
-        if (isArabic && hasUrduOnlyLetters(curr)) return;
+        if (isArabic && hasUrduOnlyLetters(curr)) return false;
 
         String existing = findExistingKey(curr);
         String key = existing != null ? existing : curr;
@@ -1256,6 +1256,7 @@ public class PredictionEngine {
         pruneWords();
         pruneBigrams();
         scheduleSave();
+        return true;
     }
 
     private void evictWeakestTrigram() {
@@ -1325,32 +1326,36 @@ public class PredictionEngine {
 
     /** Training sentence typed in the settings screen (no keyboard mode there): each word is
      *  learned under the language its writing system belongs to, and only if that language is
-     *  the active one, so Arabic and Urdu (same script) and the Latin languages never mix. */
-    public synchronized void learnFullSentence(String sentence) {
-        if (sentence == null || !ready) return;
+     *  the active one, so Arabic and Urdu (same script) and the Latin languages never mix.
+     *  Saved even with automatic learning off. Returns how many words were saved. */
+    public synchronized int learnFullSentence(String sentence) {
+        if (sentence == null || !ready) return 0;
         boolean urduSentence = hasUrduOnlyLetters(sentence);
         // Persian shares those letters (پ چ ژ ک گ ی), so a Persian sentence is learned while Persian is active.
-        if (urduSentence && !latinIsUrdu && !latinIsFarsi) return;
+        if (urduSentence && !latinIsUrdu && !latinIsFarsi) return 0;
         String[] rawTokens = sentence.trim().split("\\s+");
         List<String> tokens = new ArrayList<>();
         for (String r : rawTokens) {
             String n = normalize(r);
             if (!n.isEmpty()) tokens.add(n);
         }
+        int saved = 0;
         for (int i = 0; i < tokens.size(); i++) {
             String curr = tokens.get(i);
             String prev = i > 0 ? tokens.get(i - 1) : "";
             boolean arabicScript = scriptOf(curr) == SC_ARABIC;
-            learnWordAndTransition(curr, prev, arabicScript && !urduSentence && !latinIsFarsi);
+            if (learnWordAndTransition(curr, prev, "", arabicScript && !urduSentence && !latinIsFarsi, true, true)) saved++;
         }
+        return saved;
     }
 
     /** Save button of the settings training field. bkey already learned each word as it was typed,
      *  in the language it was typed in, so saved words are only reinforced and keep their languages;
      *  a word not saved yet (the last one, with no space after it) is learned under langCode, the
-     *  language the keyboard was typing in. */
-    public synchronized void learnTrainingSentence(String sentence, String langCode) {
-        if (sentence == null || !ready || langCode == null) return;
+     *  language the keyboard was typing in. Saved even with automatic learning off. Returns how
+     *  many words were saved. */
+    public synchronized int learnTrainingSentence(String sentence, String langCode) {
+        if (sentence == null || !ready || langCode == null) return 0;
         String before = activeLangCode;
         setActiveLatinLanguage(langCode);
         boolean arabic = KeyboardPreferences.LANG_AR.equals(langCode);
@@ -1360,17 +1365,19 @@ public class PredictionEngine {
             String n = normalize(r);
             if (!n.isEmpty()) tokens.add(n);
         }
+        int saved = 0;
         keepKnownTags = true;
         try {
             for (int i = 0; i < tokens.size(); i++) {
                 String prev = i > 0 ? tokens.get(i - 1) : "";
                 String prev2 = i > 1 ? tokens.get(i - 2) : "";
-                learnWordAndTransition(tokens.get(i), prev, prev2, arabic);
+                if (learnWordAndTransition(tokens.get(i), prev, prev2, arabic, true, true)) saved++;
             }
         } finally {
             keepKnownTags = false;
             setActiveLatinLanguage(before);
         }
+        return saved;
     }
 
     public synchronized void learnFullSentence(String sentence, boolean arabicMode) {

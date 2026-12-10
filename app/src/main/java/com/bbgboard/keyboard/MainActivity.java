@@ -3712,10 +3712,14 @@ public class MainActivity extends Activity {
             }
             if (!s.isEmpty()) {
                 String kbLang = prefs.getCurrentKeyboardLanguage();
-                if (kbLang != null) predictionEngine.learnTrainingSentence(s, kbLang);
-                else predictionEngine.learnFullSentence(s);
-                trainBox.setText("");
-                showCoolToast(tr("تم حفظ الكلمات وتوقعات الكلمة التالية!", "Words and next-word predictions saved!"), false);
+                int saved = kbLang != null ? predictionEngine.learnTrainingSentence(s, kbLang)
+                        : predictionEngine.learnFullSentence(s);
+                if (saved > 0) {
+                    trainBox.setText("");
+                    showCoolToast(tr("تم حفظ الكلمات وتوقعات الكلمة التالية!", "Words and next-word predictions saved!"), false);
+                } else {
+                    showCoolToast(tr("لم تُحفظ أي كلمة من هذه الجملة", "No words from this sentence were saved"), true);
+                }
             }
         }));
         }
