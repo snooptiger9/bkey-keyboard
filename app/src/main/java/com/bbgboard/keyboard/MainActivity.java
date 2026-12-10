@@ -2929,11 +2929,40 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** True when the phone's System volume (the one key sounds play on) is at zero. */
+    /** A switch tile placed as the top row of a card: the card draws the background. */
+    private View cardRow(View tile) {
+        tile.setBackground(null);
+        ViewGroup.LayoutParams raw = tile.getLayoutParams();
+        LinearLayout.LayoutParams lp = raw instanceof LinearLayout.LayoutParams
+                ? (LinearLayout.LayoutParams) raw
+                : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = 0;
+        lp.bottomMargin = 0;
+        tile.setLayoutParams(lp);
+        return tile;
+    }
+
+    /** A slider row inside a card (label and slider, no background of its own). */
+    private LinearLayout sliderBlock() {
+        LinearLayout block = new LinearLayout(this);
+        block.setOrientation(LinearLayout.VERTICAL);
+        block.setPadding(dp(16), dp(6), dp(16), dp(12));
+        block.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return block;
+    }
+
+    /** True when the phone's System sound (the one key sounds play on) is off: its volume is at
+     *  zero, the stream is muted, or the phone is on Vibrate or Mute (Samsung can keep a non-zero
+     *  System volume level while muted). */
     private boolean isSystemSoundMuted() {
         try {
             android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
-            return am != null && am.getStreamVolume(android.media.AudioManager.STREAM_SYSTEM) == 0;
+            if (am == null) return false;
+            int stream = android.media.AudioManager.STREAM_SYSTEM;
+            return am.getStreamVolume(stream) == 0
+                    || am.isStreamMute(stream)
+                    || am.getRingerMode() != android.media.AudioManager.RINGER_MODE_NORMAL;
         } catch (Exception e) {
             return false;
         }
@@ -5383,7 +5412,8 @@ public class MainActivity extends Activity {
                 if (systemNotes[i] != null) systemNotes[i].setVisibility(systemMuted ? View.VISIBLE : View.GONE);
             }
         };
-        root.addView(createSwitchTile(
+        LinearLayout soundGroup = createGroupedWhiteCard();
+        soundGroup.addView(cardRow(createSwitchTile(
                 tr("تفعيل الصوت", "Enable sound"),
                 tr("صوت الكتابة وصوت السحب والمسح", "Typing sound and swipe/delete sound"),
                 prefs.isSoundEnabled() || prefs.isSwipeSoundEnabled(),
@@ -5393,10 +5423,9 @@ public class MainActivity extends Activity {
                     updateSoundCards.run();
                     if (checked) soundController.playKeyClick();
                 }
-        ));
+        )));
 
-        LinearLayout volCard = createGroupedWhiteCard();
-        volCard.setPadding(dp(16), dp(16), dp(16), dp(16));
+        LinearLayout volCard = sliderBlock();
         final TextView volLabel = new TextView(this);
         volLabel.setText(tr("قوة ومستوى الصوت: ", "Sound volume: ") + prefs.getSoundVolume() + "%");
         volLabel.setTextColor(Color.parseColor(dm("#111827")));
@@ -5426,10 +5455,9 @@ public class MainActivity extends Activity {
             }
         });
         volCard.addView(volSeek);
-        root.addView(volCard);
+        soundGroup.addView(volCard);
 
-        LinearLayout swipeVolCard = createGroupedWhiteCard();
-        swipeVolCard.setPadding(dp(16), dp(16), dp(16), dp(16));
+        LinearLayout swipeVolCard = sliderBlock();
         final TextView swipeVolLabel = new TextView(this);
         swipeVolLabel.setText(tr("مستوى صوت السحب والمسح: ", "Swipe/delete sound level: ") + prefs.getSwipeSoundVolume() + "%");
         swipeVolLabel.setTextColor(Color.parseColor(dm("#111827")));
@@ -5459,14 +5487,16 @@ public class MainActivity extends Activity {
             }
         });
         swipeVolCard.addView(swipeVolSeek);
-        root.addView(swipeVolCard);
+        soundGroup.addView(swipeVolCard);
+        root.addView(soundGroup);
         soundCards[0] = volCard;
         soundCards[1] = swipeVolCard;
         updateSoundCards.run();
 
 
         final View[] vibCardRef = new View[1];
-        root.addView(createSwitchTile(
+        LinearLayout vibGroup = createGroupedWhiteCard();
+        vibGroup.addView(cardRow(createSwitchTile(
                 tr("تفعيل الاهتزاز عند اللمس", "Enable vibration on touch"),
                 tr("اهتزاز لمسي خفيف مع الضغط والسحب", "A light haptic buzz on key press and swipe"),
                 prefs.isVibrationEnabled(),
@@ -5474,10 +5504,9 @@ public class MainActivity extends Activity {
                     prefs.setVibrationEnabled(checked);
                     if (vibCardRef[0] != null) setVibrationSliderEnabled(vibCardRef[0], checked);
                 }
-        ));
+        )));
 
-        LinearLayout vibCard = createGroupedWhiteCard();
-        vibCard.setPadding(dp(16), dp(16), dp(16), dp(16));
+        LinearLayout vibCard = sliderBlock();
         final TextView vibLabel = new TextView(this);
         vibLabel.setTextColor(Color.parseColor(dm("#111827")));
         vibLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
@@ -5518,7 +5547,8 @@ public class MainActivity extends Activity {
             }
         });
         vibCard.addView(vibSeek);
-        root.addView(vibCard);
+        vibGroup.addView(vibCard);
+        root.addView(vibGroup);
         vibCardRef[0] = vibCard;
         setVibrationSliderEnabled(vibCard, prefs.isVibrationEnabled());
 
