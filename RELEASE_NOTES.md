@@ -1,16 +1,21 @@
-<!-- versionCode: 331 -->
-### Release v331.0
+<!-- versionCode: 332 -->
+### Release v332.0
 
-- **Persian:** Persian keyboard with word suggestions, auto-correct for common typos and a Persian dictionary, plus a half-space (ZWNJ) key. Keyboard typing only, the settings stay in English.
-- **Turkish:** Turkish keyboard with word suggestions, auto-correct for common typos and a Turkish dictionary. QWERTY by default, with Türkçe-Q as a second layout. ç ğ ı ö ş ü are on long-press, and Shift gives İ and I correctly. Keyboard typing only, the settings stay in English.
-- **Filipino:** Filipino keyboard (QWERTY with an Ñ key) with word suggestions and a Filipino dictionary. Keyboard typing only, the settings stay in English.
-- **Hindi typing:** Type Hindi with English letters (abc → हिन्दी) and pick from word suggestions. InScript is still available as a second layout. If you used Hindi InScript before, the keyboard now starts on abc → हिन्दी, and you can switch back in the Languages page.
-- **Urdu layout:** New Alphabetical layout for Urdu next to Phonetic.
-- **Dictionaries:** Dialect words were removed from the Arabic dictionary, and names and misspellings were removed from the English one. Your own words are still learned as you type.
-- **Voice typing:** Equalizer bars replace the bubbles while you speak, and their color follows the theme.
-- **Emoji key:** New optional white line icon, off by default. Turn it on under the hide emoji setting in Emoji settings.
-- **Setup pages:** The picture, text and button now sit in the middle of the page and are a little smaller.
-
-**bkey Plus only**
-
-- **Suggestions:** The OTP option now sits in the Suggestions card.
+- **Italian:** Italian keyboard with word suggestions, auto-correct for common typos and an Italian dictionary. à è é ì ò ù are on long-press, and the currency key is €. Keyboard typing only, the settings stay in English.
+- **Malay:** Malay keyboard with word suggestions, auto-correct for common typos and a Malay dictionary. Keyboard typing only, the settings stay in English.
+- **Auto-correct:** Smarter fixes when you hit a key next to the right one, and more common typos are fixed in Arabic, Italian, Turkish, Bangla, Malay and Filipino. Slips in everyday words are now fixed in German, Portuguese, Indonesian, Turkish, Italian, Malay, Filipino, Russian and Persian. Words you have typed before are never changed.
+- **Dictionaries:** Misspelled words were removed from the English, Arabic, Spanish, French, Hindi and Indonesian dictionaries, so they no longer show as suggestions.
+- **Word training:** Words typed in the training box are now saved even when "Save new words automatically" is off.
+- **Bangla:** Next-word suggestions now show from the start, before the keyboard learns your words.
+- **Keyboard size:** New default keyboard height, suggestion bar height and key letter size, giving a bigger typing area that matches the most popular keyboards. They still show as 100%.
+- **Key spacing:** The gaps between keys, between rows and at the screen edges were adjusted, including the bkey modern, Glass, Soft raised and Outline shapes. Together with the new size, typing feels faster and more accurate. The period key is a little narrower, the Shift and Backspace icons are a little bigger, and the language name is centered on the space bar.
+- **Smart touch:** A tap near the edge of a key now goes to the more likely letter for the word you are typing. If you delete that letter, your next tap types exactly where you touch.
+- **Pop-up:** The key pop-up is a little smaller with softer corners.
+- **Vibration:** Sharper key vibration on Android 11 and newer. Backspace vibrates on the first press only, not while held, and opening a long-press pop-up no longer vibrates a second time.
+- **Typing sound:** Follows the phone's System volume. When the volume is off, the typing sound is off too.
+- **Autofill:** Password and account suggestions now sit in the middle of the suggestion bar, with a small gap between them.
+- **Dark theme:** Keys are slightly brighter.
+- **Themes and shapes:** Clean white is now called Default and comes before Matte black, and the bkey material shape is now called Default and comes first in the list.
+- **Split keyboard:** A smaller gap in portrait on big screens, and the gap updates when you rotate the screen.
+- **Settings:** Sliders move more smoothly, "About & maintenance" is now "About & backup", and the list of all languages is in alphabetical order.
+- **Test box:** The floating test button is hidden on the Stats and About pages and sits a little lower, and the test box stays open when you rotate the screen.
