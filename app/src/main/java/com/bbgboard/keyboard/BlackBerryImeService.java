@@ -2831,6 +2831,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 AppLogger.log("BlackBerryImeService", "remove space before punctuation", e);
             }
         }
+        // A picked suggestion already ends in a space: a space pressed right after it adds no
+        // second one (it still counts toward the double-space period).
+        if (acceptedWord != null && " ".equals(text)) {
+            CharSequence justPicked = textBefore(ic, acceptedWord.length() + 1);
+            if (justPicked != null && (acceptedWord + " ").contentEquals(justPicked)) {
+                lastSpaceTapTime = SystemClock.uptimeMillis();
+                refreshPredictions();
+                return;
+            }
+        }
         maybeAutoSpaceAfterPunctuation(ic, text);
         String[] ctx = getTypingContext();
         String currentPrefix = ctx[0];
@@ -2878,7 +2888,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     // Keep punctuation typed around the word ("¿qué", "hello,"): the correction
                     // only covers the letters.
                     correction = keepEdgePunctuation(currentPrefix, correction);
-                    ic.deleteSurroundingText(currentPrefix.length(), 0);
+                    // Fixing a word mid-text: the space already after it is reused, not doubled.
+                    ic.deleteSurroundingText(currentPrefix.length(), spaceAfterCursor(ic, 0) ? 1 : 0);
                     ic.commitText(correction + " ", 1);
                     learnInBackground(correction, prevWord, prevWord2, keyboardView.isArabic());
                     keyboardPrefs.recordWord(keyboardView.getCurrentLangCode());
@@ -3350,7 +3361,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 && !learnAs.equals(keyboardPrefs.findShortcutExpansion(currentPrefix));
 
         if (!currentPrefix.isEmpty()) {
-            ic.deleteSurroundingText(currentPrefix.length(), 0);
+            // The pick replaces the whole word, also the letters after the cursor ("hel|lo"), and
+            // reuses a space that already follows it instead of adding a second one.
+            int tail = wordTailAfterCursor(ic);
+            int afterLen = tail + (spaceAfterCursor(ic, tail) ? 1 : 0);
+            ic.deleteSurroundingText(currentPrefix.length(), afterLen);
             ic.commitText(chosen + " ", 1);
             if (learnableChoice) learnInBackground(learnAs, lastCompletedWord, lastCompletedWord2, keyboardView.isArabic());
             keyboardPrefs.incrementFlickWordCount();
@@ -3360,6 +3375,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             CharSequence beforeCs = textBefore(ic, 2);
             String before = beforeCs != null ? beforeCs.toString() : "";
             String prefixSpace = (!before.isEmpty() && !Character.isWhitespace(before.charAt(before.length() - 1))) ? " " : "";
+            if (spaceAfterCursor(ic, 0)) ic.deleteSurroundingText(0, 1);
             ic.commitText(prefixSpace + chosen + " ", 1);
             if (learnableChoice) learnInBackground(learnAs, lastCompletedWord, lastCompletedWord2, keyboardView.isArabic());
             keyboardPrefs.incrementFlickWordCount();
@@ -3368,6 +3384,27 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         lastSuggestionWord = chosen;
         refreshPredictions();
+    }
+
+    /** How many letters of the current word continue after the cursor ("hel|lo" gives 2). */
+    private int wordTailAfterCursor(InputConnection ic) {
+        CharSequence a = ic.getTextAfterCursor(48, 0);
+        if (a == null) return 0;
+        int n = 0;
+        while (n < a.length()) {
+            char c = a.charAt(n);
+            int t = Character.getType(c);
+            if (Character.isLetterOrDigit(c) || c == '\'' || c == '\u2019'
+                    || t == Character.NON_SPACING_MARK || t == Character.COMBINING_SPACING_MARK) n++;
+            else break;
+        }
+        return n;
+    }
+
+    /** True when the character at {@code offset} after the cursor is a space. */
+    private boolean spaceAfterCursor(InputConnection ic, int offset) {
+        CharSequence a = ic.getTextAfterCursor(offset + 1, 0);
+        return a != null && a.length() > offset && a.charAt(offset) == ' ';
     }
 
     private static boolean containsLetter(String s) {
