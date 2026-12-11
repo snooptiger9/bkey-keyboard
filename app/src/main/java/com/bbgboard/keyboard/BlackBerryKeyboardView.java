@@ -1697,7 +1697,7 @@ public class BlackBerryKeyboardView extends View {
         SPANISH_ALTS.put("i", "í");
         SPANISH_ALTS.put("o", "ó");
         SPANISH_ALTS.put("u", "ú,ü");
-        SPANISH_ALTS.put("n", "ñ");
+        // ñ has its own key on the Spanish layout, so it is not repeated on N.
     }
 
     // Portuguese (Portugal and Brazil): its own accents only.
