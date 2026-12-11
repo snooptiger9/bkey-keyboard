@@ -1341,7 +1341,9 @@ public class MainActivity extends Activity {
         };
         boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
         chevron.setRotation(rtl ? 90f : -90f);
-        chevron.setLayoutParams(new LinearLayout.LayoutParams(dp(24), dp(24)));
+        LinearLayout.LayoutParams lpChevron = new LinearLayout.LayoutParams(dp(24), dp(24));
+        lpChevron.setMarginStart(dp(16));
+        chevron.setLayoutParams(lpChevron);
         card.addView(chevron);
 
         TypedValue ripple = new TypedValue();
@@ -1711,7 +1713,8 @@ public class MainActivity extends Activity {
         sw.setEnabled(enabled);
         sw.setOnToggleListener(listener::onToggle);
         LinearLayout.LayoutParams lpSw = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lpSw.leftMargin = dp(10);
+        // Clear room between the text and the switch (on the correct side in RTL too).
+        lpSw.setMarginStart(dp(24));
         sw.setLayoutParams(lpSw);
 
         card.addView(textCol);
@@ -2907,7 +2910,9 @@ public class MainActivity extends Activity {
                 canvas.drawPath(path, paint);
             }
         };
-        chevron.setLayoutParams(new LinearLayout.LayoutParams(dp(24), dp(24)));
+        LinearLayout.LayoutParams lpChevron = new LinearLayout.LayoutParams(dp(24), dp(24));
+        lpChevron.setMarginStart(dp(16));
+        chevron.setLayoutParams(lpChevron);
         card.addView(chevron);
 
         final boolean[] open = {false};
