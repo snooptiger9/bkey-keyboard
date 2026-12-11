@@ -375,13 +375,13 @@ public class MainActivity extends Activity {
         fabBg.setStroke(dp(1), Color.argb(70, 255, 255, 255));
         fab.setBackground(fabBg);
         fab.setElevation(dp(4));
-        fab.setAlpha(0.8f);
+        fab.setAlpha(0.76f);
         ModernIconView fabIcon = new ModernIconView(this, ModernIconView.ICON_BACK_KEYBOARD, Color.WHITE, Color.parseColor(dm("#33FFFFFF")));
         fabIcon.setStyle(0.9f, 1.7f);
         FrameLayout.LayoutParams lpFabIcon = new FrameLayout.LayoutParams(dp(26), dp(26));
         lpFabIcon.gravity = Gravity.CENTER;
         fab.addView(fabIcon, lpFabIcon);
-        FrameLayout.LayoutParams lpFab = new FrameLayout.LayoutParams((int) (dp(56) * 0.99f), (int) (dp(56) * 0.99f));
+        FrameLayout.LayoutParams lpFab = new FrameLayout.LayoutParams((int) (dp(56) * 0.97f), (int) (dp(56) * 0.97f));
         lpFab.gravity = Gravity.BOTTOM | (isRtlUi() ? Gravity.START : Gravity.END);
         lpFab.setMargins(dp(16), 0, dp(16), dp(10));
         fab.setLayoutParams(lpFab);
