@@ -1125,7 +1125,7 @@ public class MainActivity extends Activity {
 
     /** Size, line spacing and tracking of a summary line, for lines that keep their own colour. */
     private void styleOptionSummarySize(TextView t) {
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         t.setLineSpacing(0f, 1.2f);
         t.setLetterSpacing(0.018f);
         t.setPadding(0, dp(2), 0, 0);
