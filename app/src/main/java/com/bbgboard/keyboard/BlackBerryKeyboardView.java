@@ -241,6 +241,7 @@ public class BlackBerryKeyboardView extends View {
     private final Paint popupEdgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint popupHighlightPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint popupTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final android.graphics.Rect previewTextBounds = new android.graphics.Rect();
     private final Paint iconStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint enterArrowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private int enterActionId = android.view.inputmethod.EditorInfo.IME_ACTION_NONE;
@@ -2915,6 +2916,7 @@ public class BlackBerryKeyboardView extends View {
                         displayLabel = k.main.toUpperCase(isTurkish ? TURKISH : Locale.ROOT);
                     }
                     float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
+                    if (k.type == KeyType.CHAR) textY = fitLabelInKey(k, displayLabel, textY);
                     canvas.drawText(displayLabel, k.rect.centerX(), textY, mainTextPaint);
                     mainTextPaint.setTextSize(prevSize);
                 }
@@ -2942,6 +2944,7 @@ public class BlackBerryKeyboardView extends View {
                 displayLabel = dup.main.toUpperCase(isTurkish ? TURKISH : Locale.ROOT);
             }
             float textY = dup.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
+            if (dup.type == KeyType.CHAR) textY = fitLabelInKey(dup, displayLabel, textY);
             canvas.drawText(displayLabel, dup.rect.centerX(), textY, mainTextPaint);
             mainTextPaint.setTextSize(prevSize);
         }
@@ -3066,10 +3069,59 @@ public class BlackBerryKeyboardView extends View {
         postInvalidateOnAnimation();
     }
 
+    // At the largest letter size on the smallest keyboard a letter can be bigger than its key.
+    // Only then: the letter is made smaller until it fits the key as drawn and, if its ink
+    // would cross the key's top or bottom edge, centred on its own ink. At ordinary sizes
+    // nothing changes. Results are cached per letter, size and key size, so drawing stays fast.
+    private final java.util.HashMap<String, float[]> keyLabelFitCache = new java.util.HashMap<>();
+    private final android.graphics.Rect keyLabelBounds = new android.graphics.Rect();
+
+    private float fitLabelInKey(KeyDef k, String label, float textY) {
+        if (label == null || label.isEmpty()) return textY;
+        float size = mainTextPaint.getTextSize();
+        float cellW = k.rect.width() - 2f * (3.2f * density + tabletKeyGapX);
+        float cellH = k.rect.height() - 2f * (5.0f * density + tabletKeyGapY);
+        if (cellW <= 0f || cellH <= 0f) return textY;
+        String cacheKey = label + '|' + Math.round(size * 10f) + '|' + Math.round(cellW) + '|' + Math.round(cellH);
+        float[] fit = keyLabelFitCache.get(cacheKey);
+        if (fit == null) {
+            mainTextPaint.getTextBounds(label, 0, label.length(), keyLabelBounds);
+            float scale = 1f;
+            if (keyLabelBounds.width() > cellW) scale = cellW * 0.98f / keyLabelBounds.width();
+            if (keyLabelBounds.height() > cellH) scale = Math.min(scale, cellH * 0.98f / keyLabelBounds.height());
+            float inkTop, inkBottom, inkCenter;
+            if (scale < 1f) {
+                mainTextPaint.setTextSize(size * scale);
+                mainTextPaint.getTextBounds(label, 0, label.length(), keyLabelBounds);
+                mainTextPaint.setTextSize(size);
+            }
+            inkTop = keyLabelBounds.top;
+            inkBottom = keyLabelBounds.bottom;
+            inkCenter = keyLabelBounds.exactCenterY();
+            fit = new float[]{scale, inkTop, inkBottom, inkCenter};
+            if (keyLabelFitCache.size() > 600) keyLabelFitCache.clear();
+            keyLabelFitCache.put(cacheKey, fit);
+        }
+        float y = textY;
+        if (fit[0] < 1f) {
+            mainTextPaint.setTextSize(size * fit[0]);
+            y = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
+        }
+        return nudgeInside(y, fit[1], fit[2], k.rect.centerY() - cellH / 2f, k.rect.centerY() + cellH / 2f);
+    }
+
+    // Moves a baseline only as far as needed for the ink (inkTop..inkBottom, relative to the
+    // baseline) to sit between top and bottom, so letters keep their usual line where they can.
+    private static float nudgeInside(float y, float inkTop, float inkBottom, float top, float bottom) {
+        if (y + inkBottom > bottom) y = bottom - inkBottom;
+        if (y + inkTop < top) y = top - inkTop;
+        return y;
+    }
+
     private void drawKeyPreviewBubble(Canvas canvas, KeyDef key) {
-        // A little smaller than the key, with soft corners (between a rectangle and a circle).
-        float bubbleW = key.rect.width() * 0.80f;
-        float bubbleH = key.rect.height() * 0.80f;
+        // The size of the key as drawn (its cell without the gaps around it), with soft corners.
+        float bubbleW = Math.max(1f, key.rect.width() - 2f * (2.8f * density + tabletKeyGapX));
+        float bubbleH = Math.max(1f, key.rect.height() - 2f * (4.2f * density + tabletKeyGapY));
         float bubbleR = Math.min(bubbleW, bubbleH) * 0.38f;
         float cx = key.rect.centerX();
         float left = cx - bubbleW / 2f;
@@ -3083,10 +3135,27 @@ public class BlackBerryKeyboardView extends View {
         canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupCardBgPaint);
         canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupEdgePaint);
 
+        // The letter is one step (1%) bigger than the same letter on the keys, and never
+        // bigger than the bubble, so no letter of any language sticks out at the largest sizes.
+        String label = hindiDisplay(key.main);
         float prevSize = popupTextPaint.getTextSize();
-        popupTextPaint.setTextSize(18f * scaledDensity);
+        float keySize = mainTextPaint.getTextSize();
+        float size = keyFontScale > 0f ? keySize * (keyFontScale + 0.01f) / keyFontScale : keySize;
+        popupTextPaint.setTextSize(size);
+        popupTextPaint.getTextBounds(label, 0, label.length(), previewTextBounds);
+        float maxW = bubbleW * 0.86f, maxH = bubbleH * 0.86f;
+        float fit = 1f;
+        if (previewTextBounds.width() > maxW) fit = maxW / previewTextBounds.width();
+        if (previewTextBounds.height() > maxH) fit = Math.min(fit, maxH / previewTextBounds.height());
+        if (fit < 1f) {
+            popupTextPaint.setTextSize(size * fit);
+            popupTextPaint.getTextBounds(label, 0, label.length(), previewTextBounds);
+        }
         float ty = bubbleRect.centerY() - (popupTextPaint.descent() + popupTextPaint.ascent()) / 2f;
-        canvas.drawText(hindiDisplay(key.main), bubbleRect.centerX(), ty, popupTextPaint);
+        // Tall or low letters (Hindi, Bangla, q, y) are moved just enough to stay inside.
+        float pad = bubbleH * 0.07f;
+        ty = nudgeInside(ty, previewTextBounds.top, previewTextBounds.bottom, bubbleRect.top + pad, bubbleRect.bottom - pad);
+        canvas.drawText(label, bubbleRect.centerX(), ty, popupTextPaint);
         popupTextPaint.setTextSize(prevSize);
     }
 
