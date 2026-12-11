@@ -814,6 +814,8 @@ public class KeyboardPreferences {
             if (pi.firstInstallTime != pi.lastUpdateTime) return;
             // Fresh install: blue Enter key (voice typing stays on, its default).
             if (!prefs.contains("enter_color")) prefs.edit().putInt("enter_color", 0xFF8AB4F8).apply();
+            // Fresh install: English keycaps follow Shift instead of always showing capitals.
+            if (!prefs.contains("always_uppercase_keycaps_en")) prefs.edit().putBoolean("always_uppercase_keycaps_en", false).apply();
             android.os.LocaleList locales = android.content.res.Resources.getSystem().getConfiguration().getLocales();
             List<String> supported = Arrays.asList(ALL_LANGUAGES);
             List<String> out = new ArrayList<>();
