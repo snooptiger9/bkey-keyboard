@@ -24,6 +24,8 @@ final class TurkishUi {
         TEXT.put("Collapse", "Daralt");
         TEXT.put("Powered by KLIPY", "KLIPY tarafından desteklenmektedir");
         TEXT.put("Search KLIPY...", "KLIPY'de ara...");
+        TEXT.put("Search emoji...", "Emoji ara...");
+        TEXT.put("No emoji found", "Emoji bulunamadı");
         TEXT.put("Undo", "Geri al");
         TEXT.put("No recent emojis yet", "Henüz son kullanılan emoji yok");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Silmek için bir emojiye uzun basın");

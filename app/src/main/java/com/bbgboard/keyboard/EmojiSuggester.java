@@ -412,7 +412,7 @@ final class EmojiSuggester {
         return true;
     }
 
-    private static String fold(String s) {
+    static String fold(String s) {
         StringBuilder sb = new StringBuilder(s.length());
         for (int i = 0; i < s.length(); i++) {
             char c = Character.toLowerCase(s.charAt(i));

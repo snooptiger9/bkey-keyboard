@@ -23,6 +23,8 @@ final class RussianUi {
         TEXT.put("Collapse", "Свернуть");
         TEXT.put("Powered by KLIPY", "Работает на KLIPY");
         TEXT.put("Search KLIPY...", "Поиск в KLIPY...");
+        TEXT.put("Search emoji...", "Поиск эмодзи...");
+        TEXT.put("No emoji found", "Эмодзи не найдены");
         TEXT.put("Undo", "Отменить");
         TEXT.put("No recent emojis yet", "Пока нет недавних эмодзи");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Нажмите и удерживайте эмодзи, чтобы удалить его");

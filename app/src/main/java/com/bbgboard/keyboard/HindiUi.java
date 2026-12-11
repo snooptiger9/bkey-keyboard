@@ -25,6 +25,8 @@ final class HindiUi {
         TEXT.put("Collapse", "छोटा करें");
         TEXT.put("Powered by KLIPY", "KLIPY द्वारा संचालित");
         TEXT.put("Search KLIPY...", "KLIPY में खोजें...");
+        TEXT.put("Search emoji...", "इमोजी खोजें...");
+        TEXT.put("No emoji found", "कोई इमोजी नहीं मिला");
         TEXT.put("Undo", "पूर्ववत करें");
         TEXT.put("No recent emojis yet", "अभी तक कोई हाल का इमोजी नहीं");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  किसी भी इमोजी को हटाने के लिए देर तक दबाएँ");

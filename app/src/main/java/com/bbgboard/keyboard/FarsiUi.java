@@ -24,6 +24,8 @@ final class FarsiUi {
         TEXT.put("Collapse", "بستن");
         TEXT.put("Powered by KLIPY", "ارائه‌شده توسط KLIPY");
         TEXT.put("Search KLIPY...", "جست‌وجو در KLIPY...");
+        TEXT.put("Search emoji...", "جست‌وجوی ایموجی...");
+        TEXT.put("No emoji found", "ایموجی‌ای پیدا نشد");
         TEXT.put("Undo", "واگرد");
         TEXT.put("No recent emojis yet", "هنوز ایموجی اخیری وجود ندارد");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  برای حذف هر ایموجی، آن را لمس کنید و نگه دارید");

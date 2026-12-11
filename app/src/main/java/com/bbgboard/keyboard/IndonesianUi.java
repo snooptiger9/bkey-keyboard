@@ -23,6 +23,8 @@ final class IndonesianUi {
         TEXT.put("Collapse", "Ciutkan");
         TEXT.put("Powered by KLIPY", "Didukung oleh KLIPY");
         TEXT.put("Search KLIPY...", "Cari di KLIPY...");
+        TEXT.put("Search emoji...", "Cari emoji...");
+        TEXT.put("No emoji found", "Emoji tidak ditemukan");
         TEXT.put("Undo", "Urungkan");
         TEXT.put("No recent emojis yet", "Belum ada emoji terbaru");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Tekan lama emoji untuk menghapusnya");

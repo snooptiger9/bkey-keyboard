@@ -286,6 +286,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private TextView gifQueryDisplay;
     private LinearLayout gifBarRowView;
     private TextView gifCancelBtnView;
+    // Emoji search reuses the GIF search bar above the keyboard: the typed words sit at the
+    // start of the bar and the matching emoji scroll beside them, so the emoji grid loses no space.
+    private boolean emojiSearchMode = false;
+    private HorizontalScrollView emojiSearchResultsScroll;
+    private LinearLayout emojiSearchResultsRow;
+    private final java.util.Map<String, EmojiSearch.Index> emojiSearchIndexes = new java.util.HashMap<>();
     private long lastSpaceTapTime = 0L;
     private boolean numericFieldActive = false;
     // The field asked for no suggestions (code editors, some terminals) or is a raw field that
@@ -962,6 +968,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifQueryDisplay.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         gifBarRow.addView(gifQueryDisplay);
 
+        emojiSearchResultsScroll = new HorizontalScrollView(this);
+        emojiSearchResultsScroll.setHorizontalScrollBarEnabled(false);
+        emojiSearchResultsScroll.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        emojiSearchResultsScroll.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        emojiSearchResultsRow = new LinearLayout(this);
+        emojiSearchResultsRow.setOrientation(LinearLayout.HORIZONTAL);
+        emojiSearchResultsRow.setGravity(Gravity.CENTER_VERTICAL);
+        emojiSearchResultsScroll.addView(emojiSearchResultsRow, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        emojiSearchResultsScroll.setVisibility(View.GONE);
+        gifBarRow.addView(emojiSearchResultsScroll);
+
         TextView gifCancelBtn = new TextView(this);
         gifCancelBtn.setText("✕");
         gifCancelBtn.setTextColor(labelC());
@@ -1047,6 +1065,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         if (gifSearchFocused) {
             gifSearchFocused = false;
+            emojiSearchMode = false;
+            applySearchBarMode();
             if (gifSearchBar != null) gifSearchBar.setVisibility(View.GONE);
             if (keyboardView != null) {
                 ViewGroup.LayoutParams lp = keyboardView.getLayoutParams();
@@ -1574,6 +1594,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         activeEmojiCategory = 0;
         gifPanelShown = false;
         gifSearchFocused = false;
+        emojiSearchMode = false;
+        applySearchBarMode();
         applyNavigationBarColor();
         gifQueryBuilder.setLength(0);
         gifLastQuery = null;
@@ -3569,6 +3591,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         FrameLayout abcWrap;
         TextView abcLabel;
         FrameLayout delWrap;
+        FrameLayout searchWrap;
         KeyShapeBackgroundView abcBg;
         KeyShapeBackgroundView delBg;
     }
@@ -3583,6 +3606,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         if (refs.delWrap != null) {
             refs.delWrap.setBackground(buildFloatingCapsuleDrawable());
+        }
+        if (refs.searchWrap != null) {
+            refs.searchWrap.setBackground(buildFloatingCapsuleDrawable());
         }
     }
 
@@ -3741,6 +3767,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 lp.width = symW;
                 lp.height = rowH;
                 refs.delWrap.setLayoutParams(lp);
+            }
+        }
+        if (refs.searchWrap != null) {
+            ViewGroup.LayoutParams lp = refs.searchWrap.getLayoutParams();
+            if (lp != null) {
+                lp.width = symW;
+                lp.height = rowH;
+                refs.searchWrap.setLayoutParams(lp);
             }
         }
     }
@@ -4754,6 +4788,24 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiContentFrame.addView(emojiBottomBarRefs.bar);
         emojiAbcBackLabel = emojiBottomBarRefs.abcLabel;
 
+        // Search key next to ABC, floating over the grid like the other two keys: it takes no
+        // row of its own. It opens the normal keyboard with the emoji search bar above it.
+        FrameLayout emojiSearchWrap = new FrameLayout(this);
+        LinearLayout.LayoutParams lpSearchWrap = new LinearLayout.LayoutParams(dp(64), dp(40));
+        lpSearchWrap.leftMargin = dp(6);
+        emojiSearchWrap.setLayoutParams(lpSearchWrap);
+        emojiSearchWrap.setBackground(buildFloatingCapsuleDrawable());
+        ModernIconView emojiSearchIcon = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
+        emojiSearchIcon.setStyle(0.9f, 2.1f);
+        emojiSearchWrap.addView(emojiSearchIcon, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
+        emojiSearchWrap.setContentDescription("Search emoji");
+        emojiSearchWrap.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            openEmojiSearchKeyboard();
+        });
+        emojiBottomBarRefs.bar.addView(emojiSearchWrap, 1);
+        emojiBottomBarRefs.searchWrap = emojiSearchWrap;
+
         container.addView(emojiContentFrame);
 
         boolean gifArabic = keyboardView == null || keyboardView.isArabic();
@@ -4798,6 +4850,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchRow.addView(gifSearchIconView);
         gifSearchRow.setOnClickListener(v -> {
             soundController.playKeyClick();
+            emojiSearchMode = false;
+            applySearchBarMode();
             openGifSearchKeyboard();
         });
 
@@ -5029,7 +5083,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             box.setPadding(dp(6), dp(4), dp(6), dp(4));
             box.setBackground(roundedBg(pressedC(), 16));
             String[] options = {em, withSkinTone(em, SKIN_MEDIUM), withSkinTone(em, SKIN_DARK)};
-            for (final String opt : options) {
+            final int[] tones = {0, SKIN_MEDIUM, SKIN_DARK};
+            for (int oi = 0; oi < options.length; oi++) {
+                final String opt = options[oi];
+                final int optTone = tones[oi];
                 TextView t = new TextView(this);
                 t.setText(opt);
                 t.setGravity(Gravity.CENTER);
@@ -5043,6 +5100,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     }
                     soundController.playKeyClick();
                     keyboardPrefs.recordUsedEmoji(opt);
+                    keyboardPrefs.setEmojiSkinTone(optTone);
                     if (pw[0] != null) pw[0].dismiss();
                 });
                 box.addView(t);
@@ -5165,7 +5223,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchFocused = true;
         refreshGifSearchBarColors();
         gifQueryBuilder.setLength(0);
-        if (gifLastQuery != null) gifQueryBuilder.append(gifLastQuery);
+        if (!emojiSearchMode && gifLastQuery != null) gifQueryBuilder.append(gifLastQuery);
         updateGifQueryDisplay();
 
         keyboardView.exitSymbolsIfActive();
@@ -5185,6 +5243,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void closeGifSearchKeyboard(boolean runSearch) {
         if (!gifSearchFocused) return;
         gifSearchFocused = false;
+        final boolean wasEmojiSearch = emojiSearchMode;
+        emojiSearchMode = false;
+        applySearchBarMode();
         applyNavigationBarColor();
         String typed = gifQueryBuilder.toString().trim();
         if (gifSearchBar != null) gifSearchBar.setVisibility(View.GONE);
@@ -5197,7 +5258,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.setVisibility(View.GONE);
         }
         if (emojiDrawerView != null) emojiDrawerView.setVisibility(View.VISIBLE);
-        if (runSearch) {
+        if (wasEmojiSearch) {
+            gifQueryBuilder.setLength(0);
+            // Emoji picked from the search show up in "Recently used" right away.
+            if (emojiRecentGrid != null) {
+                fillEmojiGrid(emojiRecentGrid, keyboardPrefs.getRecentEmojis(), true);
+                applyRecentEmojiVisibility();
+            }
+        } else if (runSearch) {
             gifLastQuery = typed;
             loadGifResults(typed.isEmpty(), typed);
         }
@@ -5210,12 +5278,121 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifQueryDisplay == null) return;
         String q = gifQueryBuilder.toString();
         if (q.isEmpty()) {
-            gifQueryDisplay.setText(uiText("ابحث في KLIPY...", "Search KLIPY...", "Buscar en KLIPY..."));
+            gifQueryDisplay.setText(emojiSearchMode
+                    ? uiText("ابحث عن إيموجي...", "Search emoji...", "Buscar emoji...")
+                    : uiText("ابحث في KLIPY...", "Search KLIPY...", "Buscar en KLIPY..."));
             gifQueryDisplay.setTextColor(subC());
         } else {
             gifQueryDisplay.setText(q);
             gifQueryDisplay.setTextColor(labelC());
         }
+        if (emojiSearchMode) refreshEmojiSearchResults();
+    }
+
+    private void openEmojiSearchKeyboard() {
+        if (keyboardView == null || gifSearchBar == null) return;
+        if (gifPanelShown) hideGifPanel();
+        emojiSearchMode = true;
+        applySearchBarMode();
+        // Load the keyword lists off the main thread so the first letters show results at once.
+        final String[] codes = emojiSearchLangCodes();
+        new Thread(() -> {
+            for (String c : codes) emojiSearchIndex(c);
+        }, "emoji-search-load").start();
+        openGifSearchKeyboard();
+    }
+
+    /** The bar shows the GIF field, or the emoji field with its results beside the typed words. */
+    private void applySearchBarMode() {
+        if (gifQueryDisplay == null) return;
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) gifQueryDisplay.getLayoutParams();
+        if (emojiSearchMode) {
+            lp.width = ViewGroup.LayoutParams.WRAP_CONTENT;
+            lp.weight = 0f;
+            gifQueryDisplay.setMaxWidth(Math.round(getResources().getDisplayMetrics().widthPixels * 0.4f));
+            gifQueryDisplay.setEllipsize(android.text.TextUtils.TruncateAt.START);
+        } else {
+            lp.width = 0;
+            lp.weight = 1f;
+            gifQueryDisplay.setMaxWidth(Integer.MAX_VALUE);
+            gifQueryDisplay.setEllipsize(null);
+        }
+        gifQueryDisplay.setLayoutParams(lp);
+        if (emojiSearchResultsScroll != null) {
+            emojiSearchResultsScroll.setVisibility(emojiSearchMode ? View.VISIBLE : View.GONE);
+        }
+        if (!emojiSearchMode && emojiSearchResultsRow != null) emojiSearchResultsRow.removeAllViews();
+    }
+
+    /** Arabic and English are always searched, plus the language being typed. */
+    private String[] emojiSearchLangCodes() {
+        String active = keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
+        java.util.LinkedHashSet<String> codes = new java.util.LinkedHashSet<>();
+        if (active != null) codes.add(active);
+        codes.add(KeyboardPreferences.LANG_AR);
+        codes.add(KeyboardPreferences.LANG_EN);
+        return codes.toArray(new String[0]);
+    }
+
+    private EmojiSearch.Index emojiSearchIndex(String code) {
+        synchronized (emojiSearchIndexes) {
+            if (emojiSearchIndexes.containsKey(code)) return emojiSearchIndexes.get(code);
+            EmojiSearch.Index idx = null;
+            try (java.io.InputStream in = getAssets().open("emoji_kw/" + code + ".txt")) {
+                idx = EmojiSearch.parse(in);
+            } catch (Exception e) {
+                AppLogger.log("BlackBerryImeService", "emojiSearchIndex(" + code + ")", e);
+            }
+            emojiSearchIndexes.put(code, idx);
+            return idx;
+        }
+    }
+
+    private void refreshEmojiSearchResults() {
+        if (emojiSearchResultsRow == null) return;
+        emojiSearchResultsRow.removeAllViews();
+        String q = gifQueryBuilder.toString().trim();
+        List<String> recents = keyboardPrefs.getRecentEmojis();
+        List<String> results;
+        if (q.isEmpty()) {
+            // Nothing typed yet: the recently used emoji, as they were picked.
+            results = recents;
+        } else {
+            List<EmojiSearch.Index> indexes = new ArrayList<>();
+            for (String c : emojiSearchLangCodes()) indexes.add(emojiSearchIndex(c));
+            String lang = keyboardView != null ? keyboardView.getActiveLanguageCode() : null;
+            results = EmojiSearch.search(indexes, q, EmojiSuggester.suggestFor(q, lang), recents, 60);
+            if (results.isEmpty()) {
+                TextView none = new TextView(this);
+                none.setText(uiText("لا توجد نتائج", "No emoji found", "No se encontraron emojis"));
+                none.setTextColor(subC());
+                none.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+                none.setGravity(Gravity.CENTER_VERTICAL);
+                none.setPadding(dp(8), 0, dp(8), 0);
+                emojiSearchResultsRow.addView(none, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            }
+        }
+        int tone = keyboardPrefs.getEmojiSkinTone();
+        for (String em : results) {
+            final String shown = (!q.isEmpty() && tone != 0 && supportsSkinTone(em)) ? withSkinTone(em, tone) : em;
+            TextView tv = new TextView(this);
+            tv.setText(shown);
+            tv.setGravity(Gravity.CENTER);
+            tv.setIncludeFontPadding(false);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f);
+            tv.setOnClickListener(v -> {
+                InputConnection ic = getCurrentInputConnection();
+                if (ic != null) {
+                    finishBanglaComposing();
+                    ic.commitText(shown, 1);
+                }
+                soundController.playKeyClick();
+                keyboardPrefs.recordUsedEmoji(shown);
+            });
+            emojiSearchResultsRow.addView(tv, new LinearLayout.LayoutParams(dp(40), ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        if (emojiSearchResultsScroll != null) emojiSearchResultsScroll.scrollTo(0, 0);
     }
 
     private void updateGifSearchBoxDisplay(String query) {

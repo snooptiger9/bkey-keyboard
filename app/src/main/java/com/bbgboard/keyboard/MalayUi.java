@@ -23,6 +23,8 @@ final class MalayUi {
         TEXT.put("Collapse", "Runtuhkan");
         TEXT.put("Powered by KLIPY", "Dikuasakan oleh KLIPY");
         TEXT.put("Search KLIPY...", "Cari KLIPY...");
+        TEXT.put("Search emoji...", "Cari emoji...");
+        TEXT.put("No emoji found", "Tiada emoji ditemui");
         TEXT.put("Undo", "Buat asal");
         TEXT.put("No recent emojis yet", "Belum ada emoji terbaharu");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Tekan lama mana-mana emoji untuk memadamnya");

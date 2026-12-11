@@ -23,6 +23,8 @@ final class FilipinoUi {
         TEXT.put("Collapse", "Paliitin");
         TEXT.put("Powered by KLIPY", "Pinapagana ng KLIPY");
         TEXT.put("Search KLIPY...", "Maghanap sa KLIPY...");
+        TEXT.put("Search emoji...", "Maghanap ng emoji...");
+        TEXT.put("No emoji found", "Walang nahanap na emoji");
         TEXT.put("Undo", "I-undo");
         TEXT.put("No recent emojis yet", "Wala pang kamakailang emoji");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Pindutin nang matagal ang emoji para burahin");

@@ -25,6 +25,8 @@ final class BanglaUi {
         TEXT.put("Collapse", "সংকুচিত করুন");
         TEXT.put("Powered by KLIPY", "KLIPY দ্বারা চালিত");
         TEXT.put("Search KLIPY...", "KLIPY-তে খুঁজুন...");
+        TEXT.put("Search emoji...", "ইমোজি খুঁজুন...");
+        TEXT.put("No emoji found", "কোনো ইমোজি পাওয়া যায়নি");
         TEXT.put("Undo", "পূর্বাবস্থায় ফিরুন");
         TEXT.put("No recent emojis yet", "এখনও কোনো সাম্প্রতিক ইমোজি নেই");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  যেকোনো ইমোজি মুছতে দীর্ঘক্ষণ চাপুন");

@@ -1,0 +1,916 @@
+😀	muka tersengih|baik|ceria|gembira|gigi|ketawa|muka|senyum|tersengih
+😃	muka tersengih dengan mata besar|muka|mulut|senyum|terbuka
+😄	muka tersengih dan mata tersenyum|gembira|haha|ketawa|lebar|mata|senyum|tersengih|tersenyum
+😁	muka berseri-seri dengan mata tersenyum|mata|muka|sengih|senyum
+😆	muka tersengih mata tertutup rapat|ketawa|muka|mulut|puas hati|senyum|terbuka
+😅	muka tersengih dan berpeluh|muka|peluh|sejuk|senyum|terbuka
+😂	muka dengan air mata kegembiraan|air mata|gembira|ketawa|muka
+🤣	ketawa tergolek-golek|gelak|jenaka|kelakar|ketawa|lantai|lucu|muka|tergolek|tergolek-golek
+🥲	muka tersenyum dengan airmata|air mata|bangga|gembira|lega|menangis|muka|sakit|suka|terharu|tersentuh
+☺️	muka tersenyum|garis luar|gembira|muka|santai|senyum
+😊	muka tersenyum dengan mata tersenyum|mata|merah|muka|senyum
+😇	muka tersenyum dengan halo|cerita dongeng|diberkati|fantasi|gembira|halo|malaikat|muka|senyum|suci
+🙂	muka tersenyum sedikit|gembira|muka|senyum
+🙃	muka terbalik|ketawa|muka|terbalik
+😉	muka kenyit mata|kenyit mata|muka
+😌	muka lega|aman|lega|muka|tenang|zen
+😍	muka tersenyum dengan mata berbentuk hati|cinta|hati|mata|mata berbentuk hati|muka|percintaan|romantik|senyum|tersenyum
+🥰	muka tersenyum dengan hati|cinta|dilamun cinta|gembira|hati|jatuh cinta|muka|romantik|tersenyum
+😘	muka melayangkan ciuman|cium|hati|malam|muka|percintaan|rindu
+😗	muka memberi ciuman|cinta|cium|muka
+😙	muka memberi ciuman dengan mata tersenyum|cinta|cium|malam|mata|muka|senyum
+😚	muka memberi ciuman dengan mata tertutup|cium|mata|muka|tertutup
+😋	muka menikmati makanan lazat|lazat|menikmati|muka|senyum|um|yum
+😛	muka menjelir lidah|cantik|lidah|manis|muka|parti
+😝	muka menjelir lidah dan mata tertutup rapat|dahsyat|lidah|mata|muka|rasa
+😜	muka menjelir lidah dan mengenyit mata|jenaka|kelakar|kenyit|lidah|lucu|mata|muka|muka mengenyit
+🤪	muka gila-gila|besar|kecil|mata|muka gila
+🤨	muka dengan kening terangkat|apa|hmm|muka dengan bulu kening dinaikkan|pelik|pewaham|sangsi|tidak percaya|tidak setuju
+🧐	muka dengan cermin mata satu kanta|berkelas|cermin mata satu kanta|formal|kaya|kolot|mewah
+🤓	muka nerda|cerdik|gek|muka|nerda
+😎	muka tersenyum berkaca mata hitam|bergaya|berkaca mata hitam|hebat|kaca mata hitam|muka tersenyum|santai|suria|tenang|terang
+🥸	muka samaran|cermin mata|hidung|kening|menyamar|misai|muka|orang|palsu|pengintip|penyamaran|perisik
+🤩	terpesona|bintang|mata|muka|senyum lebar|seringai|tersengih|teruja|wow
+🥳	muka berparti|bergembira|ceria|hari lahir|hon|keraian|muka|parti|perayaan|teruja|topi
+😏	muka tersenyum sinis|mata|menyeringai|muka|tersenyum|tersenyum sinis
+😒	muka tidak puas hati|...|bosan|cemburu|marah|muka|pelik|tidak puas hati
+😞	muka kecewa|kalah|kecewa|muka|sedih
+😔	muka bertafakur|bosan|kecewa|mati|muka|sedih|tafakur
+😟	muka risau|bimbang|muka|risau|sedih
+😕	muka keliru|bingung|kalut|keliru|maaf|muka|sedih|tidak pasti
+🙁	muka berkerut sedikit|berkerut|muka|sedih
+☹️	muka berkerut|berkerut|muka|sedih
+😣	muka tekun|fokus|muka|sakit kepala|tekun
+😖	muka bingung|bingung|kecewa|marah|muka|sedih
+😫	muka letih|bersin|merinap|muka|penat|rasa|sedih
+😩	muka tak bermaya|letih|muka|penat|sedih|tak bermaya
+🥺	muka merayu|belas kasihan|kasihan|mata besar|memujuk|merayu|minta|muka|sayu|sedih|tolong
+😢	muka menangis|air mata|menangis|muka|sedih
+😭	muka meraung|air mata|menangis|muka|sedih
+😮‍💨	muka menghembuskan nafas|aduh|hembus|lega|letih|menghela nafas|merintih|muka|penat|siul|tarik nafas
+😤	muka bangga kemenangan|bangga|berang|berasap|geram|hidung|marah|menang|mengamuk|muka|tidak gembira
+😠	muka marah|berang|kecewa|marah|muka|tidak suka
+😡	muka mencebik|berang|marah|merah|merajuk|muka|naik angin
+🤬	muka dengan simbol pada mulut|geram|kutuk|marah|mengutuk|menyumpah
+🤯	kepala meletup|kepala|letup|meletup|otak|terkejut|tidak percaya
+😳	muka malu|bingung|memerah|muka|tidak yakin
+🥵	muka sebak|bermuka merah|berpeluh|panas|rasa demam|strok haba
+🥶	muka dingin|beku|biru|dingin|gigi|isikel|luka beku|membeku|muka|pucat|sejuk
+😱	muka menjerit ketakutan|gentar|ketakutan|mengunyah|menjerit|muka|seram|takut
+😨	muka ketakutan|bimbang|ketakutan|muka|seram|takut
+😰	muka gementar dan berpeluh sejuk|berpeluh sejuk|bimbang|biru|gementar|muka|mulut|peluh|runsing|tergesa-gesa|ternganga
+😥	muka kecewa namun lega|huh|kecewa|lega|muka
+😓	muka berpeluh sejuk|muka|peluh|sejuk
+🤗	muka memberi pelukan|memeluk|muka|peluk
+🤔	muka sedang berfikir|apakah|berfikir|muka
+🤭	muka dengan tangan atas mulut|alamak|menggeletar|oops|rahsia
+🤫	muka suruh senyap|bisu|diam|rahsia|senyap|shh|shhh|tutup mulut
+🫡	muka sedang menabik|askar|cerah|ok|tabik|ya
+🫠	muka mencair|cair|cecair|hilang|lenyap|mencair
+😶	muka tanpa mulut|muka|mulut|senyap|serba salah|sulit|tenang
+😶‍🌫️	muka dikepung awan|kepala di awan|muka dalam kabus|muka di awan|pelupa|tidak sedar
+😐	muka neutral|air muka|bersahaja|muka|neutral
+😑	muka selamba|dengki|muka|selamba|tiada emosi|tiada perasaan
+😬	muka menyeringai|doktor gigi|gigi|menyeringai|muka|senyum
+🙄	muka dengan mata juling ke atas|bosan|juling|mata|muka|tak suka
+😯	muka terkejut|aman|muka|terkejut|terperanjat
+😦	muka berkerut dengan mulut ternganga|berkerut|muka|mulut|terbuka
+😧	muka merana|merana|muka|sedih|tertekan
+😮	muka bermulut ternganga|muka|mulut|simpati|ternganga
+😲	muka terperanjat|hairan|muka|sama sekali|terkejut
+🥱	muka menguap|apa-apalah|bosan|letih|mengantuk|menguap|penat|selamat malam|waktu tidur
+😴	muka tidur|bosan|katil|lena|letih|muka|selamat malam|tidur|zzz
+🤤	muka meliur|meliur|muka
+😪	muka mengantuk|letih|menangis|muka|sedih|tidur
+😵	muka pening|letih|mata|mati|muka|penat|pening|pitam|sakit
+😵‍💫	muka dengan mata berpusar|dipukau|keliru|masalah|oh tuhan|pening|pusaran|senyum|wah
+🤐	muka mulut berzip|muka|mulut|rahsia|zip
+🥴	muka kepeningan|mabuk|mabuk sedikit|mata juling|mata tidak rata|muka|mulut beralun|mulut berombak|pening
+🤢	muka mual|loya|mual|muka|muntah|sakit
+🤮	muka muntah|loya|muntah|sakit|tidak sihat
+🤧	muka bersin|bersin|demam|muka|sakit
+😷	muka memakai topeng perubatan|doktor|doktor gigi|muka|perubatan|sakit|sejuk|topeng
+🤒	muka dengan termometer|muka|sakit|termometer|tidak sihat
+🤕	muka dengan kepala berbalut|cedera|kecederaan|muka|pembalut
+🤑	muka dengan wang dalam mulut|muka|mulut|wang
+🤠	muka koboi|koboi|muka|topi
+😈	muka senyum bertanduk|cerita dongeng|fantasi|memujuk|muka|muka tersenyum nakal|nakal|senyum|tanduk
+👿	muka marah bertanduk|budak nakal|cerita dongeng|fantasi|muka|setan|syaitan|tanduk
+👹	gergasi|cerita dongeng|fantasi|jepun|makhluk|muka|raksasa
+👺	goblin|cerita dongeng|fantasi|jepun|makhluk|muka|raksasa
+🤡	muka badut|badut|muka
+💩	selonggok najis|komik|muka|najis|raksasa|selonggok tahi|tahi|tinja
+👻	hantu|boo|cerita dongeng|fantasi|makhluk|muka|raksasa
+💀	tengkorak|badan|cerita dongeng|kematian|mati|muka|raksasa
+☠️	tengkorak dan tulang bersilang|badan|kematian|muka|raksasa|tengkorak|tulang bersilang
+👽	makhluk asing|angkasa lepas|cerita dongeng|fantasi|makhluk|muka|raksasa|ruang angkasa|ufo
+👾	raksasa angkasa lepas|angkasa lepas|asing|cerita dongeng|fantasi|makhluk|muka|raksasa|ruang angkasa|ufo
+🤖	robot|muka|raksasa
+🎃	tanglung labu|halloween|jack|perayaan|tanglung
+😺	kucing tersengih|haiwan|kucing|muka|mulut|senyum|terbuka|tersengih|tersenyum
+😸	kucing tersengih dengan mata tersenyum|haiwan|kucing|mata|menyeringai|muka|sengih|senyum|tersengih
+😹	kucing dengan air mata kegembiraan|air mata|gembira|haha|haiwan|kegembiraan|ketawa|kucing|muka
+😻	kucing tersenyum dengan mata berbentuk hati|bentuk hati|cinta|haiwan|hati|kucing|mata|senyum|tersenyum
+😼	muka kucing tersenyum sinis|ironis|kucing|muka|sinis
+😽	kucing melemparkan ciuman|cium|ciuman|haiwan|kucing|mata|melemparkan|muka|tertutup
+🙀	muka kucing keletihan|haiwan|kucing|letih|muka|oh!|terkejut
+😿	muka kucing menangis|air mata|haiwan|kucing|menangis|muka|sedih
+😾	muka kucing mulut muncung|haiwan|kucing|mencebik|muka
+🙈	monyet tutup mata|bukan|jahat|jangan lihat perkara tak baik|kejahatan|larang|lihat|monyet|muka|tegah|terlarang|tidak
+🙉	monyet tutup telinga|dengar|dilarang|gerak isyarat|haiwan|jahat|monyet|muka|rahsia|telinga|tidak
+🙊	monyet tutup mulut|bukan|jahat|jangan sebut perkara tak baik|larang|monyet|muka|sebut|tegah|terlarang|tidak|tidak bercakap yang jahat
+❤️	hati merah|cinta|emosi|hati|merah
+🧡	hati jingga|143|hati|jingga
+💛	hati kuning|cinta|emosi|hati|kuning
+💚	hati hijau|143|cinta|emosi|hijau|ily|jantung|romantik
+💙	hati biru|143|biru|cinta|emosi|ily|jantung|percintaan
+💜	hati ungu|cinta|emosi|hati|ungu
+🖤	hati hitam|hati|hitam|jahat|kejam
+🤍	hati putih|143|hati|putih
+🤎	hati perang|hati|perang|sayang
+❤️‍🔥	hati membara|cinta|hati|hati suci|hawa nafsu|membara|terbakar
+❤️‍🩹	hati sembuh|baik|lebih baik|lebih sihat|pulih|sembuh
+💔	patah hati|hati|kecewa|patah|pecah|pilu|retak|sedih
+❣️	tanda seru hati|tanda|tanda baca|tanda seru
+💕	dua hati|cinta|cium|emosi|hati|ulang tahun
+💞	hati berputar|143|berputar|comel|emosi|hati|ulang tahun
+💓	jantung berdegup|berdegup|degupan jantung|denyut|hati
+💗	hati membesar|berdebar|cium|denyutan jantung|gementar|hati|membesar|muah|teruja
+💖	hati berkilauan|143|baik|berkilauan|ciuman|emosi|hati|ily|malam|pagi|teruja|xoxo
+💘	hati ditembusi anak panah|anak panah|dewa asmara|hati|percintaan
+💝	hati dengan reben|emosi|hati|reben|ulang tahun|valentine
+💟	hiasan hati|143|emosi|hati|hiasan|pangkuan|putih|ungu
+💌	surat cinta|cinta|hati|mel|percintaan|surat
+💋	tanda ciuman|bibir|cium|ciuman|hati|percintaan|tanda
+👍	simbol bagus|+1|atas|badan|bagus|hebat|ibu jari|sedap|suka|tangan
+👎	simbol tidak bagus|-1|badan|bawah|ibu jari|tangan|tidak bagus
+👊	penumbuk dari depan|badan|penumbuk|penumbuk dari arah depan|tangan|tergenggam|tumbuk
+✊	angkat penumbuk|badan|penumbuk|penumbuk terangkat|tangan|tergenggam|tumbuk
+🤛	penumbuk ke kiri|ke kiri|penumbuk
+🤜	penumbuk ke kanan|ke kanan|penumbuk
+👏	bertepuk tangan|badan|bagus|berdoa|hebat|tahniah|tangan|tepuk
+🙌	orang mengangkat tangan|angkat|badan|hore|isyarat|menyerah|perayaan|tangan
+🫶	tangan berbentuk hati|cinta
+👐	tangan terbuka|peluk|tangan|terbuka
+🤲	tapak tangan rapat|berdoa|doa|telapak tangan
+🤝	berjabat tangan|perjumpaan|persetujuan|tangan
+🙏	menyusun jari|doa|isyarat|susun|tangan|tanya|terima kasih|tolong|tunduk
+✍️	tangan menulis|badan|tangan|tulis
+💅	pengilat kuku|bosan|kosmetik|kuku|pengilat|penjagaan|rias tangan
+🤳	swafoto|kamera|selfie|telefon
+💪	biseps dilenturtegang|badan|bisep|biseps|komik|lentur|lentur tegang|otot
+🦾	lengan mekanikal|besi|kebolehcapaian|kuat|lengan|mekanikal|mesin|prostetik|robot|tangan|tangan palsu
+🦵	kaki|anggota badan|bahagian kaki|betis|kaki bengkok|lutut|peha|tapak kaki|tendang|tungkai
+🦶	hujung kaki|berjalan kaki|berkaki ayam|buku lali|hentak|kaki|tendang
+👂	telinga|badan|bunyi|dengar|mendengar
+🦻	telinga dengan alat bantu dengar|alat|bantu|bantuan|dengar|kebolehcapaian|kesukaran|pendengaran|sukar|telinga
+👃	hidung|badan|bau|berbau
+🧠	otak|bijak|cerdik|pandai|pintar
+🦷	gigi|doktor gigi|geraham|putih|putih mutiara
+👀	sepasang mata|badan|intai|lihat|mata|melihat|muka
+👁️	mata|1 mata|badan|satu mata
+👅	lidah|badan|jilat
+👄	mulut|badan|bercium|bibir|cium|gincu
+👌	simbol ok|faham|ok|okey|simbol okey|tangan|tiada masalah
+🤌	jari mencubit|gerak isyarat tangan|hah!|jari|mencubit|sabar|sarkastik|sekejap|sila diam|soal siasat|tunggu sebentar|wah!
+🤏	tangan mencubit|jari mencubit|sedikit
+✌️	simbol kemenangan|aman|kejayaan|tangan|v
+🤞	silang jari|jari|nasib|silang|tangan
+🫰	tangan dengan jari telunjuk dan ibu jari bersilang|bentuk hati|mahal|petik|suka|wang
+🤟	gerak isyarat cinta kamu|cinta|gerak isyarat|ily|jari|kamu|sayang kamu|tangan|tiga
+🤘	simbol tanduk|badan|jari|rock|tanduk|tangan
+🤙	telefon saya|tangan|telefon
+👈	jari telunjuk tunjuk kiri|arah kiri|belakang tangan|jari|kiri|tangan|telunjuk|tunjuk
+👉	jari telunjuk tunjuk kanan|arah kanan|belakang tangan|jari|kanan|tangan|telunjuk|tunjuk
+👆	jari telunjuk tunjuk hala ke atas|arah atas|atas|belakang tangan|hala ke atas|jari|tangan|telunjuk|tunjuk
+🖕	jari hantu|badan|jari|tangan
+👇	jari telunjuk belakang tangan tuding ke bawah|arah bawah|bawah|belakang tangan|hala ke bawah|jari|tangan|telunjuk|tuding ke bawah|tunjuk
+☝️	jari telunjuk menunjuk ke atas|arah atas|atas|hala ke atas|jari|menunjuk|tangan|telunjuk|tunjuk
+👋	lambai tangan|apa khabar|helo|jumpa lagi|lambai|melambai|selamat tinggal|tangan
+🤚	angkat belakang tapak tangan|angkat|belakang tapak tangan|tangan
+🖐️	tangan dengan jari terkepak|badan|jari|renggang|tangan
+✋	angkat tangan|5|angkat|berhenti|lima|tangan|tinggi
+🖖	tabik vulcan|badan|jari|spock|tangan|valkan
+💯	seratus mata|100|penuh|seratus|skor
+💥	pelanggaran|bom|komik|ledakan|meletup
+💫	pening|bintang|komik
+💦	titis peluh|komik|peluh|percikan
+💨	meluru|angin|awan|berlari|buang angin|komik
+🕳️	lubang
+💬	gelembung pertuturan|belon|dialog|gelembung|komik|ucapan
+💭	gelembung fikir|awan|belon|cipta|fikir|gelembung|idea|kartun|khayal|komik|sedar
+💤	zzz|komik|letih|malam|mengantuk|penat|selamat malam|tidur
+👶	bayi|hamil|mengandung|muda
+🧒	kanak-kanak|anak|cucu|kecil|muda
+👦	kanak-kanak lelaki|anak|cucu|kanak-kanak|lelaki|muda
+👧	budak perempuan|anak|cucu|kanak-kanak|kecil|muda|perempuan|virgo|zodiak
+🧑	dewasa|gender-neutral
+👨	lelaki|dewasa|kawan|teman
+👩	perempuan|dewasa|wanita
+🧓	dewasa lebih tua|datuk|dewasa|nenek|orang|tua
+👴	lelaki tua|bijak|botak|datuk|lama|lelaki|manusia|tua
+👵	wanita tua|bijak|nenek|rambut perang|tua|wanita
+👨‍👩‍👧‍👦	keluarga: lelaki, perempuan, budak perempuan dan kanak-kanak lelaki|bapa|budak perempuan|ibu|kanak-kanak|keluarga|lelaki|perempuan
+🧔	orang: janggut|berjanggut|jambang|janggut|misai|orang
+👳	orang berserban|lelaki|serban
+🧕	wanita bertudung|hijab|mantila|tichel|tudung
+🥷	ninja|askar|kemahiran|licik|pejuang|pembunuh upahan|perang|pertempuran|rahsia|senyap-senyap|tersembunyi
+🤴	putera|cerita dongeng|diraja|fantasi|mahkota|mulia|raja
+👸	puteri|cerita dongeng|fantasi
+🦸	adiwira|baik|sangat berkuasa|wira|wirawati
+🦹	ketua penjahat|jahat|penjahat|penjenayah|sangat berkuasa
+🧙	ahli silap mata|ahli sihir|ajaib|dukun sihir|jampi|magik|mantera
+🧞	jin
+🚶	pejalan kaki|berjalan|berjalan perlahan|jalan|kembara jalan kaki|lelaki berjalan|mendaki|orang berjalan
+🏃	pelari|berlari|cepat|kelajuan|lari|lumba|maraton|pantas|perlumbaan
+💃	perempuan menari|menari|penari|perempuan|pesta|salsa|wanita
+🕺	lelaki menari|elegan|flamenco|lelaki|menari|penari|pesta|salsa|tango|tarian
+🌙	bulan sabit|angkasa lepas|bulan|cuaca|puasa|ramadan
+🌛	muka bulan suku pertama|angkasa lepas|bulan|muka|pertama|suku
+🌜	muka bulan suku terakhir|bulan|mimpi|muka|suku|terakhir
+🌝	muka bulan purnama|bulan|muka|penuh|terang
+🌞	matahari dengan muka|angkasa lepas|cuaca|matahari|muka|terang
+🌕	bulan purnama|angkasa lepas|bulan|penuh|purnama
+🌖	bulan hampir purnama memalap|angkasa lepas|bulan|cuaca|hampir purnama|memalap
+🌗	bulan suku terakhir|angkasa lepas|bulan|cuaca|suku
+🌘	bulan sabit memalap|angkasa lepas|bulan|bulan sabit|cuaca|memalap
+🌑	bulan baharu|anak bulan|angkasa lepas|bulan|bulan baru|gelap
+🌒	bulan sabit membesar|angkasa lepas|bulan|bulan sabit|membesar|mimpi
+🌓	bulan suku pertama|angkasa lepas|bulan|cuaca|suku
+🌔	bulan hampir purnama mengambang|angkasa lepas|bulan|hampir purnama|membesar
+🌟	bintang bersinar|bercahaya|berkilau|berkilauan|bersinar|bintang
+⭐	bintang sederhana putih|astronomi|bintang|putih|sederhana
+✨	berkilauan|ajaib|berkilau|bintang|magik
+⚡	voltan tinggi|bahaya|elektrik|kilat|kuasa elektrik|pantas|voltan|zap
+🔥	api|af|alat|kebakaran|litaf|menyala|nyala api|panas|terbakar
+☀️	matahari|angkasa lepas|cahaya|cerah|cuaca|terang
+🌤️	matahari di sebalik awan kecil|awan|cuaca|matahari
+⛅	matahari di sebalik awan|awan|cuaca|matahari
+🌥️	matahari di sebalik awan besar|awan|cuaca|matahari
+☁️	awan|cuaca
+🌦️	matahari di sebalik awan hujan|awan|cuaca|hujan|matahari
+🌧️	awan dengan hujan|awan|cuaca|hujan
+⛈️	awan dengan kilat dan hujan|awan|cuaca|guruh|hujan
+🌩️	awan dengan kilat|awan|cuaca|kilat
+🌨️	awan dengan salji|awan|cuaca|salji|sejuk
+❄️	emping salji|cuaca|salji|sejuk
+☃️	orang-orang salji|cuaca|orang salji|salji|sejuk
+⛄	orang-orang salji tanpa salji|lelaki|manusia salji|salji|sejuk
+🌬️	muka angin|angin|awan|cuaca|meniup|muka
+🌪️	puting beliung|awan|cuaca
+🌫️	kabus|awan|cuaca
+🌈	pelangi|alam semula jadi|cuaca|gay|genderqueer|hujan|lesbian|lgbt|trans|transgender
+☔	payung dengan titisan hujan|cuaca|hujan|pakaian|payung|rintik
+☂️	payung|cuaca|hujan|pakaian
+💧	titisan air|cuaca|komik|peluh|sejuk|titisan
+🌊	ombak laut|air|alam semula jadi|cuaca|laut|lautan|luncur air|ombak|pelayar|peluncur
+🌍	peta glob eropah-afrika|afrika|bumi|dunia|eropah|glob
+🌎	peta glob amerika|amerika|bumi|dunia|glob
+🌏	peta glob asia-australia|asia|australia|bumi|dunia|glob
+🪐	planet bergelang|planet|suram|zuhal
+🌠	tahi bintang|angkasa lepas|bintang|jatuh|malam
+🌌	bima sakti|angkasa lepas|cuaca
+🕌	masjid|agama|islam|muslim|orang islam|sembahyang
+🕋	kaabah|agama|haji|islam|muslim|orang islam|umrah|ziarah
+📿	tasbih|agama|doa|kalung|manik|pakaian
+🕯️	lilin|cahaya
+🪔	lampu diya|diya|lampu|minyak
+🎉	pencetus bunyi parti|parti|pencetus bunyi|perayaan|tada|teruja|woohoo
+🎊	bebola konfeti|bola|konfeti|perayaan
+🎈	belon|hari jadi|perayaan
+🎁	bungkusan hadiah|berbungkus|bungkusan|cenderahati|hadiah|hari jadi|hari lahir|kotak|krismas|perayaan|reben
+🎂	kek hari jadi|hari jadi|kek|keraian|manis|manisan|pastri|pemanis mulut|pencuci mulut|perayaan|sambutan
+🎀	reben|perayaan
+🎄	pokok krismas|krismas|perayaan|pokok
+🎆	bunga api|hiburan|mercun|perayaan
+🎇	mercun|berkilau|bunga api|perayaan
+🧨	petasan|api|bahan letupan|bahaya|bunga api|cahaya|dinamit|letupan|mercun|percikan api
+🏆	piala|hadiah|juara|memenang|menang
+🥇	pingat tempat pertama|emas|juara|medal|pertama
+🥈	pingat tempat kedua|kedua|medal|medal tempat ke-2|perak
+🥉	pingat tempat ketiga|gangsa|ketiga|medal|medal tempat ke-3
+🏅	pingat sukan|emas|juara|medal sukan|pingat
+🎖️	pingat tentera|medal|perayaan|pingat|tentera
+👑	mahkota|menang|pakaian|permaisuri|raja
+💎	batu permata|berlian|intan|percintaan|permata|pertunangan|tunang|wang
+🔔	loceng|bunyi|gereja|masa rehat
+🎵	nota muzik|bunyi|muzik|muzikal|not
+🎶	nota-nota muzik|muzik|muzikal|not|not-not
+🌴	pokok palma|palma|pokok|tropikal|tumbuhan
+🌵	kaktus|alam|gurun|kemarau|padang pasir|tumbuhan
+🌾	seberkas padi|beras|bijian|padi|telinga|tumbuhan
+🌿	herba|daun|tumbuhan
+☘️	syamrok|tumbuhan
+🍀	daun bunga cengkih|4|bunga cengkih|daun|empat|klover|nasib baik|semanggi|tumbuhan
+🍁	daun mapel|daun|luruh|mapel
+🍂	daun luruh|daun|luruh|tumbuhan
+🍃	daun melayang ditiup angin|angin|daun|ditiup|kibar|melayang|tiup|tumbuhan
+🌱	anak benih|muda|tumbuh|tumbuhan|tunas
+🌲	malar hijau|hutan|krismas|natal|pain|pokok|tumbuhan
+🌳	pokok daun luruh|daun luruh|gugur|habitat|hijau|hutan|kebun|pokok
+🪴	pokok dalam pasu|hiasan|membesar|pasu|pokok|rumah|semai|tanam|tumbuh
+🌸	bunga sakura|bunga|mekar|sakura|tumbuhan
+🌹	bunga mawar|bunga|merah|tumbuhan|valentine
+🥀	bunga layu|bunga|layu
+🌺	bunga raya|bunga|tumbuhan
+🌻	bunga matahari|bunga|matahari|tumbuhan
+🌼	bunga mekar|bunga|dandelion|kuning muda|mekar|tumbuhan
+🌷	bunga tulip|bunga|pertumbuhan|tulip|tumbuhan
+💐	sejambak bunga|bunga|cinta|hari jadi|kasih|percintaan|tumbuhan|ulang tahun
+🏜️	padang pasir|gurun
+🏝️	pulau padang pasir|gurun|padang pasir|pulau
+🏔️	gunung dengan puncak bersalji|gunung|salji|sejuk
+⛰️	gunung
+🌋	gunung berapi|alam semula jadi|gunung|letusan|volkano
+🏕️	berkhemah
+🐶	muka anjing|anak anjing|anjing|comel|haiwan|haiwan peliharaan
+🐱	muka kucing|anak kucing|haiwan|haiwan peliharaan|kucing|muka
+🐭	muka tikus|haiwan|mencit|muka|tetikus|tikus
+🐹	hamster|haiwan|haiwan peliharaan|muka
+🐰	muka arnab|arnab|haiwan|haiwan peliharaan|muka
+🦊	rubah|haiwan|muka
+🐻	beruang|beruang perang|haiwan|madu|muka
+🐼	panda|bambu|buluh|china|haiwan|muka
+🐻‍❄️	beruang kutub|artik|beruang|putih
+🐨	koala|australia|beruang|haiwan|marsupial|muka
+🐯	muka harimau|besar|haiwan|harimau|kucing|muka|pemangsa
+🦁	singa|alfa|haiwan|leo|mengaum|muka|safari|surai|zodiak
+🐮	muka lembu|haiwan|ladang|lembu|moo|muka|susu
+🐷	muka khinzir|haiwan|khinzir|ladang|muka
+🐽	hidung khinzir|bau|hidung|khinzir|ladang|muka|muncung
+🐸	katak|haiwan|muka
+🐵	muka monyet|haiwan|monyet|muka|pisang
+🐔	ayam|burung|haiwan|ornitologi
+🐧	penguin|antartica|binatang|haiwan
+🐦	burung|binatang|haiwan
+🐤	anak ayam|anak|ayam|burung|haiwan|ornitologi
+🦆	itik|burung|haiwan
+🦅	helang|burung|haiwan
+🦉	burung hantu|bijak|burung|haiwan
+🦇	kelawar|haiwan
+🐺	serigala|haiwan|muka
+🐗	babi hutan|haiwan|khinzir
+🐴	muka kuda|haiwan|kuda|ladang|muka|pakaian
+🦄	unikorn|muka
+🐝	lebah madu|alam semula jadi|haiwan|lebah|madu|serangga
+🪱	cacing|anelid|cacing tanah|parasit
+🐛	ulat|binatang|haiwan|pepijat|serangga
+🦋	rama-rama|cantik|serangga
+🐌	siput|alam|binatang|haiwan|taman
+🐞	kumbang kura-kura|alam semula jadi|kumbang|serangga|taman
+🐜	semut|haiwan|serangga|taman
+🪰	lalat|berengga|mereput|penyakit|perosak|serangga
+🪲	kumbang|pepijat|serangga
+🦟	nyamuk|aedes|demam|malaria|menggigit|penyakit|perosak|serangga|virus
+🦗	cengkerik|belalang|pepijat|serangga
+🕷️	labah-labah|serangga
+🦂	kala jengking|scorpio|scorpius|zodiak
+🐢	penyu|binatang|haiwan|kura-kura
+🐍	ular|belit|haiwan|ophiuchus|zodiak
+🦎	cicak|haiwan|reptilia
+🦖	t-rex|dinosaur|haiwan|t rex|tyrannosaurus rex
+🦕	sauropod|brachiosaurus|brontosaurus|dinosaur|diplodocus
+🐙	sotong kurita|haiwan|laut|sotong
+🦑	sotong|haiwan|makanan|moluska
+🦐	udang|kecil|makanan
+🦞	udang karang|bisk|haiwan|hidupan laut|makanan laut|sepit
+🦀	ketam|cancer|zodiak
+🐡	ikan buntal|haiwan|ikan
+🐠	ikan tropika|haiwan|ikan|tropika
+🐟	ikan|haiwan|makan malam|pisces|zodiak
+🐬	ikan lumba-lumba|binatang|haiwan|pantai|sirip
+🐳	ikan paus memancutkan air|air|haiwan|ikan paus|laut|memancut|muka|pantai
+🐋	ikan paus|haiwan|laut|pantai
+🦈	jerung|haiwan|ikan
+🐊	buaya|haiwan|zoo
+🐅	harimau|besar|haiwan|kucing|pemangsa|zoo
+🐆	harimau bintang|besar|haiwan|kucing|pemangsa|zoo
+🦓	zebra|belang|haiwan|jalur|kuda belang
+🦍	gorila|haiwan
+🐘	gajah|haiwan
+🦛	badak air|badak|berendam|haiwan|hippo
+🦏	badak sumbu|haiwan
+🐪	unta|binatang|bonggol|haiwan|unta arab
+🐫	unta bonggol dua|bactria|binatang|bonggol|haiwan|unta
+🦒	zirafah|bintik
+🦘	kanggaru|anak kanggaru|australia|haiwan|lompat|marsupial|melompat
+🐃	kerbau|air|haiwan|zoo
+🐂	lembu jantan|haiwan|ladang|lembu|taurus|zodiak
+🐄	lembu|haiwan|ladang|moo|susu
+🐎	kuda|haiwan|ladang|lumba|tunggang kuda
+🐖	khinzir|haiwan|khinzir betina|ladang
+🐏	biri-biri jantan|aries|binatang|biri-biri|haiwan|zodiak
+🐑	biri-biri betina|binatang|biri-biri|biri-biri betina dewasa|bulu|haiwan|ladang
+🦙	llama|alpaka|bulu|gentian|guanako|haiwan|vikuna|wul
+🐐	kambing|binatang|capricorn|haiwan|zodiak
+🦌	rusa|haiwan
+🐕	anjing|haiwan|haiwan peliharaan
+🐩	anjing poodle|anjing|gebu|haiwan|poodle
+🐈	kucing|anak kucing|haiwan|haiwan peliharaan
+🐈‍⬛	kucing hitam|haiwan|hitam|kucing|miau|nasib malang
+🐓	ayam jantan|ayam|burung|haiwan|jantan|ornitologi
+🦃	ayam belanda|burung|kelokok|kesyukuran
+🦚	merak|bangga|berlagak|berwarna-warni|burung|burung cantik|haiwan|merak betina|sombong
+🦜	kakak tua|burung|cakap|haiwan|lanun|serindit
+🦢	swan|anak angsa|anak itik hodoh|angsa|burung|haiwan|itik hodoh|putih
+🦩	flamingo|burung|haiwan|ranggi|tropikal
+🕊️	burung merpati|burung|keamanan|terbang
+🐇	arnab|haiwan|haiwan peliharaan
+🦝	rakun|haiwan|ingin tahu|licik
+🦨	skunk|busuk|haiwan
+🦡	bejar|badger|badger madu|bajing|bejar madu|haiwan|pengacau
+🦫	beaver|empangan|gigi|haiwan|memerang|sejenis haiwan rodensia
+🦦	memerang|haiwan|menangkap ikan|suka main-main
+🦥	sloth|haiwan|malas|perlahan
+🐁	mencit|haiwan|tetikus|tikus
+🐀	tikus|haiwan
+🐿️	tupai tanah
+🦔	landak kecil|berduri|duri|haiwan|landak
+🐾	tapak kaki haiwan|jejak|kaki
+🐉	naga|cerita dongeng|cina|haiwan
+🐲	muka naga|binatang|cerita dongeng|haiwan|muka|naga
+☕	minuman panas|berasap|kafe|kafeina|kopi|minum|minuman|panas|teh
+🍵	cawan teh tanpa tangkai|cawan|minum|minuman|teh
+🧃	minuman air kotak|air buah|jus|kotak|manis|minuman|straw
+🥤	cawan dan straw|air|cawan|jus|malt|minuman ringan|soda
+🧋	teh buih|air boba|buih|minuman|minuman dari taiwan|mutiara|susu|teh
+🍶	sake|bar|botol|cawan|minum|minuman|restoran
+🍺	kole bir|bar|bir|kole|minum
+🍻	kole bir berdenting|bar|berdenting|bir|kole|minum
+🥂	melaga gelas|gelas|meraikan|minuman
+🍷	gelas wain|arak|bar|gelas|minum|minuman|minuman keras|restoran|wain
+🥛	segelas susu|gelas|minuman|susu
+🍼	botol susu|bayi|botol|lahir|minum|susu
+🍯	periuk madu|beruang|madu|manis|periuk
+🧊	kiub ais|air batu|ais|aisberg|sejuk
+🍎	epal merah|buah masak|buah-buahan|diet|epal|merah
+🍏	epal hijau|buah-buahan|epal|hijau
+🍐	buah pear|buah-buahan
+🍊	limau tangerin|buah-buahan|oren|vitamin c
+🍋	lemon|buah-buahan|limau|masam|sitrus
+🍌	pisang|buah-buahan|potasium
+🍉	tembikai|buah-buahan
+🍇	anggur|buah anggur|buah-buahan
+🍓	buah strawberi|beri|buah-buahan
+🫐	beri biru|beri|bilberi|biru|buah|makanan
+🍈	tembikai susu|buah-buahan
+🍒	buah ceri|buah-buahan|ceri
+🍑	buah pic|buah-buahan
+🥭	mangga|buah|makanan|tropika
+🍍	nanas|buah-buahan|pina colada|tropik
+🥥	kelapa|palma|pina colada
+🥝	buah kiwi|buah|kiwi|makanan
+🍅	tomato|buah-buahan|makanan|sayur-sayuran
+🍆	terung|sayur-sayuran
+🥑	avokado|buah|makanan
+🥦	brokoli|kubis liar
+🥬	sayuran hijau|berdaun|kubis|kubis daun|salad|sawi|sawi putih|sayur|selada
+🥒	timun|jeruk|makanan|sayur
+🌶️	cili api|lada|pedas
+🫑	cili kembung|cabai|lada|lada benggala|makanan|pedas|sayur
+🌽	tongkol jagung|jagung|ladang|setongkol|tanaman
+🥕	lobak merah|makanan|sayur
+🧄	bawang putih|perisa
+🧅	bawang|perisa
+🥔	ubi kentang|makanan|sayur
+🍠	ubi keledek bakar|kentang|makanan|manis|panggang
+🥐	kroisan|bulan sabit|makanan|perancis|roti perancis
+🥯	bagel|bakeri|donat|lepa|makanan|roti|sarapan
+🍞	roti|gandum|karbohidrat|makanan|restoran|sebuku
+🥖	roti baguette|makanan|roti|roti perancis
+🥨	pretzel|belit|berbelit-belit|berpintal|pintal
+🧀	sepotong keju|keju
+🥚	telur|makanan
+🍳	memasak|kuali|menggoreng|telur
+🧈	mentega|tenusu
+🥞	penkek|lempeng|makanan
+🧇	wafel|makan pagi|makanan|sarapan|zat besi
+🥓	bakon|daging salai|makanan
+🥩	sepotong daging|cop|daging|kambing|khinzir|lembu|merah|potongan|stik
+🍗	paha ayam|ayam|ayam/itik|kaki|tulang
+🍖	daging salut tulang|daging|tulang
+🌭	hot dog|frankfurter|sosej
+🍔	hamburger|burger|lapar|makan|makanan segera
+🍟	kentang goreng|perancis
+🍕	piza|keju|keping|lapar|makanan|peperoni|potongan
+🥪	sandwic|roti
+🥙	roti kebab|berinti|falafel|kebab|makanan
+🧆	falafel|bebola daging|kacang kuda|makanan
+🌮	tako|mexico
+🌯	burito|mexico
+🥗	salad hijau|hijau|makanan|salad
+🥘	makanan dalam belanga|belanga|makanan|periuk
+🍲	seperiuk makanan|makanan|panas|periuk|stew
+🍝	spageti|bebola daging|itali|pasta|restoran
+🍜	mangkuk kukus|berasap|makanan|mangkuk|mi|penyepit|ramen
+🍛	nasi kari|kari|nasi
+🍚	nasi masak|makanan|masak|nasi
+🍙	bebola nasi|beras|bola|jepun|makanan
+🍘	keropok beras|beras|keropok|makanan
+🍥	kek ikan dengan corak pusar|ikan|kek|pastri|pusaran
+🍣	susyi|makanan|sushi
+🍤	udang goreng|goreng|tempura|udang
+🍱	kotak bento|bento|kotak|makanan
+🥟	ladu|empanada|gyoza|jiaozi|pierogi|potsticker
+🍦	ais krim lembut|ais|krim|lembut|makanan|manis|pencuci mulut|restoran
+🍧	air batu campur|ais|kisar|manis|pencuci mulut|restoran
+🍨	ais krim|ais|krim|makanan|manis|pencuci mulut|restoran
+🍩	donat|makanan|manis|pencuci mulut
+🍪	biskut|cip coklat|manis|pencuci mulut
+🍰	sepotong kek|hirisan|kek|kek rapuh|keping|manis|manisan|pastri|pemanis mulut|pencuci mulut
+🧁	kek cawan|bakeri|gula|kek|makanan|manis|pencuci mulut
+🥧	pai|buah|inti|pai epal|pai labu|pastri|sekeping pai
+🍫	sekeping coklat|bar|coklat|manis|pencuci mulut
+🍬	gula-gula|manis|pencuci mulut|restoran
+🍭	lolipop|gula-gula|makanan|manis|pencuci mulut|restoran
+🍮	kastard|manis|pencuci mulut|puding
+🍿	bertih jagung|filem
+🥜	kacang tanah|kekacang|makanan|sayur
+🌰	buah berangan|buah badam|tanaman
+🥣	mangkuk dan sudu|bijirin|bubur|kanji|sarapan
+🍴	garpu dan pisau|garpu|makan|makan malam|makan pagi|makan tengah hari|masak|pisau|restoran|sarapan|sedap
+🥄	sudu|kutleri|makan
+🔪	pisau dapur|alat|hocho|memasak|pisau|senjata
+🥢	penyepit|hashi
+🚗	kereta|automobil|kenderaan|memandu
+🚕	teksi|kenderaan|kereta|kuning|pandu
+🚙	kenderaan rekreasi|kenderaan|kereta|pandu|rekreasi|rv|sukan
+🚌	bas|kenderaan|sekolah
+🚎	bas troli|bas|kenderaan|trem|troli
+🏎️	kereta lumba|kereta|lumba
+🚓	kereta polis|kenderaan|kereta|polis|ronda
+🚑	ambulans|kecemasan|kenderaan
+🚒	kereta bomba|api|enjin|kenderaan|trak
+🚐	bas mini|bas|kenderaan|pandu|van
+🛻	trak pikap|automobil|kenderaan|kereta|mengangkut|pengangkutan|pikap|pungutan|trak
+🚚	trak penghantaran|kenderaan|lori|pandu|penghantaran|trak
+🚛	lori bersendi|kenderaan|lori|semi|trak
+🚜	traktor|kenderaan
+🏍️	motosikal|lumba
+🛵	skuter bermotor|motosikal|skuter
+🚲	basikal|kenderaan|memandu basikal|pandu basikal|pemandu basikal
+🛴	skuter tolak|skuter|tolak
+🚨	lampu kereta polis|amaran|berputar|kecemasan|kenderaan|kereta|lampu|penggera|polis|siren|suar
+🚔	kereta polis dari arah depan|dari arah depan|kenderaan|kereta|polis
+🚍	bas dari arah depan|bas|dari arah depan|kenderaan|kereta
+🚘	kereta dari arah depan|automobil|dari arah depan|kenderaan|kereta|pandu
+🚖	teksi dari arah depan|dari arah depan|kenderaan|kereta|kuning|pandu|teksi
+🚆	kereta api|kenderaan|landasan kereta api|rel kereta api
+🚇	kereta api bawah tanah|metro|perjalanan
+🚊	trem|bas letrik|bas troli|kenderaan
+🚉	stesen|kenderaan|kereta api|landasan kereta api|rel kereta api
+✈️	kapal terbang|jet|kenderaan|menerbang|perjalanan|terbang
+🛫	kapal terbang berlepas|berlepas|daftar masuk|kapal terbang|kenderaan
+🛬	kapal terbang mendarat|kapal terbang|kenderaan|ketibaan|mendarat|tiba
+🚀	roket|angkasa lepas|kenderaan|perjalanan
+🛸	piring terbang|makhluk asing|ufo
+🚁	helikopter|kenderaan
+⛵	perahu layar|berlayar|bot|kapal layar|kenderaan|laut|resort
+🚤	bot laju|bot|jutawan|kenderaan|mewah|musim panas|perjalanan
+🛥️	motobot|bot|kenderaan
+🚢	kapal|bot|kenderaan|penumpang|perjalanan|titanic
+⚓	sauh|alat|kapal
+⛽	pam minyak|bahan api|gas|pam|pam bahan api|stesen
+🚦	lampu isyarat menegak|isyarat|lalu lintas|lampu|trafik
+🏠	rumah|bangunan|kediaman|ladang|negara|subbandar
+🏡	rumah dengan taman|bangunan|kediaman|rumah|taman|tempat kediaman
+🏢	bangunan pejabat|bandar|bangunan|kerja|pejabat
+🏣	pejabat pos jepun|bangunan|jepun|pos
+🏥	hospital|bangunan|doktor|perubatan
+🏦	bank|bangunan
+🏨	hotel|bangunan
+🏪	kedai serbaneka|24|24 jam|bangunan|gedung|kedai|kedai runcit|serbaneka|stor
+🏫	sekolah|bangunan
+🏭	kilang|bangunan
+🏰	istana|bangunan|eropah
+🗼	menara tokyo|menara|tokyo
+🗽	patung liberty|kebebasan|new york|ny|patung
+🗺️	peta dunia|dunia|peta
+🧭	kompas|arah|bermagnet|magnet|mengorientasi|navigasi|panduan
+📱	telefon bimbit|komunikasi|mudah alih|sel|telefon
+📞	gagang telefon|penerima|telefon|voip
+☎️	telefon|fon
+💻	komputer riba|komputer|pc|pejabat|peribadi
+🖥️	komputer meja|desktop|komputer|meja|monitor
+⌨️	papan kekunci|komputer
+🖨️	pencetak|komputer
+🖱️	tetikus komputer|komputer|tetikus
+🔋	bateri
+🔌	palam elektrik|elektrik|kuasa elektrik|palam
+💡	mentol lampu|cahaya|elektrik|idea|komik|mentol
+🔦	lampu suluh|alat|cahaya|elektrik
+⌚	jam tangan|jam
+⏰	jam loceng|jam|lambat|masa|menunggu|penggera
+⏳	jam pasir dengan pasir mengalir|jam pasir|pasir|pemasa
+⌛	jam pasir|pasir|pemasa
+📡	antena satelit|antena|hubungi|makhluk asing|piring|sains|satelit
+📷	kamera|foto|gambar|swafoto|tangkap|video
+📸	kamera dengan denyar|denyar|kamera|video
+📹	kamera video|kamera|perakam video|video
+🎥	kamera filem|bollywood|filem|hollywood|kamera|pawagam|rakaman|wayang
+📺	televisyen|tv|video
+📻	radio|hiburan|video
+🎙️	mikrofon studio|mikrofon|muzik|studio
+🎧	fon kepala|bunyi|fon telinga
+🎤	mikrofon|bunyi|karaoke|mike|muzik|nyanyi
+🎮	permainan video|alat kawalan|hiburan|permainan|playstation|ps
+🕹️	kayu bedik|permainan|permainan video
+🎯	balingan tepat|baling damak|dart|hiburan|kena|permainan|pusat sasaran|sasaran|tepat
+🎲	dadu permainan|dadu|dadu-dadu|hiburan|permainan
+🧩	kepingan suai gambar|cantum|cantuman|jigsaw|kepingan|petunjuk|saling mengunci|suai gambar|susun|susun suai|teka-teki
+⚽	bola sepak|bola|sukan
+🏀	bola keranjang|bola|jaring|sukan
+🏈	bola sepak amerika|amerika|bola|bola sepak
+⚾	besbol|bola|sukan
+🎾	tenis|bola|raket|sukan
+🏐	bola tampar|bola|permainan
+🏉	bola sepak ragbi|bola|bola sepak|ragbi
+🎱	biliard|8|bola|lapan|permainan
+🏓	ping pong|bola|padel|pemukul|permainan
+🏸	badminton|birdie|bulu tangkis|permainan|raket
+🥊	sarung tangan tinju|sarung tangan|sukan|tinju
+🥋	pakaian seni bela diri|judo|karate|pakaian|seni bela diri|seragam|sukan|taekwondo
+⛳	bendera dalam lubang|golf|lubang
+🏹	panah dan busur|alat|busar|panah|pemanah|sagittarius|senjata|zodiak
+🎣	joran mengail|batang kail|hiburan|ikan|kail|sukan
+🔑	kunci|kata laluan
+🗝️	kunci lama|kunci|lama|mengunci|petunjuk
+🔒	bermangga|berkunci|mangga|peribadi|tutup
+🔓	mangga terbuka|buka kunci|kunci|terbuka
+🔐	mangga terkunci dengan anak kunci|berkunci|kunci|mengunci|selamat
+📌	paku tekan|pin
+📍	paku tekan bulat|lokasi|peta|pin|pin tekan|pin tekan bulat
+📎	klip kertas
+🖇️	klip kertas berpaut|bersambung|klip kertas|pautan
+✏️	pensel
+✒️	mata pen hitam|mata pen|pen
+🖊️	pen|mata bulat
+🖋️	pena|pen
+📝	memo|komunikasi|media|nota|pensel
+📚	buku|belajar|ilmu|membaca|novel|pendidikan|perpustakaan|sekolah
+📖	buka terbuka|buku|ilmu|membaca|novel|pendidikan|perpustakaan|terbuka
+📒	lejar|buku nota
+📓	buku nota
+📔	buku nota dengan kulit berhias|berhias|buku|buku nota|kulit|menulis|pendidikan|sekolah
+📕	buku tertutup|buku|pendidikan|tertutup
+📗	buku hijau|buku|hijau|membaca|pendidikan|perpustakaan
+📘	buku biru|biru|buku|membaca|pendidikan|perpustakaan
+📙	buku oren|buku|fantasi|jingga|membaca|pendidikan|perpustakaan
+📂	folder buka fail|fail|folder|terbuka
+📁	folder fail|fail|folder
+📅	kalendar|tarikh
+📆	kalendar koyak|kalendar
+📈	carta menaik|arah aliran|carta|data|graf|menaik|pertumbuhan
+📉	carta menurun|arah aliran|carta|data|graf|menurun
+📊	carta bar|bar|carta|data|graf
+💰	karung duit|bayar|beg|bilion|dibayar|dolar|juta|kaya|membayar|wang
+💵	wang kertas dolar|bank|dolar|duit|duit kertas|mata wang|wang|wang kertas
+💴	wang kertas yen|bank|duit|duit kertas|mata wang|wang|wang kertas|yen
+💶	wang kertas euro|bank|duit|duit kertas|euro|mata wang|wang|wang kertas
+💷	wang kertas paun|bank|duit|duit kertas|mata wang|pound|wang|wang kertas
+💳	kad kredit|bank|bayar|kad|kredit|wang
+🧾	resit|bukti|invois|keterangan|penyata|perakaunan|simpan kira|simpan kira-kira
+🛠️	tukul dan perengkuh|alat|perengkuh|tukul
+🔧	perengkuh|alat|pembaikan rumah
+🔨	tukul|alat|baiki|pembaikan rumah
+⚙️	gear|alat
+🧰	kotak alat|alat|alatan|kotak|kotak merah|mekanik|peralatan|perkakas|peti
+🧲	magnet|bentuk u|bermagnet|daya magnet|daya tarikan|ladam|ladam kuda|negatif|penarik|positif|tarikan
+💣	bom|bahaya|boom|komik|letupan|panas
+🧪	tabung uji|ahli kimia|bahan kimia|eksperimen|kimia|makmal|sains
+💊	pil|berubat|dadah|doktor|sakit|ubat|vitamin
+💉	picagari|alat|doktor|jarum|perubatan|sakit|suntikan
+🩺	stetoskop|doktor|jantung|perubatan
+🧬	dna|ahli biologi|evolusi|gen|genetik|hayat|kehidupan|sains
+🔬	mikroskop|alat|eksperimen|makmal|sains
+🔭	teleskop|alat|hubung|sains
+🛒	troli beli-belah|beli-belah|troli
+🛍️	beg beli-belah|beg|hotel|membeli-belah
+🎒	beg galas sekolah|beg|beg galas|pendidikan|sekolah
+👜	beg tangan|beg|dompet|membeli-belah|pakaian|wanita
+👛	dompet|beg tangan|duit syiling|pakaian
+👓	cermin mata|kaca mata|mata|pakaian
+🕶️	kaca mata hitam|cermin mata|gelap|kaca mata|mata
+👕	kemeja-t|kemeja|pakaian
+👖	seluar jean|berpakaian|biru|denim|hujung minggu|membeli-belah|pakaian|santai|seluar|seluar jeans
+👗	gaun|baju|membeli-belah|pakaian
+👟	kasut lari|kasut|olahraga|pakaian|sneaker
+👠	kasut tumit tinggi|kasut|pakaian|tumit|wanita
+🧢	kep berbil|topi|topi baseball|topi besbol
+👒	topi wanita|pakaian|topi|wanita
+💍	cincin|berkilau|berlian|kahwin|percintaan|perkahwinan
+🌂	payung tertutup|cuaca|hujan|pakaian|payung
+🧹	penyapu|ahli sihir|membersih|menyapu
+🧺	bakul|berkebun|berkelah|berladang|dobi|dobi-mendobi
+🛏️	katil|hotel|tidur
+🚪	pintu|almari|belakang|hadapan
+🪑	kerusi|duduk|tempat duduk
+🚿	pancuran|air
+🛁	tab mandi|mandi
+🧼	sabun|bekas sabun|bersih|buih|cuci|mandi|membersih|mencuci|pembersihan|pencuci
+🪥	berus gigi|bersih|berus|bilik mandi|gigi|kebersihan|peralatan mandian|pergigian
+✅	butang tanda rait|✓|butang|rait|semak|tanda|tanda semak tebal putih
+❌	tanda pangkah|×|batal|darab|pendaraban|tanda|x
+❎	butang tanda pangkah|×|darab|kotak pangkah|pangkah|pendaraban|segi empat sama|tanda|x
+❓	tanda soal|?|soalan|tanda|tanda baca
+❔	tanda soal putih|?|digaris|digariskan|soalan|tanda|tanda baca|tanda soalan putih
+❗	tanda seru merah|!|seru|tanda|tanda baca
+❕	tanda seru putih|digariskan|seru|tanda|tanda baca
+‼️	tanda seru berganda|bangbang|seru|tanda|tanda baca
+⁉️	tanda soal seru|interrobang|seru|soalan|tanda|tanda baca
+⚠️	amaran
+⛔	dilarang masuk|bukan|dilarang|ditegah|lalu lintas|masuk|tidak|trafik
+🚫	dilarang|bukan|masuk|tidak
+🚭	dilarang merokok|bukan|dilarang|ditegah|merokok|tidak
+🔞	bawah lapan belas tidak dibenarkan|18|bawah umur|bukan|dilarang|lapan belas|sekatan umur|tiada sesiapa bawah lapan belas|tidak
+📵	dilarang guna telefon bimbit|bukan|dilarang|fon|mudah alih|sel|telefon|telefon mudah alih dilarang|tidak
+♻️	simbol kitar semula|kitar semula
+✔️	tanda rait|✓|betul|rait|selesai|semak|sudah|tanda|tanda semak tebal
+➕	tambah|+|campur|matematik|simbol|tanda campur tebal
+➖	tolak|-|−|matematik|simbol|tanda tolak tebal
+➗	bahagi|÷|matematik|simbol|tanda bahagi tebal
+✖️	darab|batal|pendaraban|simbol|x
+💲	tanda dolar tebal|bayar|bilion|caj|dolar|duit|juta|mata wang|tebal|tunai|wang
+™️	tanda dagangan|tanda|tm
+©️	hak cipta|c
+®️	berdaftar|r
+🔴	bulatan merah|bulatan|geometri|merah
+🟠	bulatan jingga|bulatan|jingga|warna
+🟡	bulatan kuning|bulatan|kuning|warna
+🟢	bulatan hijau|bulatan|hijau|warna
+🔵	bulatan biru|biru|bulatan|geometri
+🟣	bulatan ungu|bulatan|ungu|warna
+⚫	bulatan hitam|bulatan|geometri
+⚪	bulatan putih|bulatan|geometri
+🟤	bulatan perang|bulatan|perang|warna
+🔺	segi tiga merah menunjuk ke atas|geometri|merah
+🔻	segi tiga merah menunjuk ke bawah|geometri|ke bawah|merah
+🔸	berlian jingga kecil|berlian|geometrik|jingga|kecil
+🔹	berlian biru kecil|berlian|biru|geometri
+🔶	berlian jingga besar|berlian|besar|geometrik|jingga
+🔷	berlian biru besar|berlian|biru|geometri
+⬛	persegi besar hitam|besar|geometri|hitam|persegi|segi empat sama
+⬜	persegi besar putih|besar|geometri|persegi|putih|segi empat sama
+◼️	persegi sederhana hitam|geometri|hitam|persegi|sederhana|segi empat sama
+◻️	persegi sederhana putih|geometri|persegi|putih|sederhana|segi empat sama
+▶️	butang main|anak panah|kanan|main|segi tiga
+⏸️	butang jeda|berganda|jeda|menegak|palang
+⏹️	butang henti|henti|persegi|segi empat sama
+⏺️	butang rakam|bulat|bulatan|butang|rakam|rekod
+⏭️	butang trek berikutnya|adegan berikutnya|anak panah|segi tiga|trek berikutnya
+⏮️	butang runut terakhir|adegan|anak panah|butang|runut|sebelumnya|segi tiga|terakhir
+⏩	butang mara laju|anak panah|berganda|maju|pantas
+⏪	butang undur laju|anak panah|berganda|mandir
+🔀	butang rombak trek|anak panah|melintasi
+🔁	butang ulang|anak panah|ikut jam|ulang
+🔂	butang ulang sekali|anak panah|ikut jam|sekali
+🔄	butang anak panah lawan jam|anak panah|arah lawan jam|bertentangan arah jam|lawan jam|segar semula
+🔃	anak panah menegak ikut jam|anak panah|ikut arah jam|muat semula|segar semula
+⬆️	anak panah ke atas|anak panah|arah|kardinal|utara
+⬇️	anak panah ke bawah|anak panah|arah|kardinal|ke bawah|selatan
+⬅️	anak panah ke kiri|anak panah|arah|barat|kardinal
+➡️	anak panah ke kanan|anak panah|arah|kardinal|timur
+↗️	anak panah penjuru atas kanan|anak panah|anak panah ke atas ke kanan|antara kardinal|arah|timur laut
+↘️	anak panah penjuru bawah kanan|anak panah|anak panah ke bawah ke kanan|antara kardinal|arah|tenggara
+↙️	anak panah ke penjuru kiri bawah|anak panah|anak panah ke bawah ke kiri|antara kardinal|arah|barat daya
+↖️	anak panah ke penjuru kiri atas|anak panah|anak panah ke atas ke kiri|antara kardinal|arah|barat laut
+↕️	anak panah ke atas ke bawah|anak panah
+↔️	anak panah ke kiri ke kanan|anak panah
+↩️	anak panah ke kanan melengkung ke kiri|anak panah
+↪️	anak panah ke kiri melengkung ke kanan|anak panah
+🔙	anak panah ‘back’|anak panah|kembali
+🔚	anak panah ‘end’|anak panah|tamat
+🔛	anak panah on!|anak panah|hidup|tanda
+🔜	anak panah ‘soon’|anak panah|tidak lama lagi
+🔝	anak panah ‘top’|anak panah|atas|top
+☑️	peti undi dengan tanda semak|✓|kotak|peti undi dengan tanda rait|rait|semak|tanda semak|undi
+🔘	butang radio|butang|geometri|radio
+🔳	butang persegi putih|berangka|bergaris|butang|garis bentuk|geometrik|putih|segi empat sama
+🔲	butang persegi hitam|berangka|bergaris|butang|garis bentuk|geometrik|hitam|segi empat sama
+ℹ️	sumber maklumat|i|maklumat
+Ⓜ️	huruf m dibulatkan|bulatan|dibulatkan|m
+🆗	butang ok|butang|ok|okey
+🆒	butang cool|sejuk
+🆕	butang new|baharu|butang
+🆓	butang free|butang|percuma
+🆙	butang up!|atas|butang|naik|tanda|up!
+🆘	butang sos|bantuan|butang|sos
+🔤	huruf latin input|abc|abjad|huruf|input|latin
+🔠	huruf besar latin input|huruf|huruf besar|input|latin
+🔡	huruf kecil latin input|abcd|huruf|huruf kecil|input|latin
+🔢	nombor input|1234|input|nombor
+#️⃣	butang kekunci: #|butang kekunci
+*️⃣	butang kekunci: *|butang kekunci
+0️⃣	butang kekunci: 0|0|butang kekunci|kosong
+1️⃣	butang kekunci: 1|1|butang kekunci|satu
+2️⃣	butang kekunci: 2|2|butang kekunci|dua
+3️⃣	butang kekunci: 3|3|butang kekunci|tiga
+4️⃣	butang kekunci: 4|4|butang kekunci|empat
+5️⃣	butang kekunci: 5|5|butang kekunci|lima
+6️⃣	butang kekunci: 6|6|butang kekunci|enam
+7️⃣	butang kekunci: 7|7|butang kekunci|tujuh
+8️⃣	butang kekunci: 8|8|butang kekunci|lapan
+9️⃣	butang kekunci: 9|9|butang kekunci|sembilan
+🔟	butang kekunci: 10|butang kekunci
+☪️	bintang dan bulan sabit|agama|islam|muslim|orang islam|ramadan
+✡️	bintang daud|agama|bintang|daud|yahudi
+☮️	simbol keamanan|keamanan
+✝️	salib latin|agama|kristian|salib
+☯️	yin yang|agama|kehidupan|penganut tao|tao|yang|yin|yinyang
+♾️	infiniti|sejagat|selama-lamanya|tidak terbatas
+🔱	lambang trisula|alat|kapal|lambang|sauh|trisula
+⚜️	fleur-de-lis
+🏁	bendera pelepas|bercorak dam|berpetak|lumba|petak-petak
+🚩	bendera tiga segi|tiang
+🎌	bendera bersilang|bersilang|jepun|perayaan|silang
+🏴	bendera hitam|bendera|berkibar|hitam
+🏳️	bendera putih|bendera|berkibar|putih
+🏳️‍🌈	bendera pelangi|bendera|pelangi
+🇸🇦	bendera: arab saudi|bendera
+🇦🇪	bendera: emiriah arab bersatu|bendera
+🇰🇼	bendera: kuwait|bendera
+🇶🇦	bendera: qatar|bendera
+🇧🇭	bendera: bahrain|bendera
+🇴🇲	bendera: oman|bendera
+🇾🇪	bendera: yaman|bendera
+🇯🇴	bendera: jordan|bendera
+🇮🇶	bendera: iraq|bendera
+🇸🇾	bendera: syria|bendera
+🇱🇧	bendera: lubnan|bendera
+🇵🇸	bendera: wilayah palestin|bendera
+🇪🇬	bendera: mesir|bendera
+🇸🇩	bendera: sudan|bendera
+🇱🇾	bendera: libya|bendera
+🇹🇳	bendera: tunisia|bendera
+🇩🇿	bendera: algeria|bendera
+🇲🇦	bendera: maghribi|bendera
+🇲🇷	bendera: mauritania|bendera
+🇸🇴	bendera: somalia|bendera
+🇹🇷	bendera: turkiye|bendera
+🇮🇷	bendera: iran|bendera
+🇵🇰	bendera: pakistan|bendera
+🇮🇳	bendera: india|bendera
+🇺🇸	bendera: amerika syarikat|bendera
+🇬🇧	bendera: united kingdom|bendera
+🇫🇷	bendera: perancis|bendera
+🇩🇪	bendera: jerman|bendera
+🇪🇸	bendera: sepanyol|bendera
+🇮🇹	bendera: itali|bendera
+🇧🇷	bendera: brazil|bendera
+🇦🇷	bendera: argentina|bendera
+🇨🇳	bendera: china|bendera
+🇯🇵	bendera: jepun|bendera
+🇰🇷	bendera: korea selatan|bendera
+🇷🇺	bendera: rusia|bendera
+🇨🇦	bendera: kanada|bendera
+🇦🇺	bendera: australia|bendera
+🇺🇳	bendera: bangsa-bangsa bersatu|bendera
+🇿🇦	bendera: afrika selatan|bendera
+🇳🇬	bendera: nigeria|bendera
+🇰🇪	bendera: kenya|bendera
+🇪🇹	bendera: ethiopia|bendera
+🇬🇭	bendera: ghana|bendera
+🇸🇳	bendera: senegal|bendera
+🇨🇮	bendera: cote d’ivoire|bendera
+🇨🇲	bendera: cameroon|bendera
+🇺🇬	bendera: uganda|bendera
+🇹🇿	bendera: tanzania|bendera
+🇿🇼	bendera: zimbabwe|bendera
+🇮🇩	bendera: indonesia|bendera
+🇲🇾	bendera: malaysia|bendera
+🇸🇬	bendera: singapura|bendera
+🇹🇭	bendera: thailand|bendera
+🇻🇳	bendera: vietnam|bendera
+🇵🇭	bendera: filipina|bendera
+🇧🇩	bendera: bangladesh|bendera
+🇱🇰	bendera: sri lanka|bendera
+🇳🇵	bendera: nepal|bendera
+🇦🇫	bendera: afghanistan|bendera
+🇰🇿	bendera: kazakhstan|bendera
+🇺🇿	bendera: uzbekistan|bendera
+🇦🇿	bendera: azerbaijan|bendera
+🇦🇲	bendera: armenia|bendera
+🇬🇪	bendera: georgia|bendera
+🇳🇱	bendera: belanda|bendera
+🇧🇪	bendera: belgium|bendera
+🇨🇭	bendera: switzerland|bendera
+🇦🇹	bendera: austria|bendera
+🇸🇪	bendera: sweden|bendera
+🇳🇴	bendera: norway|bendera
+🇩🇰	bendera: denmark|bendera
+🇫🇮	bendera: finland|bendera
+🇵🇱	bendera: poland|bendera
+🇵🇹	bendera: portugal|bendera
+🇬🇷	bendera: greece|bendera
+🇮🇪	bendera: ireland|bendera
+🇨🇿	bendera: czechia|bendera
+🇭🇺	bendera: hungary|bendera
+🇷🇴	bendera: romania|bendera
+🇺🇦	bendera: ukraine|bendera
+🇲🇽	bendera: mexico|bendera
+🇨🇱	bendera: chile|bendera
+🇨🇴	bendera: colombia|bendera
+🇵🇪	bendera: peru|bendera
+🇻🇪	bendera: venezuela|bendera
+🇨🇺	bendera: cuba|bendera
+🇳🇿	bendera: new zealand|bendera

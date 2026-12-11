@@ -24,6 +24,8 @@ final class ItalianUi {
         TEXT.put("Collapse", "Comprimi");
         TEXT.put("Powered by KLIPY", "Con tecnologia KLIPY");
         TEXT.put("Search KLIPY...", "Cerca su KLIPY...");
+        TEXT.put("Search emoji...", "Cerca emoji...");
+        TEXT.put("No emoji found", "Nessuna emoji trovata");
         TEXT.put("Undo", "Annulla");
         TEXT.put("No recent emojis yet", "Nessuna emoji recente");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Tieni premuta un'emoji per eliminarla");

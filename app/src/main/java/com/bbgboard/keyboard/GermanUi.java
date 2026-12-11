@@ -23,6 +23,8 @@ final class GermanUi {
         TEXT.put("Collapse", "Minimieren");
         TEXT.put("Powered by KLIPY", "Bereitgestellt von KLIPY");
         TEXT.put("Search KLIPY...", "In KLIPY suchen...");
+        TEXT.put("Search emoji...", "Emoji suchen...");
+        TEXT.put("No emoji found", "Kein Emoji gefunden");
         TEXT.put("Undo", "Rückgängig");
         TEXT.put("No recent emojis yet", "Noch keine zuletzt verwendeten Emojis");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Emoji lange drücken, um es zu löschen");

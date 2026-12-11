@@ -706,6 +706,16 @@ public class KeyboardPreferences {
         prefs.edit().putString("recent_emojis_v7", "[]").apply();
     }
 
+    /** The skin tone last picked from an emoji's long-press (0 = default yellow); emoji search uses it. */
+    public int getEmojiSkinTone() {
+        return prefs.getInt("emoji_skin_tone", 0);
+    }
+
+    public void setEmojiSkinTone(int tone) {
+        prefs.edit().putInt("emoji_skin_tone", tone).apply();
+    }
+
+
     public void removeRecentEmoji(String emoji) {
         List<String> current = new ArrayList<>(getRecentEmojis());
         current.remove(emoji);

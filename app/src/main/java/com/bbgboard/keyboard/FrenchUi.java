@@ -24,6 +24,8 @@ final class FrenchUi {
         TEXT.put("Collapse", "Réduire");
         TEXT.put("Powered by KLIPY", "Propulsé par KLIPY");
         TEXT.put("Search KLIPY...", "Rechercher sur KLIPY...");
+        TEXT.put("Search emoji...", "Rechercher un emoji...");
+        TEXT.put("No emoji found", "Aucun emoji trouvé");
         TEXT.put("Undo", "Annuler");
         TEXT.put("No recent emojis yet", "Aucun emoji récent pour l’instant");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Appuyez longuement sur un emoji pour le supprimer");
