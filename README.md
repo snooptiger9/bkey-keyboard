@@ -45,7 +45,12 @@ instead of repeated backspace taps. Fully supports 18 languages with a carefully
 tailored experience for each.
 <br>
 
+> **Our Philosophy:** We don't add features just to fill a checklist. Every addition is carefully evaluated to ensure it improves typing speed, instant key responsiveness, and layout clarity. 
+
+
+<br>
 <a id="en-features"></a>
+
 
 ### Features <img src="docs/icons/rocket.svg" width="24" height="24" align="absmiddle" alt="">
 
