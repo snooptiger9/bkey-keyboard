@@ -4559,7 +4559,7 @@ public class BlackBerryKeyboardView extends View {
 
                 if (key != null && key.type == KeyType.SPACE && prefs.isSpaceSwipeLangEnabled()
                         && prefs.getEnabledLanguages().size() >= 2) {
-                    float spaceSwipeThreshold = 26f * density;
+                    float spaceSwipeThreshold = 27f * density;
                     if (Math.abs(dx) > spaceSwipeThreshold && Math.abs(dx) > Math.abs(dy) * 1.2f) {
                         String oldSpaceLabel = key.main;
                         toggleLanguage(dx > 0 ? 1 : -1);
