@@ -1125,7 +1125,7 @@ public class MainActivity extends Activity {
 
     /** Size, line spacing and tracking of a summary line, for lines that keep their own colour. */
     private void styleOptionSummarySize(TextView t) {
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
         t.setLineSpacing(0f, 1.2f);
         t.setLetterSpacing(0.018f);
         t.setPadding(0, dp(2), 0, 0);
@@ -1714,7 +1714,7 @@ public class MainActivity extends Activity {
         sw.setOnToggleListener(listener::onToggle);
         LinearLayout.LayoutParams lpSw = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         // Clear room between the text and the switch (on the correct side in RTL too).
-        lpSw.setMarginStart(dp(24));
+        lpSw.setMarginStart(dp(32));
         sw.setLayoutParams(lpSw);
 
         card.addView(textCol);
