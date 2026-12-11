@@ -293,15 +293,18 @@ public class KeyboardPreferences {
 
     /** Key letter size shown as 100%. */
     public static final float DEFAULT_KEY_FONT_SCALE = 1.02f;
+    public static final float MAX_KEY_FONT_SCALE = DEFAULT_KEY_FONT_SCALE * 1.30f;
 
     public float getKeyFontScale() {
         float v = prefs.getFloat("key_font_scale", DEFAULT_KEY_FONT_SCALE);
         // 1.0 was the old default (shown as 100%): keep those users on the default, now 1.02.
-        return Math.abs(v - 1.0f) < 0.0005f ? DEFAULT_KEY_FONT_SCALE : v;
+        if (Math.abs(v - 1.0f) < 0.0005f) return DEFAULT_KEY_FONT_SCALE;
+        // 130% is the largest size now; bigger values saved before are shown at 130%.
+        return Math.min(v, MAX_KEY_FONT_SCALE);
     }
 
     public void setKeyFontScale(float scale) {
-        float clamped = Math.max(0.50f, Math.min(1.50f, scale));
+        float clamped = Math.max(0.50f, Math.min(MAX_KEY_FONT_SCALE, scale));
         prefs.edit().putFloat("key_font_scale", clamped).apply();
     }
 
