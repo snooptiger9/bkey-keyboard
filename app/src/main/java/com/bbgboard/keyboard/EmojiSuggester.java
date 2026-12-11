@@ -31,6 +31,8 @@ final class EmojiSuggester {
     private static final Map<String, String> PL_MAP = new HashMap<>();
     // Dutch, used only on the Dutch keyboard (some look like English words: "kat", "hond", "boek").
     private static final Map<String, String> NL_MAP = new HashMap<>();
+    // Ukrainian, used only on the Ukrainian keyboard (kept apart from the Russian words).
+    private static final Map<String, String> UK_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -355,6 +357,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(UK_MAP,
+            "кохання|❤️ кохаю|❤️ люблю|❤️ серце|❤️ сумую|🥺 обіймаю|🤗 цілую|😘 поцілунок|😘 щасливий|😊 щаслива|😊 радий|😊 рада|😊 усмішка|😊 смішно|😂 хаха|😂 сумно|😢 плачу|😭 злий|😠 страшно|😨 втомився|😴 втомилася|😴 спати|😴 хворію|🤒 круто|😎 клас|👍 супер|🤩 чудово|👌 добре|👍 гаразд|👌 ",
+            "дякую|🙏 будь ласка|🙏 вибач|🙏 вибачте|🙏 привіт|👋 вітаю|🎉 доброго ранку|☀️ добраніч|🌙 день народження|🎂 свято|🎉 торт|🎂 подарунок|🎁 друг|🤝 подруга|🤝 друзі|🤝 сім'я|👨‍👩‍👧 мама|👩 тато|👨 дитина|👶 весілля|💒 ",
+            "їжа|🍽️ голодний|🍽️ голодна|🍽️ сніданок|🍳 обід|🍽️ вечеря|🍽️ кава|☕ чай|🍵 хліб|🍞 вода|💧 молоко|🥛 борщ|🍲 вареники|🥟 курка|🍗 м'ясо|🥩 риба|🐟 піца|🍕 морозиво|🍦 шоколад|🍫 фрукти|🍎 яблуко|🍎 банан|🍌 пиво|🍺 вино|🍷 ",
+            "дім|🏠 вдома|🏠 школа|🏫 робота|💼 лікарня|🏥 лікар|👨‍⚕️ гроші|💰 машина|🚗 поїзд|🚆 літак|✈️ море|🌊 сонце|☀️ дощ|🌧️ сніг|❄️ спекотно|🥵 холодно|🥶 зірка|⭐ квіти|💐 вогонь|🔥 собака|🐶 кіт|🐱 музика|🎵 пісня|🎶 фільм|🎬 книга|📚 футбол|⚽ перемога|🏆 україна|🇺🇦 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -404,6 +415,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_PL.equals(langCode)) {
             // Polish words only: some look like English words with another meaning ("list", "pies").
             return PL_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_UK.equals(langCode)) {
+            // Ukrainian words only, never the Russian list.
+            return UK_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_NL.equals(langCode)) {
             // Dutch words only: some look like English words with another meaning ("kat", "hond").

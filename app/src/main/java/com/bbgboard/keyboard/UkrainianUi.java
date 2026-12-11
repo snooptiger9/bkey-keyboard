@@ -1,0 +1,69 @@
+package com.bbgboard.keyboard;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Ukrainian text for the keyboard's own drawers (clipboard, emoji, GIF, text editing), keyed by the
+ * English string the drawer code already carries. Anything missing falls back to the English text.
+ */
+final class UkrainianUi {
+    private UkrainianUi() {}
+
+    private static final Map<String, String> TEXT = new HashMap<>();
+    static {
+        TEXT.put("Screenshot copied — paste it here", "Знімок екрана скопійовано — вставте його сюди");
+        TEXT.put("Delete", "Видалити");
+        TEXT.put("Screenshot", "Знімок екрана");
+        TEXT.put("Incognito mode is on\nClipboard is hidden and nothing new is being saved", "Режим інкогніто ввімкнено\nБуфер обміну приховано, і нічого нового не зберігається");
+        TEXT.put("Nothing copied yet", "Ще нічого не скопійовано");
+        TEXT.put("Unpin", "Відкріпити");
+        TEXT.put("Pin", "Закріпити");
+        TEXT.put("Expand", "Розгорнути");
+        TEXT.put("Collapse", "Згорнути");
+        TEXT.put("Powered by KLIPY", "На основі KLIPY");
+        TEXT.put("Search KLIPY...", "Пошук у KLIPY...");
+        TEXT.put("Search emoji...", "Пошук емодзі...");
+        TEXT.put("No emoji found", "Емодзі не знайдено");
+        TEXT.put("Undo", "Скасувати");
+        TEXT.put("No recent emojis yet", "Ще немає нещодавніх емодзі");
+        TEXT.put("  •  Long-press any emoji to delete it", "  •  Утримуйте емодзі, щоб видалити його");
+        TEXT.put("  •  Long-press any GIF to delete it", "  •  Утримуйте GIF, щоб видалити його");
+        TEXT.put("Loading...", "Завантаження...");
+        TEXT.put("Couldn't load: ", "Не вдалося завантажити: ");
+        TEXT.put("No results", "Немає результатів");
+        TEXT.put("Recently used", "Нещодавно використані");
+        TEXT.put("Search results", "Результати пошуку");
+        TEXT.put("Trending now", "Популярне зараз");
+        TEXT.put("This app doesn't allow sending GIFs here", "Цей додаток не дозволяє надсилати сюди GIF");
+        TEXT.put("This app doesn't allow sending screenshots here", "Цей додаток не дозволяє надсилати сюди знімки екрана");
+        TEXT.put("Couldn't load GIF", "Не вдалося завантажити GIF");
+        TEXT.put("Microphone permission is needed", "Потрібен дозвіл на мікрофон");
+        TEXT.put("No internet connection for voice typing", "Немає підключення до інтернету для голосового введення");
+        TEXT.put("Voice typing failed", "Не вдалося виконати голосове введення");
+        TEXT.put("Voice typing isn't available on this device", "Голосове введення недоступне на цьому пристрої");
+        TEXT.put("GIF copied — paste it here", "GIF скопійовано — вставте його сюди");
+        TEXT.put("Text editing", "Редагування тексту");
+        TEXT.put("Select", "Виділити");
+        TEXT.put("Select all", "Виділити все");
+        TEXT.put("Copy", "Копіювати");
+        TEXT.put("Paste", "Вставити");
+    }
+
+    /** Ukrainian for the given English drawer text, or the English text itself if not translated yet. */
+    static String get(String english) {
+        String uk = TEXT.get(english);
+        return uk != null ? uk : english;
+    }
+
+    static final String[] EMOJI_CATEGORIES = {
+        "Нещодавно використані",
+        "Смайлики та емоції",
+        "Люди й тіло",
+        "Природа й події",
+        "Тварини",
+        "Їжа та напої",
+        "Подорожі й місця",
+        "Символи та прапори"
+    };
+}

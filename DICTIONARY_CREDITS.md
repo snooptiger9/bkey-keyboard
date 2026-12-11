@@ -249,10 +249,29 @@ spelling OpenTaal accepts. Each pair was checked twice: the typo is not in OpenT
 dictionaries while the fix is in the Dutch list, then again by reading each pair; two-letter words
 are never changed. Other words are not auto-corrected silently and show as suggestions ("cafe"
 shows "café"). The Dutch next-word pairs in PredictionEngine.java are everyday phrases.
+dict_uk.txt (Ukrainian) comes from the Ukrainian list of the same FrequencyWords project
+(CC-BY-SA-4.0), with the everyday words that list misses (України, український, words with an
+apostrophe) taken from the Ukrainian frequencies of wordfreq; it was cleaned with three rules and any
+word the rules were unsure about was dropped, so the list keeps 19,994 words:
+1. Form: Ukrainian letters only (with ґ є і ї and the apostrophe), seen at least 5 times; words that
+   lost their apostrophe in the source get it back only when exactly one place for it is accepted.
+2. Validity: accepted by the Ukrainian Hunspell dictionary of LibreOffice (uk_UA, MPL 1.1) and also
+   found in the Ukrainian frequencies of wordfreq. Words that are much more common in Russian than in
+   Ukrainian were dropped.
+3. Safety: vulgar, sexual and offensive words and the words built on them were dropped; words that
+   only contain such a stem by chance were kept. Names of the country, cities and God keep their
+   capital (Україна, Київ); names of people and words used as ethnic slurs were dropped.
+These lists were used only as filters and are not included. UkrainianTypos.java fixes everyday words
+typed without their apostrophe ("обовязково" -> "обов'язково", "компютер" -> "комп'ютер") only when the
+word without it is rejected by the Ukrainian and the Russian Hunspell dictionaries, is never seen as
+a Russian word and is not a word in any of the keyboard's dictionaries; each pair was checked twice.
+Other words are not auto-corrected silently and show as suggestions. The Ukrainian next-word pairs in
+PredictionEngine.java are everyday phrases.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
-Polish, Dutch, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+Polish, Dutch, Ukrainian, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
 (5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
 is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
-language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for Dutch) even with a capital letter, is
+language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for Dutch; Ukrainian slips are also rejected by the
+Russian one) even with a capital letter, is
 never seen as a word in wordfreq (in the language or in English), is not one letter away from any
 other word of the language, and comes from one word only. The first letter is never changed.
