@@ -1114,7 +1114,7 @@ public class MainActivity extends Activity {
     /** Title line of a settings option row: one size and colour on every screen. */
     private void styleOptionTitle(TextView t) {
         t.setTextColor(Color.parseColor(dm("#1F2937")));
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
     }
 
     /** Grey line under an option's title: darker, larger and more open than before, for clarity. */
@@ -1125,7 +1125,7 @@ public class MainActivity extends Activity {
 
     /** Size, line spacing and tracking of a summary line, for lines that keep their own colour. */
     private void styleOptionSummarySize(TextView t) {
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         t.setLineSpacing(0f, 1.2f);
         t.setLetterSpacing(0.018f);
         t.setPadding(0, dp(2), 0, 0);
@@ -1754,7 +1754,7 @@ public class MainActivity extends Activity {
 
             TextView label = new TextView(this);
             label.setText(options[i]);
-            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
             label.setTextColor(Color.parseColor(sel ? dm("#2563EB") : dm("#1F2937")));
             label.setTypeface(sel ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
             label.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
