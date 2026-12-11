@@ -215,8 +215,25 @@ so the list keeps about 12,700 words:
 These lists were used only as filters and are not included. Malay is not auto-corrected silently and
 has no typo list; words still show as suggestions. The Malay next-word pairs in PredictionEngine.java
 are everyday phrases.
+dict_pl.txt (Polish) comes from the Polish list of the same FrequencyWords project (CC-BY-SA-4.0),
+cleaned with three rules; any word the rules were unsure about was dropped, so the list keeps
+19,996 words:
+1. Form: Polish letters only, up to 20 letters, seen at least 5 times, no letter three times in a
+   row; words of one or two letters only from a short checked list (w, z, na, że, co...).
+2. Validity: accepted by the LibreOffice Polish Hunspell dictionary (pl_PL, from the sjp.pl project)
+   and also found in the Polish frequencies of wordfreq (by Robyn Speer, data CC-BY-SA-4.0).
+3. Safety: vulgar, sexual and offensive words and the words built on them were dropped; words that
+   only contain such a stem by chance were kept. English words that are more common in English than
+   in Polish were dropped.
+These lists were used only as filters and are not included. PolishTypos.java fixes everyday
+misspellings ("wogóle" -> "w ogóle", "napewno" -> "na pewno", "ktury" -> "który") and common words
+typed without their Polish letters ("dziekuje" -> "dziękuję") only when that word is the one
+spelling Hunspell accepts. Each pair was checked twice: the typo is rejected by Hunspell and is not a
+word in any of the keyboard's dictionaries while the fix is accepted, then again by reading each
+pair; two-letter words are never changed. Other words are not auto-corrected silently and show as
+suggestions. The Polish next-word pairs in PredictionEngine.java are everyday phrases.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
-Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+Polish, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
 (5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
 is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
 language's Hunspell dictionary (the Tagalog word list for Filipino) even with a capital letter, is

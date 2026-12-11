@@ -27,6 +27,8 @@ final class EmojiSuggester {
     private static final Map<String, String> IT_MAP = new HashMap<>();
     // Malay, used only on the Malay keyboard (some look like English words: "makan", "air").
     private static final Map<String, String> MS_MAP = new HashMap<>();
+    // Polish, used only on the Polish keyboard (some look like English words: "list", "pies").
+    private static final Map<String, String> PL_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -333,6 +335,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(PL_MAP,
+            "miłość|❤️ kocham|❤️ serce|❤️ buziak|😘 buziaki|😘 całus|😘 przytulas|🤗 szczęśliwy|😊 szczęśliwa|😊 uśmiech|😊 śmiech|😂 śmieszne|😂 smutny|😢 smutna|😢 płacz|😭 płaczę|😭 zły|😠 zła|😠 strach|😨 zmęczony|😴 zmęczona|😴 spać|😴 śpię|😴 chory|🤒 chora|🤒 silny|💪 ok|👌 dziękuję|🙏 dzięki|🙏 przepraszam|🙏 cześć|👋 hej|👋 dobranoc|🌙 gratulacje|🎉 urodziny|🎂 prezent|🎁 impreza|🎉 święta|🎄 modlitwa|🙏 przyjaciel|🤝 przyjaciele|🤝 rodzina|👨‍👩‍👧‍👦 ",
+            "jedzenie|🍽️ głodny|🍽️ głodna|🍽️ śniadanie|🍳 kawa|☕ herbata|🍵 woda|💧 chleb|🍞 pizza|🍕 makaron|🍝 lody|🍨 wino|🍷 piwo|🍺 kurczak|🍗 ryba|🐟 mięso|🥩 owoce|🍎 jabłko|🍎 banan|🍌 ciasto|🍰 tort|🎂 ser|🧀 pierogi|🥟 ",
+            "dom|🏠 szkoła|🏫 praca|💼 biuro|🏢 szpital|🏥 lekarz|👨‍⚕️ lekarstwo|💊 pieniądze|💰 kasa|💰 samochód|🚗 auto|🚗 pociąg|🚆 samolot|✈️ morze|🌊 plaża|🏖️ góry|⛰️ słońce|☀️ deszcz|🌧️ śnieg|❄️ gorąco|🥵 zimno|🥶 gwiazda|⭐ kwiat|🌸 kwiaty|💐 ogień|🔥 ",
+            "pies|🐶 kot|🐱 ptak|🐦 muzyka|🎵 piosenka|🎶 film|🎬 książka|📚 zdjęcie|📸 piłka|⚽ zwycięstwo|🏆 polska|🇵🇱 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -378,6 +389,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_MS.equals(langCode)) {
             // Malay words only: some look like English words with another meaning ("air", "bunga").
             return MS_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_PL.equals(langCode)) {
+            // Polish words only: some look like English words with another meaning ("list", "pies").
+            return PL_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_IT.equals(langCode)) {
             // Italian words only: some look like English words with another meaning ("come", "pane").
@@ -432,6 +447,14 @@ final class EmojiSuggester {
             else if (c == 'ô' || c == 'õ' || c == 'ò') c = 'o';
             else if (c == 'ù' || c == 'û') c = 'u';
             else if (c == 'ç') c = 'c';
+            // Polish letters (no other language's emoji words use them).
+            else if (c == 'ą') c = 'a';
+            else if (c == 'ć') c = 'c';
+            else if (c == 'ę') c = 'e';
+            else if (c == 'ł') c = 'l';
+            else if (c == 'ń') c = 'n';
+            else if (c == 'ś') c = 's';
+            else if (c == 'ź' || c == 'ż') c = 'z';
             else if (c == 'œ') c = 'o';
             else if (c == 'ё') c = 'е';
             else if (c == '’') c = '\'';

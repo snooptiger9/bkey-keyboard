@@ -15,7 +15,7 @@
 ![Release](https://img.shields.io/github/v/release/snooptiger9/bkey-keyboard)
 ![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsnooptiger9%2Fbkey-keyboard%2Fmain%2Fstats%2Fdownloads-badge.json)
 ![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-3DDC84?logo=android&logoColor=white)
-![Languages](https://img.shields.io/badge/Languages-English%20%2B16-blue)
+![Languages](https://img.shields.io/badge/Languages-English%20%2B17-blue)
 ![License](https://img.shields.io/github/license/snooptiger9/bkey-keyboard)
 ![Last Commit](https://img.shields.io/github/last-commit/snooptiger9/bkey-keyboard)
 [![APKPure](https://img.shields.io/badge/APKPure-v327.0-blue)](https://apkpure.com/p/com.snooptiger9.bkey)
@@ -40,7 +40,7 @@
 
 **bkey** كيبورد أندرويد (IME) مبني على إيماءات السحب في تطبيق **BlackBerry Keyboard - Classic**،
 بتخصيص ومميزات أكثر: اسحب للأعلى من أي اقتراح لاختياره فوراً، واسحب جانبياً على صف الحروف (الاتجاه
-قابل للتخصيص) للحذف بدل الضغط المتكرر على الباكسبيس. يدعم 17 لغة بالكامل مع تجربة مخصصة بعناية لكل لغة.
+قابل للتخصيص) للحذف بدل الضغط المتكرر على الباكسبيس. يدعم 18 لغة بالكامل مع تجربة مخصصة بعناية لكل لغة.
 
 <br>
 
@@ -69,7 +69,7 @@
 
 ![ضغط مطوّل وسحب زر المسافة لتحريك المؤشر](docs/gifs/cursor_move.gif?v=2)
 
-‏• سحب زر المسافة يميناً/يساراً: التبديل بين اللغات المفعّلة (عربي/إنجليزي/إسباني/هندي/فرنسي/أردي/بنغالي/برتغالي/روسي/ألماني/فارسي/تركي/فلبيني/إيطالي/ماليزي) بدون زر لغة منفصل‏.  
+‏• سحب زر المسافة يميناً/يساراً: التبديل بين اللغات المفعّلة (عربي/إنجليزي/إسباني/هندي/فرنسي/أردي/بنغالي/برتغالي/روسي/ألماني/فارسي/تركي/فلبيني/إيطالي/ماليزي/بولندي) بدون زر لغة منفصل‏.  
 ‏• الفرنسية تستخدم تخطيط AZERTY افتراضياً، ويمكن اختيار QWERTY من الإعدادات ← اللغات‏.  
 ‏• الهندية تُكتب بحروف إنجليزية افتراضياً (abc → हिन्दी: تكتب "kaise ho" فتصير "कैसे हो"، والكتابات الأخرى في شريط الاقتراحات)، وتخطيط InScript في الإعدادات ← اللغات، وفيها أيضاً تخطيط أبجدي للأردية‏.  
 ‏• ضغط مطوّل على أي حرف: بوب أب الحروف البديلة (الكبيرة والمشكّلة والرموز المناسبة للغة المفعّلة).

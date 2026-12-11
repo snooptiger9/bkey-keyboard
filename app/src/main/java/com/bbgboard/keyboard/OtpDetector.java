@@ -39,7 +39,9 @@ final class OtpDetector {
             // Italian ("password", "OTP" are above)
             "codice", "di verifica",
             // Malay ("OTP" is above)
-            "kod", "pengesahan", "kata laluan"
+            "kod", "pengesahan", "kata laluan",
+            // Polish ("kod" is in the Malay line)
+            "weryfikac", "jednorazow", "hasło", "haslo", "uwierzytelni"
     };
 
     private static final String[] NOT_CODE_HINTS = {
@@ -74,7 +76,9 @@ final class OtpDetector {
             // Italian ("saldo", "minuto", "telefono", "secondi", "€" are covered above)
             "importo", "addebit", "accredit", "carta di",
             // Malay
-            "akaun", "baki", "kad kredit", "kad debit", "minit"
+            "akaun", "baki", "kad kredit", "kad debit", "minit",
+            // Polish ("konto", "saldo", "telefon" are covered above)
+            "karty", "kartą", "karcie", "kwota", "kwotę", "kwoty", "rachunek", "rachunku", "zł", "pln"
     };
 
     private static final Pattern DIGIT_RUN = Pattern.compile("\\d+(?:[ \\-]\\d+)*");

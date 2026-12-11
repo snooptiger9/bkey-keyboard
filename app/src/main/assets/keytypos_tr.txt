@@ -1255,7 +1255,6 @@ zamwn	zaman
 zatdn	zaten
 zateb	zaten
 zatej	zaten
-zatem	zaten
 zatrn	zaten
 zatsn	zaten
 zatwn	zaten

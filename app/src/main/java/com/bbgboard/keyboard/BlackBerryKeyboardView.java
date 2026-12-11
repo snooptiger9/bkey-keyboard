@@ -573,6 +573,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_FIL.equals(currentLangCode) ? "I-reset"
                     : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Ripristina"
                     : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Tetap semula"
+                    : KeyboardPreferences.LANG_PL.equals(currentLangCode) ? "Resetuj"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "রিসেট"
                     : "Reset";
             drawResizePill(canvas, resizeResetButtonRect, resizeResetButtonPressed ? resizeResetBarPressedPaint : resizeResetBarPaint,
@@ -593,6 +594,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_FIL.equals(currentLangCode) ? "Tapos na"
                     : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Fine"
                     : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Selesai"
+                    : KeyboardPreferences.LANG_PL.equals(currentLangCode) ? "Gotowe"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "হয়ে গেছে"
                     : "Done";
             drawResizePill(canvas, resizeDoneButtonRect, resizeDoneButtonPressed ? resizeBarPressedPaint : resizeBarPaint,
@@ -1721,9 +1723,23 @@ public class BlackBerryKeyboardView extends View {
         ITALIAN_ALTS.put("u", "ù");
     }
 
+    // Polish: ą ć ę ł ń ó ś ź ż, each on the plain letter it is written from, as on Gboard.
+    private static final Map<String, String> POLISH_ALTS = new HashMap<>();
+    static {
+        POLISH_ALTS.put("a", "ą");
+        POLISH_ALTS.put("c", "ć");
+        POLISH_ALTS.put("e", "ę");
+        POLISH_ALTS.put("l", "ł");
+        POLISH_ALTS.put("n", "ń");
+        POLISH_ALTS.put("o", "ó");
+        POLISH_ALTS.put("s", "ś");
+        POLISH_ALTS.put("z", "ż,ź");
+    }
+
     private List<String> latinAlts(String letter, List<String> raw) {
         boolean french = KeyboardPreferences.LANG_FR.equals(currentLangCode);
         boolean italian = KeyboardPreferences.LANG_IT.equals(currentLangCode);
+        boolean polish = KeyboardPreferences.LANG_PL.equals(currentLangCode);
         boolean portuguese = KeyboardPreferences.LANG_PT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_PT_BR.equals(currentLangCode);
         boolean spanish = KeyboardPreferences.LANG_ES.equals(currentLangCode) || french || portuguese;
@@ -1735,10 +1751,10 @@ public class BlackBerryKeyboardView extends View {
             if (!shifted) fil.add(letter.toUpperCase(Locale.ROOT));
             return fil;
         }
-        if (italian) {
-            // Italian: its accents, then the capital. Digits stay on the numbers/symbols page.
+        if (italian || polish) {
+            // Italian / Polish: its own letters, then the capital. Digits stay on the numbers/symbols page.
             List<String> it = new ArrayList<>();
-            String acc = ITALIAN_ALTS.get(letter.toLowerCase(Locale.ROOT));
+            String acc = (polish ? POLISH_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
             if (acc != null) for (String a : acc.split(",")) it.add(shifted ? a.toUpperCase(Locale.ROOT) : a);
             if (!shifted) it.add(letter.toUpperCase(Locale.ROOT));
             return it;
@@ -2256,6 +2272,11 @@ public class BlackBerryKeyboardView extends View {
         // ﷼ is the Iranian rial too.
         if (isArabic || isFarsi) alts.add("﷼");
         alts.add("€"); alts.add("£"); alts.add("¥");
+        // Polish: zł is the key itself, and $ moves into its long-press.
+        if (KeyboardPreferences.LANG_PL.equals(currentLangCode)) {
+            alts.add(0, "$");
+            return new KeyDef("zł", alts.get(0), alts);
+        }
         // German and Italian: € is the key itself, as on Gboard, and $ moves into its long-press.
         if (isGerman || KeyboardPreferences.LANG_IT.equals(currentLangCode)) {
             alts.remove("€");
@@ -3397,6 +3418,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_FIL.equals(code)) return "Filipino";
         if (KeyboardPreferences.LANG_IT.equals(code)) return "Italiano";
         if (KeyboardPreferences.LANG_MS.equals(code)) return "Melayu";
+        if (KeyboardPreferences.LANG_PL.equals(code)) return "Polski";
         return "English";
     }
 
