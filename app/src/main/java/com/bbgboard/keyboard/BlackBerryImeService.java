@@ -5355,8 +5355,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         List<String> recents = keyboardPrefs.getRecentEmojis();
         List<String> results;
         if (q.isEmpty()) {
-            // Nothing typed yet: the recently used emoji, as they were picked.
-            results = recents;
+            // Nothing typed yet: show nothing, only the placeholder.
+            results = java.util.Collections.emptyList();
         } else {
             List<EmojiSearch.Index> indexes = new ArrayList<>();
             for (String c : emojiSearchLangCodes()) indexes.add(emojiSearchIndex(c));
