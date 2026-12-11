@@ -185,6 +185,7 @@ public class MainActivity extends Activity {
             case "#111827": case "#1F2937": case "#1E293B": return "#F1F2F4";
             case "#374151": return "#D7DAE0";
             case "#4B5563": return "#B7BBC2";
+            case "#44474E": return "#C4C7C5";
             case "#6B7280": case "#5F6368": return "#9AA0AC";
             case "#9CA3AF": return "#868C97";
             case "#D1D5DB": return "#3A3B44";
@@ -1110,6 +1111,26 @@ public class MainActivity extends Activity {
         return b;
     }
 
+    /** Title line of a settings option row: one size and colour on every screen. */
+    private void styleOptionTitle(TextView t) {
+        t.setTextColor(Color.parseColor(dm("#1F2937")));
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+    }
+
+    /** Grey line under an option's title: darker, larger and more open than before, for clarity. */
+    private void styleOptionSummary(TextView t) {
+        t.setTextColor(Color.parseColor(dm("#44474E")));
+        styleOptionSummarySize(t);
+    }
+
+    /** Size, line spacing and tracking of a summary line, for lines that keep their own colour. */
+    private void styleOptionSummarySize(TextView t) {
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        t.setLineSpacing(0f, 1.2f);
+        t.setLetterSpacing(0.018f);
+        t.setPadding(0, dp(2), 0, 0);
+    }
+
     /**
      * A group like Gboard's settings: a blue title, then the tiles that belong together joined
      * into one card (round corners only at the top of the first and the bottom of the last, a
@@ -1242,8 +1263,7 @@ public class MainActivity extends Activity {
 
         TextView titleTv = new TextView(this);
         titleTv.setText(title);
-        titleTv.setTextColor(Color.parseColor(dm("#1F2937")));
-        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+        styleOptionTitle(titleTv);
 
         textCol.addView(titleTv);
         if (subtitle != null && !subtitle.isEmpty()) {
@@ -1252,9 +1272,7 @@ public class MainActivity extends Activity {
             // an empty gap below it.
             TextView subTv = new TextView(this);
             subTv.setText(subtitle);
-            subTv.setTextColor(Color.parseColor(dm("#6B7280")));
-            subTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-            subTv.setPadding(0, dp(3), 0, 0);
+            styleOptionSummary(subTv);
             textCol.addView(subTv);
             if (subtitleOut != null) subtitleOut[0] = subTv;
         }
@@ -1294,15 +1312,12 @@ public class MainActivity extends Activity {
         textCol.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final TextView titleTv = new TextView(this);
         titleTv.setText(title);
-        titleTv.setTextColor(Color.parseColor(dm("#1F2937")));
-        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        styleOptionTitle(titleTv);
         textCol.addView(titleTv);
         if (subtitle != null && !subtitle.isEmpty()) {
             TextView sub = new TextView(this);
             sub.setText(subtitle);
-            sub.setTextColor(Color.parseColor(dm("#6B7280")));
-            sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-            sub.setPadding(0, dp(4), 0, 0);
+            styleOptionSummary(sub);
             textCol.addView(sub);
         }
         card.addView(textCol);
@@ -1615,13 +1630,11 @@ public class MainActivity extends Activity {
         title.setText(BuildConfig.OTP_FEATURES_ENABLED
                 ? tr("حذف نصوص الحافظة ولقطة الشاشة تلقائياً", "Auto-delete old clipboard items & screenshot")
                 : tr("حذف نصوص الحافظة تلقائياً", "Auto-delete old clipboard items"));
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-        title.setTextColor(Color.parseColor(dm("#1F2937")));
+        styleOptionTitle(title);
         card.addView(title);
 
         final TextView value = new TextView(this);
-        value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        value.setTextColor(Color.parseColor(dm("#6B7280")));
+        styleOptionSummary(value);
         card.addView(value);
         final Runnable refresh = () -> {
             int cur = prefs.getClipRetentionHours();
@@ -1680,16 +1693,13 @@ public class MainActivity extends Activity {
 
         TextView titleTv = new TextView(this);
         titleTv.setText(title);
-        titleTv.setTextColor(Color.parseColor(dm("#1F2937")));
-        titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        styleOptionTitle(titleTv);
         textCol.addView(titleTv);
 
         if (subtitle != null && !subtitle.isEmpty()) {
             TextView sub = new TextView(this);
             sub.setText(subtitle);
-            sub.setTextColor(Color.parseColor(dm("#6B7280")));
-            sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-            sub.setPadding(0, dp(4), 0, 0);
+            styleOptionSummary(sub);
             textCol.addView(sub);
         }
 
@@ -1744,7 +1754,7 @@ public class MainActivity extends Activity {
 
             TextView label = new TextView(this);
             label.setText(options[i]);
-            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
             label.setTextColor(Color.parseColor(sel ? dm("#2563EB") : dm("#1F2937")));
             label.setTypeface(sel ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
             label.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -2134,15 +2144,12 @@ public class MainActivity extends Activity {
         texts.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         final TextView name = new TextView(this);
         name.setText(languageDisplayName(code));
-        name.setTextColor(Color.parseColor(dm("#1F2937")));
-        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
+        styleOptionTitle(name);
         texts.addView(name);
         TextView layout = new TextView(this);
         layout.setText(layoutLabel(code));
         layout.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
-        layout.setTextColor(Color.parseColor(dm("#6B7280")));
-        layout.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
-        layout.setPadding(0, dp(2), 0, 0);
+        styleOptionSummary(layout);
         texts.addView(layout);
         row.addView(texts);
 
@@ -2256,8 +2263,7 @@ public class MainActivity extends Activity {
         row.setLayoutParams(lp);
         final TextView name = new TextView(this);
         name.setText(languageDisplayName(code));
-        name.setTextColor(Color.parseColor(dm("#1F2937")));
-        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
+        styleOptionTitle(name);
         row.addView(name);
         row.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -2867,8 +2873,7 @@ public class MainActivity extends Activity {
 
         TextView titleView = new TextView(this);
         titleView.setText(title);
-        titleView.setTextColor(Color.parseColor(dm("#1F2937")));
-        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        styleOptionTitle(titleView);
         if (valueLine == null) {
             card.addView(titleView);
             View spacer = new View(this);
@@ -2880,8 +2885,7 @@ public class MainActivity extends Activity {
             texts.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
             texts.addView(titleView);
             valueLine.setTextColor(Color.parseColor(dm("#2563EB")));
-            valueLine.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
-            valueLine.setPadding(0, dp(2), 0, 0);
+            styleOptionSummarySize(valueLine);
             texts.addView(valueLine);
             card.addView(texts);
         }
@@ -2972,9 +2976,7 @@ public class MainActivity extends Activity {
     private TextView createSystemSoundNote() {
         TextView note = new TextView(this);
         note.setText(tr("يتبع صوت النظام", "Follow system sound"));
-        note.setTextColor(Color.parseColor(dm("#6B7280")));
-        note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        note.setPadding(0, dp(4), 0, 0);
+        styleOptionSummary(note);
         note.setVisibility(View.GONE);
         return note;
     }
