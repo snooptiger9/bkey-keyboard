@@ -2721,8 +2721,8 @@ public class MainActivity extends Activity {
 
         prefTiles.add(createSwitchTile(
                 tr("أحرف كبيرة تلقائياً بداية كل جملة", "Auto-capitalize sentences"),
-                tr("يكبّر أول حرف في كل جملة وسطر جديد في اللغات بالحروف اللاتينية والروسية",
-                        "Capitalizes the first letter of each sentence and new line in Latin-letter languages and Russian"),
+                tr("يكبّر أول حرف في كل جملة",
+                        "Capitalizes the first letter of each sentence"),
                 prefs.isAutoCapitalizeSentences(),
                 checked -> prefs.setAutoCapitalizeSentences(checked)
         ));
@@ -2743,7 +2743,7 @@ public class MainActivity extends Activity {
 
         prefTiles.add(createSwitchTile(
                 tr("الرجوع للحروف بعد الفاصلة العليا", "Auto-switch after apostrophe"),
-                tr("في لوحة الرموز، يرجع للحروف تلقائياً بعد كتابة الفاصلة العليا (')", "In the symbols layout, switch back to the letters after typing an apostrophe (')"),
+                tr("يرجع للحروف بعد كتابة (')", "Returns to letters after typing (')"),
                 prefs.isAutoSwitchAfterApostrophe(),
                 checked -> prefs.setAutoSwitchAfterApostrophe(checked)
         ));
@@ -2766,7 +2766,7 @@ public class MainActivity extends Activity {
 
         prefTiles.add(createSwitchTile(
                 tr("صف الأرقام أعلى الحروف", "Number row"),
-                tr("يضيف صفاً دائماً من الأرقام 1-0 أعلى الكيبورد بدون الحاجة لفتح الرموز", "Adds a permanent 1-0 row above the keyboard, no need to open symbols"),
+                tr("يضيف صفاً دائماً من الأرقام 1-0 أعلى الكيبورد", "Adds a permanent 1-0 row above the keyboard"),
                 prefs.isNumberRowEnabled(),
                 checked -> prefs.setNumberRowEnabled(checked)
         ));
@@ -3679,8 +3679,8 @@ public class MainActivity extends Activity {
         final View[] autoCorrectStrongTile = new View[1];
         corrTiles.add(createSwitchTile(
                 tr("تصحيح تلقائي صامت عند المسافة", "Silent auto-correct on space"),
-                tr("عند المسافة يستبدل الكلمة الخاطئة بأقرب كلمة صحيحة. اضغط المسح فوراً للتراجع. عند إطفائه يظهر التصحيح كاقتراح فقط",
-                        "On space, replaces a misspelled word with the closest correct one. Backspace right away to undo. When off, the fix only shows as a suggestion"),
+                tr("يصحح الكلمة الخاطئة عند المسافة، والمسح يتراجع",
+                        "Fixes a misspelled word on space. Backspace to undo"),
                 prefs.isAutoCorrectEnabled(),
                 checked -> {
                     prefs.setAutoCorrectEnabled(checked);
@@ -3691,8 +3691,8 @@ public class MainActivity extends Activity {
         // Sub-option of the silent auto-correct switch above: only usable while it is on.
         View strongTile = createSwitchTile(
                 tr("تصحيح أقوى", "Stronger correction"),
-                tr("يصحح كلمات أكثر، حتى لو كان الخطأ غير واضح. اضغط المسح للتراجع",
-                        "Corrects more words, even when the mistake is unclear. Backspace to undo"),
+                tr("يصحح كلمات أكثر حتى لو الخطأ غير واضح",
+                        "Corrects more words, even unclear mistakes"),
                 prefs.isAutoCorrectStrong(),
                 prefs.isAutoCorrectEnabled(),
                 checked -> prefs.setAutoCorrectStrong(checked)
@@ -3717,8 +3717,8 @@ public class MainActivity extends Activity {
         addGroup(root, tr("التصحيح التلقائي", "Auto-correct"), corrTiles.get(2), corrTiles.get(3));
         addGroup(root, tr("الكتابة بالصوت", "Voice typing"), createSwitchTile(
                 tr("زر الكتابة بالصوت (المايك)", "Voice typing button (mic)"),
-                tr("زر مايك يمين شريط الاقتراحات: اضغطه وتكلم. إذا أطفأته ينتقل المايك إلى نافذة الحافظة",
-                        "Mic on the right of the suggestion row: tap and speak. When off, the mic moves to the clipboard panel"),
+                tr("مايك في شريط الاقتراحات، وإذا أطفأته ينتقل للحافظة",
+                        "Mic on the suggestion row. When off, it moves to the clipboard"),
                 prefs.isVoiceButtonEnabled(),
                 checked -> prefs.setVoiceButtonEnabled(checked)
         ));
@@ -4375,7 +4375,7 @@ public class MainActivity extends Activity {
 
         gestTiles.add(createSwitchTile(
                 tr("بوب أب معاينة الحرف عند اللمس", "Popup on key press"),
-                tr("يظهر الحرف مكبّراً فوق الزر عند الضغط عليه، ويختفي عند بدء السحب", "Shows the letter enlarged above the key when you press it. Hides when you start swiping"),
+                tr("يظهر الحرف مكبّراً فوق الزر عند الضغط عليه", "Shows the letter enlarged above the key when you press it"),
                 prefs.isKeyPreviewPopupEnabled(),
                 checked -> prefs.setKeyPreviewPopupEnabled(checked)
         ));
@@ -4419,8 +4419,8 @@ public class MainActivity extends Activity {
         final ModernToggleSwitch[] downSwitches = new ModernToggleSwitch[2];
         View copyPasteTile = createSwitchTile(
                 tr("السحب للأسفل للنسخ واللصق", "Swipe down to copy/paste"),
-                tr("اسحب للأسفل فوق الحروف للنسخ، وبعد النسخ تصبح السحبة لصقاً لمدة دقيقة",
-                        "Swipe down over the keys to copy; for one minute after copying it pastes instead"),
+                tr("اسحب للأسفل للنسخ، وبعدها للصق لمدة دقيقة",
+                        "Swipe down to copy, then to paste for a minute"),
                 prefs.isSwipeDownCopyPasteEnabled(),
                 checked -> {
                     prefs.setSwipeDownCopyPasteEnabled(checked);
@@ -4429,8 +4429,8 @@ public class MainActivity extends Activity {
         );
         View symbolsTile = createSwitchTile(
                 tr("السحب للأسفل لقائمة الرموز", "Swipe down for the symbols layout"),
-                tr("اسحب للأسفل فوق الحروف لفتح رموز اللغة المفتوحة، واسحب مرة ثانية للرجوع",
-                        "Swipe down over the keys to open symbols for the current language, and again to go back"),
+                tr("اسحب للأسفل لفتح الرموز، ومرة ثانية للرجوع",
+                        "Swipe down to open symbols, and again to go back"),
                 prefs.isSwipeDownSymbolsEnabled(),
                 checked -> {
                     prefs.setSwipeDownSymbolsEnabled(checked);
@@ -4471,8 +4471,8 @@ public class MainActivity extends Activity {
         addGroup(root, tr("الأنميشن", "Animation"), gestTiles.get(0), gestTiles.get(1), gestTiles.get(2));
         View fastDeleteTile = createSwitchTile(
                 tr("تسريع السحب للمسح", "Faster swipe-delete"),
-                tr("إذا سحبت عدة مرات متتالية بسرعة يبدأ يمسح كلمتين ثم ثلاث، ويرجع لكلمة واحدة إذا توقفت",
-                        "Several quick swipes in a row start deleting two words, then three. It goes back to one word when you pause"),
+                tr("السحب السريع المتكرر يمسح كلمتين ثم ثلاث",
+                        "Quick repeated swipes delete two, then three words"),
                 prefs.isFastSwipeDelete(),
                 checked -> prefs.setFastSwipeDelete(checked));
         addGroup(root, tr("السحب للمسح", "Swipe to delete"), gestTiles.get(3), fastDeleteTile,
@@ -4486,8 +4486,8 @@ public class MainActivity extends Activity {
         addGroup(root, tr("السحب للأسفل", "Swipe down"), copyPasteTile, symbolsTile);
         addGroup(root, tr("تحريك المؤشر", "Cursor movement"), createSwitchTile(
                 tr("تحريك المؤشر بالضغط المستمر على زر المسافة", "Move the cursor by holding and dragging the space bar"),
-                tr("اضغط مطولاً على المسافة واسحب لتحريك المؤشر. السحبة السريعة تبقى لتبديل اللغة",
-                        "Hold the space bar and drag to move the cursor. A quick swipe still switches the language"),
+                tr("السحبة السريعة تبقى لتبديل اللغة",
+                        "A quick swipe still switches the language"),
                 prefs.isSpaceCursorDragEnabled(),
                 checked -> prefs.setSpaceCursorDragEnabled(checked)
         ));
@@ -5617,7 +5617,7 @@ public class MainActivity extends Activity {
             // one stays Plus-only.
             root.addView(createSwitchTile(
                     tr("حفظ آخر لقطة شاشة في الحافظة", "Save last screenshot to clipboard"),
-                    tr("تظهر مصغّرة واحدة فقط في قائمة الحافظة، وكل لقطة جديدة تحل محل السابقة", "Shows a single thumbnail in the clipboard list; each new screenshot replaces the last"),
+                    tr("كل لقطة جديدة تحل محل السابقة", "Each new screenshot replaces the last one"),
                     prefs.isScreenshotClipEnabled(),
                     checked -> {
                         prefs.setScreenshotClipEnabled(checked);
@@ -5648,22 +5648,22 @@ public class MainActivity extends Activity {
         // the screenshot one above, it's available in bkey too.
         root.addView(createSwitchTile(
                 tr("إظهار آخر نص منسوخ في الاقتراحات", "Show last copied text in suggestions"),
-                tr("يظهر النص المنسوخ في منتصف الاقتراحات لمدة دقيقة",
-                        "Copied text shows in the middle suggestion for a minute"),
+                tr("يظهر في منتصف الاقتراحات لمدة دقيقة",
+                        "Shows in the middle suggestion for a minute"),
                 prefs.isClipChipEnabled(),
                 checked -> prefs.setClipChipEnabled(checked)
         ));
 
         root.addView(createSwitchTile(
                 tr("زر الاتصال للأرقام المنسوخة", "Call button for copied numbers"),
-                tr("يظهر بجانب الرقم في الحافظة، ويفتح تطبيق الاتصال والرقم مكتوب فيه", "Shows next to a number in the clipboard and opens the dialer with it filled in"),
+                tr("يفتح الاتصال والرقم مكتوب فيه", "Opens the dialer with the number filled in"),
                 prefs.isClipPhoneButtonEnabled(),
                 checked -> prefs.setClipPhoneButtonEnabled(checked)
         ));
 
         root.addView(createSwitchTile(
                 tr("زر البريد للإيميلات المنسوخة", "Mail button for copied emails"),
-                tr("يظهر بجانب البريد في الحافظة، ويفتح رسالة جديدة والبريد في خانة المستلم", "Shows next to an email in the clipboard and opens a new message with it in the To field"),
+                tr("يفتح رسالة جديدة لهذا البريد", "Opens a new message to that email"),
                 prefs.isClipMailButtonEnabled(),
                 checked -> prefs.setClipMailButtonEnabled(checked)
         ));
