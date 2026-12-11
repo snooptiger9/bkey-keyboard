@@ -232,10 +232,27 @@ spelling Hunspell accepts. Each pair was checked twice: the typo is rejected by 
 word in any of the keyboard's dictionaries while the fix is accepted, then again by reading each
 pair; two-letter words are never changed. Other words are not auto-corrected silently and show as
 suggestions. The Polish next-word pairs in PredictionEngine.java are everyday phrases.
+dict_nl.txt (Dutch) comes from the Dutch list of the same FrequencyWords project (CC-BY-SA-4.0),
+cleaned with three rules; any word the rules were unsure about was dropped, so the list keeps
+19,994 words:
+1. Form: Dutch letters only (with é è ë ï ü), up to 20 letters, seen at least 5 times, no letter
+   three times in a row; words of one or two letters only from a short checked list (u, de, ik, je...).
+2. Validity: found in the OpenTaal Dutch word list (https://github.com/OpenTaal/opentaal-wordlist,
+   BSD / CC-BY-3.0) and also in the Dutch frequencies of wordfreq (by Robyn Speer, data CC-BY-SA-4.0).
+3. Safety: vulgar, sexual and offensive words were dropped (checked against the Dutch list of
+   LDNOOBW and by reading). English words that are more common in English than in Dutch and first
+   names were dropped; country, city and language names keep their capital (Nederland, Frans).
+These lists were used only as filters and are not included. DutchTypos.java fixes everyday
+misspellings ("mischien" -> "misschien", "nogsteeds" -> "nog steeds", "zowiezo" -> "sowieso") and
+common words typed without their accents ("ideeen" -> "ideeën") only when that word is the one
+spelling OpenTaal accepts. Each pair was checked twice: the typo is not in OpenTaal and is not a word in any of the keyboard's
+dictionaries while the fix is in the Dutch list, then again by reading each pair; two-letter words
+are never changed. Other words are not auto-corrected silently and show as suggestions ("cafe"
+shows "café"). The Dutch next-word pairs in PredictionEngine.java are everyday phrases.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
-Polish, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+Polish, Dutch, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
 (5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
 is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
-language's Hunspell dictionary (the Tagalog word list for Filipino) even with a capital letter, is
+language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for Dutch) even with a capital letter, is
 never seen as a word in wordfreq (in the language or in English), is not one letter away from any
 other word of the language, and comes from one word only. The first letter is never changed.

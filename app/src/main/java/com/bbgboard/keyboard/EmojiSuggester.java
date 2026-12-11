@@ -29,6 +29,8 @@ final class EmojiSuggester {
     private static final Map<String, String> MS_MAP = new HashMap<>();
     // Polish, used only on the Polish keyboard (some look like English words: "list", "pies").
     private static final Map<String, String> PL_MAP = new HashMap<>();
+    // Dutch, used only on the Dutch keyboard (some look like English words: "kat", "hond", "boek").
+    private static final Map<String, String> NL_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -344,6 +346,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(NL_MAP,
+            "liefde|❤️ hou|❤️ hart|❤️ kus|😘 kusjes|😘 knuffel|🤗 blij|😊 gelukkig|😊 glimlach|😊 lachen|😂 grappig|😂 haha|😂 verdrietig|😢 huilen|😭 boos|😠 bang|😨 moe|😴 slapen|😴 slaap|😴 ziek|🤒 sterk|💪 oké|👌 bedankt|🙏 dank|🙏 sorry|🙏 hoi|👋 hallo|👋 doei|👋 welterusten|🌙 gefeliciteerd|🎉 proficiat|🎉 verjaardag|🎂 jarig|🎂 cadeau|🎁 cadeautje|🎁 feest|🎉 kerst|🎄 kerstmis|🎄 bidden|🙏 vriend|🤝 vrienden|🤝 familie|👨‍👩‍👧‍👦 ",
+            "eten|🍽️ honger|🍽️ ontbijt|🍳 koffie|☕ thee|🍵 water|💧 brood|🍞 pizza|🍕 pasta|🍝 ijs|🍨 wijn|🍷 bier|🍺 kip|🍗 vis|🐟 vlees|🥩 fruit|🍎 appel|🍎 banaan|🍌 taart|🍰 kaas|🧀 friet|🍟 frietjes|🍟 ",
+            "huis|🏠 thuis|🏠 school|🏫 werk|💼 kantoor|🏢 ziekenhuis|🏥 dokter|👨‍⚕️ arts|👨‍⚕️ medicijn|💊 medicijnen|💊 geld|💰 auto|🚗 fiets|🚲 trein|🚆 vliegtuig|✈️ zee|🌊 strand|🏖️ berg|⛰️ bergen|⛰️ zon|☀️ regen|🌧️ sneeuw|❄️ warm|🥵 heet|🥵 koud|🥶 ster|⭐ bloem|🌸 bloemen|💐 tulpen|🌷 vuur|🔥 ",
+            "hond|🐶 kat|🐱 poes|🐱 vogel|🐦 muziek|🎵 liedje|🎶 film|🎬 boek|📚 foto|📸 voetbal|⚽ bal|⚽ winnen|🏆 gewonnen|🏆 nederland|🇳🇱 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -393,6 +404,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_PL.equals(langCode)) {
             // Polish words only: some look like English words with another meaning ("list", "pies").
             return PL_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_NL.equals(langCode)) {
+            // Dutch words only: some look like English words with another meaning ("kat", "hond").
+            return NL_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_IT.equals(langCode)) {
             // Italian words only: some look like English words with another meaning ("come", "pane").

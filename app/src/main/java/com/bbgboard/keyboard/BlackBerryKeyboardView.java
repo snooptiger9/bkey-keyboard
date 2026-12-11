@@ -574,6 +574,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Ripristina"
                     : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Tetap semula"
                     : KeyboardPreferences.LANG_PL.equals(currentLangCode) ? "Resetuj"
+                    : KeyboardPreferences.LANG_NL.equals(currentLangCode) ? "Resetten"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "রিসেট"
                     : "Reset";
             drawResizePill(canvas, resizeResetButtonRect, resizeResetButtonPressed ? resizeResetBarPressedPaint : resizeResetBarPaint,
@@ -595,6 +596,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Fine"
                     : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Selesai"
                     : KeyboardPreferences.LANG_PL.equals(currentLangCode) ? "Gotowe"
+                    : KeyboardPreferences.LANG_NL.equals(currentLangCode) ? "Klaar"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "হয়ে গেছে"
                     : "Done";
             drawResizePill(canvas, resizeDoneButtonRect, resizeDoneButtonPressed ? resizeBarPressedPaint : resizeBarPaint,
@@ -1580,6 +1582,9 @@ public class BlackBerryKeyboardView extends View {
                 rows.addAll(prefs.getTurkishLayout() == 1 ? buildTurkishQRows() : buildTurkishQwertyRows());
             } else if (KeyboardPreferences.LANG_FR.equals(currentLangCode) && prefs.isFrenchAzerty()) {
                 rows.addAll(buildFrenchAzertyRows());
+            } else if (KeyboardPreferences.LANG_NL.equals(currentLangCode) && prefs.isDutchAzerty()) {
+                // Dutch AZERTY (Belgium): the same keys as the French AZERTY, with Dutch accents.
+                rows.addAll(buildFrenchAzertyRows());
             } else {
                 // English, Spanish, Bangla and Hindi share the plain Latin QWERTY -- Bangla and
                 // Hindi ("abc → हिन्दी") are typed in Latin and the service turns them into their script.
@@ -1736,10 +1741,19 @@ public class BlackBerryKeyboardView extends View {
         POLISH_ALTS.put("z", "ż,ź");
     }
 
+    // Dutch: é ë è on E, ï on I, ü on U (één, ideeën, café, geïnteresseerd, reünie).
+    private static final Map<String, String> DUTCH_ALTS = new HashMap<>();
+    static {
+        DUTCH_ALTS.put("e", "é,ë,è");
+        DUTCH_ALTS.put("i", "ï");
+        DUTCH_ALTS.put("u", "ü");
+    }
+
     private List<String> latinAlts(String letter, List<String> raw) {
         boolean french = KeyboardPreferences.LANG_FR.equals(currentLangCode);
         boolean italian = KeyboardPreferences.LANG_IT.equals(currentLangCode);
         boolean polish = KeyboardPreferences.LANG_PL.equals(currentLangCode);
+        boolean dutch = KeyboardPreferences.LANG_NL.equals(currentLangCode);
         boolean portuguese = KeyboardPreferences.LANG_PT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_PT_BR.equals(currentLangCode);
         boolean spanish = KeyboardPreferences.LANG_ES.equals(currentLangCode) || french || portuguese;
@@ -1751,10 +1765,10 @@ public class BlackBerryKeyboardView extends View {
             if (!shifted) fil.add(letter.toUpperCase(Locale.ROOT));
             return fil;
         }
-        if (italian || polish) {
-            // Italian / Polish: its own letters, then the capital. Digits stay on the numbers/symbols page.
+        if (italian || polish || dutch) {
+            // Italian / Polish / Dutch: its own letters, then the capital. Digits stay on the numbers/symbols page.
             List<String> it = new ArrayList<>();
-            String acc = (polish ? POLISH_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
+            String acc = (polish ? POLISH_ALTS : dutch ? DUTCH_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
             if (acc != null) for (String a : acc.split(",")) it.add(shifted ? a.toUpperCase(Locale.ROOT) : a);
             if (!shifted) it.add(letter.toUpperCase(Locale.ROOT));
             return it;
@@ -2277,8 +2291,9 @@ public class BlackBerryKeyboardView extends View {
             alts.add(0, "$");
             return new KeyDef("zł", alts.get(0), alts);
         }
-        // German and Italian: € is the key itself, as on Gboard, and $ moves into its long-press.
-        if (isGerman || KeyboardPreferences.LANG_IT.equals(currentLangCode)) {
+        // German, Italian and Dutch: € is the key itself, as on Gboard, and $ moves into its long-press.
+        if (isGerman || KeyboardPreferences.LANG_IT.equals(currentLangCode)
+                || KeyboardPreferences.LANG_NL.equals(currentLangCode)) {
             alts.remove("€");
             alts.add(0, "$");
             return new KeyDef("€", alts.get(0), alts);
@@ -3419,6 +3434,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_IT.equals(code)) return "Italiano";
         if (KeyboardPreferences.LANG_MS.equals(code)) return "Melayu";
         if (KeyboardPreferences.LANG_PL.equals(code)) return "Polski";
+        if (KeyboardPreferences.LANG_NL.equals(code)) return "Nederlands";
         return "English";
     }
 

@@ -92,7 +92,7 @@ final class PolishTypos {
             + "wystarczajaco=wystarczająco|zatrzymac=zatrzymać|niemozliwe=niemożliwe|odejsc=odejść|"
             + "zmienic=zmienić|wszedzie=wszędzie|poczatku=początku|czlowieku=człowieku|musza=muszą|"
             + "czesto=często|pomoz=pomóż|klopoty=kłopoty|wiekszosc=większość|zaczac=zacząć|zaden=żaden|"
-            + "pozwolic=pozwolić|milosci=miłości|blad=błąd|dziewczyne=dziewczynę|godzine=godzinę|"
+            + "pozwolic=pozwolić|milosci=miłości|dziewczyne=dziewczynę|godzine=godzinę|"
             + "musialem=musiałem|pomyslalem=pomyślałem|slyszysz=słyszysz|przyszedl=przyszedł|"
             + "calkowicie=całkowicie|trzymac=trzymać|dowiedziec=dowiedzieć|osob=osób|zadzwonic=zadzwonić|"
             + "czekac=czekać|mialo=miało|zostan=zostań|zrobilam=zrobiłam|zostawic=zostawić|glupi=głupi|"

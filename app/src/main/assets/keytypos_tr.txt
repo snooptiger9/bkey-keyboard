@@ -1246,7 +1246,6 @@ ypksa	yoksa
 yqpmak	yapmak
 yspmak	yapmak
 ywpmak	yapmak
-zagen	zaten
 zamab	zaman
 zamaj	zaman
 zamqn	zaman

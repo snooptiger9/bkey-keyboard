@@ -67,8 +67,9 @@ public class KeyboardPreferences {
     public static final String LANG_IT = "it";
     public static final String LANG_MS = "ms";
     public static final String LANG_PL = "pl";
+    public static final String LANG_NL = "nl";
     // Every language the keyboard knows how to type in, in the order they're offered in settings.
-    public static final String[] ALL_LANGUAGES = {LANG_AR, LANG_EN, LANG_ES, LANG_HI, LANG_FR, LANG_UR, LANG_ID, LANG_BN, LANG_PT, LANG_PT_BR, LANG_RU, LANG_DE, LANG_FA, LANG_TR, LANG_FIL, LANG_IT, LANG_MS, LANG_PL};
+    public static final String[] ALL_LANGUAGES = {LANG_AR, LANG_EN, LANG_ES, LANG_HI, LANG_FR, LANG_UR, LANG_ID, LANG_BN, LANG_PT, LANG_PT_BR, LANG_RU, LANG_DE, LANG_FA, LANG_TR, LANG_FIL, LANG_IT, LANG_MS, LANG_PL, LANG_NL};
 
     public static final int SWIPE_SOUND_BB_AIR_FLICK = 0;
     public static final int SWIPE_SOUND_VELVET_BRUSH = 1;
@@ -970,6 +971,33 @@ public class KeyboardPreferences {
 
     public boolean isFrenchAzerty() {
         return getFrenchLayout() == FR_LAYOUT_AZERTY;
+    }
+
+    public static final int NL_LAYOUT_QWERTY = 0;
+    public static final int NL_LAYOUT_AZERTY = 1;
+
+    /** Dutch key layout. Until the user picks one: QWERTY (the norm in the Netherlands), or AZERTY
+     *  when the phone is set to Belgian Dutch (AZERTY is the norm there). */
+    public int getDutchLayout() {
+        if (prefs.contains("dutch_layout")) return prefs.getInt("dutch_layout", NL_LAYOUT_QWERTY);
+        try {
+            android.os.LocaleList locales = android.content.res.Resources.getSystem().getConfiguration().getLocales();
+            for (int i = 0; i < locales.size(); i++) {
+                java.util.Locale l = locales.get(i);
+                if ("nl".equals(l.getLanguage())) {
+                    return "BE".equals(l.getCountry()) ? NL_LAYOUT_AZERTY : NL_LAYOUT_QWERTY;
+                }
+            }
+        } catch (Exception ignored) {}
+        return NL_LAYOUT_QWERTY;
+    }
+
+    public void setDutchLayout(int layout) {
+        prefs.edit().putInt("dutch_layout", layout == NL_LAYOUT_AZERTY ? NL_LAYOUT_AZERTY : NL_LAYOUT_QWERTY).apply();
+    }
+
+    public boolean isDutchAzerty() {
+        return getDutchLayout() == NL_LAYOUT_AZERTY;
     }
 
     /** Bangla key layout: 0 = phonetic (default), 1 = BSTI Mobile (BDS 1738:2018). */
