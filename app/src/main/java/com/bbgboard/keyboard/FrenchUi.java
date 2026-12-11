@@ -61,7 +61,7 @@ final class FrenchUi {
         "Récemment utilisés",
         "Visages et émotions",
         "Personnes et corps",
-        "Nature, événements et islam",
+        "Nature et événements",
         "Animaux",
         "Nourriture et boissons",
         "Voyages et lieux",

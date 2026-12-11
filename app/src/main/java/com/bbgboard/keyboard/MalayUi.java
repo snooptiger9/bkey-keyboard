@@ -60,7 +60,7 @@ final class MalayUi {
         "Digunakan baru-baru ini",
         "Smiley dan emosi",
         "Orang dan badan",
-        "Alam, acara dan Islam",
+        "Alam dan acara",
         "Haiwan",
         "Makanan dan minuman",
         "Perjalanan dan tempat",

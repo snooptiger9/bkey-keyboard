@@ -60,7 +60,7 @@ final class FilipinoUi {
         "Kamakailang ginamit",
         "Mga smiley at damdamin",
         "Mga tao at katawan",
-        "Kalikasan, okasyon at Islam",
+        "Kalikasan at okasyon",
         "Mga hayop",
         "Pagkain at inumin",
         "Paglalakbay at mga lugar",

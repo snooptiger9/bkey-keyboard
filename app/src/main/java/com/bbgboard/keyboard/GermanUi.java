@@ -60,7 +60,7 @@ final class GermanUi {
         "Zuletzt verwendet",
         "Smileys und Emotionen",
         "Menschen und Körper",
-        "Natur, Feste und Islam",
+        "Natur und Feste",
         "Tiere",
         "Essen und Trinken",
         "Reisen und Orte",

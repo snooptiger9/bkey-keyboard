@@ -61,7 +61,7 @@ final class TurkishUi {
         "Son kullanılanlar",
         "İfadeler ve duygular",
         "İnsanlar ve vücut",
-        "Doğa, etkinlikler ve İslam",
+        "Doğa ve etkinlikler",
         "Hayvanlar",
         "Yiyecek ve içecek",
         "Seyahat ve yerler",

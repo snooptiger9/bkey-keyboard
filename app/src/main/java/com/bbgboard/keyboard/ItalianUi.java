@@ -61,7 +61,7 @@ final class ItalianUi {
         "Usate di recente",
         "Faccine ed emozioni",
         "Persone e corpo",
-        "Natura, eventi e Islam",
+        "Natura ed eventi",
         "Animali",
         "Cibo e bevande",
         "Viaggi e luoghi",

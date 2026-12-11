@@ -60,7 +60,7 @@ final class IndonesianUi {
         "Baru saja digunakan",
         "Wajah dan emosi",
         "Orang dan tubuh",
-        "Alam, acara, dan Islam",
+        "Alam dan acara",
         "Hewan",
         "Makanan dan minuman",
         "Perjalanan dan tempat",
