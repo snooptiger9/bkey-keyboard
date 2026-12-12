@@ -1682,7 +1682,6 @@ vindeb	vinden
 vindeg	vinden
 vindeh	vinden
 vindej	vinden
-vindem	vinden
 vindfn	vinden
 vindrn	vinden
 vindsn	vinden

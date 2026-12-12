@@ -1,0 +1,916 @@
+😀	față încântată|bucurie|bucuros|dinți|drăguț|față|față zâmbitoare|fericire|fericit|râs|râset|vesel|veselie|zâmbet larg|încântare
+😃	față încântată cu ochii mari|deschisă|dinți|față|față zâmbitoare cu gura deschisă|fericire|fericit|gură|super|zâmbet|zâmbitor
+😄	față încântată cu ochi zâmbitori|deschisă|dinți|față|față zâmbitoare cu gura deschisă și ochi zâmbitori|fericire|fericit|gură|lol|ochi|râde|râs|râset|zâmbet|zâmbitor
+😁	față radioasă cu ochi zâmbitori|dinți|drăguț|față|față încântată cu ochi zâmbitori|fericire|fericit|ochi|zâmbet|zâmbitor|încântare
+😆	față încântată cu ochii întredeschiși|deschisă|față|față zâmbitoare cu gura deschisă și ochi strâns închiși|fericit|gură|haha|hahaha|lol|rofl|râde|râset|satisfacție|zâmbet|zâmbitor
+😅	față încântată cu sudoare rece|dezamăgire|dezamăgit|emoționant|entuziasmat|față|față zâmbitoare cu gura deschisă și sudoare rece|gură deschisă|rece|stres|stresat|sudoare|transpirație|zâmbet
+😂	față cu lacrimi de bucurie|amuzant|bucurie|față|fericire|haha|hazliu|hehe|hilar|lacrimi|leșin|lmao|lmfao|lololol|mortal|plâns|roflmao|râde|râs cu lacrimi|râset|veselie
+🤣	tăvălindu-se pe jos de râs|amuzant|față|haha|hehe|jos|lacrimi|leșin|lmao|lmfao|lol|lololol|mor de râs|mortal|mă tăvălesc|pe jos de râs|roflmao|râde|râs|râset
+🥲	față zâmbind cu lacrimă|atins|bucurie|durere|emoție|fericire|lacrimă|mândrie|mândru|recunoscător|recunoștință|sentiment|smiley|ușurat|zâmbet|zâmbind ușor
+☺️	față zâmbitoare|contur|față|fericire|fericit|relaxare|relaxat|zâmbet|zâmbitor|îmbujorare
+😊	față zâmbitoare cu ochi zâmbitori|bucuros|mulțumit|ochi|staisfacție|zâmbet|îmbujorare|îmbujorat
+😇	față zâmbitoare cu aură|angelic|aureolă|aură|basm|binecuvântat|fantezie|față|fericire|fericit|halou|inocent|inocență|pașnic|poveste|zâmbet|zâmbitor|înger|îngeraș
+🙂	față ușor zâmbitoare|față|fericire|fericit|zâmbet|zâmbet discret|zâmbitor
+🙃	față cu susul în jos|față|haha|răsturnat|zâmbet|întors
+😉	față care face cu ochiul|față|flirt|glumeț|mișto|miștocar|player|semn cu ochiul|sexy|tachinare|șmecher
+😌	față ușurată|calm|față|pace|pașnic|relaxare|relaxat|ușurare|zen
+😍	față zâmbitoare cu inimioare la ochi|dragoste|drăgăstos|față|inimioare|inimă|iubi|iubire|ochi|pupici|romantic|sentiment|sărut|xoxo|zâmbet|îndrăgostit
+🥰	față zâmbitoare cu inimioare|adorație|dragoste|față|față zâmbitoare cu 3 inimi|inimi zâmbitoare|inimioare|inimă|iubire|pasiune|poveste de dragoste|romantic|te iubesc|tronc|zâmbet|îndrăgostire|îndrăgostit|îndrăgostită
+😘	față care trimite un pupic|adorabil|dor|dor de tine|dragoste|față|față pupăcioasă|flirt|inimioară|inimă|iubi|iubire|pupic|pupici|romantic|sărut|te iubesc|te pup
+😗	față pupăcioasă|dragoste|față|flirt|iubire|pupic|pupici|sărut|te iubesc|xoxo|întâlnire
+😙	față pupăcioasă cu ochi zâmbitori|dragoste|față|flirt|iubire|noapte|ochi|ochi închiși|pupic|pupici|sărut|zâmbet|întâlnire
+😚	față pupăcioasă cu ochi închiși|față|flirt|iubi|ochi închiși|pupic|pupici|te iubesc|xoxo|îmbujorat|întâlnire
+😋	față savurând mâncare delicioasă|apetit|delicios|față|foame|gustos|mânca|mâncare|plăcere|savura|savuros|savurând|se linge pe buze|yum|zâmbet|înfometat
+😛	față cu limba scoasă|drăguț|față|limbă|limbă scoasă|mișto|petrecere|super|tare
+😝	față cu limba scoasă și ochii întredeschiși|dezgustător|față|față cu limba scoasă și ochi închiși strâns|gust|gusta|limbă|mda|mă rog|nasol|nașpa|neplăcere|ochi|omg|oribil|scârbos|să zicem
+😜	față cu limba scoasă, făcând cu ochiul|aiurea|aiurit|amuzant|banc|ciudat|distracție|face cu ochiul|față|făcând cu ochiul|glumă|limbă|limbă scoasă|mișto|nebun|nebunatic|ochi|petrecere|semn cu ochiul
+🤪	față nebună|ciudat|dubios|dus|față de nebun|mare|mic|nebun|ochi|trăsnit|zurliu
+🤨	față cu sprânceană ridicată|bănuială|dezaprobare|față cu sprânceana ridicată|greu de crezut|neîncredere|sceptic|surprins
+🧐	față cu monoclu|aere|bani|bogat|cu clasă|elegant|fițe|fițos|monoclu|înțepat
+🤓	față de tocilar|deștept|expert|față|inteligent|ochelari|superdotat|tocilar
+😎	față zâmbitoare cu ochelari de soare|boss|bro|chill|cool|față|mișto|mortal|ochelari|ochelari de soare|relaxare|relaxat|senin|soare|stil|stilat|strălucitor|super|tare|zâmbet|însorit
+🥸	față deghizată|deghizare|față|incognito|mustață|nas|ochelari|persoană|smiley|spion|sprâncene
+🤩	față cu steluțe la ochi|față|ochi|ochi steluță|stea|stele|steluțe|super|uau|wow|zâmbet|zâmbește|încântare|încântată
+🥳	față de petrecere|aniversare|celebrare|coif|distracție|entuziasmat|față petrecăreață|festiv|la mulți ani|lma|party|petrecere|serba|serbare|sărbătoare|sărbătorire|trompetă|ura|vuvuzelă|zi de naștere
+😏	față cu zâmbet superior|afectare|amic|arogant|boss|față|fin|flirt|glumă|mișto|miștocar|rânjet|subtil|superioritate|suspicios|tovarăș|tupeu|zâmbet|încrezut|șic|șmecher
+😒	față morocănoasă|aiurea|ce naiba|dubios|enervat|față|gelos|gelozie|invidie|invidios|mda|morocănoasă|mă rog|nefericire|nefericit|nemulțumire|neplăcere|nervi|nervos|plictiseală|plictisit
+😞	față dezamăgită|deprimare|deprimat|dezamăgire|dezamăgit|eșec|față|față tristețe|groaznic|nasol|nefericit|rateu|trist|vinovăție|vină
+😔	față îngândurată|demoralizat|deprimat|dezamăgit|față|față gânditoare|gânditor|melancolic|nasol|pe gânduri|pierdut|plictisit|trist|îngrozitor|îngândurat
+😟	față îngrijorată|emoții|emoționat|față|grijă|mirat|neliniște|neliniștit|stres|stresat|supărare|supărat|surprins|trist|tristețe|îngrijorare|îngrijorat
+😕	față confuză|confuz|confuzie|derutat|derută|față|habar n-am|hm|neînțelegere|nu știu|nush|trist|tristețe
+🙁	față ușor tristă|față|față ușor încruntată|nehotărâre|supărare|supărat|trist|tristețe|încruntare|încruntat
+☹️	față tristă|dezamăgire|dezamăgit|față|față încruntată|supărare|supărat|trist|tristețe|încruntare|încruntat
+😣	față neajutorată|concentrare|concentrat|durere de cap|față|față de strădanie|față perseverentă|neajutorare|neputință|perseverență|strădanie
+😖	față derutată|confuz|derutat|derută|enervare|enervat|față|frustrat|nervi|nervos|sentiment|supărat|trist|zăpăceală
+😫	față obosită|extenuare|față|oboseală|obosit|sentiment|somn|strănut|trist|tristețe
+😩	față extenuată|epuizată|eșec|față|față obosită|foame|nefericit|nuuu|oboseală|obosit|plâns|plânset|rateu|sentiment|somnoros|supărare|supărat|trist|tristețe|înfometat
+🥺	față rugătoare|de ce nu|față|față miloagă|implor|implora|implorare|milă|ochi de cățel|ochi de cățeluș|ochi mari|ruga|rugă|te rog|te rog din suflet|te rog frumos|trist|tristețe
+😢	față plângând|dor|față|față care plânge|față cu lacrimi|groaznic|lacrimi|lacrimă|nefericit|plânge|plâns|plânset|tristețe
+😭	față plângând zgomotos|față|față care plânge în hohote|față cu șuvoi de lacrimi|hohote|lacrimi|lacrimă|nefericire|nefericit|plâns|plâns în hohote|supărare|supărat|suspin|trist|tristețe
+😮‍💨	față care expiră|emoție|epuizat|expirare|fluierat|oftat|respirație|răsuflare|smiley|suflu|ușurare|șoptit
+😤	față care scoate fum pe nări|aburi|enervare|față|fum|furie|furios|nefericit|nervi|nervos|nări|sentiment|supărare|supărat|triumf|victorie
+😠	față furioasă|enervare|față|față nervoasă|față supărată|frustrare|frustrat|furie|nefericire|nefericit|nervi|nervos|sentiment|supărare|supărat|vinovăție|vină|înfuriat
+😡	față îmbufnată|bosumflare|enervare|față|față bosumflată|față supărată|furie|furios|nefericire|nefericit|roșu|sentiment|supărare|supărat
+🤬	față cu simboluri la gură|cenzurat|enervat|față cenzurată|nervos|supărat|vorbit urât|înjurături|înjurătură
+🤯	cap care explodează|bubuie mintea|bum|exploda|explozie|mirare|mirat|nu se poate|șoc|șocat
+😳	față îmbujorată|buimac|cald|caniculă|ce|căldură|doamne ferește|față|impresionat|jenat|nu-mi vine să cred|rușinat|rușine|stânjenit|stânjenitor|uau|wow|îmbujorat|îmbujorată
+🥵	față fierbinte|cu limba scoasă|căldură|față|față roșie|față înfierbântată|febril|febră|fierbinte|gâfâit|insolație|transpirat|transpirație
+🥶	față înghețată|albastru|albăstriu|degerat|degerături|degerătură|față|față albastră|frig|ger|rece|răceală|sub zero grade|tremurat|îngheț|înghețat|țurțuri
+😱	față țipând de frică|disperare|epic|față|fricos|frică|horror|munch|surprins|surpriză|teamă|teroare|wow|șoc|țipăt
+😨	față înfricoșată|față|frică|spaimă|speriat|sperios|teamă|vinovăție|vină|îngrijorare|îngrijorat|înspăimântat
+😰	față neliniștită cu sudoare rece|albastru|aoleo|doamne|față|față cu gura deschisă și sudoare rece|grăbit|gură deschisă|panicat|rece|speriat|stres|sudoare rece|transpirație|trist|vai
+😥	față dezamăgită, dar ușurată|complicat|dar ușurată|dezamăgire|dezamăgit|față|față dezamăgită|relaxare|transpirație|trist|ușurare|ușurat|îngrijorare|îngrijorat
+😓	față abătută cu sudoare rece|atât mi-a fost|doamne|durere de cap|emoții|față|față cu sudoare rece|nu mai aveam mult|panicat|rece|sentiment|speriat|sudoare rece|supărat|transpirație|trist
+🤗	față cu gest de îmbrățișare|brațe|față|față cu îmbrățișare|mâini|strânge în brațe|îmbrățișare
+🤔	față gânditoare|cugetare|față|gând|gândire|gânduri|hmm|mirare|mirat|reflecție
+🤭	față cu mâna peste gură|chicoteală|chicoti|față|față cu mâna pe gură|oops|râs|secret|surprindere|surprins|ups|șoc
+🤫	față care șâșâie|față|liniște|taci din gură|șșt|șșșt
+🫡	față care salută|OK|da|doamnă|domnule|noroc|respect|salut|să trăiți
+🫠	față care se topește|caniculă|căldură|dispariție|dizolvare|fierbinte|lichid|topire
+😶	față fără gură|aiurea|față|fără cuvinte|fără expresie|fără gură|gură|incomod|inexpresiv|liniște|mască|mut|neplăcut|secret|stânjenitor|tăcut
+😶‍🌫️	față în nori|absent|capul în nori|față în ceață
+😐	față neutră|aiurea|direct|expresie goală|față|fără expresie|gelos|invidie|invidios|mască|mda|mă rog|nasol|neimpresionat|neplăcut|neutru|rău|serios|stânjenitor|să zicem
+😑	față fără expresie|aiurea|doamne ferește|expresie goală|față|fără expresie|gelos|gelozie|indiferență|inexpresiv|invidie|invidios|mda|mort|mă rog|nasol|nefericit|neplăcut|stânjenitor|să zicem
+😬	față cu grimasă|aiurea|dentist|față|grimasă|incomod|nasol|nașpa|neplăcut|nimic|stres|stânjenitor|zâmbet
+🙄	față care dă ochii peste cap|dă ochii peste cap|față|față cu ochii peste cap|mda|mă rog|ochi|ochi peste cap|ochii peste cap|peste cap|plictiseală|să zicem|tăcere|ugh
+😯	față amuțită|amuțit|epic|față|gură deschisă|omg|surprins|surpriză|tăcere|uau|uimit|wow|împietrit|încremenit|înmărmurit|șocat
+😦	față tristă cu gura deschisă|ce|față|față încruntată cu gura deschisă|gură deschisă|panicat|panică|poftim|spaimă|speriat|surprins|surpriză|uau|wow|încruntare|încruntat|întristare
+😧	față angoasată|am uitat|angoasă|ce|față|nefericit|poftim|spaimă|speriat|stres|stresat|suferință|surprins|surpriză|uau|wow|înspăimântat
+😮	față cu gura deschisă|am uitat|ce|doamne ferește|față|gură deschisă|imposibil|nu cred|nu pot să cred|nu se poate|omg|poftim|surprins|surpriză|uau|uimire|uitat|wow|șocat
+😲	față uimită|față|fugi de aici|mirare|mirat|nu se poate|omfg|omg|surprins|uimire|uimit|uluire|wtf|șoc|șocat
+🥱	față care cască|culcare|căscat|dormit|mda|mă rog|noapte bună|oboseală|obosit|ora de culcare|plictis|plictiseală|pui de somn|smiley|somn ușor|somnic|somnoros|să zicem|zzzz
+😴	față adormită|culcare|căscat|față|mda|mă rog|noapte bună|oboseală|obosit|ora de culcare|pat|plictiseală|sforăit|somn|somn ușor|somnic|somnoros|să zicem|zzzz
+🤤	față care salivează|față|salivare|salivează|salivă
+😪	față somnoroasă|adormit|doarme|față|obosit|plânge|plâns|plânset|somn|somnoros|trist
+😵	față amețită|amețeală|amețit|bolnav|față|moarte|mort|obosit|ochi în formă de x|rupt|rău|sentiment
+😵‍💫	față cu ochi în spirală|amețeală|amețit|emoție|hipnotizat|omg|problemă|smiley|spirală|uau
+🤐	față cu fermoar la buze|buze|față|fermoar|gura mică|gură|nu zic nimic|secret|tăcere|îmi țin gura|ține gura
+🥴	față cherchelită|afumat|amețit|beat|bețiv|buimac|cherchelit|dus|ebrietate|gură strâmbă|luat|mahmur|ochi tulburi
+🤢	față îngrețoșată|bolnav|dezgustător|față|greață|lehamite|mi-e greață|mi-e rău|scârbos|vomă|îmi vine rău
+🤮	față vomitând|față|față care vomită|greață|scârbos|vomă
+🤧	față care strănută|boală|bolnav|față|febră|gripă|noroc|răceală|strănut|sănătate
+😷	față cu mască medicală|bolnav|dentist|dermatolog|doctor|dr|față|mască|medic|medicină|microbi|răceală|răcit|viruși
+🤒	față cu termometru|boală|bolnav|față|gură|răcit|termometru
+🤕	față cu capul bandajat|au|bandaj|cap|cap bandajat|durere|față|față bandajată la cap|față înfășurată|rană|tifon
+🤑	față încântată de bani|bani|dolar|față|gură|plătit
+🤠	față cu pălărie de cowboy|cowboy|cowgirl|față|pălărie|văcar|văcăriță
+😈	față zâmbitoare încornorată|basm|coarne|diabolic|fantezie|față|față care zâmbește cu coarne|față zâmbitoare cu coarne|răutăcios|zâmbet|încornorat
+👿	față mânioasă încornorată|basm|coarne|demon|diavol|drac|drăcușor|fantastic|fantezie|față|față supărată cu coarne|răutăcios
+👹	căpcăun|basm|creatură|demon|diavol|drac|fantezie|față|japonez|mască|monstru|noh|poveste|teatru|înfricoșător|înspăimântător
+👺	spiriduș|basm|creatură|fantezie|față|japonez|magie|mască|monstru|noh|omuleț|poveste|rău|supărat|teatru
+🤡	față de clovn|arlechin|claun|clovn|față
+💩	răhățel|caca|comic|duhnește|duhoare|față|fml|gură|monstru|ochi|pute|puturos|rahat|urât mirositor
+👻	fantomă|basm|bau|bântui|creatură|entuziasm|entuziast|fantezie|față|fericire|fericit|glumeț|halloween|monstru|poveste|spaimă|stafie|înspăimântător
+💀	craniu|am murit|basm|cap|corp|față|moarte|monstru|mor|mort|poveste
+☠️	craniu cu oase încrucișate|craniu|față|moarte|monstru|mort|oase|oase încrucișate|os
+👽	extraterestru|basm|cap|creatură|fantezie|farfurie zburătoare|față|marțian|monstru|ozn|poveste|skrillex|spațiu
+👾	monstru extraterestru|8 bit|basm|creatură|extraterestru|fantezie|față|gamer|invadator spațial|joc|jocuri|monstru|ozn|pixelat|poveste|space invader|spațiu
+🤖	robot|cap|cap de robot|față|față de robot|monstru
+🎃	dovleac cu felinar|Halloween|bostan|dovleac|față|felinar|halloween|jack-o-lantern|lanternă din dovleac|lumânare|sărbătoare
+😺	pisică încântată|animal|deschis|deschisă|față|gură|pisică|pisică zâmbind cu gura deschisă|zâmbet
+😸	pisică încântată cu ochi zâmbitori|animal|față|ochi|ochi închiși|pisică|pisică rânjind cu ochi zâmbitori|rânjet|zâmbet|încântare
+😹	pisică cu lacrimi de bucurie|animal|bucurie|față|fericire|lacrimi|lol|pisică|râde|râs|râset
+😻	pisică zâmbitoare cu inimioare la ochi|animal|dragoste|față|inimioare|inimă|iubire|ochi|pisică|pisică zâmbind cu ochii inimioare|zâmbet
+😼	pisică cu zâmbet ironic|animal|față|ironic|ironie|pisică|zâmbet|șiretenie
+😽	pisică pupăcioasă|animal|față|ochi|pisică|pisică pupând cu ochii închiși|pupic|pupici|sărut
+🙀	pisică surprinsă|animal|doamne|față|față de pisică obosită|oboseală|oh|pisică|sperietură|surprins|surpriză|uimire|wow|șoc|șocat
+😿	pisică plângând|animal|față|față de pisică plângând|lacrimă|pisică|plânge|plâns|plânset|trist|tristețe
+😾	pisică îmbufnată|animal|bosumflare|bosumflat|enervare|enervat|față|față de pisică bosumflată|pisică|supărare|supărat|îmbufnare
+🙈	nu văd nimic rău|am uitat|ascuns|doamne|față|gest|interzis|jenat|maimuță|nepermis|nu pot să mă uit|observa|ochi acoperiți|omg|rău|sacru|secret|supraveghea
+🙉	nu aud nimic rău|animal|asculta|auz|față|gest|interzis|maimuță|nepermis|nu|nu vreau să aud|nu vreau să știu|ochi acoperiți|rău|secret|urechi|urechi acoperite|șșșt
+🙊	nu spun nimic rău|animal|față|gest|gură|gură acoperită|interzis|liniște|maimuță|nepermis|nu|nu spun nimic|nu zic nimic|oops|rău|secret|tăcea|ups|vorbire|vorbit
+❤️	inimă roșie|dragoste|inimă|iubire|roșu
+🧡	inimă portocalie|dragoste|inimă|iubire|portocaliu
+💛	inimă galbenă|dragoste|emoție|galben|inimă|iubire
+💚	inimă verde|dragoste|inimă|iubire|verde
+💙	inimă albastră|albastru|dragoste|emoție|inimă|iubire|romantic|sentiment
+💜	inimă mov|dragoste|inimă|iubire|mov|violet
+🖤	inimă neagră|diabolic|inimă|malefic|negru|rău
+🤍	inimă albă|alb|albă|inimioară|inimă
+🤎	inimă maro|inimioară|inimă|maro
+❤️‍🔥	inimă în flăcări|arde|dorință|inimă|inimă sacră|iubire|pasiune
+❤️‍🩹	inimă în convalescență|ameliorare|bine|mai sănătos|recuperare|însănătoșire
+💔	inimă zdrobită|distrus|durere|frânt|fărâmată|inimă|inimă frântă|inimă rănită|sentiment|singur|singurătate|trist|tristețe|zdrobit
+❣️	semnul exclamării cu inimioară|dragoste|inimă|iubire|punctuație|roșu|semnul exclamării
+💕	două inimioare|afecțiune|amor|aniversare|cuplu|dragoste|inimi|inimioare|inimă|iubire|pupici|romantic|sentiment|te iubesc|xoxo|întâlnire
+💞	inimi învârtindu-se în cerc|cerc|dragoste|emoție|inimă|iubire|învârtire
+💓	inimă palpitând|bătaie|cardio|dragoste|emoție|inimă|inimă bătând|inimă care bate|iubire|palpitații|puls|sentiment|sport|te iubesc|viață
+💗	inimă care crește|dragoste|emoție|entuziasm|inimă|iubire|neliniște|sărut
+💖	inimă strălucitoare|dimineață|dragoste|entuziasm|fericire|inimioară|inimă|iubire|noapte bună|pupici|sentiment|strălucire|sărut|xoxo
+💘	inimă săgetată|cupidon|dragoste|inimă|iubire|suferință|săgeată|întâlnire
+💝	inimă cu fundiță|aniversare|cadou|dragoste|inimă|iubire|panglică|îndrăgostit
+💟	decorațiune inimă|decor|dragoste|inimă|inimă albă|iubire
+💌	scrisoare de dragoste|dragoste|inimioară|inimă|iubire|plic|romantic|scrisoare
+💋	urme de buze|buze|emoție|inimă|romantic|roșu|sentiment|sexy|sărut|urmă de sărut|întâlnire
+👍	semn de aprobare|+1|am înțeles|apreciere|aprobare|bine|bun|da|de acord|deget|fain|like|mișto|mână|ok|pozitiv|super
+👎	semn de dezaprobare|-1|așa nu|deget|degetul mare|dezaprobare|jos|mână|negativ|nu|nu e bine|prost|rău
+👊	lovitură de pumn|bro|bum|de acord|frate|lovitură|mână|pe mai încolo|pumn|sigur|strâns|încleștare|încleștat
+✊	pumn ridicat|lovitură|mână|pumn|pumn strâns|solidaritate|încleștat
+🤛	pumn spre stânga|pumn|spre stânga|stânga
+🤜	pumn spre dreapta|dreapta|pumn|spre dreapta
+👏	mâini care aplaudă|aplauda|aplauze|aprobare|bine așa|bravo|felicitări|fericire|foarte bine|mâini|rugă|rugăciune|super|tare|încântare|încântat
+🙌	mâini ridicate|bravo|celebrare|elogiere|exclamare|felicitări|laudă|mâini|persoană cu mâinile sus|ridicat|sărbătoare|sărbătorit|ura
+🫶	mâini care formează o inimă|dragoste|iubire
+👐	palme deschise|cu mâinile curate|deschis|deschise|jazz|mâini|mână|nevinovăție|palme|îmbrățișare
+🤲	palme ridicate împreună|dorință|mâini aduse ca pentru rugăciune|mâini împreunate|rugăciune
+🤝	strângere de mână|a da mâna|acord|hai noroc|mâini|mână|noroc|întâlnire|înțelegere
+🙏	mâini unite|apreciez|bate cupa|bate palma|binecuvântat|cere|cupa|hai|merci|mersi|mulțumesc|mulțumiri|mâini|plecăciune|ruga|rugăciune|te rog
+✍️	mână scriind|mână|mână care scrie|scriere|scris
+💅	ojă pe unghii|cosmetice|lac de unghii|lăcuit|manichiură|ojă|plictiseală|sunt gata|unghie|unghii
+🤳	selfie|aparat de fotografiat|camera|mobil|telefon
+💪	biceps flexat|a flexa|bandă desenată|biceps|braț|corp|culturism|culturist|fitness|flexat|forțos|forță|greutate|haltere|musculos|mușchi|pătrățele|sală|încorda|încordat
+🦾	braț mecanic|accesibilitate|braț protetic|protetic|proteză|proteză de braț|proteză de mână|proteză robotică
+🦵	picior|coapsă|gambă|genunchi|laba piciorului|membru|pas|picior îndoit|pulpă|șut
+🦶	laba piciorului|călcat|gleznă|labă|picior|strivire|șut
+👂	ureche|asculta|auz|cap|corp|sunet|trage cu urechea|urechi
+🦻	ureche cu proteză auditivă|accesibilitate|aparat auditiv|deficiențe auditive|deficiență de auz|hipoacuzie|surd|surzenie|ureche cu aparat auditiv
+👃	nas|bagă nasul|băgăcios|corp|curios|miroase|miros|nări
+🧠	creier|deștept|inteligent|inteligență
+🦷	dinte|alb|dentist|dinți|măsele|stomatolog
+👀	doi ochi|corp|căsca ochii|doamne ferește|doi|față|mă uit|ochi|ochi căscați|omg|poftim|privire|trage cu ochiul|uita|vedea|văd
+👁️	un ochi|1 ochi|corp|ochi|vedere
+👅	limbă|corp|gust|linge|lins|sorbi
+👄	gură|buze|corp|dinți|frumusețe|pupic|ruj|sărut
+👌	semnul ok|am înțeles|bine|bun|ca lumea|ciupi|ciupitură|de acord|fain|gest|mișto|mână|ok|super
+🤌	degete strânse|Italia|degete|explicație|gest|gest cu mâna|gest italian|interogație|mână|sarcastic
+🤏	mână cu două degete apropiate|cantitate mică|ciupit|degete|mână cu degete apropiate|puțin|un pic|valoare mică
+✌️	semnul victoriei|degete|mână|pace|v|victorie|învingător
+🤞	degete încrucișate|deget|degete|fals|ghinion|minciună|mână|noroc|încrucișare|încrucișat
+🫰	mână cu degetul mare și arătătorul încrucișate|afecțiune|bani|ciubuc|inimioară|iubire|pocnet|scump
+🤟	gest cu semnificația te iubesc|gest pentru te iubesc|mână|te iubesc|trei degete
+🤘	semnul cu coarne|coarne|deget|degete|gest coarne|gest rock|mână|rock|rock and roll|rock n roll|rock on|semn coarne|semn rock
+🤙	semnul sună-mă|apela|mână|suna|sună-mă
+👈	dos de mână cu arătătorul spre stânga|arătător|deget|deget indicând spre stânga|dosul palmei|indica|mână|stânga
+👉	dos de mână cu arătătorul spre dreapta|arătător|deget|deget indicând spre dreapta|dosul palmei|dreapta|indica|mână
+👆	dos de mână cu arătătorul în sus|arătător|deget|dos de mână cu degetul arătător îndreptat în sus|dosul palmei|indica|mână|sus
+🖕	degetul mijlociu|deget|fmm|gest|insultă|mijlociu|mână
+👇	dos de mână cu arătătorul în jos|arătător|deget|dos de mână cu degetul arătător îndreptat în jos|dosul palmei|indica|jos|mână
+☝️	deget arătător îndreptat în sus|deget|index indicând în sus|indicator|mână|sus
+👋	mână fluturată|adio|alo|am plecat|bună|ciao|despărțire|face cu mâna|la revedere|mână|pa pa|pe mai încolo|salut|semn|servus|sărumâna
+🤚	dosul palmei ridicat|dosul palmei|mână|palmă|ridicat
+🖐️	mână ridicată cu degetele depărtate|deget|degete|deschis|mână|oprește-te|oprire|stop
+✋	mână ridicată|bate palma|cinci|deget|mână|oprește-te|oprire|palmă|stai|stop|sus
+🖖	salut vulcanian|deget|degete|gest|mâini|mână|salut|spock|vulcan
+💯	o sută de puncte|100|adevărat|clar|complet|corect|de acord|exact|maxim|notă|notă maximă|scor|scor perfect|soto|suntă-n sută|sută la sută
+💥	coliziune|a exploda|bandă desenată|benzi desenate|bombă|bum|ciocnire|comic|desen|desene|explozie|impact|izbitură|lovitură
+💫	amețit|amețeală|bandă desenată|benzi desenate|comic|desene|stea căzătoare|stele|steluțe|strălucire|strălucitor
+💦	picături de transpirație|amuzant|apă|bandă desenată|benzi desenate|comic|desene|efort|picături|picătură|sală|sport|stropi|stropit|sudoare|transpirație
+💨	ștergând-o rapid|alergare|am șters-o|bandă desenată|dispar|dispărut|dus|fug|fugă|fum|grabă|nor|nor de praf|praf|pârț|rapid|viteză|vânt
+🕳️	gaură|groapă|hău
+💬	balon de dialog|balon|bandă desenată|comic|desen|dialog|discuție|mesaj|scriere|sms|text|vorbire
+💭	balon de gândire|balon|balon de gânduri|bandă desenată|decizii|gând|gândire|gânduri|idee|idei|inventa|invenție|nor|reverie|vis|visare|visuri
+💤	sfor|adormit|bandă desenată|benzi desenate|comic|desen|desene|doarme|dormit|noapte bună|oboseală|obosit|sfoorrrrr|sforăit|somn|somn ușor|somnic|somnoros|zzzz
+👶	bebeluș|bebe|bebeluși|copii|copil|copilaș|mic|nou-născut|prunc|sugar|tânăr|însărcinată
+🧒	copil|neutru|tânăr
+👦	băiat|băiețandru|copil|flăcăiandru|mic|persoană|puștan|puști|tânăr
+👧	fată|Fecioară|breton|codițe|copil|fetișcană|fiică|persoană|puștoaică|tinerețe|tânără|zodiac
+🧑	adult|neutru|persoană
+👨	bărbat|adult|amic|bro|băiat|prieten
+👩	femeie|adultă|blondină|blondă|coafură|doamnă|tunosare|tunsoare
+🧓	persoană în vârstă|adult|bătrân|neutru|pensionar|vârstnic|în vârstă
+👴	bătrân|adult|bunic|bărbat|chel|chelie|inteligență|pensionar|în vârstă
+👵	bătrână|adultă|blond|blondină|bunicuță|bunică|coc|doamnă|femeie|femeie în vârstă|inteligență|pensionară
+👨‍👩‍👧‍👦	familie: bărbat, femeie, fată, băiat|băiat|bărbat|copil|familie|fată|femeie
+🧔	bărbat cu barbă|barbă|bărbat|bărbos|persoană|persoană cu barbă|păros
+👳	persoană cu turban|persoană|turban
+🧕	femeie cu năframă|bandană|batic|broboadă|femeie cu batic|femeie cu capul acoperit de o eșarfă|hijab|năframă|tichel
+🥷	ninja|asasin|ascuns|invizibil|luptător|persoană|războinic|secret
+🤴	prinț|principe|regal|rege
+👸	prințesă|basm|coroană|fantezie|fată|poveste|regină
+🦸	supererou|bine|bun|eroină|erou|supereroină|superputere|superputeri
+🦹	super-ticălos|criminal|forțele răului|infractor|malefic|personaj negativ|rău|super-putere|super-puteri|superputere|ticălos
+🧙	mag|magician|vraci|vrăjitor
+🧞	duh|djinn
+🚶	persoană care merge|agale|bărbat care merge|deplasare|drumeție|la pas|merge|mers|pe jos|persoană|pieton|plimbare|ritm
+🏃	persoană care aleargă|alergare|cursă|fugă|grabă|grăbește-te|maraton|persoană|rapid|repede|sport|vin|viteză
+💃	dansatoare|dans|dansator|elegant|femeie|festiv|flamenco|hai la dans|pasiune|persoană|ritm|salsa|tango
+🕺	dansator|bărbat|bărbat care dansează|dans|elegant|femeie|festiv|flamenco|hai la dans|ritm|salsa|tango
+🌙	semilună|creștere|islam|lună|lună crescătoare|ramadan|spațiu
+🌛	lună cu față în primul pătrar|față|lună|pătrar|spațiu|unu
+🌜	lună în ultimul pătrar cu față|față|lună|lună cu față|patru|pătrar|vise
+🌝	lună plină cu față|față|lună plină
+🌞	soare cu față|căldură|față|luminos|meteo|plajă|raze|soare|vreme frumoasă|zi însorită|însorit
+🌕	lună plină|lumină|lună|plin|rotund|spațiu
+🌖	lună convexă în descreștere|convexă|descreștere|lună|lună descrescătoare|semilună|spațiu
+🌗	lună în ultimul pătrar|lună|patru|pătrar|spațiu
+🌘	lună concavă în descreștere|concavă|descreștere|lună|lună crescătoare|semilună|spațiu
+🌑	lună nouă|lună|spațiu|întunecat|întuneric
+🌒	lună concavă în creștere|concavă|crescătoare|creștere|lună|semilună|semilună în creștere|spațiu|vise
+🌓	lună în primul pătrar|lună|pătrar|spațiu|unu
+🌔	lună convexă în creștere|convexă|crescătoare|creștere|lună|semilună|spațiu
+🌟	stea strălucitoare|noapte|sclipici|sclipicios|sclipitor|stea|strălucire|victorie
+⭐	stea|astronomie|stele|steluță
+✨	steluțe|*|luminițe|magic|magie|sclipici|scântei|stea|steluță|strălucire
+⚡	înaltă tensiune|curent|electric|electricitate|fulger|natură|pericol|tunet|voltaj|voltaj mare
+🔥	foc|arde|arsură|căldură|fierbinte|flacără|flamă|lumină
+☀️	soare|luminos|lumină|meteo|raze|spațiu|strălucitor|vreme|însorit
+🌤️	soare după un nor mic|meteo|nor|soare|vreme
+⛅	soare în nori|meteo|nor|soare|vreme|înnorat
+🌥️	soare după un nor mare|meteo|nor|soare|vreme|înnorat
+☁️	nor|meteo|norișor|vreme|înnorat
+🌦️	soare după nor cu ploaie|meteo|nor|norișor|ploaie|soare|vreme
+🌧️	nor cu ploaie|meteo|nor|norișor|ploaie|vreme
+⛈️	nor cu fulger și ploaie|fulger|furtună|nor|ploaie|poaie cu fulger|soare|trăsnet|tunet|vreme
+🌩️	nor cu fulger|fulger|nor|vreme
+🌨️	nor de ninsoare|fulgi|ninsoare|nor|vreme|zăpadă
+❄️	fulg de nea|frig|fulg|ger|meteo|nea|omăt|rece|vreme|zăpadă
+☃️	om de zăpadă|frig|ger|nea|om|omăt|zăpadă
+⛄	om de zăpadă fără zăpadă|frig|ger|om|om de zăpadă|zăpadă
+🌬️	față suflând vânt|față|nor|suflare|suflu|suflă|vânt
+🌪️	tornadă|meteo|nor|vreme|vânt|vârtej
+🌫️	ceață|meteo|nor|vreme
+🌈	curcubeu|cer|culori|gay|glbt|homosexual|lesbiane|lgbt|lgbtq|lgbtqia|natură|pride|queer|trans|transsexual|vreme
+☔	umbrelă cu picături de ploaie|meteo|picături|ploaie|stropi de ploaie|umbrelă|umbrelă cu stopi de ploaie|vreme
+☂️	umbrelă|accesoriu|deschis|ploaie
+💧	picătură|apă|bandă desenată|benzi desenate|comic|desene|lacrimă|lichid|natură|rece|transpirație|trist|tristețe|vreme
+🌊	val|apă|mare|natură|ocean|surf|surfer
+🌍	Europa și Africa pe glob|Africa|Europa|Pământ|Terra|africa|europa|glob|glob pământesc|globul pământesc|lume|planetă|pământ
+🌎	Americile pe glob|Americi|Pământ|Terra|glob|glob pământesc|lume|planetă|pământ
+🌏	Asia și Australia pe glob|Asia|Australia|Terra|asia|australia|glob|glob pământesc|globul pământesc|lume|planetă|pământ
+🪐	planetă cu inele|saturn|saturnian|spațiu
+🌠	stea căzătoare|cer|cometă|cădere|meteor|noapte|spațiu|stea
+🌌	Calea Lactee|calea lactee|constelație|spațiu|stele
+🕌	moschee|cult|islam|masjid|musulman|religie
+🕋	lăcaș de cult islamic kaaba|cult|hajj|islam|kaaba|musulman|religie|umrah
+📿	mătănii|lanț|meditație|mărgele|religie|rugăciune|îmbrăcăminte
+🕯️	lumânare|flacără|lumină
+🪔	lampă diya|diya|lampă|ulei
+🎉	tun cu confetti|aniversare|bravo|con|confeti|confetti|entuziasm|entuziasmat|felicitări|petrecere|super|sărbătoare|zi de naștere
+🎊	minge cu confetti|aniversare|confeti|confetti|petrecere|sărbătoare
+🎈	balon|aer|festiv|petrecere|sărbătoare|zi de naștere
+🎁	cadou împachetat|aniversare|cadou|crăciun|cutie|cutie cu fundă|fundiță|fundă|petrecere|surpriză|sărbătoare|zi de naștere|împachetat
+🎂	tort aniversar|aluat|aniversare|cofetărie|desert|dulce|la mulți ani|lma|petrecere|sărbătoare|tort|zi de naștere
+🎀	fundă|aniversare|festiv|fundiță|panglică|sărbătoare
+🎄	brad de Crăciun|Crăciun|brad|pom de crăciun|sărbătoare
+🎆	artificii|bum|cer|divertisment|sărbătoare
+🎇	foc bengal|artificii|petrecere|scântei|sărbătoare
+🧨	petardă|artificii|bum|dinamită|explozibil|exploziv|foc|lumină|pocnet|pocnitoare|scânteie
+🏆	trofeu|campion|campionii|cupă|premiu|sport|victorie
+🥇	medalie locul I|aur|locul întâi|medalie|primul|primul loc
+🥈	medalie locul II|al doilea|argint|locul doi|medalie
+🥉	medalie locul III|al treilea|bronz|locul trei|medalie
+🏅	medalie sportivă|aur|câștigător|medalie|performanță|premiu|sport|învingător
+🎖️	medalie militară|decorație|medalie|militară|onoare|premiu|sărbătoare
+👑	coroană|evul mediu|familie regală|medieval|regal|regalitate|rege|regină|îmbrăcăminte|încoronat|învingător
+💎	piatră prețioasă|bani|bijuterie|căsătorie|diamant|logodnă|nestemată|nuntă|romantic|valoare
+🔔	clopoțel|biserică|clopot|pauză|sonerie|sunet
+🎵	notă muzicală|muzică|notă|sunet
+🎶	note muzicale|muzică|note|notă|sunet
+🌴	palmier|copac|exotic|plajă|tropical
+🌵	cactus|arid|deșert|natură|plantă|secetă|țepi
+🌾	snop de orez|apă|cereală|grâne|orez|plantă|snop|spic
+🌿	plantă aromatică|condiment|frunză|plantă
+☘️	trifoi|irlandez|noroc|plantă
+🍀	trifoi cu patru foi|frunze|irlandez|noroc|norocos|patru|patru foi|plantă|trifoi
+🍁	frunză de arțar|arțar|frunză|frunză în cădere|roșu
+🍂	frunză în cădere|cădere|frunze|frunze căzătoare|frunză|toamnă
+🍃	frunză plutind în aer|frunză|frunză în aer|plutire|vânt
+🌱	răsad|lăstar|mugur|muguri|plantă|înmuguri
+🌲	arbore conifer|brad|conifer|copac|crăciun|pom de crăciun
+🌳	arbore foios|copac|frunze căzătoare|pădure verde
+🪴	plantă în ghiveci|casă|crește|cultiva|decor|ghiveci|plantă
+🌸	floare de cireș|cireș|floare|parfum|plantă|pom|primăvară
+🌹	trandafir|elegant|floare|frumusețe|iubire|plantă|roșu
+🥀	floare ofilită|floare|ofilire|ofilit|trandafir
+🌺	hibiscus|floare|plantă
+🌻	floarea soarelui|câmp|floare|galben|plantă|soare
+🌼	boboc|eforescență|floare|plantă|păpădie|înflorire
+🌷	lalea|floare|mugur|plantă|primăvară
+💐	buchet de flori|aniversare|buchet|dragoste|flori|iubire|plante|romantic|zi de naștere|întâlnire
+🏜️	deșert|nisip
+🏝️	insulă pustie|deșert|insulă|pustiu
+🏔️	vârf de munte înzăpezit|culme|frig|munte|versant|vârf|vârf înzăpezit|zăpadă
+⛰️	munte|masiv|pisc|stâncă|vârf
+🌋	vulcan|erupție|lavă|munte|natură
+🏕️	camping|a merge cu cortul|cort|la cort
+🐶	față de câine|adorabil|animal|animal de companie|companie|cuțu|câine|cățel|cățeluș|domestic|față|pui|pui de cățel
+🐱	față de pisică|animal|animal de companie|cap|cap de pisică|companie|domestic|față|pisicuță|pisică|pisoi
+🐭	față de șoarece|animal|cap de șoarece|față|șoarece|șoricel
+🐹	hamster|animal|animal de companie|cap de hamster|față|față de hamster
+🐰	față de iepure|animal|animal de companie|cap de iepure|față|iepuraș|iepure
+🦊	vulpe|animal|față|față de vulpe
+🐻	urs|animal|cap de urs|față|grizzly|miere|ursuleț
+🐼	panda|animal|bambus|cap de panda|față|față de panda|urs
+🐻‍❄️	urs polar|alb|arctic|urs
+🐨	koala|animal|australia|marsupial|urs|ursuleț
+🐯	față de tigru|animal|animal de pradă|cap de tigru|față|felină|tigru
+🦁	leu|Leu|animal|cap de leu|coamă|față|față de leu|horoscop|puternic|rege|răget|sălbatic|zodiac|zodie
+🐮	cap de vacă|animal domestic|față|fermă|lapte|mu|vacă
+🐷	cap de porc|animal|animal domestic|față|fermă|porc|purceluș|slănină|șuncă
+🐽	rât|animal|față|fermă|nas|porc
+🐸	broască|animal|batracian|broscoi
+🐵	față de maimuță|animal|banană|cap de maimuță|față|maimuță
+🐔	găină|animal|cloșcă|galinacee|ornitologie|pasăre|pui
+🐧	pinguin|animal|antartica|frig|gheață|ornitologie|pasăre
+🐦	pasăre|animal|ornitologie
+🐤	pui de găină|animal|galinacee|ornitologie|pasăre|pui|puișor
+🦆	rață|animal|ornitologie|pasăre
+🦅	vultur|acvilă|animal|ornitologie|pasăre|șoim
+🦉	bufniță|animal|de noapte|ornitologie|pasăre|înțelepciune|înțelept
+🦇	liliac|animal|vampir
+🐺	lup|animal|față|sălbatic
+🐗	mistreț|animal|animal sălbatic|porc|vier
+🐴	față de cal|animal|cal|cap|căluț|domestic|echitație|față|fermă|mânz
+🦄	unicorn|animal|cap de unicorn|fantastic|fantezie|față|față de inorog|față de unicorn|inorog|licornă
+🐝	albină|animal|aripi|bondar|insectă|miere|natură|polen|primăvară
+🪱	vierme|anelid|animal|parazit|râmă
+🐛	gândac|animal|grădină|insectă
+🦋	fluture|fluturaș|frumos|insectă
+🐌	melc|animal|cochilie|codobelc|escargot|grădină|natură
+🐞	buburuză|animal|buline|cărăbuș|grădină|gărgăriță|insectă|natură
+🐜	furnică|animal|colonie|grădină|insectă
+🪰	muscă|animal|boală|descompunere|dăunător|insectă|putrezire
+🪲	cărăbuș|animal|gândac|insectă
+🦟	țânțar|boală|ciupitură|febră|insectă|malarie|pișcătură|virus|înțepătură
+🦗	greier|greiere|insectă|lăcustă
+🕷️	păianjen|arahnidă|insectă|pânză
+🦂	scorpion|horoscop|insectă|venin|zodiac|zodie
+🐢	broască țestoasă|animal|broască|carapace|țestoasă
+🐍	șarpe|animal|ofiucus|reptilă|târâtoare|zodiac
+🦎	șopârlă|animal|reptilă|târâtoare
+🦖	T-Rex|Tyrannosaurus Rex|dinozaur|t rex|tiranozaur Rex
+🦕	sauropod|brahiozaur|brontozaur|dinozaur|diplodoc|diplodocus
+🐙	caracatiță|animal|ocean|tentacule
+🦑	calmar|animal|calamar|moluscă|mâncare
+🦐	crevete|fructe de mare|mic|mâncare
+🦞	homar|animal|bisque|clești|fructe de mare|homar european|homar roșu|supă cremă de crustacee
+🦀	rac|Rac|crab|horoscop|zodiac|zodie
+🐡	pește balon|animal|pește|pește țepos|țepi
+🐠	pește tropical|animal|exotic|pește|pești|tropical
+🐟	pește|animal|cină|horoscop|pescuit|pești|zodiac|zodie
+🐬	delfin|animal|mamifer acvatic|ocean
+🐳	balenă împroșcând apă|animal|apă|balenă|jet|ocean|plajă
+🐋	balenă|acvatic|animal|mamifer|ocean|plajă|uriaș
+🦈	rechin|animal|pește
+🐊	crocodil|animal|animale|grădina zoologică|reptilă|zoo
+🐅	tigru|animal|animal de pradă|animale|felină|grădină zoologică|sălbatic|zoo
+🐆	leopard|animal|animal de pradă|animale|felină|grădină zoologică|sălbatic|zoo
+🦓	zebră|animal sălbatic|dungi|zebra
+🦍	gorilă|animal|animal sălbatic
+🐘	elefant|animal sălbatic|junglă|savană
+🦛	hipopotam|animal|hipo
+🦏	rinocer|animal|animal sălbatic
+🐪	dromader|animal|cocoașă|cămilă|deșert
+🐫	cămilă|animal|cocoașe|cocoașă|deșert
+🦒	girafă|pete
+🦘	cangur|Australia|animal|australia|marsupial|salt|săritură|țopăit
+🐃	bivol|animal domestic|animale|apă|bizon|grădina zoologică|zoo
+🐂	bou|animal domestic|animale|horoscop|taur|zodiac|zodie
+🐄	vacă|animal domestic|animale|fermă|lapte|mu
+🐎	cal|animal|animal domestic|armăsar|cal de curse|curse|echitație|ecvestru|fermă|întrecere
+🐖	porc|animal domestic|animale|fermă|purcel|scroafă|slănină
+🐏	berbec|animal|animal domestic|animale|coarne|horoscop|oaie|zodiac|zoo
+🐑	oaie|animal|animal domestic|berbec|fermă|lână|miel|mioară|pufos
+🦙	lamă|alpaca|animal|blană|guanaco|lama|lână|vicuna
+🐐	capră|Capricorn|animal|animal domestic|animale|capricorn|fermă|lapte|zodiac|țap
+🦌	cerb|animal|animal sălbatic
+🐕	câine|animal de companie|animal domestic|animale|câini
+🐩	pudel|animal|caniș|câine|pufos|rasă
+🐈	pisică|animal de companie|animal domestic|animale|pisici|pisicuță|pisoi
+🐈‍⬛	pisică neagră|animal|felină|ghinion|miau|miorlăit|motan|mâță|neagră|negru|pisică
+🐓	cocoș|animal|animale|galinacee|masculin|ornitologie|pasăre
+🦃	curcan|pasăre|ziua recunoștinței
+🦚	păun|animal|colorat|fițe|fiță|mândrie|mândru|mândră|orgoliu|ornitologie|ostentativ|ostentație|paradă|pasăre|pasăre frumoasă
+🦜	papagal mare|animal|imitație|ornitologie|papagal|pasăre|pirat|vorbit|vorbitor
+🦢	lebădă|animal|grație|ornitologie|pasăre|rățușca cea urâtă
+🦩	flamingo|colorat|flamboaiant|ornitologie|pasăre|roz|tropical|viu colorat
+🕊️	porumbiță|pace|pasăre|porumbel|zbor
+🐇	iepure|animal|animal de companie|iepuraș|rozător
+🦝	raton|animal|curios|ursuleț spălător|viclean|șiret|șmecher
+🦨	sconcs|miros urât|mirositor|puți|urât mirositor|împuțit
+🦡	bursuc|animal|pacoste|viezure|viezure melivor
+🦫	castor|animal|baraj|dinți|ronțăit
+🦦	vidră|alunecos|animal|jucăuș|pescuit
+🦥	leneș|animal|lent|puturos|trândav
+🐁	șoarece|animal|animale|rozător|șoricel
+🐀	șobolan|animal|rozător
+🐿️	veveriță|animal|rozător
+🦔	arici|ace|țepi|țepos
+🐾	urme de lăbuțe|labe|lăbuțe|picioare|urme
+🐉	dragon|animal|balaur|basm|cavaler|cavaleri|poveste
+🐲	față de dragon|animal|balaur|basm|cap|cap de dragon|dragon|fantastic|față|poveste
+☕	băutură fierbinte|băutură|cafea|cafenea|ceai|ceai cald|ceașcă|cofeină|dimineață|fierbinte
+🍵	ceașcă fără mâner|băutură|cană|ceai|ceașcă|oolong
+🧃	cutie de băutură|băutură la cutie|cutie de suc|dulce|pai|suc|suc la cutie
+🥤	pahar cu pai|apă|băutură răcoritoare|fresh|sifon|suc
+🧋	ceai cu perle|boba|băutură|ceai|lapte|mâncare|perle|taiwan|tapioca
+🍶	sake|alcool|bar|băutură|cană|ceașcă|restaurant|sticlă
+🍺	halbă de bere|alcool|bar|bere|băutură|german|germania|halbă|octoberfest|oktoberfest|stein
+🍻	halbe de bere ciocnite|alcool|bar|bere|băut|băuturi|băutură|ciocnit|ciocnit halbe de bere|halbe|halbă|noroc|până la fund
+🥂	pahare ciocnite|băutură|ciocnit|ciocnit de pahare|noroc|pahar|sărbătoare|sărbătorire|sărbătorit
+🍷	pahar de vin|alcool|bar|băut|băutură|club|pahar|restaurant|vin
+🥛	pahar cu lapte|băutură|lapte|pahar
+🍼	biberon|bebe|bebeluș|băutură|lapte|nou-născut|sticlă|suzetă
+🍯	borcan cu miere|borcan|borcan de miere|dulce|miere|miere de albine|mâncare|urs
+🧊	cub de gheață|aisberg|băutură|gheață|rece|sloi de gheață|înghețat
+🍎	măr roșu|copt|dietă|fruct|fructe|măr|roșu|sănătate|sănătos
+🍏	măr verde|fruct|fructe|măr|verde
+🍐	pară|fruct|fructe
+🍊	mandarină|citrice|fruct|fructe|portocală|vitamina c
+🍋	lămâie|amar|citrice|fruct|fructe
+🍌	banană|exotic|fruct|fructe|mâncare|potasiu
+🍉	pepene verde|fruct|fructe|pepene|pepene roșu
+🍇	struguri|boabe|dionis|fruct|fructe|vin|viță de vie
+🍓	căpșună|bacă|fruct|fructe
+🫐	afine|afină|albastru|fructe|fructe de pădure|mâncare
+🍈	pepene galben|cantalup|fruct|fructe|galben|pepene
+🍒	cireșe|cireașă|fruct|fructe|lux|roșu|scump
+🍑	piersică|fruct|fructe
+🥭	mango|fruct|fructe|mâncare|tropical
+🍍	ananas|colada|exotic|fruct|fructe|pina|tropical
+🥥	nucă de cocos|cocotier|palmier|piña colada
+🥝	kiwi|fruct|fructe|mâncare
+🍅	roșie|fruct|fructe|legumă|mâncare|tomată
+🍆	vânătă|legumă
+🥑	avocado|fruct|fructe|mâncare
+🥦	broccoli|brocoli|conopidă
+🥬	verdețuri|bok choi|burger|frunze de salată|kale|lăptucă|mâncare|salată|salată verde|varză|varză chinezească|varză furajeră
+🥒	castravete|legume|murături|murătură|mâncare
+🌶️	ardei iute|ardei|iute|legumă|mâncare|picant
+🫑	ardei gras|ardei|ardei capia|ardei iute|gogoșar|legumă|mâncare
+🌽	știulete de porumb|cereale|cereală|fermă|porumb|recoltă|știulete
+🥕	morcov|legume|legumă|mâncare
+🧄	usturoi|aromă|condiment|cățel de usturoi|mâncare
+🧅	ceapă|aromă|condiment|mâncare
+🥔	cartof|cartofi|legume|legumă|mâncare
+🍠	cartof dulce copt|cartof|copt|dulce|mâncare
+🥐	croasant|corn|cornuleț|croissant|franțuzesc|mâncare|pâine
+🥯	bagel|brutărie|covrig|covrig cu brânză topită|covrig moale|mic dejun|mâncare|patiserie|pâine
+🍞	pâine|aliment|carbohidrați|franzelă|făină|glucide|mâncare|restaurant|toast
+🥖	baghetă de pâine|baghetă|franzelă|franțuzească|mâncare|pâine
+🥨	covrig|covrigei|covrigel|covrigi|împletit
+🧀	bucată de brânză|brânză|cașcaval|mâncare
+🥚	ou|mic-dejun|mâncare
+🍳	gătit|mic dejun|ou prăjit|ouă|ouă ochiuri|prăjit|restaurant|tigaie
+🧈	unt|lactate|mâncare
+🥞	clătite|clătită|crepe|mâncare
+🧇	gofră|fier de călcat|mic dejun|mâncare|nehotărât|vafă|waffle
+🥓	bacon|carne|costiță|mic-dejun|mâncare|șuncă
+🥩	bucată de carne|antricot|carne roșie|cotlet|friptură|halcă de carne
+🍗	pulpă de pasăre|aliment|ciocănel|copan de pui|copănele|curcan|foame|os|pasăre|pui|pulpă|pulpă de pui
+🍖	os cu carne|carne|os
+🌭	hot dog|cârnat|fast food|muștar
+🍔	hamburger|burger|carne|fast food|foame|mâncare
+🍟	cartofi prăjiți|cartofi|fast food|french fries|mâncare
+🍕	pizza|brânză|fast food|felie|foame|mâncare|pepperoni
+🥪	sandvici|fast food|pâine|sandviș
+🥙	lipie umplută|falafel|giros|gyro|kebab|lipie|lipii umplute|mâncare|șaorma
+🧆	falafel|chifteluță|mâncare|năut
+🌮	taco|fast food|lipie|mexican|mâncare
+🌯	burrito|lipie|mexican|mâncare|ruladă|sandvici rulat|sandviș rulat
+🥗	salată verde|legume|mâncare|salată|verde
+🥘	cratiță cu mâncare|cratiță|mâncare|oală cu mâncare|paella|tigaie|tigaie cu mâncare
+🍲	oală cu mâncare|bol|castron|ciorbă|mâncare|oală|supă|tocană
+🍝	spaghete|chiftele|italia|mâncare|mâncare italienească|paste|restaurant
+🍜	castron aburind|bețișoare|bol|castron|fierbinte|mâncare|pho|ramen|supă|tăiței
+🍛	orez cu curry|condiment|curry|mâncare|orez
+🍚	orez gătit|mâncare|orez|preparare
+🍙	chifteluțe de orez|Japonia|chifteluțe|gălușcă de orez|găluște de orez|japonez|japonia|mâncare|orez|perișoare
+🍘	biscuit de orez|biscuit|mâncare|orez
+🍥	ruladă japoneză cu pește|desert|mâncare|paste|pateu|patiserie|pește|restaurant|ruladă
+🍣	sushi|mâncare
+🍤	crevete prăjit|crevete|prăjire|prăjit|tempura
+🍱	mâncare japoneză la pachet|bento|japonia|mâncare|pachet
+🥟	găluște chinezești|empanada|gyōza|gălușcă|jiaozi|pierogi|potsticker|umplutură
+🍦	înghețată cremă|cornet|desert|dulce|mâncare|restaurant|înghețată
+🍧	desert din fulgi de gheață|desert|dulce|gheață|restaurant|înghețată
+🍨	înghețată|cremă|desert|dulce|mâncare|restaurant
+🍩	gogoașă americană|desert|dulce|glazură|gogoașă|mâncare
+🍪	fursec|bucăți de ciocolată|chocolate chip|cookie|desert|dulce
+🍰	tartă|aluat|desert|dulce|felie|patiserie|prăjitură|tort
+🧁	brioșă|bunătate|cofetărie|cupcake|desert|dulce|mâncare|patiserie|prăjitură|zahăr
+🥧	plăcintă|aluat|fruct|fructe|patiserie|plăcintă de dovleac|plăcintă de mere|umplutură
+🍫	baton de ciocolată|baton|ciocolată|desert|dulce
+🍬	bomboană|carii|desert|dulce|halloween
+🍭	acadea|bomboană|bomboană pe băț|băț|desert|dulce|mâncare
+🍮	șarlotă|budincă|desert|dulce
+🍿	popcorn|cinematograf|film|floricele|floricele de porumb|pop-corn|porumb
+🥜	arahide|alune|legume|legumă|mâncare|nuci
+🌰	castană|alună de pământ|migdale|migdală|plantă
+🥣	castron cu lingură|bol|cereale|mic dejun|terci
+🍴	furculiță și cuțit|cină|cuțit|foame|furculiță|gustare|gătit|hrană|masă|mi-e foame|mic dejun|mâncare|pap|restaurant|tacâmuri
+🥄	lingură|mâncare|tacâmuri
+🔪	cuțit de bucătărie|armă|bucătar|bucătărie|chef|cuțit|gătit|instrument|unealtă
+🥢	bețișoare japoneze|bețe pentru sushi|bețigașe|bețișoare|bețișoare de mâncat|hashi|jeotgarak|kuaizi
+🚗	automobil|condus|mașină|vehicul|șofat
+🚕	taxi|autovehicul|mașină|taxi galben|taximetrie|taximetrist
+🚙	vehicul recreațional|SUV|călătorie|călătorii|jeep|mașină|vacanță|vehicul
+🚌	autobuz|transport|vehicul|școală
+🚎	troleibuz|autobuz|tramvai|transport|transport în comun|troleu|vehicul
+🏎️	mașină de curse|curse|cursă|mașină|întrecere
+🚓	mașină de poliție|autovehicul|gardă|miliție|patrula|patrulă|poliție
+🚑	ambulanță|urgență|vehicul
+🚒	mașină de pompieri|incendiu|pompieri|vehicul
+🚐	microbuz|autobuz|condus|furgonetă|transport|vehicul|șofat
+🛻	camionetă|automobil|camion|mașină|mașină papuc|transport
+🚚	camion de marfă|camion|condus|livrare|marfă|vehicul|șofat
+🚛	camion articulat|articulat|camion|condus|vehicul|șofat
+🚜	tractor|agricultură|vehicul
+🏍️	motocicletă|curse|motor|transport
+🛵	scuter|motocicletă|motor|motoretă|motoscuter|scooter
+🚲	bicicletă|biclă|ciclism|ciclist|spinning|vehicul
+🛴	trotinetă|scooter|scuter
+🚨	girofar de poliție|alertă|far|girofar|lumină|mașină|mașină de poliție|poliție|semnal luminos|sirene|sirenă|urgență
+🚔	mașină de poliție care se apropie|autovehicul|mașină|poliție|sosire
+🚍	autobuz care se apropie|autobuz|autoturism|autovehicul|mașini|sosire|vehicul
+🚘	automobil care se apropie|a conduce|automobile|condus|mașini|mașină|sosire|vehicul|șofat
+🚖	taxi care se apropie|apropiere|autovehicul|condus|mașină|taxi galben|taximetrie|taximetrist|uber|șofat
+🚆	tren|cale ferată|sosire|sosit|șine
+🚇	metrou|călătorie|tren|tunel
+🚊	tramvai|transport|troleibuz|troleu
+🚉	gară|cale ferată|haltă|stație|tren
+✈️	avion|aeronavă|călătorie|voiaj|zbor
+🛫	plecare avion|aeronavă|avion|check in|check-in|călătorie|decolare|plecare|plecări|îmbarcare
+🛬	sosire avion|aeronavă|aterizare|avion|pistă|sosire|sosiri
+🚀	rachetă|cosmos|călătorie|lansare|rachete|spațiu
+🛸	farfurie zburătoare|OZN|extraterestru|extratereștrii
+🚁	elicopter|călătorie|elice|vehicul|zbor
+⛵	barcă cu pânze|barcă|iaht|navigație|pânze|stațiune|yacht
+🚤	barcă de viteză|barcă|barcă cu motor|călătorie|iaht|lac|lux|miliardar|milionar|motor|vară|viteză|șalupă
+🛥️	barcă cu motor|barcă|iaht|motonavă|motor|vapor|viteză|șalupă
+🚢	vapor|călătorie|maritim|naval|navigație|navă|pasageri|vas
+⚓	ancoră|ancorare|instrument|navă|vapor|vas
+⛽	pompă de combustibil|alimentare|benzină|benzinărie|combustibil|diesel|pompă|pompă de alimentare la benzinărie
+🚦	semafor vertical|condus|intersecție|semafor|semnal|stop|trafic|șofat
+🏠	casă|acasă|casă dulce casă|casă la țară|casă pe pământ|clădire|locuință|suburbie
+🏡	casă cu grădină|acasă|casă|casă cu curte|casă dulce casă|casă la țară|clădire|grădină|locuință|suburbie|verdeață
+🏢	clădire de birouri|birouri|bloc|bloc de birouri|clădire|corporatiști|job|muncă|office|slujbă
+🏣	oficiu poștal japonez|Japonia|clădire|japonez|japonia|poștă|poștă japoneză
+🏥	spital|clădire|doctor|medic|medicină|sănătate
+🏦	bancă|clădire
+🏨	hotel|cazare|clădire
+🏪	magazin non-stop|24|24 de ore|clădire|magazin|mic magazin de cartier|mixt|non-stop|nonstop|program nonstop|supermarket
+🏫	școală|clădire|educație|învățământ
+🏭	fabrică|clădire|producție|uzină
+🏰	castel|Europa|clădire|europa|european
+🗼	turnul Tokio|Tokio|Tokyo|tokio|turn
+🗽	Statuia Libertății|libertate|new york|ny|nyc|statuia libertății|statuie
+🗺️	harta lumii|hartă|lume
+🧭	busolă|compas|direcție|magnetic|navigație|orientare|pol
+📱	telefon mobil|celular|comunicare|dispozitiv|mobil|mobilitate|telefon
+📞	receptor de telefon|comunicare|receptor|telefon|voip
+☎️	telefon|fix
+💻	computer laptop|PC|birou|calculator|computer|computer personal|laptop|notebook|pc|portabil
+🖥️	computer desktop|birou|calculator|computer|computer de birou|desktop|monitor
+⌨️	tastatură|calculator|computer|taste
+🖨️	imprimantă|calculator|computer|imprimare|printa|printer|tipărire
+🖱️	maus|calculator|computer|dispozitiv|mouse|periferic
+🔋	baterie|energie
+🔌	fișă electrică|electric|electricitate|fișă|priză|ștecher
+💡	bec|bandă desenată|benzi desenate|comic|desene|electric|electricitate|idee|lumină
+🔦	lanternă|baterie|electric|instrument|lumină
+⌚	ceas de mână|ceas|timp
+⏰	ceas deșteptător|alarmă|așteptare|ceas|oră|târziu
+⏳	clepsidră cu nisip care se scurge|așteptare|clepsidră|clepsidră în care curge nisipul|cronometru|curgere|nisip|ore|temporizator|timp
+⌛	clepsidră cu nisipul scurs|clepsidră|cronometru|nisip|temporizator|timp
+📡	antenă satelit|antenă|comunicare|contact|extratereștri|satelit|știință
+📷	cameră foto|aparat de fotografiat|cameră|călătorie|excursie|fotografie|poză|selfie|video
+📸	cameră foto cu bliț|aparat de fotografiat|bliț|cameră|fotografie|video
+📹	cameră video|amator|cameră|filmare|video
+🎥	aparat de filmat|a filma|bollywood|cameră|cameră video profesională|cameră video profesionistă|cinema|film|filmare|hollywood|înregistrare
+📺	televizor|tv|video
+📻	radio|divertisment|tbt|video
+🎙️	microfon de studio|microfon|muzică|studio
+🎧	cască audio|cască|cască extraauriculară|cască intraauriculară|căști|sunet
+🎤	microfon|cântec|karaoke|muzică|sunet|voce
+🎮	joc video|controller|divertisment|joc|playstation
+🕹️	joystick|joc|manetă|video
+🎯	fix la țintă|aruncare|centru|darts|divertisment|reușită|țintă
+🎲	zar|divertisment|joc|noroc
+🧩	piesă de puzzle|componentă|indiciu|joc de puzzle|logică|mozaic|piesă|potrivire|puzzle
+⚽	minge de fotbal|fotbal|minge|sport
+🏀	baschet|coș|minge|sport
+🏈	fotbal american|american|balon oval|fotbal|minge|sport|super bowl
+⚾	baseball|minge|sport
+🎾	tenis|minge|rachetă|sport
+🏐	volei|joc|meci|minge|mână|sport
+🏉	rugby|balon oval|fotbal|minge|sport
+🎱	biliard|8|bilă|gaură|joc|opt
+🏓	ping pong|joc|minge|paletă|pingpong|sport|tenis de masă
+🏸	badminton|fluturaș|rachetă|sport
+🥊	mănușă de box|box|mănuși|mănușă|pugilism|sport
+🥋	costum arte marțiale|arte marțiale|costum|judo|karate|sport|taekwondo|uniformă
+⛳	steag în gaură la golf|gaură|golf|joc|sport|steag
+🏹	arc și săgeată|Săgetător|arc|arc cu săgeată|arcaș|armă|instrument|săgeată|zodiac|zodie
+🎣	undiță|agrement|pescuit|pește|sport
+🔑	cheie|descuia|lacăt|parolă|încuia
+🗝️	cheie veche|cheie|indiciu|lacăt|vechi|vechime|închis|încuiat
+🔒	lacăt închis|blocat|lacăt|privat|siguranță|închis|încuiat
+🔓	lacăt deschis|debloca|deblocat|deschide|deschis|descuia|descuiat|lacăt|spart
+🔐	lacăt închis cu cheie|cheie|lacăt|lacăt de bicicletă|securizat|sigur|siguranță|închis|încuiat
+📌	piuneză|ac|colaj|fixare|pioneză
+📍	ac cu gămălie|ac cu gămălie rotundă|bold|hartă|indicator|locație|pin|piuneză
+📎	agrafă de hârtie|agrafă|agrafă de birou
+🖇️	agrafe de hârtie înlănțuite|agrafe|agrafe de birou unite|agrafe unite|agrafă|unire|înlănțuire
+✏️	creion
+✒️	peniță neagră|peniță|stilou
+🖊️	pix|cariocă|mină|pastă|stilou
+🖋️	stilou|cerneală|peniță|rezervor
+📝	notă|comunicare|creion|informații|media|memo|notiță|scriere
+📚	cărți|bibliotecă|carte|cunoștiințe|educație|facultate|romane|studii|studiu|învățat|învățătură|școală
+📖	carte deschisă|bibliotecă|carte|citit|cunoaștere|cunoștiințe|deschis|educație|facultate|roman|învățământ|școală
+📒	registru|caiet de notițe|carnet|date
+📓	carnet|caiet
+📔	caiet cu copertă decorativă|caiet|carnet|carte|copertă|decorațiune|educație|notițe|scriere|scris|învățământ|școală
+📕	carte închisă|carte|educație|închis|învățământ
+📗	carte verde|bibliotecă|carte|citit|educație|facultate|verde|învățământ|școală
+📘	carte albastră|albastră|bibliotecă|carte|citit|educație|învățământ
+📙	carte portocalie|bibliotecă|carte|citit|educație|portocaliu|învățământ
+📂	dosar de arhivare deschis|deschis|director|dosar|dosar cu fișiere deschis|fișier|fișiere
+📁	dosar de arhivare|dosar|dosar cu fișiere|fișier|fișiere
+📅	calendar|dată
+📆	calendar cu file detașabile|calendar
+📈	grafic ascendent|creștere|date|diagramă|tendință
+📉	grafic descendent|curbă negativă|diagramă|scădere|tendință
+📊	diagramă cu bare|bare|coloane|diagramă|grafic
+💰	sac cu bani|bancă|bani|bogat|bogăție|cash|câștig|câștigat|dolar|dolari|miliard|milion|numerar|pariu|plată|plătit|preț|pungă|pungă cu bani|sac
+💵	bancnotă dolar|bancnotă|bancă|bani|dolar|dolari|hârtie|monedă|monedă de schimb|valută
+💴	bancnotă yen|bancnotă|bani|cash|hârtie|monedă|monedă de schimb|valută|yen
+💶	bancnotă euro|100|bancnotă|bancă|bani|bogat|cash|euro|hârtie|monedă|o sută|valută
+💷	bancnotă liră sterlină|bancnotă|bancnotă lire sterline|bancă|bani|cash|hârtie|lire|lire sterline|liră|liră sterlină|miliard|milion|monedă|valută
+💳	card de credit|bancă|bani|card|card bancar|cash|credit|numerar|plată|plătit|taxă
+🧾	chitanță|contabilitate|dovadă|evidențe|evidență|factură|proces-verbal|recipisă
+🛠️	ciocan și cheie fixă|cheie de piulițe|cheie fixă|cheie franceză|ciocan|ciocan și cheie|instrument|unealtă
+🔧	cheie fixă|bricolaj|cheie de piulițe|cheie franceză|instrument|piuliță|reparare|reparații
+🔨	ciocan|bricolaj|construcții|cui|instrument|reparații|unealtă
+⚙️	rotiță zimțată|instrument|roată|roată dințată|roată zimțată|rotiță|rotiță dințată|setări|zimți
+🧰	trusă de scule|cufăr|cutie|cutie de scule|cutie roșie|instrument|ladă|mecanic|sculă|unealtă|unelte
+🧲	magnet|atracție|formă de u|magnetic|potcoavă|pozitiv negativ
+💣	bombă|bandă desenată|benzi desenate|bum|desen|desene|explozie|fierbinte|fitil|periculos
+🧪	eprubetă|chimie|chimist|experiment|farmacist|laborator|știință
+💊	pastilă|boală|bolnav|doctor|doctorie|doctorii|farmacie|medic|medicament|medicamente|pastile|pilulă|tratament|vitamine
+💉	seringă|ac|antigripal|boală|bolnav|doctor|injecție|medicament|siringă|tratament|vaccin|vaccinare
+🩺	stetoscop|doctor|inimă|medicină
+🧬	ADN|biolog|biologie|biologă|evoluție|evoluționism|gene|genetică|genă|viață
+🔬	microscop|cercetare|experiment|instrument|laborator|medical|știință
+🔭	telescop|cercetare|contact|extraterestru|extratereștri|instrument|spațiu|stele|știință
+🛒	cărucior de cumpărături|coș|cumpărături|cărucior
+🛍️	sacoșe de cumpărături|cumpărături|plase de cumpărături|plasă|pungă|shopping|transport
+🎒	rucsac|drumeție|educație|geantă|ghiozdan|rechizite|transport|școală
+👜	geantă de mână|accesoriu|cumpărături|damă|feminin|geantă|haine|poșetă|shopping|îmbrăcăminte
+👛	poșetă|accesorii|accesoriu|cumpărături|elegant|feminin|geantă|haine|monede|shopping|îmbrăcăminte
+👓	ochelari|ochelari de soare|ochelari de vedere|ochi|vedere
+🕶️	ochelari de soare|ochelari|ochi|protecție|soare|întunecat
+👕	tricou|albastru|cumpărături|haine|polo|shopping|t-shirt|îmbrăcăminte
+👖	blugi|albastru|casual|cumpărături|haine|jeans|jeanși|pantalon|pantaloni|shopping|weekend|îmbrăcăminte
+👗	rochie|cumpărături|damă|elegant|haine|shopping|îmbrăcăminte
+👟	pantof sport|adidași|alergare|atletic|atletism|masculin|pantofi|rapid|repede|sport|teniși|îmbrăcăminte|încălțăminte|șut
+👠	pantof cu toc|cumpărături|damă|eleganță|femeie|feminin|haine|modă|pantofi|rochie|shopping|stiletto|toc|toc înalt|tocuri|încălțăminte
+🧢	șapcă|șapcă cu cozoroc|șapcă de baseball
+👒	pălărie de damă|accesorii|damă|femeie|feminin|haine|pălărie|pălărie cu panglică|îmbrăcăminte
+💍	inel|briliant|căsătorie|diamant|logodnă|nuntă|romantic|scânteietor|strălucitor
+🌂	umbrelă închisă|accesoriu|ploaie|strâns|umbrelă
+🧹	mătură|curățat|curățenie|măturat|vrăjitoare|zbor
+🧺	coș|agricultură|picnic|recoltă|rufe
+🛏️	pat|cazare|hotel|somn
+🚪	ușă|dulap|ușa de la intrare
+🪑	scaun|loc|mobilier|mobilă|stat jos|șezut
+🚿	duș|apă
+🛁	cadă|baie
+🧼	săpun|baie|clăbuc|curat|curățare|curățat|curățenie|spumă|spălare|săpunieră|îmbăiere
+🪥	periuță de dinți|baie|curățare|dantură|dentară|dinte|igienă|obiect|periaj|periere
+✅	buton de bifă|bifare|bifat|bifă|buton|completat|finalizat|gata|semn de bifare|terminat|✓
+❌	semnul x|anulare|x|×|închidere|înmulțire
+❎	buton x|buton|pătrat|semnul înmulțirii|x|×|înmulțire
+❓	semnul întrebării roșu|?|punctuație|semn|semnul întrebării|întrebare
+❔	semnul întrebării alb|?|alb|contur|punctuație|semn|întrebare
+❗	semnul exclamării|!|exclamare|exclamație|mirare|punctuație|semn
+❕	semnul exclamării alb|alb|contur|exclamare|exclamație|punctuație|semn
+‼️	semn dublu de exclamare|!|dublu|dublă exclamare|exclamare|exclamație|punctuație|semn
+⁉️	semn de exclamare și întrebare|!|!?|?|exclamare|exclamare și întrebare|exclamație|punctuație|semn de punctuație|semnul exclamării|semnul întrebării|întrebare
+⚠️	avertisment|atenție|avertizare
+⛔	acces interzis|acces|interdicție|interzis|nu|nu treceți|pe aici nu se trece|trafic
+🚫	interzis|fum|interdicție|intrare|nu
+🚭	fumatul interzis|fumat|interdicție|interzis fumatul|nu|nu se fumează
+🔞	interzis sub 18 ani|18|interdicție|interzis|interzis minorilor|minor|minori|nu|restricție vârstă
+📵	telefoanele mobile sunt interzise|celular|fără telefoane|interdicție|interzis|mobil|nu|telefon
+♻️	simbolul pentru reciclare|reciclare|simbol reciclare
+✔️	bifă îngroșată|bifa|bifat|bifă|gata|semn de bifare|terminat
+➕	plus|+|adunare|matematică|semn
+➖	minus|-|liniuță|mate|matematică|scădere|semn minus|semn minus îngroșat|–
+➗	împărțire|matematică|semn|semnul împărțirii îngroșat|÷
+✖️	înmulțire|anulare|semn|semnul înmulțirii îngroșat|x|înmulți
+💲	semnul dolar îngroșat|bani|cash|dolar|miliard|milion|numerar|plată|valută
+™️	marcă comercială|comercială|marcă|marcă înregistrată|tm|trademark
+©️	drepturi de autor|c|copyright|drept de autor
+®️	marcă înregistrată|oficial|r|înregistrat
+🔴	cerc roșu|bulină roșie|cerc|figură geometrică|formă geometrică|geometric|roșu
+🟠	cerc portocaliu|bulină|bulină portocalie|cerc|portocaliu
+🟡	cerc galben|bulină|bulină galbenă|cerc|galben
+🟢	cerc verde|bulină|cerc|verde
+🔵	cerc albastru|albastru|bulină albastră|cerc|figură geometrică|formă geometrică|geometric
+🟣	cerc violet|bulină|cerc|mov|violet
+⚫	cerc negru|bulină neagră|cerc|figură geometrică|formă geometrică|geometric|negru
+⚪	cerc alb|alb|bulină albă|cerc|figură geometrică|formă geometrică|geometric
+🟤	cerc maro|bulină|cerc|maro
+🔺	triunghi roșu cu vârful în sus|figură geometrică|formă geometrică|geometric|roșu|sus|triunghi|vârf
+🔻	triunghi roșu cu vârful în jos|figură geometrică|formă geometrică|geometric|jos|roșu|triunghi|vârf
+🔸	romb portocaliu mic|diamant|figură geometrică|formă geometrică|geometric|portocaliu|romb
+🔹	romb albastru mic|albastru|diamant|figură geometrică|formă geometrică|geometric|romb
+🔶	romb portocaliu mare|diamant|figură geometrică|formă geometrică|geometric|portocaliu|romb
+🔷	romb albastru mare|albastru|diamant|figură geometrică|formă geometrică|geometric|romb
+⬛	pătrat negru mare|figură geometrică|formă geometrică|geometric|negru|pătrat
+⬜	pătrat alb mare|figură geometrică|formă geometrică|geometric|pătrat
+◼️	pătrat negru mediu|figură geometrică|formă geometrică|geometric|geometrie|pătrat
+◻️	pătrat alb mediu|figură geometrică|formă geometrică|geometric|pătrat
+▶️	buton de redare|buton play|dreapta|redare|săgeată|triunghi
+⏸️	buton de suspendare|bare|buton de pauză|buton de întrerupere|două|pauză|vertical|întrerupere
+⏹️	buton de oprire|buton oprire|pătrat|stop
+⏺️	buton de înregistrare|buton|cerc|înregistrare
+⏭️	buton pentru melodia următoare|buton|buton melodia următoare|melodia următoare|scena următoare|săgeată|triunghi|următorul|înainte
+⏮️	buton pentru melodia anterioară|cântecul anterior|derulare|melodia anterioară|scena anterioară|săgeată|triunghi|ultima|înapoi
+⏩	buton de derulare rapidă înainte|buton repede înainte|dublu|repede înainte|săgeată|triunghi|înainte
+⏪	buton de derulare rapidă înapoi|derulare înapoi|dublu|săgeată|triunghi|înapoi
+🔀	buton de redare aleatorie|amestecare|săgeți|încrucișare
+🔁	buton de repetare|buton repetare|pe repeat|repetare|sens orar|sensul acelor de ceasornic|săgeți
+🔂	buton de repetare unică|buton repetare unică|o dată|pe repeat|repetare|sens orar|sensul acelor de ceasornic|unic
+🔄	buton cu săgeți în sens antiorar|antiorar|buton cu săgeți în sens invers acelor de ceasornic|dejavu|din nou|iar|invers|invers acelor de ceasornic|repeta|sens|sens invers acelor de ceasornic|săgeată|încă o dată
+🔃	săgeți verticale în sens orar|refresh|reîncărcare|sensul acelor de ceasornic|sincronizare|săgeți|săgeți verticale orientate în sensul acelor de ceasornic
+⬆️	săgeată orientată în sus|cardinal|direcție|indicator|nord|sus|săgeată|săgeată în sus
+⬇️	săgeată orientată în jos|cardinal|direcție|indicator|jos|sud|săgeată|săgeată în jos
+⬅️	săgeată orientată în stânga|cardinal|direcție|indicator|stânga|săgeată|vest
+➡️	săgeată orientată în dreapta|cardinal|direcție|dreapta|est|indicator|punct cardinal|săgeată
+↗️	săgeată orientată în dreapta-sus|direcție|dreapta|indicator|intercardinal|nord-est|sus|săgeată
+↘️	săgeată orientată în dreapta-jos|direcție|dreapta|indicator|intercardinal|jos|sud-est|săgeată
+↙️	săgeată orientată în stânga jos|direcție|indicator|intercardinal|jos|stânga|sud-vest|săgeată
+↖️	săgeată orientată în stânga-sus|direcție|indicator|intercardinal|nord-vest|stânga|sus|săgeată
+↕️	săgeată sus-jos|indicator|sus|săgeată
+↔️	săgeată dreapta-stânga|indicator|săgeată|săgeată stânga-dreapta
+↩️	săgeată dreapta curbată spre stânga|curbă|indicator|stânga|săgeată|săgeată întoarcere spre stânga
+↪️	săgeată stânga curbată spre dreapta|curbă|dreapta|indicator|săgeată|săgeată întoarcere spre dreapta
+🔙	săgeată cu textul BACK|back|indicator|săgeată|înapoi
+🔚	săgeată cu textul END|end|final|indicator|săgeată
+🔛	săgeată cu textul ON!|ON!|indicator|marcaj|săgeată|săgeată să pornim|îndemn
+🔜	săgeată cu textul SOON|brb|curând|indicator|pe drum|sunt pe drum|săgeată|săgeată în curând
+🔝	săgeată cu textul TOP|sus|săgeată|săgeată în sus|vârf
+☑️	casetă de votare bifată|bifa|bifat|bifă|casetă|căsuță|gata|vot
+🔘	buton radio|buton|figură geometrică|formă geometrică|geometric|radio|rotund
+🔳	buton pătrat alb|cadru|contur|figură geometrică|formă geometrică|geometric|pătrat
+🔲	buton pătrat negru|cadru|figură geometrică|formă geometrică|geometric|pătrat
+ℹ️	informații|i|punct de informații|sursă de informații
+Ⓜ️	litera M într-un cerc|cerc|litera m într-un cerc|m|m în cerc
+🆗	buton cu textul OK|OK|bine
+🆒	buton cu textul COOL|buton cool|cool|ok|tare
+🆕	buton cu textul NEW|buton NEW|nou
+🆓	buton cu textul FREE|buton FREE|free|gratis|liber
+🆙	buton cu textul UP!|buton|buton UP!|exclamare|sus
+🆘	buton S.O.S.|S.O.S.|ajutor|buton SOS|sos
+🔤	introducere litere latine|abc|alfabet|introducere|latin|latine|latină|litere|text
+🔠	introducere majuscule latine|ABCD|caracter|introducere|latin|latine|litere|litere mari|majuscule
+🔡	introducere minuscule latine|abcd|caracter|introducere|introducere caracter latin mic|latin|latine|latină|litere|litere mici|minuscule|text
+🔢	introducere numere|123|1234|cifre|introducere|numere
+#️⃣	tastă: #|tastă
+*️⃣	tastă: *|tastă
+0️⃣	tastă: 0|0|tastă|zero
+1️⃣	tastă: 1|1|tastă|unu
+2️⃣	tastă: 2|2|doi|tastă
+3️⃣	tastă: 3|3|tastă|trei
+4️⃣	tastă: 4|4|patru|tastă
+5️⃣	tastă: 5|5|cinci|tastă
+6️⃣	tastă: 6|6|tastă|șase
+7️⃣	tastă: 7|7|tastă|șapte
+8️⃣	tastă: 8|8|opt|tastă
+9️⃣	tastă: 9|9|nouă|tastă
+🔟	tastă: 10|tastă
+☪️	stea și semilună|islam|islamism|musulman|musulmană|ramadan|religie|semilună|stea
+✡️	steaua lui David|David|david|evreu|iudaism|religie|stea|steaua lui david
+☮️	semnul păcii|pace|pașnic|simbol|vindecare
+✝️	cruce latină|creștin|creștinism|cristos|cruce|hristos|religie
+☯️	yin yang|dificil|religie|tao|taoism|total|vieți|yang|yin|yin și yang|ying
+♾️	infinit|etern|nelimitat|universal
+🔱	emblemă trident|ancoră|corabie|furcă|instrument|maritim|poseidon|trident
+⚜️	floare de crin stilizată|cavaleri|crin|fleur de lis|floare de crin
+🏁	steag cu pătrățele|curse|cursă|câștigător|final|finish|pătrățele|steag|steag în carouri
+🚩	steag triunghiular|fanion|golf|steag|steguleț|triunghi
+🎌	steaguri încrucișate|Japonia|japonez|japonia|steag|sărbătorire|încrucișare|încrucișat
+🏴	steag negru|fluturând|steag
+🏳️	steag alb|alb|fluturând|pace|steag
+🏳️‍🌈	steag curcubeu|bisexual|curcubeu|gay|homosexual|lesbiană|lgbt|lgbtq|mândrie|pride|queer|transgen|transsexual
+🇸🇦	steag: Arabia Saudită|steag
+🇦🇪	steag: Emiratele Arabe Unite|steag
+🇰🇼	steag: Kuweit|steag
+🇶🇦	steag: Qatar|steag
+🇧🇭	steag: Bahrain|steag
+🇴🇲	steag: Oman|steag
+🇾🇪	steag: Yemen|steag
+🇯🇴	steag: Iordania|steag
+🇮🇶	steag: Irak|steag
+🇸🇾	steag: Siria|steag
+🇱🇧	steag: Liban|steag
+🇵🇸	steag: Teritoriile Palestiniene|steag
+🇪🇬	steag: Egipt|steag
+🇸🇩	steag: Sudan|steag
+🇱🇾	steag: Libia|steag
+🇹🇳	steag: Tunisia|steag
+🇩🇿	steag: Algeria|steag
+🇲🇦	steag: Maroc|steag
+🇲🇷	steag: Mauritania|steag
+🇸🇴	steag: Somalia|steag
+🇹🇷	steag: Turcia|steag
+🇮🇷	steag: Iran|steag
+🇵🇰	steag: Pakistan|steag
+🇮🇳	steag: India|steag
+🇺🇸	steag: Statele Unite ale Americii|steag
+🇬🇧	steag: Regatul Unit|steag
+🇫🇷	steag: Franța|steag
+🇩🇪	steag: Germania|steag
+🇪🇸	steag: Spania|steag
+🇮🇹	steag: Italia|steag
+🇧🇷	steag: Brazilia|steag
+🇦🇷	steag: Argentina|steag
+🇨🇳	steag: China|steag
+🇯🇵	steag: Japonia|steag
+🇰🇷	steag: Coreea de Sud|steag
+🇷🇺	steag: Rusia|steag
+🇨🇦	steag: Canada|steag
+🇦🇺	steag: Australia|steag
+🇺🇳	steag: Națiunile Unite|steag
+🇿🇦	steag: Africa de Sud|steag
+🇳🇬	steag: Nigeria|steag
+🇰🇪	steag: Kenya|steag
+🇪🇹	steag: Etiopia|steag
+🇬🇭	steag: Ghana|steag
+🇸🇳	steag: Senegal|steag
+🇨🇮	steag: Côte d’Ivoire|steag
+🇨🇲	steag: Camerun|steag
+🇺🇬	steag: Uganda|steag
+🇹🇿	steag: Tanzania|steag
+🇿🇼	steag: Zimbabwe|steag
+🇮🇩	steag: Indonezia|steag
+🇲🇾	steag: Malaysia|steag
+🇸🇬	steag: Singapore|steag
+🇹🇭	steag: Thailanda|steag
+🇻🇳	steag: Vietnam|steag
+🇵🇭	steag: Filipine|steag
+🇧🇩	steag: Bangladesh|steag
+🇱🇰	steag: Sri Lanka|steag
+🇳🇵	steag: Nepal|steag
+🇦🇫	steag: Afganistan|steag
+🇰🇿	steag: Kazahstan|steag
+🇺🇿	steag: Uzbekistan|steag
+🇦🇿	steag: Azerbaidjan|steag
+🇦🇲	steag: Armenia|steag
+🇬🇪	steag: Georgia|steag
+🇳🇱	steag: Țările de Jos|steag
+🇧🇪	steag: Belgia|steag
+🇨🇭	steag: Elveția|steag
+🇦🇹	steag: Austria|steag
+🇸🇪	steag: Suedia|steag
+🇳🇴	steag: Norvegia|steag
+🇩🇰	steag: Danemarca|steag
+🇫🇮	steag: Finlanda|steag
+🇵🇱	steag: Polonia|steag
+🇵🇹	steag: Portugalia|steag
+🇬🇷	steag: Grecia|steag
+🇮🇪	steag: Irlanda|steag
+🇨🇿	steag: Cehia|steag
+🇭🇺	steag: Ungaria|steag
+🇷🇴	steag: România|steag
+🇺🇦	steag: Ucraina|steag
+🇲🇽	steag: Mexic|steag
+🇨🇱	steag: Chile|steag
+🇨🇴	steag: Columbia|steag
+🇵🇪	steag: Peru|steag
+🇻🇪	steag: Venezuela|steag
+🇨🇺	steag: Cuba|steag
+🇳🇿	steag: Noua Zeelandă|steag

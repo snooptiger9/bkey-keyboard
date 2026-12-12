@@ -33,6 +33,8 @@ final class EmojiSuggester {
     private static final Map<String, String> NL_MAP = new HashMap<>();
     // Ukrainian, used only on the Ukrainian keyboard (kept apart from the Russian words).
     private static final Map<String, String> UK_MAP = new HashMap<>();
+    // Romanian, used only on the Romanian keyboard.
+    private static final Map<String, String> RO_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -366,6 +368,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(RO_MAP,
+            "dragoste|❤️ iubesc|❤️ inimă|❤️ dor|🥺 îmbrățișare|🤗 pupici|😘 pup|😘 sărut|😘 fericit|😊 fericită|😊 bucuros|😊 zâmbet|😊 haha|😂 amuzant|😂 trist|😢 plâng|😭 supărat|😠 nervos|😠 frică|😨 obosit|😴 obosită|😴 somn|😴 bolnav|🤒 tare|😎 super|🤩 perfect|👌 bine|👍 ok|👌 ",
+            "mulțumesc|🙏 mersi|🙏 scuze|🙏 salut|👋 bună|👋 felicitări|🎉 dimineața|☀️ noapte|🌙 aniversare|🎂 tort|🎂 cadou|🎁 petrecere|🎉 prieten|🤝 prietena|🤝 familie|👨‍👩‍👧 mama|👩 tata|👨 copil|👶 nuntă|💒 ",
+            "mâncare|🍽️ foame|🍽️ cafea|☕ ceai|🍵 pâine|🍞 apă|💧 lapte|🥛 pizza|🍕 înghețată|🍦 ciocolată|🍫 măr|🍎 banană|🍌 bere|🍺 vin|🍷 ",
+            "casa|🏠 acasă|🏠 școală|🏫 muncă|💼 spital|🏥 doctor|👨‍⚕️ bani|💰 mașină|🚗 tren|🚆 avion|✈️ mare|🌊 soare|☀️ ploaie|🌧️ zăpadă|❄️ cald|🥵 frig|🥶 stea|⭐ flori|💐 foc|🔥 câine|🐶 pisică|🐱 muzică|🎵 film|🎬 carte|📚 fotbal|⚽ victorie|🏆 românia|🇷🇴 crăciun|🎄 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -415,6 +426,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_PL.equals(langCode)) {
             // Polish words only: some look like English words with another meaning ("list", "pies").
             return PL_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_RO.equals(langCode)) {
+            // Romanian words only.
+            return RO_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_UK.equals(langCode)) {
             // Ukrainian words only, never the Russian list.

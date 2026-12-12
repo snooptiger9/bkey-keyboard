@@ -45,7 +45,9 @@ final class OtpDetector {
             // Dutch ("code", "verificatiecode", "inlogcode" already match "code")
             "verificatie", "wachtwoord", "eenmalig",
             // Ukrainian ("код", "пароль" are in the Russian line; Cyrillic, so no other language changes)
-            "підтвердж", "одноразов", "перевірочн"
+            "підтвердж", "одноразов", "перевірочн",
+            // Romanian (specific forms, so no other language gains a hint)
+            "codul", "cod de", "cod:", "verificare", "parola", "parolă", "unică"
     };
 
     private static final String[] NOT_CODE_HINTS = {
@@ -86,7 +88,9 @@ final class OtpDetector {
             // Dutch ("saldo", "rekening", "minuten", "seconden", "€" are covered above)
             "kaart", "eindigend op", "bedrag", "telefoon",
             // Ukrainian ("карт", "баланс", "телефон" are in the Russian line)
-            "сума", "суму", "рахун", "хвилин", "грн", "₴"
+            "сума", "суму", "рахун", "хвилин", "грн", "₴",
+            // Romanian ("lei" is left out: it is also Italian for "she")
+            "sumă", "suma de", "plată", "plata", "cardul", "contul"
     };
 
     private static final Pattern DIGIT_RUN = Pattern.compile("\\d+(?:[ \\-]\\d+)*");

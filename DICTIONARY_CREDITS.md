@@ -267,8 +267,24 @@ word without it is rejected by the Ukrainian and the Russian Hunspell dictionari
 a Russian word and is not a word in any of the keyboard's dictionaries; each pair was checked twice.
 Other words are not auto-corrected silently and show as suggestions. The Ukrainian next-word pairs in
 PredictionEngine.java are everyday phrases.
+dict_ro.txt (Romanian) comes from the Romanian list of the same FrequencyWords project
+(CC-BY-SA-4.0), with the old cedilla letters (ş ţ) written as the standard comma letters (ș ț). It
+was cleaned with three rules and any word the rules were unsure about was dropped, so the list keeps
+19,895 words:
+1. Form: Romanian letters only (with ă â î ș ț), seen at least 5 times.
+2. Validity: accepted by the Romanian Hunspell dictionary of LibreOffice (ro_RO, by the Rospell
+   team, MPL 1.1 / LGPL / GPL) and found in the Romanian frequencies of wordfreq. Words typed without
+   their diacritics (asa, pana) were dropped when the form with diacritics is clearly the common one.
+3. Safety: vulgar, sexual and offensive words and slurs were dropped. Names of the country, cities
+   and God keep their capital (România, București).
+These lists were used only as filters and are not included. RomanianTypos.java fixes the 250 most
+used words typed without their diacritics ("stiu" -> "știu", "multumesc" -> "mulțumesc") only when the plain
+form is rejected by the Romanian Hunspell dictionary, is not a word in any of the keyboard's
+dictionaries and only one word gives it; each pair was checked twice. Other words typed without
+diacritics are not changed silently and show the form with diacritics as a suggestion. The Romanian
+next-word pairs in PredictionEngine.java are everyday phrases.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
-Polish, Dutch, Ukrainian, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+Polish, Dutch, Ukrainian, Romanian, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
 (5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
 is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
 language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for Dutch; Ukrainian slips are also rejected by the

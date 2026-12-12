@@ -577,6 +577,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Tetap semula"
                     : KeyboardPreferences.LANG_PL.equals(currentLangCode) ? "Resetuj"
                     : KeyboardPreferences.LANG_NL.equals(currentLangCode) ? "Resetten"
+                    : KeyboardPreferences.LANG_RO.equals(currentLangCode) ? "Resetează"
                     : KeyboardPreferences.LANG_UK.equals(currentLangCode) ? "Скинути"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "রিসেট"
                     : "Reset";
@@ -600,6 +601,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Selesai"
                     : KeyboardPreferences.LANG_PL.equals(currentLangCode) ? "Gotowe"
                     : KeyboardPreferences.LANG_NL.equals(currentLangCode) ? "Klaar"
+                    : KeyboardPreferences.LANG_RO.equals(currentLangCode) ? "Gata"
                     : KeyboardPreferences.LANG_UK.equals(currentLangCode) ? "Готово"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "হয়ে গেছে"
                     : "Done";
@@ -1759,11 +1761,21 @@ public class BlackBerryKeyboardView extends View {
         DUTCH_ALTS.put("u", "ü");
     }
 
+    // Romanian: ă â on A, î on I, ș on S, ț on T (comma-below forms, as Gboard types them).
+    private static final Map<String, String> ROMANIAN_ALTS = new HashMap<>();
+    static {
+        ROMANIAN_ALTS.put("a", "ă,â");
+        ROMANIAN_ALTS.put("i", "î");
+        ROMANIAN_ALTS.put("s", "ș");
+        ROMANIAN_ALTS.put("t", "ț");
+    }
+
     private List<String> latinAlts(String letter, List<String> raw) {
         boolean french = KeyboardPreferences.LANG_FR.equals(currentLangCode);
         boolean italian = KeyboardPreferences.LANG_IT.equals(currentLangCode);
         boolean polish = KeyboardPreferences.LANG_PL.equals(currentLangCode);
         boolean dutch = KeyboardPreferences.LANG_NL.equals(currentLangCode);
+        boolean romanian = KeyboardPreferences.LANG_RO.equals(currentLangCode);
         boolean portuguese = KeyboardPreferences.LANG_PT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_PT_BR.equals(currentLangCode);
         boolean spanish = KeyboardPreferences.LANG_ES.equals(currentLangCode) || french || portuguese;
@@ -1775,10 +1787,10 @@ public class BlackBerryKeyboardView extends View {
             if (!shifted) fil.add(letter.toUpperCase(Locale.ROOT));
             return fil;
         }
-        if (italian || polish || dutch) {
-            // Italian / Polish / Dutch: its own letters, then the capital. Digits stay on the numbers/symbols page.
+        if (italian || polish || dutch || romanian) {
+            // Italian / Polish / Dutch / Romanian: its own letters, then the capital. Digits stay on the numbers/symbols page.
             List<String> it = new ArrayList<>();
-            String acc = (polish ? POLISH_ALTS : dutch ? DUTCH_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
+            String acc = (polish ? POLISH_ALTS : dutch ? DUTCH_ALTS : romanian ? ROMANIAN_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
             if (acc != null) for (String a : acc.split(",")) it.add(shifted ? a.toUpperCase(Locale.ROOT) : a);
             if (!shifted) it.add(letter.toUpperCase(Locale.ROOT));
             return it;
@@ -2341,6 +2353,8 @@ public class BlackBerryKeyboardView extends View {
             alts.add(0, "$");
             return new KeyDef("€", alts.get(0), alts);
         }
+        // Romanian: $ stays the key, as on Gboard; "lei" is in its long-press.
+        if (KeyboardPreferences.LANG_RO.equals(currentLangCode)) alts.add("lei");
         if (hindiOn && !alts.contains("₹")) alts.add("₹");
         if (urduOn && !alts.contains("₨")) alts.add("₨");
         if (arabicEnabled && !alts.contains("﷼")) alts.add("﷼");
@@ -3729,6 +3743,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_MS.equals(code)) return "Melayu";
         if (KeyboardPreferences.LANG_PL.equals(code)) return "Polski";
         if (KeyboardPreferences.LANG_NL.equals(code)) return "Nederlands";
+        if (KeyboardPreferences.LANG_RO.equals(code)) return "Română";
         if (KeyboardPreferences.LANG_UK.equals(code)) return "Українська";
         return "English";
     }
