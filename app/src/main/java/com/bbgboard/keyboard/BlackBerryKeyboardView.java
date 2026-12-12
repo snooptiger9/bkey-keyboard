@@ -3319,9 +3319,10 @@ public class BlackBerryKeyboardView extends View {
         return y;
     }
 
+    private static final float PREVIEW_BUBBLE_SCALE = 1.15f;
+
     private void drawKeyPreviewBubble(Canvas canvas, KeyDef key) {
-        // The key as drawn in the chosen key shape: the same size and the same corners
-        // (a circle on the round keys).
+        // The key as drawn in the chosen key shape, with the same corners (a circle on the round keys).
         float bubbleW, bubbleH, bubbleR;
         if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
             float d = Math.max(1f, Math.min(key.rect.width(), key.rect.height()) - 6f * density);
@@ -3338,6 +3339,10 @@ public class BlackBerryKeyboardView extends View {
             bubbleH = Math.max(1f, key.rect.height() - 2f * iy);
             bubbleR = Math.min(inset[2], Math.min(bubbleW, bubbleH) / 2f);
         }
+        // A little bigger than the key (15%), in the same shape, so it reads clearly above the finger.
+        bubbleW *= PREVIEW_BUBBLE_SCALE;
+        bubbleH *= PREVIEW_BUBBLE_SCALE;
+        bubbleR *= PREVIEW_BUBBLE_SCALE;
         float cx = key.rect.centerX();
         float left = cx - bubbleW / 2f;
         if (left < 4f * density) left = 4f * density;
