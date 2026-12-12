@@ -45,8 +45,6 @@ instead of repeated backspace taps. Fully supports 20 languages with a carefully
 tailored experience for each.
 <br>
 
-> **Our Philosophy:** We don't add features just to fill a checklist. Every addition is carefully evaluated to ensure it improves typing speed, instant key responsiveness, and layout clarity. 
-
 
 <br>
 <a id="en-features"></a>
