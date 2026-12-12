@@ -3716,14 +3716,14 @@ public class MainActivity extends Activity {
         final List<View> corrTiles = new ArrayList<>();
 
         corrTiles.add(createSwitchTile(
-                tr("حفظ الكلمات الجديدة تلقائياً أثناء الكتابة", "Save new words automatically while typing"),
+                tr("حفظ الكلمات الجديدة تلقائياً", "Save new words automatically"),
                 tr("يتعلم الكيبورد أي كلمة جديدة تكتبها ويحفظها في ذاكرته", "The keyboard learns any new word you type and remembers it"),
                 prefs.isAutoLearnEnabled(),
                 checked -> prefs.setAutoLearnEnabled(checked)
         ));
 
         corrTiles.add(createSwitchTile(
-                tr("توقع الكلمة التالية تلقائياً بعد المسافة", "Predict the next word automatically after space"),
+                tr("توقع الكلمة التالية تلقائياً", "Predict the next word automatically"),
                 tr("يعرض أكثر 3 كلمات متوقعة بناءً على سياق جملتك السابقة", "Shows the top 3 predicted words based on your previous sentence"),
                 prefs.isNextWordPredictionEnabled(),
                 checked -> prefs.setNextWordPredictionEnabled(checked)
@@ -4412,7 +4412,7 @@ public class MainActivity extends Activity {
         final List<View> gestTiles = new ArrayList<>();
 
         gestTiles.add(createSwitchTile(
-                tr("أنميشن طيران الكلمة الواضح لأعلى الشاشة خارج الكيبورد", "Clear flying-word animation above the keyboard"),
+                tr("أنميشن طيران الكلمة لأعلى الشاشة خارج الكيبورد", "Flying-word animation above the keyboard"),
                 tr("عند السحب للأعلى تنطلق الكلمة المختارة من صندوق الاقتراحات لأعلى الشاشة بسرعة متزنة ووضوح عالٍ ثم تتلاشى", "When you swipe up, the chosen word flies above the keyboard and fades"),
                 prefs.isSwipeUpAnimationEnabled(),
                 checked -> prefs.setSwipeUpAnimationEnabled(checked)
@@ -5708,19 +5708,22 @@ public class MainActivity extends Activity {
                 checked -> prefs.setClipChipEnabled(checked)
         ));
 
-        root.addView(createSwitchTile(
+        // The call and mail buttons share one card.
+        View callTile = createSwitchTile(
                 tr("زر الاتصال للأرقام المنسوخة", "Call button for copied numbers"),
                 tr("يفتح الاتصال والرقم مكتوب فيه", "Opens the dialer with the number filled in"),
                 prefs.isClipPhoneButtonEnabled(),
                 checked -> prefs.setClipPhoneButtonEnabled(checked)
-        ));
-
-        root.addView(createSwitchTile(
+        );
+        View mailTile = createSwitchTile(
                 tr("زر البريد للإيميلات المنسوخة", "Mail button for copied emails"),
                 tr("يفتح رسالة جديدة لهذا البريد", "Opens a new message to that email"),
                 prefs.isClipMailButtonEnabled(),
                 checked -> prefs.setClipMailButtonEnabled(checked)
-        ));
+        );
+        int headerAt = root.getChildCount();
+        addGroup(root, "", callTile, mailTile);
+        root.removeViewAt(headerAt); // no blue title, just the shared card
 
         root.addView(createClipRetentionTile());
 
@@ -5761,19 +5764,9 @@ public class MainActivity extends Activity {
                 sw[0] = (ModernToggleSwitch) ((ViewGroup) btnTiles[i]).getChildAt(1);
             }
         }
-        // Folded card like "One-handed mode": tap it to show the switches.
-        final LinearLayout iconsTmp = new LinearLayout(this);
-        iconsTmp.setOrientation(LinearLayout.VERTICAL);
-        addGroup(iconsTmp, "", btnTiles);
-        iconsTmp.removeViewAt(0); // the blue title; the fold card carries the title instead
-        final View[] iconRows = new View[iconsTmp.getChildCount()];
-        for (int i = 0; i < iconRows.length; i++) iconRows[i] = iconsTmp.getChildAt(i);
-        iconsTmp.removeAllViews();
-        View gap = new View(this);
-        gap.setLayoutParams(new LinearLayout.LayoutParams(1, dp(14)));
-        root.addView(gap);
-        addFoldSection(root, tr("الأيقونات اللي تظهر أعلى نافذة الحافظة (من 1 إلى 4)",
-                "Icons shown at the top of the clipboard panel (1 to 4)"), iconRows);
+        // A blue section title like the other screens, with its switches in one card under it.
+        addGroup(root, tr("الأيقونات اللي تظهر أعلى نافذة الحافظة (من 1 إلى 4)",
+                "Icons shown at the top of the clipboard panel (1 to 4)"), btnTiles);
     }
 
     private void openShortcutsScreen() {
