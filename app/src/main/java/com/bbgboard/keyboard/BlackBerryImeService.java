@@ -3202,6 +3202,68 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return ic.setSelection(0, et.text.length());
     }
 
+    // Swipe to select, a word at a time: where the swipe started and the text before it.
+    private int swipeSelAnchor = -1;
+    private String swipeSelBefore = null;
+
+    @Override
+    public boolean onSwipeSelectBegin() {
+        swipeSelAnchor = -1;
+        swipeSelBefore = null;
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null || curSelStart < 0) return false;
+        try {
+            int from = Math.min(curSelStart, curSelEnd >= 0 ? curSelEnd : curSelStart);
+            int to = Math.max(curSelStart, curSelEnd >= 0 ? curSelEnd : curSelStart);
+            CharSequence before = ic.getTextBeforeCursor(5000, 0);
+            if (before == null) return false;
+            String text = before.toString();
+            if (to > from) {
+                CharSequence sel = ic.getSelectedText(0);
+                if (sel == null) return false;
+                text = text + sel;
+            }
+            finishBanglaComposing();
+            resetRomanComposing();
+            swipeSelAnchor = to;
+            swipeSelBefore = text;
+            return true;
+        } catch (Exception e) {
+            AppLogger.log("BlackBerryImeService", "onSwipeSelectBegin()", e);
+            return false;
+        }
+    }
+
+    @Override
+    public void onSwipeSelectWords(int words) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null || swipeSelAnchor < 0 || swipeSelBefore == null) return;
+        String t = swipeSelBefore;
+        boolean paragraph = keyboardPrefs != null && keyboardPrefs.getSwipeSelectMode() == 1;
+        int i = t.length();
+        for (int w = 0; w < words && i > 0; w++) {
+            // Spaces before the word, then the word itself (letters and its punctuation).
+            while (i > 0 && Character.isWhitespace(t.charAt(i - 1))) {
+                if (paragraph && t.charAt(i - 1) == '\n') break;
+                i--;
+            }
+            if (paragraph && i > 0 && t.charAt(i - 1) == '\n') break;
+            while (i > 0 && !Character.isWhitespace(t.charAt(i - 1))) i--;
+        }
+        int start = Math.max(0, swipeSelAnchor - (t.length() - i));
+        try {
+            ic.setSelection(start, swipeSelAnchor);
+        } catch (Exception e) {
+            AppLogger.log("BlackBerryImeService", "onSwipeSelectWords()", e);
+        }
+    }
+
+    @Override
+    public void onSwipeSelectEnd() {
+        swipeSelAnchor = -1;
+        swipeSelBefore = null;
+    }
+
     /** Selects the paragraph around the cursor: from the line break before it to the one after. */
     private boolean selectCurrentParagraph(InputConnection ic) {
         android.view.inputmethod.ExtractedText et = null;
