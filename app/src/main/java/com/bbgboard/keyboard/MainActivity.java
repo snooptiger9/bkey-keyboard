@@ -54,7 +54,6 @@ public class MainActivity extends Activity {
     private View floatingTestFab;
     private EditText quickTestEdit;
     private boolean floatingTesterKeyboardConfirmedOpen = false;
-    private boolean pickerAutoShown = false;
 
     private final java.util.ArrayDeque<Integer> scrollStack = new java.util.ArrayDeque<>();
     private boolean returningBack = false;
@@ -707,17 +706,8 @@ public class MainActivity extends Activity {
         boolean imeEnabled = isOwnImeEnabled();
         boolean imeSelected = imeEnabled && isOwnImeSelected();
         homeImeState = (imeEnabled ? 1 : 0) + (imeSelected ? 2 : 0);
-        if (imeSelected) {
-            pickerAutoShown = false;
-        } else if (imeEnabled && !pickerAutoShown) {
-            // Enabled but not selected: bring up the system keyboard picker once, like other keyboards do.
-            pickerAutoShown = true;
-            mainFrame.postDelayed(() -> {
-                if (isFinishing() || !isOwnImeEnabled() || isOwnImeSelected()) return;
-                InputMethodManager pickerImm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                if (pickerImm != null) pickerImm.showInputMethodPicker();
-            }, 450L);
-        }
+        // Step 2: the system keyboard picker opens only from the "Choose keyboard" button, so the
+        // page's text stays readable instead of being covered right away.
         updateFloatingFab();
 
         // Not ready yet: a full setup page instead of the settings (step 1 enable, step 2 choose).
