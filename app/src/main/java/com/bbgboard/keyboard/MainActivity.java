@@ -1738,7 +1738,7 @@ public class MainActivity extends Activity {
         sw.setOnToggleListener(listener::onToggle);
         LinearLayout.LayoutParams lpSw = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         // Clear room between the text and the switch (on the correct side in RTL too).
-        lpSw.setMarginStart(dp(32));
+        lpSw.setMarginStart(dp(48)); // room between the text and the switch, like Android's own settings
         sw.setLayoutParams(lpSw);
 
         card.addView(textCol);
@@ -2799,8 +2799,8 @@ public class MainActivity extends Activity {
 
         prefTiles.add(createSwitchTile(
                 tr("حذف المسافة قبل النقطة والفاصلة", "Remove the space before . and ,"),
-                tr("بعد اختيار اقتراح، تلتصق النقطة أو الفاصلة بالكلمة بدل أن تأتي بعد مسافة",
-                        "After a suggestion, a period or comma sticks to the word instead of following a space"),
+                tr("بعد اختيار اقتراح، تلتصق النقطة والفاصلة بالكلمة",
+                        "After a suggestion, . and , stick to the word"),
                 prefs.isRemoveSpaceBeforePunct(),
                 checked -> prefs.setRemoveSpaceBeforePunct(checked)
         ));
@@ -2837,14 +2837,14 @@ public class MainActivity extends Activity {
         addFoldSection(root, tr("وضع التخفي", "Incognito mode"),
                 createSwitchTile(
                         tr("وضع التخفي", "Incognito mode"),
-                        tr("لا يتعلم كلمات جديدة ولا يحفظ شيئاً في الحافظة. كلمات المرور والإيميلات والروابط لا يُتعلَّم منها أصلاً",
-                        "Learns no new words and saves nothing to the clipboard. Passwords, emails and links are never learned anyway"),
+                        tr("لا يتعلم كلمات جديدة ولا يحفظ شيئاً في الحافظة",
+                        "Learns no new words and saves nothing to the clipboard"),
                         prefs.isIncognitoMode(),
                         checked -> prefs.setIncognitoMode(checked)),
                 createSwitchTile(
                         tr("إخفاء كلماتي المتعلَّمة أثناء التخفي", "Hide my learned words while incognito"),
-                        tr("في وضع التخفي تأتي الاقتراحات من القاموس الأساسي فقط، بدون الكلمات التي تعلّمها منك",
-                        "In incognito, suggestions come only from the base dictionary, not from words you taught it"),
+                        tr("الاقتراحات تأتي من القاموس الأساسي فقط",
+                        "Suggestions come only from the base dictionary"),
                         prefs.isHideLearnedInIncognito(),
                         checked -> prefs.setHideLearnedInIncognito(checked)));
 
@@ -4402,7 +4402,7 @@ public class MainActivity extends Activity {
         final List<View> gestTiles = new ArrayList<>();
 
         gestTiles.add(createSwitchTile(
-                tr("أنميشن طيران الكلمة لأعلى الشاشة خارج الكيبورد", "Flying-word animation above the keyboard"),
+                tr("أنميشن طيران الكلمة", "Flying-word animation"),
                 tr("عند السحب للأعلى تنطلق الكلمة المختارة من صندوق الاقتراحات لأعلى الشاشة بسرعة متزنة ووضوح عالٍ ثم تتلاشى", "When you swipe up, the chosen word flies above the keyboard and fades"),
                 prefs.isSwipeUpAnimationEnabled(),
                 checked -> prefs.setSwipeUpAnimationEnabled(checked)
@@ -4528,7 +4528,7 @@ public class MainActivity extends Activity {
         }
         addGroup(root, tr("السحب للأسفل", "Swipe down"), copyPasteTile, symbolsTile);
         addGroup(root, tr("تحريك المؤشر", "Cursor movement"), createSwitchTile(
-                tr("تحريك المؤشر بالضغط المستمر على زر المسافة", "Move the cursor by holding and dragging the space bar"),
+                tr("اسحب المسافة مع الضغط لتحريك المؤشر", "Hold and drag space to move the cursor"),
                 tr("السحبة السريعة تبقى لتبديل اللغة",
                         "A quick swipe still switches the language"),
                 prefs.isSpaceCursorDragEnabled(),
@@ -5764,7 +5764,7 @@ public class MainActivity extends Activity {
 
         root.addView(createSwitchTile(
                 tr("توسيع الاختصار تلقائياً فور ضغط المسافة", "Auto-expand shortcut on space"),
-                tr("عند كتابة الاختصار (مثل: سع) ثم ضغط المسافة يستبدل بالعبارة الكاملة تلقائياً", "Typing the shortcut then pressing space automatically replaces it with the full phrase"),
+                tr("اكتب الاختصار (مثل: سع) ثم المسافة ليتحول للعبارة الكاملة", "Type a shortcut, then space replaces it with its phrase"),
                 prefs.isAutoExpandShortcuts(),
                 checked -> prefs.setAutoExpandShortcuts(checked)
         ));
