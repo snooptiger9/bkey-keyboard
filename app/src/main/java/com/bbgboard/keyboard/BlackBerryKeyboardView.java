@@ -2587,15 +2587,16 @@ public class BlackBerryKeyboardView extends View {
 
     private static float bottomRowWeight(KeyDef k, boolean tablet) {
         if (!tablet) return k.weight;
-        switch (k.type) {
-            case SYMBOLS: return 1.05f;
-            case EMOJI: return 0.80f;
-            case LANGUAGE: return 0.80f;
-            case SPACE: return 6.10f;
-            case PERIOD: return 0.80f;
-            case ENTER: return 1.10f;
-            default: return k.weight;
-        }
+        // if/else rather than a switch on the enum: javac 17 and 21 compile an enum switch
+        // differently, which would stop F-Droid's build matching ours byte for byte.
+        KeyType t = k.type;
+        if (t == KeyType.SYMBOLS) return 1.05f;
+        if (t == KeyType.EMOJI) return 0.80f;
+        if (t == KeyType.LANGUAGE) return 0.80f;
+        if (t == KeyType.SPACE) return 6.10f;
+        if (t == KeyType.PERIOD) return 0.80f;
+        if (t == KeyType.ENTER) return 1.10f;
+        return k.weight;
     }
 
     public float getTabletKeyGapXPx(int widthPx) {
@@ -5012,66 +5013,58 @@ public class BlackBerryKeyboardView extends View {
         if (key != null && key.type == KeyType.BACKSPACE && lastTapWasSmartTouch) smartTouchOffOnce = true;
         lastTapWasSmartTouch = moved;
         if (listener == null) return;
-        switch (key.type) {
-            case CHAR:
-                listener.onCharacterTyped(key.main);
-                if (isSymbols && prefs.isAutoSwitchAfterApostrophe()
-                        && ("'".equals(key.main) || "\u2019".equals(key.main))) {
-                    isSymbols = false;
-                    rebuildKeys();
-                } else if (!isArabic && isShift && !isCapsLock) {
-                    isShift = false;
-                    rebuildKeys();
-                }
-                break;
-            case SPACE:
-                listener.onCharacterTyped(" ");
-                break;
-            case PERIOD:
-                listener.onCharacterTyped(isHindi ? "।" : (isUrdu ? "۔" : (isBangla ? "।" : ".")));
-                break;
-            case BACKSPACE:
-                if (backspaceHeld) {
-                    backspaceHeld = false;
-                    listener.onBackspaceRepeat();
-                } else {
-                    listener.onBackspaceSingle();
-                }
-                break;
-            case ENTER:
-                listener.onEnterKey();
-                break;
-            case SHIFT:
-                long now = SystemClock.uptimeMillis();
-                if (now - lastShiftTapTime < 340L) {
-                    isCapsLock = true;
-                    isShift = true;
-                } else if (isCapsLock) {
-                    isCapsLock = false;
-                    isShift = false;
-                } else {
-                    isShift = !isShift;
-                }
-                lastShiftTapTime = now;
+        // if/else rather than a switch on the enum (see bottomRowWeight).
+        KeyType type = key.type;
+        if (type == KeyType.CHAR) {
+            listener.onCharacterTyped(key.main);
+            if (isSymbols && prefs.isAutoSwitchAfterApostrophe()
+                    && ("'".equals(key.main) || "\u2019".equals(key.main))) {
+                isSymbols = false;
                 rebuildKeys();
-                break;
-            case SYMBOLS:
-                isSymbols = !isSymbols;
+            } else if (!isArabic && isShift && !isCapsLock) {
+                isShift = false;
                 rebuildKeys();
-                break;
-            case LANGUAGE:
-                toggleLanguage();
-                break;
-            case EMOJI:
-                if (emojiKeySuggestion != null) {
-                    String chosen = emojiKeySuggestion;
-                    emojiKeySuggestion = null;
-                    listener.onEmojiSuggestionAccepted(chosen);
-                    invalidate();
-                } else {
-                    listener.onToggleEmoji();
-                }
-                break;
+            }
+        } else if (type == KeyType.SPACE) {
+            listener.onCharacterTyped(" ");
+        } else if (type == KeyType.PERIOD) {
+            listener.onCharacterTyped(isHindi ? "।" : (isUrdu ? "۔" : (isBangla ? "।" : ".")));
+        } else if (type == KeyType.BACKSPACE) {
+            if (backspaceHeld) {
+                backspaceHeld = false;
+                listener.onBackspaceRepeat();
+            } else {
+                listener.onBackspaceSingle();
+            }
+        } else if (type == KeyType.ENTER) {
+            listener.onEnterKey();
+        } else if (type == KeyType.SHIFT) {
+            long now = SystemClock.uptimeMillis();
+            if (now - lastShiftTapTime < 340L) {
+                isCapsLock = true;
+                isShift = true;
+            } else if (isCapsLock) {
+                isCapsLock = false;
+                isShift = false;
+            } else {
+                isShift = !isShift;
+            }
+            lastShiftTapTime = now;
+            rebuildKeys();
+        } else if (type == KeyType.SYMBOLS) {
+            isSymbols = !isSymbols;
+            rebuildKeys();
+        } else if (type == KeyType.LANGUAGE) {
+            toggleLanguage();
+        } else if (type == KeyType.EMOJI) {
+            if (emojiKeySuggestion != null) {
+                String chosen = emojiKeySuggestion;
+                emojiKeySuggestion = null;
+                listener.onEmojiSuggestionAccepted(chosen);
+                invalidate();
+            } else {
+                listener.onToggleEmoji();
+            }
         }
     }
 }
