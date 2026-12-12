@@ -1143,13 +1143,13 @@ public class MainActivity extends Activity {
 
     /** Grey line under an option's title: darker, larger and more open than before, for clarity. */
     private void styleOptionSummary(TextView t) {
-        t.setTextColor(Color.parseColor(dm("#44474E")));
+        t.setTextColor(Color.parseColor(dm("#4B5563")));
         styleOptionSummarySize(t);
     }
 
     /** Size, line spacing and tracking of a summary line, for lines that keep their own colour. */
     private void styleOptionSummarySize(TextView t) {
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         t.setLineSpacing(0f, 1.2f);
         t.setLetterSpacing(0.018f);
         t.setPadding(0, dp(2), 0, 0);
