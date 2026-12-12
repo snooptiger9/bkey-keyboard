@@ -26,10 +26,10 @@ public class LanguageWiringTest {
     private static final String ASSETS = "src/main/assets/";
     // Languages from before the slip lists (keytypos_xx.txt) were added.
     private static final Set<String> NO_KEY_SLIPS = new HashSet<>(Arrays.asList("ar", "en", "es", "hi", "fr", "ur", "bn"));
-    // Older languages that are wired their own way (English is the base layout; Spanish shares
-    // the Latin defaults) or whose names were never added to every settings translation.
+    // Older languages wired their own way (English is the base layout; Spanish shares the Latin
+    // defaults), and the two languages whose names come from the app's own Arabic/English text.
     private static final Set<String> OWN_WIRING = new HashSet<>(Arrays.asList("en", "es"));
-    private static final Set<String> NAME_NOT_TRANSLATED = new HashSet<>(Arrays.asList("en", "ar", "hi", "ur", "pt", "pt_br"));
+    private static final Set<String> NAME_NOT_TRANSLATED = new HashSet<>(Arrays.asList("en", "ar"));
 
     private static String read(String path) throws Exception {
         return new String(Files.readAllBytes(new File(path).toPath()), StandardCharsets.UTF_8);
