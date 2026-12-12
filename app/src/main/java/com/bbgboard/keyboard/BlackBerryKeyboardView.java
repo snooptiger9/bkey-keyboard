@@ -2815,21 +2815,37 @@ public class BlackBerryKeyboardView extends View {
                     float visibleTop = visTop;
 
                     float prevSubSize = subTextPaint.getTextSize();
-                    if (isNumericFieldMode) subTextPaint.setTextSize(prevSubSize + 2f * scaledDensity);
-                    subTextPaint.getTextBounds(subStr, 0, subStr.length(), scratchSubBounds);
-                    // Wide hints (﷼ ‰) reach into the main symbol on the Pill and Circles keys.
-                    if ((keyboardStyle == KeyboardPreferences.STYLE_MODERN_PILL
-                            || keyboardStyle == KeyboardPreferences.STYLE_CIRCLES)
-                            && scratchSubBounds.width() > 0.28f * (visRight - visLeft)) {
-                        subTextPaint.setTextSize(subTextPaint.getTextSize() * ("\uFDFC".equals(subStr) ? 0.62f : 0.75f));
+                    // The hint's size and ink box are measured once per hint, size and key width,
+                    // then reused on every redraw (each key press redraws the whole keyboard).
+                    String subKey = subStr + '|' + Math.round(prevSubSize * 10f) + '|' + (isNumericFieldMode ? 1 : 0)
+                            + '|' + keyboardStyle + '|' + Math.round(visRight - visLeft)
+                            + '|' + System.identityHashCode(subTextPaint.getTypeface());
+                    float[] subFit = subHintFitCache.get(subKey);
+                    if (subFit == null) {
+                        if (isNumericFieldMode) subTextPaint.setTextSize(prevSubSize + 2f * scaledDensity);
                         subTextPaint.getTextBounds(subStr, 0, subStr.length(), scratchSubBounds);
+                        float shrunk = 0f;
+                        // Wide hints (﷼ ‰) reach into the main symbol on the Pill and Circles keys.
+                        if ((keyboardStyle == KeyboardPreferences.STYLE_MODERN_PILL
+                                || keyboardStyle == KeyboardPreferences.STYLE_CIRCLES)
+                                && scratchSubBounds.width() > 0.28f * (visRight - visLeft)) {
+                            subTextPaint.setTextSize(subTextPaint.getTextSize() * ("\uFDFC".equals(subStr) ? 0.62f : 0.75f));
+                            subTextPaint.getTextBounds(subStr, 0, subStr.length(), scratchSubBounds);
+                            shrunk = 1f;
+                        }
+                        subFit = new float[]{subTextPaint.getTextSize(), scratchSubBounds.right, scratchSubBounds.top, shrunk};
+                        if (subHintFitCache.size() > 400) subHintFitCache.clear();
+                        subHintFitCache.put(subKey, subFit);
+                    }
+                    subTextPaint.setTextSize(subFit[0]);
+                    if (subFit[3] > 0f) {
                         safeMargin = "\uFDFC".equals(subStr) ? cornerRadius * 0.24f + 0.6f * density
                                 : cornerRadius * 0.28f + 0.8f * density;
                     }
                     float desiredInkRight = visibleRight - safeMargin;
                     float desiredInkTop = visibleTop + safeMargin;
-                    float x = desiredInkRight - scratchSubBounds.right;
-                    float baselineY = desiredInkTop - scratchSubBounds.top;
+                    float x = desiredInkRight - subFit[1];
+                    float baselineY = desiredInkTop - subFit[2];
                     Paint.Align prevAlign = subTextPaint.getTextAlign();
                     subTextPaint.setTextAlign(Paint.Align.LEFT);
                     canvas.drawText(subStr, x, baselineY, subTextPaint);
@@ -3075,6 +3091,7 @@ public class BlackBerryKeyboardView extends View {
     // nothing changes. Results are cached per letter, size and key size, so drawing stays fast.
     private final java.util.HashMap<String, float[]> keyLabelFitCache = new java.util.HashMap<>();
     private final android.graphics.Rect keyLabelBounds = new android.graphics.Rect();
+    private final java.util.HashMap<String, float[]> subHintFitCache = new java.util.HashMap<>();
 
     private float fitLabelInKey(KeyDef k, String label, float textY) {
         if (label == null || label.isEmpty()) return textY;
@@ -4103,8 +4120,25 @@ public class BlackBerryKeyboardView extends View {
 
     }
 
+    // The suggestion bar is redrawn on every key press while its words rarely change, so the
+    // fitted (shortened) words are kept and measured again only when the word, the room or the
+    // text style changes.
+    private final java.util.HashMap<String, String> ellipsizeCache = new java.util.HashMap<>();
+
     private String ellipsizeWord(String text, float maxWidth, Paint paint) {
         if (text == null) return "";
+        if (text.isEmpty()) return text;
+        String key = text + '\u0000' + Math.round(maxWidth) + '|' + Math.round(paint.getTextSize() * 10f)
+                + '|' + System.identityHashCode(paint.getTypeface()) + '|' + paint.getLetterSpacing();
+        String cached = ellipsizeCache.get(key);
+        if (cached != null) return cached;
+        String fitted = ellipsizeWordMeasured(text, maxWidth, paint);
+        if (ellipsizeCache.size() > 200) ellipsizeCache.clear();
+        ellipsizeCache.put(key, fitted);
+        return fitted;
+    }
+
+    private String ellipsizeWordMeasured(String text, float maxWidth, Paint paint) {
         if (paint.measureText(text) <= maxWidth) return text;
         String ellipsis = "…";
         int len = text.length();
