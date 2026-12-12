@@ -857,6 +857,10 @@ public class BlackBerryKeyboardView extends View {
         handler.removeCallbacksAndMessages(null);
         dismissFlyingPopup();
         dismissResizePreviewPopup();
+        if (keyLayer != null) {
+            keyLayer.recycle();
+            keyLayer = null;
+        }
         super.onDetachedFromWindow();
     }
 
@@ -2753,201 +2757,7 @@ public class BlackBerryKeyboardView extends View {
         canvas.drawLine(0f, sugBottom, getWidth(), sugBottom, fretLinePaint);
         fretLinePaint.setAlpha(fretAlpha);
 
-        for (int rIdx = 0; rIdx < rows.size(); rIdx++) {
-            List<KeyDef> row = rows.get(rIdx);
-            for (KeyDef k : row) {
-                boolean bounceActive = (k == bounceKey) && (now - bounceStartTime < KEY_BOUNCE_MS);
-                int savedCount = -1;
-                if (bounceActive) {
-                    long el = now - bounceStartTime;
-                    float scale = keyBounceScale(el);
-                    float lift = keyBounceLiftPx(el);
-                    savedCount = canvas.save();
-                    canvas.translate(0f, lift);
-                    canvas.scale(scale, scale, k.rect.centerX(), k.rect.centerY());
-                }
-                boolean isSpecial = (k.type != KeyType.CHAR && k.type != KeyType.SPACE);
-                Paint bg;
-                if (k == visualPressedKey && !isDragging) {
-                    bg = keyPressedPaint;
-                } else if (k.type == KeyType.ENTER && enterCustom) {
-                    bg = enterFillPaint;
-                } else if (isSpecial) {
-                    bg = keySpecialBgPaint;
-                } else {
-                    bg = keyBgPaint;
-                }
-
-                drawStyledKeyCell(canvas, k, bg);
-
-                final String subStr = k.sub;
-                // On the round keys the riyal hint collides with the $, so it stays on long-press only.
-                boolean hideRiyalHint = keyboardStyle == KeyboardPreferences.STYLE_CIRCLES && "\uFDFC".equals(subStr);
-                if (!subStr.isEmpty() && !hideRiyalHint) {
-                    // Same style-aware corner math as the globe key's badge: the old fallback for
-                    // every style except Material/Soft-round just offset from the RAW cell corner,
-                    // ignoring each style's own inset and corner rounding — so on Pill, Glass,
-                    // Outline, Soft raised, Circles and the rest, this little alt-char hint was
-                    // drawn outside the key's actual visible edge almost every time.
-                    float visLeft, visTop, visRight, visBottom, cornerRadius;
-                    if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
-                        float w = k.rect.width(), h = k.rect.height();
-                        float d = Math.min(w, h) - 6f * density;
-                        cornerRadius = d / 2f;
-                        float cx2 = k.rect.centerX(), cy2 = k.rect.centerY();
-                        if (w <= h * 1.1f) {
-                            visLeft = cx2 - d / 2f; visTop = cy2 - d / 2f;
-                            visRight = cx2 + d / 2f; visBottom = cy2 + d / 2f;
-                        } else {
-                            float hpad = 3f * density;
-                            visLeft = k.rect.left + hpad; visTop = cy2 - d / 2f;
-                            visRight = k.rect.right - hpad; visBottom = cy2 + d / 2f;
-                        }
-                    } else {
-                        float[] inset = keyVisibleInsetTopRight(k.type);
-                        visLeft = k.rect.left + inset[0]; visTop = k.rect.top + inset[1];
-                        visRight = k.rect.right - inset[0]; visBottom = k.rect.bottom - inset[1];
-                        cornerRadius = inset[2];
-                    }
-
-                    float safeMargin = cornerRadius * 0.38f + 1.0f * density;
-                    float visibleRight = visRight;
-                    float visibleTop = visTop;
-
-                    float prevSubSize = subTextPaint.getTextSize();
-                    // The hint's size and ink box are measured once per hint, size and key width,
-                    // then reused on every redraw (each key press redraws the whole keyboard).
-                    String subKey = subStr + '|' + Math.round(prevSubSize * 10f) + '|' + (isNumericFieldMode ? 1 : 0)
-                            + '|' + keyboardStyle + '|' + Math.round(visRight - visLeft)
-                            + '|' + System.identityHashCode(subTextPaint.getTypeface());
-                    float[] subFit = subHintFitCache.get(subKey);
-                    if (subFit == null) {
-                        if (isNumericFieldMode) subTextPaint.setTextSize(prevSubSize + 2f * scaledDensity);
-                        subTextPaint.getTextBounds(subStr, 0, subStr.length(), scratchSubBounds);
-                        float shrunk = 0f;
-                        // Wide hints (﷼ ‰) reach into the main symbol on the Pill and Circles keys.
-                        if ((keyboardStyle == KeyboardPreferences.STYLE_MODERN_PILL
-                                || keyboardStyle == KeyboardPreferences.STYLE_CIRCLES)
-                                && scratchSubBounds.width() > 0.28f * (visRight - visLeft)) {
-                            subTextPaint.setTextSize(subTextPaint.getTextSize() * ("\uFDFC".equals(subStr) ? 0.62f : 0.75f));
-                            subTextPaint.getTextBounds(subStr, 0, subStr.length(), scratchSubBounds);
-                            shrunk = 1f;
-                        }
-                        subFit = new float[]{subTextPaint.getTextSize(), scratchSubBounds.right, scratchSubBounds.top, shrunk};
-                        if (subHintFitCache.size() > 400) subHintFitCache.clear();
-                        subHintFitCache.put(subKey, subFit);
-                    }
-                    subTextPaint.setTextSize(subFit[0]);
-                    if (subFit[3] > 0f) {
-                        safeMargin = "\uFDFC".equals(subStr) ? cornerRadius * 0.24f + 0.6f * density
-                                : cornerRadius * 0.28f + 0.8f * density;
-                    }
-                    float desiredInkRight = visibleRight - safeMargin;
-                    float desiredInkTop = visibleTop + safeMargin;
-                    float x = desiredInkRight - subFit[1];
-                    float baselineY = desiredInkTop - subFit[2];
-                    Paint.Align prevAlign = subTextPaint.getTextAlign();
-                    subTextPaint.setTextAlign(Paint.Align.LEFT);
-                    canvas.drawText(subStr, x, baselineY, subTextPaint);
-                    subTextPaint.setTextAlign(prevAlign);
-                    subTextPaint.setTextSize(prevSubSize);
-                }
-
-                if (k.type == KeyType.EMOJI && emojiKeySuggestion != null) {
-                    // A suggestion is showing: tap accepts it, so this dot says the key still
-                    // opens the full emoji list on a long-press.
-                    float dotR = 2.2f * density;
-                    float[] dp0 = emojiCornerCenter(k.rect, dotR);
-                    int prevDotColor = iconStrokePaint.getColor();
-                    Paint.Style prevDotStyle = iconStrokePaint.getStyle();
-                    iconStrokePaint.setColor(subTextPaint.getColor());
-                    iconStrokePaint.setStyle(Paint.Style.FILL);
-                    canvas.drawCircle(dp0[0], dp0[1], dotR, iconStrokePaint);
-                    iconStrokePaint.setStyle(prevDotStyle);
-                    iconStrokePaint.setColor(prevDotColor);
-                }
-                if (isEmojiHost(k)) {
-                    if (emojiKeySuggestion == null) drawEmojiBadge(canvas, k.rect);
-                    else drawCornerEmojiSuggestion(canvas, k.rect, emojiKeySuggestion);
-                }
-                if (k.type == KeyType.SPACE) {
-                    subTextPaint.setTextAlign(Paint.Align.CENTER);
-                    subTextPaint.setTextSize(11.5f * scaledDensity);
-                    // Text centred on the drawn key (the Material styles leave more room above
-                    // the bottom-row keys than below them).
-                    float bodyCenterY = k.rect.centerY();
-                    if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL
-                            || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
-                        boolean soft = keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND;
-                        bodyCenterY += (materialTopInsetDp(k.type, soft) - materialBottomInsetDp(k.type, soft)) * density / 2f;
-                    }
-                    float spaceY = bodyCenterY - (subTextPaint.descent() + subTextPaint.ascent()) / 2f;
-                    long slideEl = now - langSlideStart;
-                    if (langSlideOld != null && slideEl >= 0 && slideEl < LANG_SLIDE_MS) {
-                        float sp = slideEl / (float) LANG_SLIDE_MS;
-                        float se = 1f - (1f - sp) * (1f - sp) * (1f - sp);
-                        float shift = k.rect.width() * 0.5f;
-                        int slideSave = canvas.save();
-                        canvas.clipRect(k.rect);
-                        int baseAlpha = subTextPaint.getAlpha();
-                        subTextPaint.setAlpha(Math.round(baseAlpha * (1f - se)));
-                        canvas.drawText(langSlideOld, k.rect.centerX() + langSlideDir * shift * se, spaceY, subTextPaint);
-                        subTextPaint.setAlpha(Math.round(baseAlpha * se));
-                        canvas.drawText(k.main, k.rect.centerX() - langSlideDir * shift * (1f - se), spaceY, subTextPaint);
-                        subTextPaint.setAlpha(baseAlpha);
-                        canvas.restoreToCount(slideSave);
-                        postInvalidateOnAnimation();
-                    } else {
-                        langSlideOld = null;
-                        canvas.drawText(k.main, k.rect.centerX(), spaceY, subTextPaint);
-                    }
-                    subTextPaint.setTextAlign(Paint.Align.RIGHT);
-                } else if (k.type == KeyType.ENTER) {
-                    drawLargeEnterIcon(canvas, k.rect);
-                } else if (k.type == KeyType.SHIFT) {
-                    drawShiftKeyIcon(canvas, k.rect);
-                } else if (k.type == KeyType.LANGUAGE) {
-                    drawGlobeIcon(canvas, k.rect);
-                } else if (k.type == KeyType.EMOJI && emojiKeySuggestion == null && prefs.isEmojiKeyLineIcon()) {
-                    drawEmojiLineIcon(canvas, k.rect);
-                } else if (k.type == KeyType.EMOJI) {
-
-                    float prevSize = mainTextPaint.getTextSize();
-                    String glyph = (k.type == KeyType.EMOJI) ? "😀" : k.main;
-
-                    if (emojiKeySuggestion != null) glyph = emojiKeySuggestion;
-                    mainTextPaint.setTextSize(15.5f * scaledDensity);
-                    float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.0f * density;
-                    canvas.drawText(glyph, k.rect.centerX(), textY, mainTextPaint);
-                    mainTextPaint.setTextSize(prevSize);
-                } else {
-                    float prevSize = mainTextPaint.getTextSize();
-                    if (k.type == KeyType.SYMBOLS) {
-                        mainTextPaint.setTextSize(15f * scaledDensity);
-                    } else if (k.type == KeyType.BACKSPACE) {
-                        // An icon like Shift, Enter and ?123: the "letter size" slider changes the
-                        // letters only, so the icon keeps the size it has at the default (100%).
-                        float letterScale = keyFontScale > 0f ? KeyboardPreferences.DEFAULT_KEY_FONT_SCALE / keyFontScale : 1f;
-                        mainTextPaint.setTextSize(prevSize * 0.97f * letterScale);
-                    }
-                    String displayLabel = hindiDisplay(k.main);
-                    if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
-                        displayLabel = k.main.toUpperCase(isTurkish ? TURKISH : Locale.ROOT);
-                    }
-                    float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
-                    if (k.type == KeyType.CHAR) textY = fitLabelInKey(k, displayLabel, textY);
-                    canvas.drawText(displayLabel, k.rect.centerX(), textY, mainTextPaint);
-                    mainTextPaint.setTextSize(prevSize);
-                }
-                if (bounceActive) {
-                    canvas.restoreToCount(savedCount);
-                }
-            }
-            if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS && !row.isEmpty() && rIdx < rows.size() - 1) {
-                float rowBottom = row.get(0).rect.bottom;
-                canvas.drawLine(0f, rowBottom, getWidth(), rowBottom, fretLinePaint);
-            }
-        }
+        drawKeyRows(canvas, now);
         if (bounceKey != null && now - bounceStartTime < KEY_BOUNCE_MS) {
             postInvalidateOnAnimation();
         } else {
@@ -2992,6 +2802,363 @@ public class BlackBerryKeyboardView extends View {
         // here at all -- it is drawn by the separate ResizePreviewOverlayView riding in
         // its own popup window above this one, so this view's own onDraw has nothing
         // left to do for resize-drag mode.
+    }
+
+    // ---- The keys, drawn every frame or kept as a ready picture ------------------------------
+    // Every key press redraws the view, but only the pressed (or bouncing) key looks different.
+    // So the keys in their resting state are drawn once into a picture of the key area and that
+    // picture is shown on each frame; only the keys that changed are drawn on top, in their usual
+    // way. The picture is drawn again whenever anything that shows on the keys changes (layout,
+    // Shift, language, theme, style, sizes, the Enter icon, the emoji key...), which is checked
+    // by a fingerprint of all of it. While the space bar's language-name slide runs, or if the
+    // picture can't be made, the keys are simply drawn as before.
+    private android.graphics.Bitmap keyLayer;
+    private int keyLayerTop;
+    private long keyLayerSig;
+    private boolean keyLayerFailed;
+    // The hint text's size and alignment as each key saw them while the picture was drawn, so a
+    // key drawn again on top gets exactly the same hint (the space bar changes them mid-loop).
+    private final java.util.IdentityHashMap<KeyDef, float[]> keyLayerSubState = new java.util.IdentityHashMap<>();
+
+    private void drawKeyRows(Canvas canvas, long now) {
+        boolean slide = langSlideOld != null && now - langSlideStart >= 0 && now - langSlideStart < LANG_SLIDE_MS;
+        if (slide || keyLayerFailed || rows.isEmpty() || getWidth() <= 0 || getHeight() <= 0 || !ensureKeyLayer(now)) {
+            drawKeyRowsDirect(canvas, now, false);
+            drawFretLines(canvas);
+            return;
+        }
+        KeyDef pressed = (visualPressedKey != null && !isDragging && keyIsInRows(visualPressedKey)) ? visualPressedKey : null;
+        KeyDef bouncing = (bounceKey != null && now - bounceStartTime < KEY_BOUNCE_MS && keyIsInRows(bounceKey)) ? bounceKey : null;
+        int save = canvas.save();
+        if (pressed != null) clipOut(canvas, pressed.rect);
+        if (bouncing != null && bouncing != pressed) clipOut(canvas, bouncing.rect);
+        canvas.drawBitmap(keyLayer, 0f, keyLayerTop, null);
+        canvas.restoreToCount(save);
+        if (pressed != null) drawKeyAgain(canvas, pressed, now);
+        if (bouncing != null && bouncing != pressed) drawKeyAgain(canvas, bouncing, now);
+        drawFretLines(canvas);
+    }
+
+    private void drawKeyAgain(Canvas canvas, KeyDef k, long now) {
+        float prevSize = subTextPaint.getTextSize();
+        Paint.Align prevAlign = subTextPaint.getTextAlign();
+        float[] st = keyLayerSubState.get(k);
+        if (st != null) {
+            subTextPaint.setTextSize(st[0]);
+            subTextPaint.setTextAlign(Paint.Align.values()[(int) st[1]]);
+        }
+        drawOneKey(canvas, k, now, false);
+        subTextPaint.setTextSize(prevSize);
+        subTextPaint.setTextAlign(prevAlign);
+    }
+
+    private static void clipOut(Canvas canvas, RectF r) {
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            canvas.clipOutRect(r);
+        } else {
+            canvas.clipRect(r, android.graphics.Region.Op.DIFFERENCE);
+        }
+    }
+
+    private boolean keyIsInRows(KeyDef key) {
+        for (List<KeyDef> row : rows) for (KeyDef k : row) if (k == key) return true;
+        return false;
+    }
+
+    private void drawKeyRowsDirect(Canvas canvas, long now, boolean staticPass) {
+        for (List<KeyDef> row : rows) {
+            for (KeyDef k : row) {
+                if (staticPass) keyLayerSubState.put(k, new float[]{subTextPaint.getTextSize(), subTextPaint.getTextAlign().ordinal()});
+                drawOneKey(canvas, k, now, staticPass);
+            }
+        }
+    }
+
+    private void drawFretLines(Canvas canvas) {
+        if (keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return;
+        for (int rIdx = 0; rIdx < rows.size() - 1; rIdx++) {
+            List<KeyDef> row = rows.get(rIdx);
+            if (row.isEmpty()) continue;
+            float rowBottom = row.get(0).rect.bottom;
+            canvas.drawLine(0f, rowBottom, getWidth(), rowBottom, fretLinePaint);
+        }
+    }
+
+    private static long mix(long h, long v) {
+        return (h ^ v) * 0x100000001B3L;
+    }
+
+    private static long mix(long h, float v) {
+        return mix(h, (long) Float.floatToIntBits(v));
+    }
+
+    private static long mixPaint(long h, Paint p) {
+        h = mix(h, (long) p.getColor());
+        h = mix(h, p.getTextSize());
+        h = mix(h, p.getStrokeWidth());
+        h = mix(h, (long) p.getTextAlign().ordinal());
+        h = mix(h, (long) System.identityHashCode(p.getShader()));
+        h = mix(h, (long) System.identityHashCode(p.getTypeface()));
+        return h;
+    }
+
+    /** Everything that shows on the keys in their resting state. */
+    private long keyLayerSignature() {
+        long h = 0xcbf29ce484222325L;
+        h = mix(h, (long) getWidth()); h = mix(h, (long) getHeight());
+        h = mix(h, (long) keyboardStyle); h = mix(h, keyFontScale);
+        h = mix(h, (long) (isShift ? 1 : 0)); h = mix(h, (long) (isCapsLock ? 1 : 0));
+        h = mix(h, (long) (isSymbols ? 1 : 0)); h = mix(h, (long) (isNumericFieldMode ? 1 : 0));
+        h = mix(h, (long) (enterCustom ? 1 : 0)); h = mix(h, (long) enterActionId);
+        h = mix(h, (long) (emojiKeySuggestion == null ? 0 : emojiKeySuggestion.hashCode()));
+        h = mix(h, (long) (prefs.isEmojiKeyLineIcon() ? 1 : 0));
+        h = mix(h, (long) (prefs.isAlwaysShowUppercaseKeycapsEn() ? 1 : 0));
+        h = mix(h, (long) String.valueOf(currentLangCode).hashCode());
+        h = mix(h, (long) getResources().getConfiguration().uiMode);
+        for (Paint p : new Paint[]{keyBgPaint, keyShadowPaint, keySpecialBgPaint, keyPressedPaint, fretLinePaint,
+                keyDividerPaint, mainTextPaint, subTextPaint, iconStrokePaint, enterArrowPaint, enterFillPaint,
+                stylePaint, shiftActiveAccentPaint, gradientGlowPaint, outlinePaint, shiftArrowPaint}) {
+            h = mixPaint(h, p);
+        }
+        for (List<KeyDef> row : rows) {
+            for (KeyDef k : row) {
+                h = mix(h, (long) System.identityHashCode(k));
+                h = mix(h, k.rect.left); h = mix(h, k.rect.top); h = mix(h, k.rect.right); h = mix(h, k.rect.bottom);
+                h = mix(h, (long) String.valueOf(k.main).hashCode());
+                h = mix(h, (long) String.valueOf(k.sub).hashCode());
+                h = mix(h, (long) k.type.ordinal());
+            }
+        }
+        return h;
+    }
+
+    private boolean ensureKeyLayer(long now) {
+        float top = Float.MAX_VALUE, bottom = 0f;
+        for (List<KeyDef> row : rows) for (KeyDef k : row) {
+            top = Math.min(top, k.rect.top);
+            bottom = Math.max(bottom, k.rect.bottom);
+        }
+        if (top >= bottom) return false;
+        int layerTop = Math.max(0, (int) Math.floor(top));
+        int layerH = Math.min(getHeight(), (int) Math.ceil(bottom)) - layerTop;
+        if (layerH <= 0) return false;
+        long sig = keyLayerSignature();
+        if (keyLayer != null && keyLayerSig == sig && keyLayerTop == layerTop
+                && keyLayer.getWidth() == getWidth() && keyLayer.getHeight() == layerH) {
+            return true;
+        }
+        try {
+            if (keyLayer == null || keyLayer.getWidth() != getWidth() || keyLayer.getHeight() != layerH) {
+                if (keyLayer != null) keyLayer.recycle();
+                keyLayer = android.graphics.Bitmap.createBitmap(getWidth(), layerH, android.graphics.Bitmap.Config.ARGB_8888);
+            } else {
+                keyLayer.eraseColor(Color.TRANSPARENT);
+            }
+        } catch (Throwable t) {
+            keyLayer = null;
+            keyLayerFailed = true; // not enough memory: draw the keys directly from now on
+            return false;
+        }
+        Canvas c = new Canvas(keyLayer);
+        c.translate(0f, -layerTop);
+        float prevSub = subTextPaint.getTextSize();
+        Paint.Align prevAlign = subTextPaint.getTextAlign();
+        keyLayerSubState.clear();
+        drawKeyRowsDirect(c, now, true);
+        subTextPaint.setTextSize(prevSub);
+        subTextPaint.setTextAlign(prevAlign);
+        keyLayerTop = layerTop;
+        keyLayerSig = keyLayerSignature();
+        return true;
+    }
+
+    private void drawOneKey(Canvas canvas, KeyDef k, long now, boolean staticPass) {
+        boolean bounceActive = !staticPass && (k == bounceKey) && (now - bounceStartTime < KEY_BOUNCE_MS);
+        int savedCount = -1;
+        if (bounceActive) {
+            long el = now - bounceStartTime;
+            float scale = keyBounceScale(el);
+            float lift = keyBounceLiftPx(el);
+            savedCount = canvas.save();
+            canvas.translate(0f, lift);
+            canvas.scale(scale, scale, k.rect.centerX(), k.rect.centerY());
+        }
+        boolean isSpecial = (k.type != KeyType.CHAR && k.type != KeyType.SPACE);
+        Paint bg;
+        if (!staticPass && k == visualPressedKey && !isDragging) {
+            bg = keyPressedPaint;
+        } else if (k.type == KeyType.ENTER && enterCustom) {
+            bg = enterFillPaint;
+        } else if (isSpecial) {
+            bg = keySpecialBgPaint;
+        } else {
+            bg = keyBgPaint;
+        }
+
+        drawStyledKeyCell(canvas, k, bg);
+
+        final String subStr = k.sub;
+        // On the round keys the riyal hint collides with the $, so it stays on long-press only.
+        boolean hideRiyalHint = keyboardStyle == KeyboardPreferences.STYLE_CIRCLES && "\uFDFC".equals(subStr);
+        if (!subStr.isEmpty() && !hideRiyalHint) {
+            // Same style-aware corner math as the globe key's badge: the old fallback for
+            // every style except Material/Soft-round just offset from the RAW cell corner,
+            // ignoring each style's own inset and corner rounding — so on Pill, Glass,
+            // Outline, Soft raised, Circles and the rest, this little alt-char hint was
+            // drawn outside the key's actual visible edge almost every time.
+            float visLeft, visTop, visRight, visBottom, cornerRadius;
+            if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
+                float w = k.rect.width(), h = k.rect.height();
+                float d = Math.min(w, h) - 6f * density;
+                cornerRadius = d / 2f;
+                float cx2 = k.rect.centerX(), cy2 = k.rect.centerY();
+                if (w <= h * 1.1f) {
+                    visLeft = cx2 - d / 2f; visTop = cy2 - d / 2f;
+                    visRight = cx2 + d / 2f; visBottom = cy2 + d / 2f;
+                } else {
+                    float hpad = 3f * density;
+                    visLeft = k.rect.left + hpad; visTop = cy2 - d / 2f;
+                    visRight = k.rect.right - hpad; visBottom = cy2 + d / 2f;
+                }
+            } else {
+                float[] inset = keyVisibleInsetTopRight(k.type);
+                visLeft = k.rect.left + inset[0]; visTop = k.rect.top + inset[1];
+                visRight = k.rect.right - inset[0]; visBottom = k.rect.bottom - inset[1];
+                cornerRadius = inset[2];
+            }
+
+            float safeMargin = cornerRadius * 0.38f + 1.0f * density;
+            float visibleRight = visRight;
+            float visibleTop = visTop;
+
+            float prevSubSize = subTextPaint.getTextSize();
+            // The hint's size and ink box are measured once per hint, size and key width,
+            // then reused on every redraw (each key press redraws the whole keyboard).
+            String subKey = subStr + '|' + Math.round(prevSubSize * 10f) + '|' + (isNumericFieldMode ? 1 : 0)
+                    + '|' + keyboardStyle + '|' + Math.round(visRight - visLeft)
+                    + '|' + System.identityHashCode(subTextPaint.getTypeface());
+            float[] subFit = subHintFitCache.get(subKey);
+            if (subFit == null) {
+                if (isNumericFieldMode) subTextPaint.setTextSize(prevSubSize + 2f * scaledDensity);
+                subTextPaint.getTextBounds(subStr, 0, subStr.length(), scratchSubBounds);
+                float shrunk = 0f;
+                // Wide hints (﷼ ‰) reach into the main symbol on the Pill and Circles keys.
+                if ((keyboardStyle == KeyboardPreferences.STYLE_MODERN_PILL
+                        || keyboardStyle == KeyboardPreferences.STYLE_CIRCLES)
+                        && scratchSubBounds.width() > 0.28f * (visRight - visLeft)) {
+                    subTextPaint.setTextSize(subTextPaint.getTextSize() * ("\uFDFC".equals(subStr) ? 0.62f : 0.75f));
+                    subTextPaint.getTextBounds(subStr, 0, subStr.length(), scratchSubBounds);
+                    shrunk = 1f;
+                }
+                subFit = new float[]{subTextPaint.getTextSize(), scratchSubBounds.right, scratchSubBounds.top, shrunk};
+                if (subHintFitCache.size() > 400) subHintFitCache.clear();
+                subHintFitCache.put(subKey, subFit);
+            }
+            subTextPaint.setTextSize(subFit[0]);
+            if (subFit[3] > 0f) {
+                safeMargin = "\uFDFC".equals(subStr) ? cornerRadius * 0.24f + 0.6f * density
+                        : cornerRadius * 0.28f + 0.8f * density;
+            }
+            float desiredInkRight = visibleRight - safeMargin;
+            float desiredInkTop = visibleTop + safeMargin;
+            float x = desiredInkRight - subFit[1];
+            float baselineY = desiredInkTop - subFit[2];
+            Paint.Align prevAlign = subTextPaint.getTextAlign();
+            subTextPaint.setTextAlign(Paint.Align.LEFT);
+            canvas.drawText(subStr, x, baselineY, subTextPaint);
+            subTextPaint.setTextAlign(prevAlign);
+            subTextPaint.setTextSize(prevSubSize);
+        }
+
+        if (k.type == KeyType.EMOJI && emojiKeySuggestion != null) {
+            // A suggestion is showing: tap accepts it, so this dot says the key still
+            // opens the full emoji list on a long-press.
+            float dotR = 2.2f * density;
+            float[] dp0 = emojiCornerCenter(k.rect, dotR);
+            int prevDotColor = iconStrokePaint.getColor();
+            Paint.Style prevDotStyle = iconStrokePaint.getStyle();
+            iconStrokePaint.setColor(subTextPaint.getColor());
+            iconStrokePaint.setStyle(Paint.Style.FILL);
+            canvas.drawCircle(dp0[0], dp0[1], dotR, iconStrokePaint);
+            iconStrokePaint.setStyle(prevDotStyle);
+            iconStrokePaint.setColor(prevDotColor);
+        }
+        if (isEmojiHost(k)) {
+            if (emojiKeySuggestion == null) drawEmojiBadge(canvas, k.rect);
+            else drawCornerEmojiSuggestion(canvas, k.rect, emojiKeySuggestion);
+        }
+        if (k.type == KeyType.SPACE) {
+            subTextPaint.setTextAlign(Paint.Align.CENTER);
+            subTextPaint.setTextSize(11.5f * scaledDensity);
+            // Text centred on the drawn key (the Material styles leave more room above
+            // the bottom-row keys than below them).
+            float bodyCenterY = k.rect.centerY();
+            if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL
+                    || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
+                boolean soft = keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND;
+                bodyCenterY += (materialTopInsetDp(k.type, soft) - materialBottomInsetDp(k.type, soft)) * density / 2f;
+            }
+            float spaceY = bodyCenterY - (subTextPaint.descent() + subTextPaint.ascent()) / 2f;
+            long slideEl = now - langSlideStart;
+            if (langSlideOld != null && slideEl >= 0 && slideEl < LANG_SLIDE_MS) {
+                float sp = slideEl / (float) LANG_SLIDE_MS;
+                float se = 1f - (1f - sp) * (1f - sp) * (1f - sp);
+                float shift = k.rect.width() * 0.5f;
+                int slideSave = canvas.save();
+                canvas.clipRect(k.rect);
+                int baseAlpha = subTextPaint.getAlpha();
+                subTextPaint.setAlpha(Math.round(baseAlpha * (1f - se)));
+                canvas.drawText(langSlideOld, k.rect.centerX() + langSlideDir * shift * se, spaceY, subTextPaint);
+                subTextPaint.setAlpha(Math.round(baseAlpha * se));
+                canvas.drawText(k.main, k.rect.centerX() - langSlideDir * shift * (1f - se), spaceY, subTextPaint);
+                subTextPaint.setAlpha(baseAlpha);
+                canvas.restoreToCount(slideSave);
+                postInvalidateOnAnimation();
+            } else {
+                langSlideOld = null;
+                canvas.drawText(k.main, k.rect.centerX(), spaceY, subTextPaint);
+            }
+            subTextPaint.setTextAlign(Paint.Align.RIGHT);
+        } else if (k.type == KeyType.ENTER) {
+            drawLargeEnterIcon(canvas, k.rect);
+        } else if (k.type == KeyType.SHIFT) {
+            drawShiftKeyIcon(canvas, k.rect);
+        } else if (k.type == KeyType.LANGUAGE) {
+            drawGlobeIcon(canvas, k.rect);
+        } else if (k.type == KeyType.EMOJI && emojiKeySuggestion == null && prefs.isEmojiKeyLineIcon()) {
+            drawEmojiLineIcon(canvas, k.rect);
+        } else if (k.type == KeyType.EMOJI) {
+
+            float prevSize = mainTextPaint.getTextSize();
+            String glyph = (k.type == KeyType.EMOJI) ? "😀" : k.main;
+
+            if (emojiKeySuggestion != null) glyph = emojiKeySuggestion;
+            mainTextPaint.setTextSize(15.5f * scaledDensity);
+            float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.0f * density;
+            canvas.drawText(glyph, k.rect.centerX(), textY, mainTextPaint);
+            mainTextPaint.setTextSize(prevSize);
+        } else {
+            float prevSize = mainTextPaint.getTextSize();
+            if (k.type == KeyType.SYMBOLS) {
+                mainTextPaint.setTextSize(15f * scaledDensity);
+            } else if (k.type == KeyType.BACKSPACE) {
+                // An icon like Shift, Enter and ?123: the "letter size" slider changes the
+                // letters only, so the icon keeps the size it has at the default (100%).
+                float letterScale = keyFontScale > 0f ? KeyboardPreferences.DEFAULT_KEY_FONT_SCALE / keyFontScale : 1f;
+                mainTextPaint.setTextSize(prevSize * 0.97f * letterScale);
+            }
+            String displayLabel = hindiDisplay(k.main);
+            if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
+                displayLabel = k.main.toUpperCase(isTurkish ? TURKISH : Locale.ROOT);
+            }
+            float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
+            if (k.type == KeyType.CHAR) textY = fitLabelInKey(k, displayLabel, textY);
+            canvas.drawText(displayLabel, k.rect.centerX(), textY, mainTextPaint);
+            mainTextPaint.setTextSize(prevSize);
+        }
+        if (bounceActive) {
+            canvas.restoreToCount(savedCount);
+        }
     }
 
     private static final long DELETE_TAG_MS = 380L;
