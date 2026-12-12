@@ -78,13 +78,6 @@ public class BlackBerryKeyboardView extends View {
 
         boolean onSwipeSelectAll();
 
-        /** Swipe to select, growing with the swipe: starts one, returns false when the app
-         *  gives no cursor position (then the swipe selects all when the finger lifts). */
-        default boolean onSwipeSelectBegin() { return false; }
-        /** Selects the last {@code words} words before the cursor (0 = nothing selected). */
-        default void onSwipeSelectWords(int words) { }
-        default void onSwipeSelectEnd() { }
-
         boolean onSwipeDownCopyPaste();
         void onSwipeUpSuggestion(int zoneIndex);
         void onEnterKey();
@@ -420,10 +413,6 @@ public class BlackBerryKeyboardView extends View {
     };
 
     private boolean spaceCursorModeActive = false;
-    // Swipe to select: the selection grows a word at a time with the swipe (-2 = all text).
-    private boolean selectSwipeActive = false;
-    private boolean selectSwipeUnavailable = false;
-    private int selectSwipeStep = -1;
     private float spaceCursorStepBaseX = 0f;
     private final Runnable spaceCursorHoldRunnable = new Runnable() {
         @Override
@@ -4327,9 +4316,6 @@ public class BlackBerryKeyboardView extends View {
 
                 activePointerId = event.getPointerId(0);
                 multiTouchResolved = false;
-                selectSwipeActive = false;
-                selectSwipeUnavailable = false;
-                selectSwipeStep = -1;
 
                 if (isLongPressPopupVisible && longPressAwaitingTap) {
                     if (longPressPopupBoxRect.contains(x, y)) {
@@ -4591,7 +4577,6 @@ public class BlackBerryKeyboardView extends View {
                     }
                     return true;
                 }
-                updateSelectSwipe(x, dxMove, dyMove);
                 return true;
 
             case MotionEvent.ACTION_UP:
@@ -4615,19 +4600,6 @@ public class BlackBerryKeyboardView extends View {
                 handler.removeCallbacks(repeatBackspaceRunnable);
                 handler.removeCallbacks(suggestionLongPressRunnable);
                 handler.removeCallbacks(spaceCursorHoldRunnable);
-
-                if (selectSwipeActive) {
-                    // The selection made while swiping stays as it is.
-                    selectSwipeActive = false;
-                    selectSwipeStep = -1;
-                    if (listener != null) listener.onSwipeSelectEnd();
-                    touchDownKey = null;
-                    visualPressedKey = null;
-                    activePreviewKey = null;
-                    isDragging = false;
-                    invalidate();
-                    return true;
-                }
 
                 if (spaceCursorModeActive) {
 
@@ -4793,47 +4765,6 @@ public class BlackBerryKeyboardView extends View {
                 return true;
         }
         return super.onTouchEvent(event);
-    }
-
-    /** Swipe to select (the opposite way of swipe-to-delete): past the same distance as before
-     *  the last word is selected, and every further 28dp adds one more word before it; going
-     *  back takes words off again. Reaching the screen's edge selects as before (all text or
-     *  the paragraph, as set). The selection stays when the finger lifts. */
-    private void updateSelectSwipe(float x, float dx, float dy) {
-        if (listener == null || selectSwipeUnavailable || longPressConsumed || touchDownKey == null) return;
-        if (!prefs.isSwipeSelectAllEnabled()) return;
-        if (touchDownKey.type == KeyType.SPACE && prefs.isSpaceSwipeLangEnabled()
-                && prefs.getEnabledLanguages().size() >= 2) return;
-        boolean towardSelect = (prefs.getSwipeDeleteDirection() == 1) ? dx > 0 : dx < 0;
-        float threshold = 75f * density;
-        float adx = Math.abs(dx);
-        if (!selectSwipeActive) {
-            if (!towardSelect || adx <= threshold || adx <= Math.abs(dy) * 1.5f) return;
-            if (!listener.onSwipeSelectBegin()) {
-                // The app gives no cursor position: the swipe selects all when the finger lifts.
-                selectSwipeUnavailable = true;
-                return;
-            }
-            selectSwipeActive = true;
-            selectSwipeStep = -1;
-        }
-        int step;
-        float edge = 20f * density;
-        boolean atEdge = towardSelect && (dx > 0 ? x >= getWidth() - edge : x <= edge);
-        if (atEdge) step = -2;
-        else if (!towardSelect || adx <= threshold) step = 0;
-        else step = 1 + (int) ((adx - threshold) / (28f * density));
-        if (step == selectSwipeStep) return;
-        boolean first = selectSwipeStep == -1;
-        selectSwipeStep = step;
-        if (step == -2) listener.onSwipeSelectAll();
-        else listener.onSwipeSelectWords(step);
-        if (first) {
-            vibrateTap(true);
-            soundController.playSwipeDeleteSound();
-        } else {
-            vibrateTap(false);
-        }
     }
 
     private void handleKeyTap(KeyDef key) {
