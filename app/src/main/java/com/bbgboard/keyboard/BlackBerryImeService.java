@@ -3031,9 +3031,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DEL);
                 deleted = true;
             } else if (before.length() == 0) {
-                // Nothing before the cursor at all -- there's genuinely nothing to delete,
-                // so report that instead of calling deleteSurroundingText() as a no-op and
-                // refreshing predictions for no reason on every repeat tick.
+                // Nothing before the cursor that the app shares with the keyboard. In a plain
+                // empty field there is nothing to delete, but web code editors (GitLab, GitHub,
+                // VS Code in the browser) keep their text out of reach and show the keyboard an
+                // empty box, so they only react to a real Delete key -- as Gboard sends. A Delete
+                // key in a truly empty field does nothing, so it is safe to send either way.
+                sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DEL);
                 deleted = false;
             } else {
                 // In Bangla mode delete a whole Bengali visual cluster, so a conjunct is never
