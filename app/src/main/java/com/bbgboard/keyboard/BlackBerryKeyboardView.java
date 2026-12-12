@@ -2925,7 +2925,10 @@ public class BlackBerryKeyboardView extends View {
                     if (k.type == KeyType.SYMBOLS) {
                         mainTextPaint.setTextSize(15f * scaledDensity);
                     } else if (k.type == KeyType.BACKSPACE) {
-                        mainTextPaint.setTextSize(prevSize * 0.97f);
+                        // An icon like Shift, Enter and ?123: the "letter size" slider changes the
+                        // letters only, so the icon keeps the size it has at the default (100%).
+                        float letterScale = keyFontScale > 0f ? KeyboardPreferences.DEFAULT_KEY_FONT_SCALE / keyFontScale : 1f;
+                        mainTextPaint.setTextSize(prevSize * 0.97f * letterScale);
                     }
                     String displayLabel = hindiDisplay(k.main);
                     if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
