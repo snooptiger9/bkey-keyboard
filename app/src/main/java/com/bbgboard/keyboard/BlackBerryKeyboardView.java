@@ -3320,10 +3320,24 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawKeyPreviewBubble(Canvas canvas, KeyDef key) {
-        // The size of the key as drawn (its cell without the gaps around it), with soft corners.
-        float bubbleW = Math.max(1f, key.rect.width() - 2f * (2.8f * density + tabletKeyGapX));
-        float bubbleH = Math.max(1f, key.rect.height() - 2f * (4.2f * density + tabletKeyGapY));
-        float bubbleR = Math.min(bubbleW, bubbleH) * 0.38f;
+        // The key as drawn in the chosen key shape: the same size and the same corners
+        // (a circle on the round keys).
+        float bubbleW, bubbleH, bubbleR;
+        if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
+            float d = Math.max(1f, Math.min(key.rect.width(), key.rect.height()) - 6f * density);
+            bubbleW = d;
+            bubbleH = d;
+            bubbleR = d / 2f;
+        } else {
+            float[] inset = keyVisibleInsetTopRight(key.type);
+            boolean flat = inset[0] == 0f && inset[1] == 0f;
+            // The flat BlackBerry style has no gaps of its own: keep a small margin so the bubble reads as one key.
+            float ix = flat ? 2.8f * density + tabletKeyGapX : inset[0];
+            float iy = flat ? 4.2f * density + tabletKeyGapY : inset[1];
+            bubbleW = Math.max(1f, key.rect.width() - 2f * ix);
+            bubbleH = Math.max(1f, key.rect.height() - 2f * iy);
+            bubbleR = Math.min(inset[2], Math.min(bubbleW, bubbleH) / 2f);
+        }
         float cx = key.rect.centerX();
         float left = cx - bubbleW / 2f;
         if (left < 4f * density) left = 4f * density;
@@ -3336,12 +3350,12 @@ public class BlackBerryKeyboardView extends View {
         canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupCardBgPaint);
         canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupEdgePaint);
 
-        // The letter is one step (1%) bigger than the same letter on the keys, and never
+        // The letter is two steps (2%) bigger than the same letter on the keys, and never
         // bigger than the bubble, so no letter of any language sticks out at the largest sizes.
         String label = hindiDisplay(key.main);
         float prevSize = popupTextPaint.getTextSize();
         float keySize = mainTextPaint.getTextSize();
-        float size = keyFontScale > 0f ? keySize * (keyFontScale + 0.01f) / keyFontScale : keySize;
+        float size = keyFontScale > 0f ? keySize * (keyFontScale + 0.02f) / keyFontScale : keySize;
         popupTextPaint.setTextSize(size);
         popupTextPaint.getTextBounds(label, 0, label.length(), previewTextBounds);
         float maxW = bubbleW * 0.86f, maxH = bubbleH * 0.86f;
