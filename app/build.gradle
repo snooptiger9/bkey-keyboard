@@ -7,6 +7,9 @@ def keystoreProps = new Properties()
 if (keystorePropsFile.exists()) {
     keystoreProps.load(new FileInputStream(keystorePropsFile))
 }
+// Builds made without the release key (F-Droid's own build, anyone building from source) stay
+// unsigned instead of failing; the official builds are signed exactly as before.
+def hasReleaseKeystore = file('bkey_release.keystore').exists() && keystorePropsFile.exists()
 
 // KLIPY's production API key -- never committed. CI writes this file from a GitHub
 // Actions secret (same pattern as keystore.properties above) as a single
@@ -90,12 +93,12 @@ android {
 
     buildTypes {
         debug {
-            signingConfig signingConfigs.bkeyStable
+            if (hasReleaseKeystore) signingConfig signingConfigs.bkeyStable
         }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.bkeyStable
+            if (hasReleaseKeystore) signingConfig signingConfigs.bkeyStable
         }
     }
 
@@ -124,4 +127,11 @@ dependencies {
     // Play Billing: Google Play flavor only. Version 8 is the minimum Google Play accepts now.
     playImplementation 'com.android.billingclient:billing:8.3.0'
     testImplementation 'junit:junit:4.13.2'
+}
+
+// Reproducible builds (F-Droid checks that its build matches ours byte for byte): the generated
+// ART baseline profile (assets/dexopt/baseline.prof) comes out different on different build
+// machines, so it is not made. The app works the same without it.
+tasks.configureEach { task ->
+    if (task.name.contains("ArtProfile")) task.enabled = false
 }
