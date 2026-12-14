@@ -4805,7 +4805,7 @@ public class BlackBerryKeyboardView extends View {
     private static final float DELETE_FAST_DP = 40f, DELETE_FAST_SPEED = 525f;
     private static final float DELETE_SLOW_DP = 80f, DELETE_SLOW_SPEED = 200f;
     private static final long SWIPE_SUPPRESSION_MS = 190L;
-    /** A word above the letters is typed when the swipe ends this near it. */
+    /** A word above the letters is typed when the swipe starts this near it (and below it). */
     private static final float KEY_WORD_REACH_DP = 70f;
     private VelocityTracker velocityTracker;
     private long lastLetterUpTime = 0L;
@@ -4816,15 +4816,10 @@ public class BlackBerryKeyboardView extends View {
         return (len >= fastDp && speed >= fastSpeed) || (len >= slowDp && speed >= slowSpeed);
     }
 
-    /** Whether the finger ended within reach of the word shown above this key. */
-    private boolean endsNearKeyWord(KeyDef key, float x, float y) {
-        String word = keyWords.wordFor(key);
-        if (word == null) return false;
-        float[] span = keyWords.labelSpan(key, word, getWidth(), 3f * density);
-        float nx = Math.max(span[0], Math.min(x, span[1]));
-        float ny = key.rect.top;   // the word sits on the key's top edge
-        return Math.hypot(x - nx, y - ny) <= KEY_WORD_REACH_DP * density;
-    }
+    /** No second word above the letters within this time of the last one, as on the BlackBerry keyboard. */
+    private static final long KEY_WORD_PICK_COOLDOWN_MS = 200L;
+    private long lastKeyWordPickTime = -KEY_WORD_PICK_COOLDOWN_MS;
+
     /** As on the BlackBerry keyboard: words in the same row keep this much space between them. */
     private static final float KEY_WORD_MIN_GAP_X_DP = 20.8f;
     private static final float KEY_WORD_MIN_GAP_Y_DP = 27.5f;
@@ -5322,9 +5317,19 @@ public class BlackBerryKeyboardView extends View {
                 float dy = y - startY;
                 // Swipe speed in dp per second, and whether swipes count yet: as on the
                 // BlackBerry keyboard, none within 190 ms of a typed letter (fast typing).
+                // As on the BlackBerry keyboard, each axis takes the larger of the speed at the end
+                // and the average over the whole swipe, so a swipe that stops before the finger
+                // lifts still counts.
                 velocityTracker.computeCurrentVelocity(1000);
                 float vx = velocityTracker.getXVelocity() / density;
                 float vy = velocityTracker.getYVelocity() / density;
+                long swipeMs = event.getEventTime() - event.getDownTime();
+                if (swipeMs > 0) {
+                    float avgX = dx * 1000f / swipeMs / density;
+                    float avgY = dy * 1000f / swipeMs / density;
+                    if (Math.abs(avgX) > Math.abs(vx)) vx = avgX;
+                    if (Math.abs(avgY) > Math.abs(vy)) vy = avgY;
+                }
                 boolean swipesAllowed = event.getDownTime() - lastLetterUpTime >= SWIPE_SUPPRESSION_MS;
                 KeyDef key = touchDownKey;
                 boolean wasMenuPressed = menuButtonPressed;
@@ -5389,14 +5394,18 @@ public class BlackBerryKeyboardView extends View {
                 boolean swipeUp = swipesAllowed && Math.abs(dy) > Math.abs(dx)
                         && isSwipe(-dy, -vy, SWIPE_UP_FAST_DP, SWIPE_UP_FAST_SPEED, SWIPE_UP_SLOW_DP, SWIPE_UP_SLOW_SPEED);
                 if (swipeUp && !keyWords.isEmpty()) {
-                    // Words above the letters: a swipe up from a key with a word types it when the
-                    // finger ends near that word (BlackBerry: within 70dp of it).
-                    int idx = keyWords.indexFor(key);
-                    if (idx >= 0 && endsNearKeyWord(key, x, y)) {
+                    // Words above the letters, as on the BlackBerry keyboard: a swipe up types the
+                    // word nearest to where it started, among those above that point, within 70dp.
+                    KeyDef wordKey = keyWords.nearestAbove(startX, startY, KEY_WORD_REACH_DP * density,
+                            getWidth(), 3f * density);
+                    long now = SystemClock.uptimeMillis();
+                    if (wordKey != null && now - lastKeyWordPickTime >= KEY_WORD_PICK_COOLDOWN_MS) {
+                        lastKeyWordPickTime = now;
+                        int idx = keyWords.indexFor(wordKey);
                         vibrateTap(false);
                         soundController.playSwipeUpSound();
                         // The same fly-out as a word picked from the suggestion bar, from its key.
-                        launchWordFromKey(keyWords.wordFor(key), key.rect.centerX());
+                        launchWordFromKey(keyWords.wordFor(wordKey), wordKey.rect.centerX());
                         keyWords.clear();
                         if (listener != null) listener.onKeyWordFlick(idx);
                     }

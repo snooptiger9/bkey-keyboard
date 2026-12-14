@@ -168,6 +168,28 @@ final class KeyWordOverlay {
         return new float[]{left, left + w};
     }
 
+    /**
+     * The key whose word is nearest to a point, as the BlackBerry keyboard picks a word: only
+     * words whose label (from 55% of its height) is above the point count, measured from the
+     * point to the label, and none further than reach. Null when none.
+     */
+    BlackBerryKeyboardView.KeyDef nearestAbove(float x, float y, float reach, int viewWidth, float pad) {
+        BlackBerryKeyboardView.KeyDef best = null;
+        float bestDist = reach + 1f;
+        float h = paint.descent() - paint.ascent();
+        for (Map.Entry<BlackBerryKeyboardView.KeyDef, String> e : wordOnKey.entrySet()) {
+            BlackBerryKeyboardView.KeyDef k = e.getKey();
+            float[] span = labelSpan(k, e.getValue(), viewWidth, pad);
+            float top = k.rect.top - h / 2f + h * 0.55f;   // the label is centred on the key's top edge
+            if (top > y) continue;
+            float nx = Math.max(span[0], Math.min(x, span[1]));
+            float ny = Math.max(top, Math.min(y, top + h));
+            float d = (float) Math.hypot(x - nx, y - ny);
+            if (d < bestDist) { bestDist = d; best = k; }
+        }
+        return best;
+    }
+
     /** Puts the words on the letter keys of the given rows (words never on keys side by side). */
     void set(List<String> words, int slots, String prefix, Function<String, String> fold,
              List<List<BlackBerryKeyboardView.KeyDef>> rows) {

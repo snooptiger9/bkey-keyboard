@@ -235,4 +235,118 @@ public class TypingFlowTest {
         report();
         assertEquals(shown.get(0) + " ", text());
     }
+
+    // ---- Real touches on the keyboard, as in the swipe-up videos ----
+
+    private BlackBerryKeyboardView laidOutView() throws Exception {
+        Field v = BlackBerryImeService.class.getDeclaredField("keyboardView");
+        v.setAccessible(true);
+        BlackBerryKeyboardView view = (BlackBerryKeyboardView) v.get(ime);
+        view.measure(android.view.View.MeasureSpec.makeMeasureSpec(1080, android.view.View.MeasureSpec.EXACTLY),
+                android.view.View.MeasureSpec.makeMeasureSpec(0, android.view.View.MeasureSpec.UNSPECIFIED));
+        view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        settle();
+        return view;
+    }
+
+    /** Down at (x0, y0), slides to (x1, y1) in moveMs, holds still for holdMs, then lifts. */
+    private void swipe(BlackBerryKeyboardView view, float x0, float y0, float x1, float y1,
+                       long moveMs, long holdMs) {
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1));
+        long down = android.os.SystemClock.uptimeMillis();
+        view.onTouchEvent(android.view.MotionEvent.obtain(down, down, android.view.MotionEvent.ACTION_DOWN, x0, y0, 0));
+        int steps = 10;
+        for (int i = 1; i <= steps; i++) {
+            long t = down + moveMs * i / steps;
+            float f = i / (float) steps;
+            view.onTouchEvent(android.view.MotionEvent.obtain(down, t, android.view.MotionEvent.ACTION_MOVE,
+                    x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, 0));
+        }
+        long end = down + moveMs;
+        for (long t = end + 16; t <= end + holdMs; t += 16) {
+            view.onTouchEvent(android.view.MotionEvent.obtain(down, t, android.view.MotionEvent.ACTION_MOVE, x1, y1, 0));
+        }
+        long up = end + holdMs;
+        view.onTouchEvent(android.view.MotionEvent.obtain(down, up, android.view.MotionEvent.ACTION_UP, x1, y1, 0));
+        settle();
+    }
+
+    @SuppressWarnings("unchecked")
+    private java.util.Map<BlackBerryKeyboardView.KeyDef, String> wordsOnKeys(BlackBerryKeyboardView view) throws Exception {
+        Field f = BlackBerryKeyboardView.class.getDeclaredField("keyWords");
+        f.setAccessible(true);
+        Object overlay = f.get(view);
+        Field m = KeyWordOverlay.class.getDeclaredField("wordOnKey");
+        m.setAccessible(true);
+        return new java.util.IdentityHashMap<>((java.util.Map<BlackBerryKeyboardView.KeyDef, String>) m.get(overlay));
+    }
+
+    @SuppressWarnings("unchecked")
+    private BlackBerryKeyboardView.KeyDef keyFor(BlackBerryKeyboardView view, String letter) throws Exception {
+        Field f = BlackBerryKeyboardView.class.getDeclaredField("rows");
+        f.setAccessible(true);
+        for (List<BlackBerryKeyboardView.KeyDef> row : (List<List<BlackBerryKeyboardView.KeyDef>>) f.get(view))
+            for (BlackBerryKeyboardView.KeyDef k : row)
+                if (letter.equalsIgnoreCase(k.main)) return k;
+        return null;
+    }
+
+    private void typeWordFromKeyWithPause(String lang, String typed) throws Exception {
+        Context ctx = RuntimeEnvironment.getApplication();
+        ctx.getSharedPreferences("bb_keyboard_settings_v7", Context.MODE_PRIVATE).edit()
+                .putBoolean("words_on_keys", true).commit();
+        useLanguage(lang);
+        BlackBerryKeyboardView view = laidOutView();
+        type(typed, true);
+        java.util.Map<BlackBerryKeyboardView.KeyDef, String> words = wordsOnKeys(view);
+        assertFalse("no words above the letters", words.isEmpty());
+        float d = view.getResources().getDisplayMetrics().density;
+        for (java.util.Map.Entry<BlackBerryKeyboardView.KeyDef, String> e : words.entrySet()) {
+            BlackBerryKeyboardView.KeyDef k = e.getKey();
+            // As in the videos: start on the key, slide up past its word, stop, then lift.
+            float cx = k.rect.centerX(), cy = k.rect.centerY();
+            swipe(view, cx, cy, cx, cy - 60 * d, 200, 80);
+            report();
+            assertEquals(typed + " -> " + e.getValue(), e.getValue() + " ", text());
+            openField();
+            type(typed, true);
+            settle();
+            if (wordsOnKeys(view).isEmpty()) return;
+        }
+    }
+
+    @Test
+    public void slideUpToTheWordAndStopStillTypesIt() throws Exception {
+        typeWordFromKeyWithPause(KeyboardPreferences.LANG_EN, "hel");
+    }
+
+    @Test
+    public void arabicSlideUpToTheWordAndStopStillTypesIt() throws Exception {
+        typeWordFromKeyWithPause(KeyboardPreferences.LANG_AR, "ال");
+    }
+
+    @Test
+    public void slowSwipeUpWithAPauseStillPicksFromTheBar() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_EN);
+        BlackBerryKeyboardView view = laidOutView();
+        type("hel", true);
+        String middle = barWords().get(1);
+        assertFalse("no word on show", middle.isEmpty());
+        BlackBerryKeyboardView.KeyDef g = keyFor(view, "g");
+        float d = view.getResources().getDisplayMetrics().density;
+        swipe(view, g.rect.centerX(), g.rect.centerY(), g.rect.centerX(), g.rect.centerY() - 60 * d, 200, 80);
+        report();
+        assertEquals(middle + " ", text());
+    }
+
+    @Test
+    public void shortSlideIsStillALetter() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_EN);
+        BlackBerryKeyboardView view = laidOutView();
+        BlackBerryKeyboardView.KeyDef g = keyFor(view, "g");
+        float d = view.getResources().getDisplayMetrics().density;
+        swipe(view, g.rect.centerX(), g.rect.centerY(), g.rect.centerX(), g.rect.centerY() - 20 * d, 150, 0);
+        report();
+        assertEquals("g", text().toLowerCase());
+    }
 }
