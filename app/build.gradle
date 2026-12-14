@@ -22,6 +22,11 @@ if (klipyPropsFile.exists()) {
 }
 
 android {
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
     namespace 'com.bbgboard.keyboard'
     compileSdk 34
 
@@ -139,6 +144,8 @@ dependencies {
     // Play Billing: Google Play flavor only. Version 8 is the minimum Google Play accepts now.
     playImplementation 'com.android.billingclient:billing:8.3.0'
     testImplementation 'junit:junit:4.13.2'
+    // Runs the keyboard service on the computer with a stand-in text field (tests only).
+    testImplementation 'org.robolectric:robolectric:4.13'
 }
 
 // Reproducible builds (F-Droid checks that its build matches ours byte for byte): the generated
