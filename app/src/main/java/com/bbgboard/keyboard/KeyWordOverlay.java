@@ -198,8 +198,17 @@ final class KeyWordOverlay {
         final Map<String, String> wordOfLetter = new HashMap<>();
         java.util.function.BiPredicate<String, String> near;
         if (clash != null) {
+            // Each letter's key, looked up once (the check runs for many pairs per keystroke).
+            final Map<String, BlackBerryKeyboardView.KeyDef> keyOf = new HashMap<>();
+            for (List<BlackBerryKeyboardView.KeyDef> row : rows) {
+                for (BlackBerryKeyboardView.KeyDef k : row) {
+                    if (k.type != BlackBerryKeyboardView.KeyType.CHAR || k.main == null || k.main.isEmpty()) continue;
+                    String l = fold.apply(k.main);
+                    if (!keyOf.containsKey(l)) keyOf.put(l, k);
+                }
+            }
             near = (a, b) -> {
-                BlackBerryKeyboardView.KeyDef ka = findKey(rows, a, fold), kb = findKey(rows, b, fold);
+                BlackBerryKeyboardView.KeyDef ka = keyOf.get(a), kb = keyOf.get(b);
                 String wa = wordOfLetter.get(a), wb = wordOfLetter.get(b);
                 return ka != null && kb != null && wa != null && wb != null && clash.test(ka, wa, kb, wb);
             };

@@ -1140,7 +1140,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     public void onStartInputView(EditorInfo info, boolean restarting) {
         super.onStartInputView(info, restarting);
         // A new field: nothing known about its text yet; the cursor is where the app says.
-        closeAutoBatch();
         textCache.newField(info != null ? info.initialSelStart : -1, info != null ? info.initialSelEnd : -1);
         if (inlineHasSuggestions) {
             String pkg = info != null ? info.packageName : null;
@@ -1404,6 +1403,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** A commit at the cursor: the known text before it is kept up to date (see TypingTextCache). */
     private void noteCommit(CharSequence text, int newCursorPosition) {
+        commitCount++;
         boolean composing = (banglaComposer != null && banglaComposer.isComposing())
                 || (hindiComposer != null && hindiComposer.isComposing());
         textCache.onCommit(text, newCursorPosition, composing, SystemClock.uptimeMillis());
@@ -1428,43 +1428,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return all.length() <= n ? all : all.substring(all.length() - n);
     }
 
-    /** The connection holding an open automatic batch edit, if any (see openAutoBatch). */
-    private CacheInvalidatingConnection autoBatchConn = null;
-
-    private void closeAutoBatch() {
-        CacheInvalidatingConnection c = autoBatchConn;
-        if (c == null) return;
-        autoBatchConn = null;
-        c.endAutoBatch();
-    }
-
     private final class CacheInvalidatingConnection extends InputConnectionWrapper {
         CacheInvalidatingConnection(InputConnection target) { super(target, true); }
         @Override public boolean commitText(CharSequence text, int newCursorPosition) { noteCommit(text, newCursorPosition); return super.commitText(text, newCursorPosition); }
-        @Override public boolean deleteSurroundingText(int before, int after) { invalidateTextCache(); openAutoBatch(); return super.deleteSurroundingText(before, after); }
-        @Override public boolean deleteSurroundingTextInCodePoints(int before, int after) { invalidateTextCache(); openAutoBatch(); return super.deleteSurroundingTextInCodePoints(before, after); }
+        @Override public boolean deleteSurroundingText(int before, int after) { invalidateTextCache(); return super.deleteSurroundingText(before, after); }
+        @Override public boolean deleteSurroundingTextInCodePoints(int before, int after) { invalidateTextCache(); return super.deleteSurroundingTextInCodePoints(before, after); }
         @Override public boolean setComposingText(CharSequence text, int newCursorPosition) { invalidateTextCache(); return super.setComposingText(text, newCursorPosition); }
         @Override public boolean setComposingRegion(int start, int end) { invalidateTextCache(); return super.setComposingRegion(start, end); }
         @Override public boolean finishComposingText() { invalidateTextCache(); return super.finishComposingText(); }
         @Override public boolean setSelection(int start, int end) { invalidateTextCache(); return super.setSelection(start, end); }
-        @Override public boolean sendKeyEvent(KeyEvent event) { invalidateTextCache(); closeAutoBatch(); return super.sendKeyEvent(event); }
-        @Override public boolean performEditorAction(int editorAction) { invalidateTextCache(); closeAutoBatch(); return super.performEditorAction(editorAction); }
+        @Override public boolean sendKeyEvent(KeyEvent event) { invalidateTextCache(); return super.sendKeyEvent(event); }
+        @Override public boolean performEditorAction(int editorAction) { invalidateTextCache(); return super.performEditorAction(editorAction); }
 
-        /**
-         * A word is replaced by deleting it and then typing the new one. Both go to the app as one
-         * change (a batch edit, closed once this keystroke's work is done), so the app never sees
-         * the field empty in between: some apps reset an empty field and the new word was lost.
-         */
-        private void openAutoBatch() {
-            if (autoBatchConn != null) return;
-            if (!super.beginBatchEdit()) return;
-            autoBatchConn = this;
-            uiHandler.post(BlackBerryImeService.this::closeAutoBatch);
-        }
-
-        void endAutoBatch() {
-            super.endBatchEdit();
-        }
         @Override public boolean commitCompletion(android.view.inputmethod.CompletionInfo text) { invalidateTextCache(); return super.commitCompletion(text); }
         @Override public boolean commitCorrection(android.view.inputmethod.CorrectionInfo correctionInfo) { invalidateTextCache(); return super.commitCorrection(correctionInfo); }
         @Override public boolean commitContent(InputContentInfo inputContentInfo, int flags, Bundle opts) { invalidateTextCache(); return super.commitContent(inputContentInfo, flags, opts); }
@@ -1721,7 +1696,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onFinishInputView(boolean finishingInput) {
-        closeAutoBatch();
         finishRomanComposing();
         dismissClipMenu();
         clearUndo();
@@ -1823,7 +1797,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd);
         // Our own commit landing where expected keeps the text we already know; anything
         // else (a tap elsewhere, the app changing the text) drops it.
-        textCache.onSelection(newSelStart, newSelEnd, candidatesStart);
+        boolean ownCommit = textCache.onSelection(newSelStart, newSelEnd, candidatesStart);
         if (textEditShowing) updateTextEditKeysState();
         if (undoPending) {
             boolean collapsed = newSelStart == newSelEnd;
@@ -1878,7 +1852,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             curSelStart = newSelStart;
             curSelEnd = newSelEnd;
         }
-        refreshPredictions();
+        // The app confirming our own typing changes nothing: the predictions were already
+        // refreshed when the letter was typed, so they are not worked out (and drawn) twice.
+        // (Only when a refresh was asked for after the last commit: a commit that did not ask
+        // for one still gets it here, as before.)
+        if (!ownCommit || refreshedAtCommit != commitCount) refreshPredictions();
     }
 
     /** Rounded, theme-colored pill with a hairline border: same look as the settings test field. */
@@ -2889,7 +2867,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private final android.os.Handler uiHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private boolean predictionsPending = false;
 
+    // Counts our commits, and which one the last refresh request came after.
+    private int commitCount = 0, refreshedAtCommit = -1;
+
     private void refreshPredictions() {
+        refreshedAtCommit = commitCount;
         if (predictionsPending) return;
         predictionsPending = true;
         uiHandler.post(() -> {
@@ -3378,8 +3360,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         String expected = lastAutoCorrectResult + " ";
         CharSequence before = textBefore(ic, expected.length());
         if (before == null || !expected.equals(before.toString())) return false;
-        ic.deleteSurroundingText(expected.length(), 0);
-        ic.commitText(lastAutoCorrectOriginal, 1);
+        replaceAroundCursor(ic, expected.length(), 0, lastAutoCorrectOriginal);
         rejectedAutoCorrectWord = lastAutoCorrectOriginal;
         // Remember it for good (not just until the next correction), unless nothing is being saved.
         // It only becomes permanent after the 2nd reversal of the same word.
@@ -3770,8 +3751,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         } catch (RuntimeException ignored) {
             // fall through to the plain way
         }
-        ic.deleteSurroundingText(before, after);
-        ic.commitText(text, 1);
+        // The app takes no mark: delete and type as one batch edit, closed right away.
+        boolean batch = ic.beginBatchEdit();
+        try {
+            ic.deleteSurroundingText(before, after);
+            ic.commitText(text, 1);
+        } finally {
+            if (batch) ic.endBatchEdit();
+        }
     }
 
     /** How many letters of the current word continue after the cursor ("hel|lo" gives 2). */
@@ -3877,8 +3864,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             String correction = predictionEngine.findAutoCorrection(word, keyboardView.isArabic(), keyboardPrefs.isAutoCorrectStrong());
             if (correction == null) return null;
             correction = keepEdgePunctuation(word, correction);
-            ic.deleteSurroundingText(word.length(), 0);
-            ic.commitText(correction, 1);
+            replaceAroundCursor(ic, word.length(), 0, correction);
             invalidateTextCache();
             keyboardPrefs.addStat("stat_autocorrects", 1);
             if (!keyboardPrefs.isIncognitoMode() && !passwordFieldActive) keyboardPrefs.addTypo(word, 1);

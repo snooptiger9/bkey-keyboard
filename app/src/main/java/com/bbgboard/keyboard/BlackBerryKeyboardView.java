@@ -4817,9 +4817,14 @@ public class BlackBerryKeyboardView extends View {
         final float pad = 3f * density;
         final float gapX = KEY_WORD_MIN_GAP_X_DP * density, gapY = KEY_WORD_MIN_GAP_Y_DP * density;
         // Two words clash when their labels (as drawn) come closer than the BlackBerry minimum.
+        // Each word's span on its key is measured once per keystroke.
+        final java.util.HashMap<String, float[]> spans = new java.util.HashMap<>();
         keyWords.set(words, slots, prefix, fold, rows, (k1, w1, k2, w2) -> {
             if (Math.abs(k1.rect.top - k2.rect.top) >= gapY) return false;
-            float[] a = keyWords.labelSpan(k1, w1, viewW, pad), b = keyWords.labelSpan(k2, w2, viewW, pad);
+            String s1 = w1 + '\u0000' + System.identityHashCode(k1), s2 = w2 + '\u0000' + System.identityHashCode(k2);
+            float[] a = spans.get(s1), b = spans.get(s2);
+            if (a == null) { a = keyWords.labelSpan(k1, w1, viewW, pad); spans.put(s1, a); }
+            if (b == null) { b = keyWords.labelSpan(k2, w2, viewW, pad); spans.put(s2, b); }
             float gap = Math.max(a[0], b[0]) - Math.min(a[1], b[1]);
             return gap < gapX;
         });
@@ -5423,7 +5428,7 @@ public class BlackBerryKeyboardView extends View {
 
                 // The finger travelled well away but made no gesture: type nothing, rather than
                 // the letter it started on.
-                if (Math.hypot(dx, dy) > 40f * density) return true;
+                if (Math.hypot(dx, dy) > 60f * density) return true;
 
                 if (key != null) {
                     // Feedback was already given when the finger landed.
