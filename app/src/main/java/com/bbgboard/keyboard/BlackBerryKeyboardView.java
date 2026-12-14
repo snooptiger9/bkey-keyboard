@@ -3150,7 +3150,6 @@ public class BlackBerryKeyboardView extends View {
         h = mix(h, (long) (isSymbols ? 1 : 0)); h = mix(h, (long) (isNumericFieldMode ? 1 : 0));
         h = mix(h, (long) (enterCustom ? 1 : 0)); h = mix(h, (long) enterActionId);
         h = mix(h, (long) (emojiKeySuggestion == null ? 0 : emojiKeySuggestion.hashCode()));
-        h = mix(h, (long) (prefs.isEmojiKeyLineIcon() ? 1 : 0));
         h = mix(h, (long) (prefs.isAlwaysShowUppercaseKeycapsEn() ? 1 : 0));
         h = mix(h, (long) String.valueOf(currentLangCode).hashCode());
         h = mix(h, (long) getResources().getConfiguration().uiMode);
@@ -3396,14 +3395,13 @@ public class BlackBerryKeyboardView extends View {
             drawShiftKeyIcon(canvas, k.rect);
         } else if (k.type == KeyType.LANGUAGE) {
             drawGlobeIcon(canvas, k.rect);
-        } else if (k.type == KeyType.EMOJI && emojiKeySuggestion == null && prefs.isEmojiKeyLineIcon()) {
+        } else if (k.type == KeyType.EMOJI && emojiKeySuggestion == null) {
+            // The emoji key is always the outlined smiley.
             drawEmojiLineIcon(canvas, k.rect);
         } else if (k.type == KeyType.EMOJI) {
-
+            // A suggested emoji for the word being typed shows on the key in colour.
             float prevSize = mainTextPaint.getTextSize();
-            String glyph = (k.type == KeyType.EMOJI) ? "😀" : k.main;
-
-            if (emojiKeySuggestion != null) glyph = emojiKeySuggestion;
+            String glyph = emojiKeySuggestion;
             mainTextPaint.setTextSize(15.5f * scaledDensity);
             float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.0f * density;
             textY = fitLabelInKey(k, glyph, textY);

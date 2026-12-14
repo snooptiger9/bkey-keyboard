@@ -4641,13 +4641,6 @@ public class MainActivity extends Activity {
             }
         }
         root.addView(hideEmojiTile);
-        root.addView(createSwitchTile(
-                tr("أيقونة خطية لمفتاح الإيموجي", "Line icon for the emoji key"),
-                tr("وجه مبتسم بخطوط بسيطة بدل الإيموجي الملوّن",
-                        "Shows a simple outlined smiley instead of the colored emoji"),
-                prefs.isEmojiKeyLineIcon(),
-                checked -> prefs.setEmojiKeyLineIcon(checked)
-        ));
         // GIF search only exists in bkey Plus, so its tab switch does too.
         if (BuildConfig.OTP_FEATURES_ENABLED) {
             root.addView(createSwitchTile(
