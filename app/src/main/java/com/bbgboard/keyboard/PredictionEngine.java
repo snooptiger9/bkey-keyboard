@@ -554,6 +554,7 @@ public class PredictionEngine {
             Map<String, Integer> copy;
             synchronized (this) { copy = new HashMap<>(words); }
             loadBundledDictionary(appContext, asset, copy, 60, 20);
+            loadExtraWords(lang, copy);
             if (KeyboardPreferences.LANG_UK.equals(lang)) {
                 // Ukrainian words are written with the letter apostrophe ʼ (U+02BC), the one the
                 // ʼ key types: м'ясо becomes мʼясо. Matching treats ' ’ ʼ alike either way.
@@ -626,6 +627,21 @@ public class PredictionEngine {
     public void setOnReadyListener(Runnable listener) {
         this.onReadyListener = listener;
         if (ready && listener != null) listener.run();
+    }
+
+    /**
+     * More common words of the language (extra_xx.txt, from the Leipzig corpora, see
+     * DICTIONARY_CREDITS.md) that the main list lacks: real words, so they are never corrected,
+     * ranked below every word of the main list so its order stays as it is.
+     */
+    private void loadExtraWords(String lang, Map<String, Integer> target) {
+        String asset = "extra_" + lang + ".txt";
+        try {
+            appContext.getAssets().open(asset).close();
+        } catch (java.io.IOException e) {
+            return;   // none for this language
+        }
+        loadBundledDictionary(appContext, asset, target, 19, 10);
     }
 
     private void loadBundledDictionary(Context context, String assetName, Map<String, Integer> target, int maxWeight, int minWeight) {

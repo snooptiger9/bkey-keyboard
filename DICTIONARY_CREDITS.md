@@ -306,3 +306,18 @@ language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for
 Russian one) even with a capital letter, is
 never seen as a word in wordfreq (in the language or in English), is not one letter away from any
 other word of the language, and comes from one word only. The first letter is never changed.
+
+## Extra common words (CC-BY-4.0)
+
+app/src/main/assets/extra_xx.txt (Arabic, English, Spanish, French, German, Italian, Portuguese,
+Russian, Turkish, Indonesian, Polish, Dutch, Czech, Persian and Bangla) hold common words that the main
+lists lack. They are taken from the word lists of the Leipzig Corpora Collection
+(https://wortschatz.uni-leipzig.de/en/download), as published in the aosp-dictionaries repository of
+HeliBoard (https://codeberg.org/Helium314/aosp-dictionaries), source lists under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Only frequent words were kept (the 25,000 most common of
+each list; 12,000 for Indonesian; 60,000 for Arabic), at most 20,000 per language. Words already in the
+main list, words with capitals (names), words of other scripts, English words, known misspellings,
+forms of a main-list word without its accents, and vulgar words (checked against the LDNOOBW lists,
+used only as a filter) were left out. For Arabic, Persian and Bangla a word was kept only when it is
+a word of the main list with a prefix or an ending (و، ال، ـها...). These words are only used as known
+words, ranked below every word of the main list.

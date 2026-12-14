@@ -426,4 +426,18 @@ public class TypingFlowTest {
         swipe(view, t.rect.centerX(), t.rect.centerY(), t.rect.centerX(), t.rect.centerY() + 50 * d, 150, 50);
         assertTrue((Boolean) sym.get(view));
     }
+
+    @Test
+    public void arabicWordWithAPrefixIsNotCorrected() throws Exception {
+        // والتفاعل was changed to التفاعل before the extra word lists.
+        useLanguage(KeyboardPreferences.LANG_AR);
+        type("\u0648\u0627\u0644\u062a\u0641\u0627\u0639\u0644 ", true);
+        assertEquals("\u0648\u0627\u0644\u062a\u0641\u0627\u0639\u0644 ", text());
+    }
+
+    @Test
+    public void extraEnglishWordIsNotCorrected() throws Exception {
+        type("spokeswoman ", true);
+        assertEquals("spokeswoman ", text());
+    }
 }

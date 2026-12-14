@@ -149,6 +149,8 @@ public class BkeySpellCheckerService extends SpellCheckerService {
             for (String f : files) {
                 if (f.startsWith("dict_") && f.endsWith(".txt")) {
                     s.markRealWords(f.substring(5, f.length() - 4), readWords(ctx, f));
+                } else if (f.startsWith("extra_") && f.endsWith(".txt")) {
+                    s.markRealWords(f.substring(6, f.length() - 4), readWords(ctx, f));
                 }
             }
         }
@@ -172,6 +174,15 @@ public class BkeySpellCheckerService extends SpellCheckerService {
             // This language has no slip list.
         }
         return out;
+    }
+
+    private static boolean hasAsset(Context ctx, String asset) {
+        try {
+            ctx.getAssets().open(asset).close();
+            return true;
+        } catch (java.io.IOException e) {
+            return false;
+        }
     }
 
     private static List<String> readWords(Context ctx, String asset) {
@@ -296,6 +307,8 @@ public class BkeySpellCheckerService extends SpellCheckerService {
             if (d != null) return d;
         }
         List<String> words = readWords(ctx, "dict_" + lang + ".txt");
+        // The language's extra common words count as known too, after the main list.
+        if (!words.isEmpty() && hasAsset(ctx, "extra_" + lang + ".txt")) words.addAll(readWords(ctx, "extra_" + lang + ".txt"));
         Map<String, Integer> rank = new java.util.HashMap<>(words.size() * 2);
         Map<String, String> word = new java.util.HashMap<>(words.size() * 2);
         for (int i = 0; i < words.size(); i++) {

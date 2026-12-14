@@ -31,6 +31,13 @@ CC-BY-SA-4.0, in its frequency order. Words were kept only if they passed the cl
 described in `DICTIONARY_CREDITS.md`; the lists used there as filters are not included.
 See `DICTIONARY_CREDITS.md` for the full credit.
 
+## Extra common words (CC-BY-4.0)
+
+The `app/src/main/assets/extra_*.txt` word lists are derived from the Leipzig Corpora Collection
+(https://wortschatz.uni-leipzig.de/en/download), via the aosp-dictionaries repository of HeliBoard
+(https://codeberg.org/Helium314/aosp-dictionaries), licensed CC-BY-4.0
+(https://creativecommons.org/licenses/by/4.0/). Filtered as described in `DICTIONARY_CREDITS.md`.
+
 ## Emoji search keywords (Unicode-3.0)
 
 The files in `app/src/main/assets/emoji_kw/` (one per typing language) hold emoji names and
