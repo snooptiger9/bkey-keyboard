@@ -1141,6 +1141,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         super.onStartInputView(info, restarting);
         // A new field: nothing known about its text yet; the cursor is where the app says.
         textCache.newField(info != null ? info.initialSelStart : -1, info != null ? info.initialSelEnd : -1);
+        shownFor = null;   // the words on show belonged to the last field
         if (inlineHasSuggestions) {
             String pkg = info != null ? info.packageName : null;
             if (inlineOwnerPackage == null || !inlineOwnerPackage.equals(pkg)) {
@@ -3010,6 +3011,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final boolean keyWordsMode = keyboardPrefs.isWordsOnKeysEnabled() && !hindiTranslitActive() && !banglaPhoneticActive();
         final boolean strongCorrect = keyboardPrefs.isAutoCorrectStrong();
         final boolean latinCase = latinCaseLanguage();
+        final String shownContext = shownKey(c0, c1);   // taken now, with the language of this request
         try {
             predictionExecutor.execute(() -> {
                 if (gen != predictionGen) return;
@@ -3032,7 +3034,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 final String correction = c0.isEmpty() ? null : predictionEngine.findAutoCorrection(c0, arabic, strongCorrect);
                 uiHandler.post(() -> {
                     if (gen != predictionGen || keyboardView == null) return;
-                    shownFor = shownKey(c0, c1, arabic);
+                    shownFor = shownContext;
                     shownCorrection = correction;
                     shownCorrectionStrong = strongCorrect;
                     keyboardView.setTouchHint(nextLetters, l -> predictionEngine.foldLetter(l, arabic));
@@ -3079,12 +3081,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private String shownCorrection = null;
     private boolean shownCorrectionStrong = false;
 
-    private static String shownKey(String prefix, String prev, boolean arabic) {
-        return prefix + '\u0000' + prev + '\u0000' + arabic;
+    // The context the words were worked out for: the typed word, the one before it and the
+    // keyboard language (a switch from English to French must not reuse the English words).
+    private String shownKey(String prefix, String prev) {
+        return prefix + '\u0000' + prev + '\u0000' + keyboardView.getCurrentLangCode();
     }
 
     private boolean shownMatches(String prefix, String prev) {
-        return shownFor != null && shownFor.equals(shownKey(prefix, prev, keyboardView.isArabic()));
+        return shownFor != null && shownFor.equals(shownKey(prefix, prev));
     }
 
     // Words above the letters: the bar's words are hidden, so a tap or swipe on the bar must not
