@@ -2157,6 +2157,31 @@ public class PredictionEngine {
     }
 
     /** strong = also correct close calls (best candidate not clearly ahead of the runner-up). */
+    /** Touches of the word being corrected (null when unknown), in the words' folded form. */
+    private TapProximity taps;
+    private String tapsWord;
+
+    /**
+     * As below, using where each letter was touched (LatinIME's proximity): a word one letter
+     * away counts as a slip only when the finger landed near that letter's key, and the nearer
+     * it landed the higher it ranks.
+     */
+    public synchronized String findAutoCorrection(String wordRaw, boolean isArabic, boolean strong, TapProximity touches) {
+        taps = null;
+        tapsWord = null;
+        if (touches != null) {
+            java.util.function.Function<String, String> f = l -> isArabic ? fold(l) : foldTyped(l);
+            String w = touches.foldedWord(f);
+            if (w != null) { taps = touches.bind(f); tapsWord = w; }
+        }
+        try {
+            return findAutoCorrection(wordRaw, isArabic, strong);
+        } finally {
+            taps = null;
+            tapsWord = null;
+        }
+    }
+
     public synchronized String findAutoCorrection(String wordRaw, boolean isArabic, boolean strong) {
         if (!ready) return null;
         if (isProtectedToken(wordRaw)) return null;
@@ -2290,6 +2315,8 @@ public class PredictionEngine {
 
     /** Same length, exactly one differing letter, and the two letters sit on neighbouring keys. */
     private boolean isNeighborKeySlip(String a, String b) {
+        float d = tapSlip(a, b);
+        if (!Float.isNaN(d)) return d <= TapProximity.NEAR;
         if (a.length() != b.length()) return false;
         int diff = -1;
         for (int i = 0; i < a.length(); i++) {
@@ -2299,6 +2326,22 @@ public class PredictionEngine {
             }
         }
         return diff >= 0 && keysAdjacent(a.charAt(diff), b.charAt(diff));
+    }
+
+    /**
+     * For the word being corrected: when b differs from it by one letter, how far the touch of
+     * that letter was from b's key (key widths). NaN when the touches are not known.
+     */
+    private float tapSlip(String a, String b) {
+        if (taps == null || !a.equals(tapsWord) || a.length() != b.length()) return Float.NaN;
+        int diff = -1;
+        for (int i = 0; i < a.length(); i++) {
+            if (a.charAt(i) != b.charAt(i)) {
+                if (diff >= 0) return Float.NaN;
+                diff = i;
+            }
+        }
+        return diff < 0 ? Float.NaN : taps.distance(diff, b.charAt(diff));
     }
 
     /** matchCase with Turkish capitals (i → İ). */
@@ -2629,7 +2672,13 @@ public class PredictionEngine {
             if (dist < 1 || dist > maxDist) return;
             if (dist == 2 && key.charAt(0) != prefixLower.charAt(0)) return;
         }
-        final boolean neighborSlip = dist == 1 && mode != 2 && isNeighborKeySlip(prefixLower, key);
+        // With the touches known, the slip is judged by where the finger landed, in any script.
+        final float tapDist = dist == 1 ? tapSlip(prefixLower, key) : Float.NaN;
+        final boolean neighborSlip = Float.isNaN(tapDist)
+                ? dist == 1 && mode != 2 && isNeighborKeySlip(prefixLower, key)
+                : tapDist <= TapProximity.NEAR;
+        // x1.3 by the key table; by touch, from x1.6 on the key's edge down to x1 at the limit.
+        final long boost = Float.isNaN(tapDist) ? 1300L : 1000L + (long) (600f * (1f - tapDist / TapProximity.NEAR));
         for (String w : words) {
             Integer cnt = wordCounts.get(w);
             if (cnt == null) continue;
@@ -2640,7 +2689,7 @@ public class PredictionEngine {
             // A slip onto a neighbouring key ("tge" -> "the") is the most common way a word goes
             // wrong, so such a word is ranked a little higher (x1.3) than an equally common word
             // that differs by a letter far away on the keyboard.
-            int c = neighborSlip ? (int) Math.min(99999L, cnt * 13L / 10L) : cnt;
+            int c = neighborSlip ? (int) Math.min(99999L, cnt * boost / 1000L) : cnt;
             scored.put(w, cur + baseScore + (dist == 1 ? 100000 : 0) + Math.min(c, 99999));
         }
     }

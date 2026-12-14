@@ -1677,7 +1677,24 @@ public class BlackBerryKeyboardView extends View {
         return row;
     }
 
+    /** Where the finger landed for the key being typed now (null otherwise). */
+    private float[] tapPoint;
+    /** The letter keys' places, for corrections; made again when the keys change. */
+    private TapProximity.Keys keyGeometry;
+
+    /** The touch point of the letter being typed right now, or null when it was not a tap. */
+    public float[] tapPoint() {
+        return tapPoint;
+    }
+
+    /** Where the letter keys are (LatinIME's ProximityInfo), for corrections. */
+    public TapProximity.Keys keyGeometry() {
+        if (keyGeometry == null) keyGeometry = TapProximity.Keys.of(rows);
+        return keyGeometry;
+    }
+
     private void rebuildKeys() {
+        keyGeometry = null;
         keyWords.clear();   // the keys are made again; the service puts the words back on them
         rows.clear();
         if (!isSymbols) symbolsPage2 = false;
@@ -2704,6 +2721,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void computeKeyBounds(int w) {
+        keyGeometry = null;
         if (w <= 0) return;
         // Content is always anchored flush at the top of the view, at the committed
         // keyboardScale -- this view's own height always matches that scale exactly now
@@ -5477,7 +5495,9 @@ public class BlackBerryKeyboardView extends View {
                     // Feedback was already given when the finger landed.
                     // The letter goes to the app at once, without waiting for the next frame.
                     lastLetterUpTime = event.getEventTime();
+                    tapPoint = new float[]{startX, startY};
                     handleKeyTap(key);
+                    tapPoint = null;
                 }
                 return true;
         }

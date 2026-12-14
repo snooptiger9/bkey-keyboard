@@ -3012,6 +3012,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final boolean strongCorrect = keyboardPrefs.isAutoCorrectStrong();
         final boolean latinCase = latinCaseLanguage();
         final String shownContext = shownKey(c0, c1);   // taken now, with the language of this request
+        final TapProximity touches = c0.isEmpty() ? null : tapsFor(c0);
         try {
             predictionExecutor.execute(() -> {
                 if (gen != predictionGen) return;
@@ -3031,7 +3032,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 // usual capitals, and the correction for the word being typed (as LatinIME does).
                 final List<String> storedCase = latinCase ? storedCase(suggestions) : suggestions;
                 final List<String> storedCaseExtras = latinCase ? storedCase(extras) : extras;
-                final String correction = c0.isEmpty() ? null : predictionEngine.findAutoCorrection(c0, arabic, strongCorrect);
+                final String correction = c0.isEmpty() ? null : predictionEngine.findAutoCorrection(c0, arabic, strongCorrect, touches);
                 uiHandler.post(() -> {
                     if (gen != predictionGen || keyboardView == null) return;
                     shownFor = shownContext;
@@ -3161,8 +3162,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     // if the very next key is a period or comma (only when that option is on).
     private String lastSuggestionWord = null;
 
+    /** The letters typed lately and where each was touched, for corrections. */
+    private final TapProximity.Trace tapTrace = new TapProximity.Trace();
+
+    /** The touches of this word when it is what was just typed, with the keys' places; else null. */
+    private TapProximity tapsFor(String word) {
+        return keyboardView == null ? null : tapTrace.snapshot(word, keyboardView.keyGeometry());
+    }
+
     @Override
     public void onCharacterTyped(String text) {
+        tapTrace.add(text, keyboardView != null ? keyboardView.tapPoint() : null);
         if (gifSearchFocused) {
             gifQueryBuilder.append(text);
             updateGifQueryDisplay();
@@ -3260,7 +3270,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 boolean strong = keyboardPrefs.isAutoCorrectStrong();
                 String correction = shownMatches(currentPrefix, prevWord) && shownCorrectionStrong == strong
                         ? shownCorrection
-                        : predictionEngine.findAutoCorrection(currentPrefix, keyboardView.isArabic(), strong);
+                        : predictionEngine.findAutoCorrection(currentPrefix, keyboardView.isArabic(), strong, tapsFor(currentPrefix));
                 if (correction != null) {
                     // Keep punctuation typed around the word ("¿qué", "hello,"): the correction
                     // only covers the letters.
@@ -3316,11 +3326,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public boolean onBackspaceSingle() {
+        tapTrace.removeLast();
         return backspaceOnce(false);
     }
 
     @Override
     public boolean onBackspaceRepeat() {
+        tapTrace.removeLast();
         return backspaceOnce(true);
     }
 
@@ -3921,7 +3933,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     || word.indexOf('@') >= 0
                     || word.equalsIgnoreCase(rejectedAutoCorrectWord)
                     || keyboardPrefs.isAutoCorrectException(word)) return null;
-            String correction = predictionEngine.findAutoCorrection(word, keyboardView.isArabic(), keyboardPrefs.isAutoCorrectStrong());
+            String correction = predictionEngine.findAutoCorrection(word, keyboardView.isArabic(), keyboardPrefs.isAutoCorrectStrong(), tapsFor(word));
             if (correction == null) return null;
             correction = keepEdgePunctuation(word, correction);
             replaceAroundCursor(ic, word.length(), 0, correction);

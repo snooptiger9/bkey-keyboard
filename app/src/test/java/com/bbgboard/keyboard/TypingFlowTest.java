@@ -349,4 +349,62 @@ public class TypingFlowTest {
         report();
         assertEquals("g", text().toLowerCase());
     }
+
+    // ---- Corrections that use where each letter was touched (LatinIME's proximity) ----
+
+    /** Taps each letter of typo on its key's centre, except the letter at slip, which is tapped
+     *  on its key's edge next to the key of meant. */
+    private void tapWord(BlackBerryKeyboardView view, String typo, int slip, String meant) throws Exception {
+        for (int i = 0; i < typo.length(); i++) {
+            BlackBerryKeyboardView.KeyDef k = keyFor(view, String.valueOf(typo.charAt(i)));
+            float x = k.rect.centerX();
+            if (i == slip) {
+                BlackBerryKeyboardView.KeyDef m = keyFor(view, meant);
+                x = m.rect.centerX() > k.rect.centerX() ? k.rect.right - 3 : k.rect.left + 3;
+            }
+            swipe(view, x, k.rect.centerY(), x, k.rect.centerY(), 0, 0);
+            report();
+        }
+    }
+
+    @Test
+    public void tapOnTheEdgeOfTheNextKeyIsCorrected() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_EN);
+        BlackBerryKeyboardView view = laidOutView();
+        tapWord(view, "ftom", 1, "r");   // "t" touched right by the "r"
+        type(" ", true);
+        assertEquals("from ", text().toLowerCase());
+    }
+
+    @Test
+    public void sameSlipWithoutTouchesIsLeftAlone() throws Exception {
+        // Typed without touch points (as from a hardware keyboard): too unsure to change.
+        type("ftom ", true);
+        assertEquals("ftom ", text());
+    }
+
+    @Test
+    public void arabicTapOnTheEdgeOfTheNextKeyIsCorrected() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_AR);
+        BlackBerryKeyboardView view = laidOutView();
+        tapWord(view, "\u0647\u0646\u0644\u0643", 2, "\u0627");   // هنلك, "ل" touched by "ا"
+        type(" ", true);
+        assertEquals("\u0647\u0646\u0627\u0643 ", text());       // هناك
+    }
+
+    @Test
+    public void touchesOfAnEarlierWordAreNotUsed() throws Exception {
+        TapProximity.Keys keys = laidOutView().keyGeometry();
+        TapProximity.Trace t = new TapProximity.Trace();
+        t.add("a", new float[]{1, 1});
+        t.add(" ", null);
+        assertTrue("the space's own correction still sees the word", t.snapshot("a", keys) != null);
+        t.removeLast();   // the space deleted: back at the end of "a"
+        t.add("b", new float[]{2, 2});
+        assertTrue(t.snapshot("ab", keys) != null);
+        t.add(" ", null);
+        t.add("c", new float[]{3, 3});
+        assertTrue(t.snapshot("c", keys) != null);
+        assertTrue("an earlier word is gone", t.snapshot("abc", keys) == null);
+    }
 }

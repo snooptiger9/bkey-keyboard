@@ -152,7 +152,11 @@ public class BkeySpellCheckerService extends SpellCheckerService {
                 }
             }
         }
-        s.removeRealWords(learnedWords(ctx));
+        List<String> taught = learnedWords(ctx);
+        s.removeRealWords(taught);
+        java.util.Set<String> lower = new java.util.HashSet<>();
+        for (String w : taught) lower.add(w.toLowerCase(java.util.Locale.ROOT));
+        learned = lower;
         return s;
     }
 
@@ -206,7 +210,7 @@ public class BkeySpellCheckerService extends SpellCheckerService {
     private static final Map<String, Object[]> nearDicts = new java.util.LinkedHashMap<String, Object[]>(4, 0.75f, true) {
         @Override
         protected boolean removeEldestEntry(Map.Entry<String, Object[]> eldest) {
-            return size() > 3;
+            return size() > 4;
         }
     };
 
@@ -224,6 +228,83 @@ public class BkeySpellCheckerService extends SpellCheckerService {
         Object[] d = new Object[]{rank, SpellNear.alphabetOf(rank.keySet())};
         synchronized (nearDicts) {
             nearDicts.put(lang, d);
+        }
+        return d;
+    }
+
+    /** Words the user taught the keyboard (lower case): never marked. */
+    private static volatile java.util.Set<String> learned = java.util.Collections.emptySet();
+
+    /**
+     * Languages whose dictionaries are full enough to call a missing word a mistake: the ones the
+     * keyboard also auto-corrects to a close word (the others only use their checked lists).
+     */
+    private static final List<String> FULL_DICTS = java.util.Arrays.asList(KeyboardPreferences.LANG_EN,
+            KeyboardPreferences.LANG_ES, KeyboardPreferences.LANG_FR, KeyboardPreferences.LANG_AR);
+    /** The close word must be among a language's most common words. */
+    private static final int NEAR_MAX_RANK = 20000;
+
+    /**
+     * A word that no turned-on language knows, one letter away from a common word of one of
+     * them: that word. Null for a known word, a word the user taught, a capitalised word (a
+     * name or on purpose), or a word with digits or symbols (links, emails).
+     */
+    @SuppressWarnings("unchecked")
+    private String nearNonWord(String typed, List<String> langs) {
+        try {
+            if (langs == null || typed.length() < 3 || typed.length() >= 25 || !SureMisspellings.isPlainWord(typed)) return null;
+            if (!typed.equals(typed.toLowerCase(java.util.Locale.ROOT))) return null;
+            if (userWords.contains(typed) || learned.contains(typed)) return null;
+            String best = null;
+            int bestRank = NEAR_MAX_RANK;
+            for (String lang : langs) {
+                Object[] d = foldedDict(getApplicationContext(), lang);
+                Map<String, Integer> rank = (Map<String, Integer>) d[0];
+                if (rank.isEmpty()) continue;
+                String t = spellFold(typed, lang);
+                if (rank.containsKey(t)) return null;   // a real word of a language that is on
+                if (!FULL_DICTS.contains(lang)) continue;
+                String near = SpellNear.nearWord(t, null, rank, (String) d[1]);
+                Integer r = near == null ? null : rank.get(near);
+                if (r != null && r < bestRank) { bestRank = r; best = ((Map<String, String>) d[2]).get(near); }
+            }
+            return best;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static boolean arabicScript(String lang) {
+        return KeyboardPreferences.LANG_AR.equals(lang) || KeyboardPreferences.LANG_FA.equals(lang)
+                || KeyboardPreferences.LANG_UR.equals(lang);
+    }
+
+    /**
+     * A word as the dictionary check compares it: lower case; in Arabic script the keyboard's own
+     * folding (hamza forms, ى/ي) and ة written as ه, the usual ways the same word is written.
+     */
+    static String spellFold(String w, String lang) {
+        if (!arabicScript(lang)) return w.toLowerCase(java.util.Locale.ROOT);
+        return PredictionEngine.fold(w).replace('\u0629', '\u0647');
+    }
+
+    /** A language's words by their folded form: {rank, letters, folded form → word}. */
+    private static Object[] foldedDict(Context ctx, String lang) {
+        String key = lang + "#folded";
+        synchronized (nearDicts) {
+            Object[] d = nearDicts.get(key);
+            if (d != null) return d;
+        }
+        List<String> words = readWords(ctx, "dict_" + lang + ".txt");
+        Map<String, Integer> rank = new java.util.HashMap<>(words.size() * 2);
+        Map<String, String> word = new java.util.HashMap<>(words.size() * 2);
+        for (int i = 0; i < words.size(); i++) {
+            String f = spellFold(words.get(i), lang);
+            if (!rank.containsKey(f)) { rank.put(f, i); word.put(f, words.get(i)); }
+        }
+        Object[] d = new Object[]{rank, SpellNear.alphabetOf(rank.keySet()), word};
+        synchronized (nearDicts) {
+            nearDicts.put(key, d);
         }
         return d;
     }
@@ -268,6 +349,13 @@ public class BkeySpellCheckerService extends SpellCheckerService {
                 fix = null;
             }
             if (fix == null) {
+                // As LatinIME does: a word in none of the dictionaries, one letter away from a
+                // common word, is marked with that word.
+                String near = s == null || textInfo == null ? null : nearNonWord(textInfo.getText().trim(), enabled);
+                if (near != null) {
+                    return new SuggestionsInfo(SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_TYPO
+                            | SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS, new String[]{near});
+                }
                 return new SuggestionsInfo(SuggestionsInfo.RESULT_ATTR_IN_THE_DICTIONARY, new String[0]);
             }
             // The certain fix first, then one close word of the same language, if there is one.
