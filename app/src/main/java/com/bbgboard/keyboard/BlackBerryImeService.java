@@ -2806,12 +2806,23 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** The suggestions as they are shown and inserted: same words, first letter cased by SuggestionCase. */
     private List<String> casedSuggestions(List<String> words, String typedPrefix) {
         if (words == null || !latinCaseLanguage()) return words;
+        return applyCase(storedCase(words), typedPrefix);
+    }
+
+    /** Each word as the word lists usually write it ("London", "iPhone"): a word-list lookup. */
+    private List<String> storedCase(List<String> words) {
+        if (words == null || predictionEngine == null) return words;
+        List<String> out = new ArrayList<>(words.size());
+        for (String w : words) out.add(predictionEngine.preferredCase(w));
+        return out;
+    }
+
+    /** The field's and the typed letters' capitals on top (no word-list lookup). */
+    private List<String> applyCase(List<String> words, String typedPrefix) {
+        if (words == null || !latinCaseLanguage()) return words;
         boolean start = (typedPrefix == null || typedPrefix.isEmpty()) && suggestionsStartCapital();
         List<String> out = new ArrayList<>(words.size());
-        for (String w : words) {
-            String cased = predictionEngine != null ? predictionEngine.preferredCase(w) : w;
-            out.add(SuggestionCase.apply(cased, typedPrefix, start, keyboardView.isTurkish()));
-        }
+        for (String w : words) out.add(SuggestionCase.apply(w, typedPrefix, start, keyboardView.isTurkish()));
         return out;
     }
 
@@ -2997,6 +3008,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // keys cannot be checked against the words.
         final boolean touchHintOk = !c0.isEmpty() && !hindiTranslitActive() && !banglaPhoneticActive();
         final boolean keyWordsMode = keyboardPrefs.isWordsOnKeysEnabled() && !hindiTranslitActive() && !banglaPhoneticActive();
+        final boolean strongCorrect = keyboardPrefs.isAutoCorrectStrong();
+        final boolean latinCase = latinCaseLanguage();
         try {
             predictionExecutor.execute(() -> {
                 if (gen != predictionGen) return;
@@ -3011,10 +3024,23 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     extras = java.util.Collections.emptyList();
                 }
                 final java.util.Set<String> nextLetters = touchHintOk ? predictionEngine.possibleNextLetters(c0, arabic) : null;
+                // Everything the main thread needs from the word lists is worked out here, so it
+                // never waits on them (they are busy learning right after a space): each word's
+                // usual capitals, and the correction for the word being typed (as LatinIME does).
+                final List<String> storedCase = latinCase ? storedCase(suggestions) : suggestions;
+                final List<String> storedCaseExtras = latinCase ? storedCase(extras) : extras;
+                final String correction = c0.isEmpty() ? null : predictionEngine.findAutoCorrection(c0, arabic, strongCorrect);
                 uiHandler.post(() -> {
                     if (gen != predictionGen || keyboardView == null) return;
+                    shownFor = shownKey(c0, c1, arabic);
+                    shownCorrection = correction;
+                    shownCorrectionStrong = strongCorrect;
                     keyboardView.setTouchHint(nextLetters, l -> predictionEngine.foldLetter(l, arabic));
-                    List<String> cased = casedSuggestions(suggestions, c0);
+                    List<String> cased = applyCase(storedCase, c0);
+                    shownWords = cased;
+                    shownExtras = java.util.Collections.emptyList();
+                    shownRaw = suggestions;
+                    shownRawExtras = extras;
                     if (keyWordsMode) {
                         // Words above the letters: the bar shows its tools, the words sit on the keys.
                         barWordsHidden = true;
@@ -3022,8 +3048,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         keyboardView.setSuggestions(java.util.Collections.<String>emptyList());
                         // The three slots, then the next-best words to fill a key two slots would share.
                         keyWordExtras = extras;
+                        List<String> casedExtras = applyCase(storedCaseExtras, c0);
+                        shownExtras = casedExtras;
                         List<String> onKeys = new ArrayList<>(cased);
-                        onKeys.addAll(casedSuggestions(extras, c0));
+                        onKeys.addAll(casedExtras);
                         keyboardView.setKeyWords(onKeys, cased.size(), c0, l -> predictionEngine.foldLetter(l, arabic));
                     } else {
                         barWordsHidden = false;
@@ -3038,6 +3066,25 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         } catch (java.util.concurrent.RejectedExecutionException e) {
             AppLogger.log("BlackBerryImeService", "refreshPredictionsNow()", e);
         }
+    }
+
+    // The words on show (bar slots, then the extras on the keys) and the correction for the
+    // word being typed, all worked out in the background for the context in shownFor. A pick or
+    // a space uses them as shown instead of asking the word lists again on the main thread.
+    private String shownFor = null;
+    private List<String> shownWords = java.util.Collections.emptyList();
+    private List<String> shownExtras = java.util.Collections.emptyList();
+    private List<String> shownRaw = java.util.Collections.emptyList();
+    private List<String> shownRawExtras = java.util.Collections.emptyList();
+    private String shownCorrection = null;
+    private boolean shownCorrectionStrong = false;
+
+    private static String shownKey(String prefix, String prev, boolean arabic) {
+        return prefix + '\u0000' + prev + '\u0000' + arabic;
+    }
+
+    private boolean shownMatches(String prefix, String prev) {
+        return shownFor != null && shownFor.equals(shownKey(prefix, prev, keyboardView.isArabic()));
     }
 
     // Words above the letters: the bar's words are hidden, so a tap or swipe on the bar must not
@@ -3206,7 +3253,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     && !typedBeforeLanguageSwitch(currentPrefix)
                     && !currentPrefix.equalsIgnoreCase(rejectedAutoCorrectWord)
                     && !keyboardPrefs.isAutoCorrectException(currentPrefix)) {
-                String correction = predictionEngine.findAutoCorrection(currentPrefix, keyboardView.isArabic(), keyboardPrefs.isAutoCorrectStrong());
+                boolean strong = keyboardPrefs.isAutoCorrectStrong();
+                String correction = shownMatches(currentPrefix, prevWord) && shownCorrectionStrong == strong
+                        ? shownCorrection
+                        : predictionEngine.findAutoCorrection(currentPrefix, keyboardView.isArabic(), strong);
                 if (correction != null) {
                     // Keep punctuation typed around the word ("¿qué", "hello,"): the correction
                     // only covers the letters.
@@ -3672,24 +3722,30 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (currentPrefix.isEmpty() && (lastCompletedWord == null || lastCompletedWord.isEmpty())) return;
 
         if (barWordsHidden && !keyWordFlickPick) return;
-        List<String> suggestions = predictionEngine.getThreeSuggestions(currentPrefix, lastCompletedWord, lastCompletedWord2, keyboardView.isArabic());
-        if (suggestions.isEmpty()) return;
-        String chosen = (zoneIndex >= 0 && zoneIndex < suggestions.size()) ? suggestions.get(zoneIndex) : suggestions.get(0);
+        // The word picked is the one on show (worked out in the background for this very
+        // context); only if the screen is behind the text are the word lists asked again.
+        // Each list in two forms: as stored (learnt as is) and as shown (inserted as is).
+        boolean fromShown = shownMatches(currentPrefix, lastCompletedWord);
+        List<String> raw = fromShown ? shownRaw
+                : predictionEngine.getThreeSuggestions(currentPrefix, lastCompletedWord, lastCompletedWord2, keyboardView.isArabic());
+        if (raw == null || raw.isEmpty()) return;
+        List<String> shown = fromShown ? shownWords : casedSuggestions(raw, currentPrefix);
+        int pick = (zoneIndex >= 0 && zoneIndex < raw.size()) ? zoneIndex : 0;
+        String chosenRaw = raw.get(pick);
+        String chosen = shown != null && pick < shown.size() ? shown.get(pick) : chosenRaw;
         // A next-best word flicked from its key (it fills a key two of the three slots shared).
-        if (keyWordFlickPick && zoneIndex >= suggestions.size()) {
-            int e = zoneIndex - suggestions.size();
-            List<String> ex = keyWordExtras;
-            if (e < 0 || e >= ex.size()) return;
-            chosen = ex.get(e);
+        if (keyWordFlickPick && zoneIndex >= raw.size()) {
+            int e = zoneIndex - raw.size();
+            List<String> exRaw = fromShown ? shownRawExtras : keyWordExtras;
+            if (e < 0 || exRaw == null || e >= exRaw.size()) return;
+            List<String> exShown = fromShown ? shownExtras : casedSuggestions(exRaw, currentPrefix);
+            chosenRaw = exRaw.get(e);
+            chosen = exShown != null && e < exShown.size() ? exShown.get(e) : chosenRaw;
         }
 
         if (chosen == null || chosen.isEmpty()) return;
-        // Learn the word as stored; insert it with the same first-letter case the bar showed.
-        final String learnAs = chosen;
-        {
-            List<String> one = casedSuggestions(java.util.Collections.singletonList(chosen), currentPrefix);
-            if (one != null && !one.isEmpty() && one.get(0) != null) chosen = one.get(0);
-        }
+        // Learn the word as stored; insert it with the same case the bar showed.
+        final String learnAs = chosenRaw;
         boolean learnableChoice = learnAs.indexOf(' ') < 0 && containsLetter(learnAs)
                 && !learnAs.equals(keyboardPrefs.findShortcutExpansion(currentPrefix));
 
