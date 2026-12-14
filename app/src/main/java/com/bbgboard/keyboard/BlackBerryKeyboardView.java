@@ -5426,10 +5426,6 @@ public class BlackBerryKeyboardView extends View {
                     return true;
                 }
 
-                // The finger travelled well away but made no gesture: type nothing, rather than
-                // the letter it started on.
-                if (Math.hypot(dx, dy) > 60f * density) return true;
-
                 if (key != null) {
                     // Feedback was already given when the finger landed.
                     // The letter goes to the app at once, without waiting for the next frame.
