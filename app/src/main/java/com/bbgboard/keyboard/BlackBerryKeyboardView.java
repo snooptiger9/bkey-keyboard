@@ -17,6 +17,7 @@ import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -4799,8 +4800,33 @@ public class BlackBerryKeyboardView extends View {
     // Words above the letters (optional). Kept in its own class and drawn over the picture of the
     // keys, so it never touches the suggestion bar or makes the keys be drawn again.
     private final KeyWordOverlay keyWords = new KeyWordOverlay();
-    /** How far up a flick must go to type a word above the letters. */
-    private static final float KEY_WORD_FLICK_DP = 65f;
+    // Swipe thresholds of the BlackBerry keyboard (its defaults): a quick swipe (dp per second)
+    // needs less length than a slow one. Swipes are not taken within 190 ms of a typed letter.
+    private static final float SWIPE_UP_FAST_DP = 30f, SWIPE_UP_FAST_SPEED = 425f;
+    private static final float SWIPE_UP_SLOW_DP = 35f, SWIPE_UP_SLOW_SPEED = 200f;
+    private static final float DELETE_FAST_DP = 40f, DELETE_FAST_SPEED = 525f;
+    private static final float DELETE_SLOW_DP = 80f, DELETE_SLOW_SPEED = 200f;
+    private static final long SWIPE_SUPPRESSION_MS = 190L;
+    /** A word above the letters is typed when the swipe ends this near it. */
+    private static final float KEY_WORD_REACH_DP = 70f;
+    private VelocityTracker velocityTracker;
+    private long lastLetterUpTime = 0L;
+
+    /** Length (px) and speed (dp/s) along the swipe's direction against the quick and slow limits. */
+    private boolean isSwipe(float lengthPx, float speed, float fastDp, float fastSpeed, float slowDp, float slowSpeed) {
+        float len = lengthPx / density;
+        return (len >= fastDp && speed >= fastSpeed) || (len >= slowDp && speed >= slowSpeed);
+    }
+
+    /** Whether the finger ended within reach of the word shown above this key. */
+    private boolean endsNearKeyWord(KeyDef key, float x, float y) {
+        String word = keyWords.wordFor(key);
+        if (word == null) return false;
+        float[] span = keyWords.labelSpan(key, word, getWidth(), 3f * density);
+        float nx = Math.max(span[0], Math.min(x, span[1]));
+        float ny = key.rect.top;   // the word sits on the key's top edge
+        return Math.hypot(x - nx, y - ny) <= KEY_WORD_REACH_DP * density;
+    }
     /** As on the BlackBerry keyboard: words in the same row keep this much space between them. */
     private static final float KEY_WORD_MIN_GAP_X_DP = 20.8f;
     private static final float KEY_WORD_MIN_GAP_Y_DP = 27.5f;
@@ -4947,6 +4973,10 @@ public class BlackBerryKeyboardView extends View {
         float x = event.getX();
         float y = event.getY();
         float sugBottom = getSuggestionBarHeight();
+        // The finger's speed, for telling a swipe from a slipping tap (Android's own tracker).
+        if (velocityTracker == null) velocityTracker = VelocityTracker.obtain();
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) velocityTracker.clear();
+        velocityTracker.addMovement(event);
 
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
@@ -5292,6 +5322,12 @@ public class BlackBerryKeyboardView extends View {
 
                 float dx = x - startX;
                 float dy = y - startY;
+                // Swipe speed in dp per second, and whether swipes count yet: as on the
+                // BlackBerry keyboard, none within 190 ms of a typed letter (fast typing).
+                velocityTracker.computeCurrentVelocity(1000);
+                float vx = velocityTracker.getXVelocity() / density;
+                float vy = velocityTracker.getYVelocity() / density;
+                boolean swipesAllowed = event.getDownTime() - lastLetterUpTime >= SWIPE_SUPPRESSION_MS;
                 KeyDef key = touchDownKey;
                 boolean wasMenuPressed = menuButtonPressed;
                 boolean wasMicPressed = micButtonPressed;
@@ -5352,12 +5388,13 @@ public class BlackBerryKeyboardView extends View {
                     }
                 }
 
-                float swipeUpThreshold = 42f * density;
-                if (dy < -swipeUpThreshold && Math.abs(dy) > Math.abs(dx) * 1.15f && !keyWords.isEmpty()) {
-                    // Words above the letters: only a flick up of at least 65dp from a key that
-                    // shows a word types it; a shorter one does nothing.
+                boolean swipeUp = swipesAllowed && Math.abs(dy) > Math.abs(dx)
+                        && isSwipe(-dy, -vy, SWIPE_UP_FAST_DP, SWIPE_UP_FAST_SPEED, SWIPE_UP_SLOW_DP, SWIPE_UP_SLOW_SPEED);
+                if (swipeUp && !keyWords.isEmpty()) {
+                    // Words above the letters: a swipe up from a key with a word types it when the
+                    // finger ends near that word (BlackBerry: within 70dp of it).
                     int idx = keyWords.indexFor(key);
-                    if (idx >= 0 && dy <= -KEY_WORD_FLICK_DP * density) {
+                    if (idx >= 0 && endsNearKeyWord(key, x, y)) {
                         vibrateTap(false);
                         soundController.playSwipeUpSound();
                         // The same fly-out as a word picked from the suggestion bar, from its key.
@@ -5367,7 +5404,7 @@ public class BlackBerryKeyboardView extends View {
                     }
                     return true;
                 }
-                if (dy < -swipeUpThreshold && Math.abs(dy) > Math.abs(dx) * 1.15f) {
+                if (swipeUp) {
                     int zone = getHorizontalSuggestionZone(startX);
                     vibrateTap(false);
                     if (!(middleBlocked && zone == 1)) {
@@ -5378,6 +5415,7 @@ public class BlackBerryKeyboardView extends View {
                     return true;
                 }
 
+                float swipeUpThreshold = 42f * density;
                 float swipeDownThreshold = 42f * density;
                 if (prefs.isSwipeDownSymbolsEnabled() && dy > swipeDownThreshold && Math.abs(dy) > Math.abs(dx) * 1.15f) {
                     // Same switch the ?123 / ABC key makes, so it behaves identically for every
@@ -5402,11 +5440,13 @@ public class BlackBerryKeyboardView extends View {
                 }
 
                 float swipeLeftThreshold = 75f * density;
-                // Swipe to delete: 65dp, and a thumb's natural arc still counts as long as the
-                // swipe goes more sideways than up or down.
-                float deleteThreshold = 65f * density;
-                boolean deleteDirOk = (prefs.getSwipeDeleteDirection() == 1) ? (dx < -deleteThreshold) : (dx > deleteThreshold);
-                if (prefs.isSwipeDeleteWordEnabled() && deleteDirOk && Math.abs(dx) > Math.abs(dy)) {
+                // Swipe to delete, as on the BlackBerry keyboard: a quick swipe needs less length
+                // than a slow one, and a thumb's natural arc counts while it goes more sideways
+                // than up or down.
+                float deleteSign = prefs.getSwipeDeleteDirection() == 1 ? -1f : 1f;
+                boolean deleteSwipe = swipesAllowed && Math.abs(dx) > Math.abs(dy)
+                        && isSwipe(deleteSign * dx, deleteSign * vx, DELETE_FAST_DP, DELETE_FAST_SPEED, DELETE_SLOW_DP, DELETE_SLOW_SPEED);
+                if (prefs.isSwipeDeleteWordEnabled() && deleteSwipe) {
                     boolean deleted = listener != null && listener.onSwipeLeftDeleteWord();
                     if (deleted) {
                         startDeleteTagAnimation(startX, startY, dx);
@@ -5429,6 +5469,7 @@ public class BlackBerryKeyboardView extends View {
                 if (key != null) {
                     // Feedback was already given when the finger landed.
                     // The letter goes to the app at once, without waiting for the next frame.
+                    lastLetterUpTime = event.getEventTime();
                     handleKeyTap(key);
                 }
                 return true;
