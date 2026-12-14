@@ -407,4 +407,23 @@ public class TypingFlowTest {
         assertTrue(t.snapshot("c", keys) != null);
         assertTrue("an earlier word is gone", t.snapshot("abc", keys) == null);
     }
+
+    @Test
+    public void swipeDownWithAPauseOpensTheSymbols() throws Exception {
+        Context ctx = RuntimeEnvironment.getApplication();
+        ctx.getSharedPreferences("bb_keyboard_settings_v7", Context.MODE_PRIVATE).edit()
+                .putBoolean("swipe_down_symbols_enabled", true).commit();
+        useLanguage(KeyboardPreferences.LANG_EN);
+        BlackBerryKeyboardView view = laidOutView();
+        Field sym = BlackBerryKeyboardView.class.getDeclaredField("isSymbols");
+        sym.setAccessible(true);
+        BlackBerryKeyboardView.KeyDef t = keyFor(view, "t");
+        float d = view.getResources().getDisplayMetrics().density;
+        // Too short (20dp): a letter, and the letters stay.
+        swipe(view, t.rect.centerX(), t.rect.centerY(), t.rect.centerX(), t.rect.centerY() + 20 * d, 150, 0);
+        assertFalse((Boolean) sym.get(view));
+        // 50dp, then a short stop before lifting: the symbols.
+        swipe(view, t.rect.centerX(), t.rect.centerY(), t.rect.centerX(), t.rect.centerY() + 50 * d, 150, 50);
+        assertTrue((Boolean) sym.get(view));
+    }
 }

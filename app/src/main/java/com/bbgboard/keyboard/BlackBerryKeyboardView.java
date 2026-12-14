@@ -5440,9 +5440,10 @@ public class BlackBerryKeyboardView extends View {
                     return true;
                 }
 
-                float swipeUpThreshold = 42f * density;
-                float swipeDownThreshold = 42f * density;
-                if (prefs.isSwipeDownSymbolsEnabled() && dy > swipeDownThreshold && Math.abs(dy) > Math.abs(dx) * 1.15f) {
+                // Swipe down, as on the BlackBerry keyboard: the same length and speed as a swipe up.
+                boolean swipeDown = swipesAllowed && Math.abs(dy) > Math.abs(dx)
+                        && isSwipe(dy, vy, SWIPE_UP_FAST_DP, SWIPE_UP_FAST_SPEED, SWIPE_UP_SLOW_DP, SWIPE_UP_SLOW_SPEED);
+                if (prefs.isSwipeDownSymbolsEnabled() && swipeDown) {
                     // Same switch the ?123 / ABC key makes, so it behaves identically for every
                     // language (each language has its own symbols layout) and swiping down again
                     // on the symbols layout returns to the letters.
@@ -5455,7 +5456,7 @@ public class BlackBerryKeyboardView extends View {
                     rebuildKeys();
                     return true;
                 }
-                if (prefs.isSwipeDownCopyPasteEnabled() && dy > swipeDownThreshold && Math.abs(dy) > Math.abs(dx) * 1.15f) {
+                if (prefs.isSwipeDownCopyPasteEnabled() && swipeDown) {
                     boolean done = listener != null && listener.onSwipeDownCopyPaste();
                     if (done) {
                         vibrateTap(true);
