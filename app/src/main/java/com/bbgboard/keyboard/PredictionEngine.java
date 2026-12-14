@@ -554,7 +554,7 @@ public class PredictionEngine {
             Map<String, Integer> copy;
             synchronized (this) { copy = new HashMap<>(words); }
             loadBundledDictionary(appContext, asset, copy, 60, 20);
-            loadExtraWords(lang, copy);
+            loadExtraWords(lang);
             if (KeyboardPreferences.LANG_UK.equals(lang)) {
                 // Ukrainian words are written with the letter apostrophe ʼ (U+02BC), the one the
                 // ʼ key types: м'ясо becomes мʼясо. Matching treats ' ’ ʼ alike either way.
@@ -629,19 +629,30 @@ public class PredictionEngine {
         if (ready && listener != null) listener.run();
     }
 
+    /** Per language: more common words (folded) that the main list lacks; see loadExtraWords. */
+    private final Map<String, java.util.Set<String>> extraKnown = new java.util.concurrent.ConcurrentHashMap<>();
+
     /**
      * More common words of the language (extra_xx.txt, from the Leipzig corpora, see
-     * DICTIONARY_CREDITS.md) that the main list lacks: real words, so they are never corrected,
-     * ranked below every word of the main list so its order stays as it is.
+     * DICTIONARY_CREDITS.md) that the main list lacks. Used only so auto-correct never changes
+     * them: they are never suggested and never offered as a correction.
      */
-    private void loadExtraWords(String lang, Map<String, Integer> target) {
+    private void loadExtraWords(String lang) {
         String asset = "extra_" + lang + ".txt";
         try {
             appContext.getAssets().open(asset).close();
         } catch (java.io.IOException e) {
             return;   // none for this language
         }
-        loadBundledDictionary(appContext, asset, target, 19, 10);
+        java.util.Set<String> words = readFoldedDictionary(appContext, asset);
+        if (words != null) extraKnown.put(lang, words);
+    }
+
+    /** Whether the word is one of the active language's extra common words. */
+    private boolean isExtraWord(String w, boolean isArabic) {
+        java.util.Set<String> set = extraKnown.get(isArabic ? KeyboardPreferences.LANG_AR : activeLangCode);
+        if (set == null || w == null) return false;
+        return set.contains(fold(latinIsTurkish && !isArabic ? TurkishCase.lowerIs(w) : w));
     }
 
     private void loadBundledDictionary(Context context, String assetName, Map<String, Integer> target, int maxWeight, int minWeight) {
@@ -1820,7 +1831,7 @@ public class PredictionEngine {
         final String before = activeLangCode;
         setActiveLatinLanguage(partner);
         try {
-            return isTrustedWord(word);
+            return isTrustedWord(word) || isExtraWord(word, false);
         } finally {
             setActiveLatinLanguage(before);
         }
@@ -2213,6 +2224,7 @@ public class PredictionEngine {
             String[] el = latinIsItalian ? splitItalianElision(word) : splitFrenchElision(word);
             if (el != null) {
                 if (isTrustedWord(word.replace('\u2019', '\'')) || isTrustedWord(word)) return null;
+                if (isExtraWord(word.replace('\u2019', '\''), false) || isExtraWord(word, false)) return null;
                 if (el[1].length() < 3) return null;
                 String inner = findAutoCorrection(el[1], false, strong);
                 return inner == null ? null : el[0] + inner;
@@ -2256,6 +2268,8 @@ public class PredictionEngine {
                 : (EN_NOT_SURE.contains(wordLower) ? null : COMMON_EN_TYPOS.get(wordLower)));
         if (sure != null) return isArabic ? sure : latinIsTurkish ? matchCaseTurkish(word, sure) : matchCase(word, sure);
         if (isTrustedWord(word)) return null;
+        // A common word of the language that the main list lacks is not a mistake.
+        if (isExtraWord(word, isArabic)) return null;
         if (!isArabic) {
             // A slip onto a neighbouring key in one of the language's everyday words.
             Map<String, String> slips = keySlips.get(activeLatinTag());
