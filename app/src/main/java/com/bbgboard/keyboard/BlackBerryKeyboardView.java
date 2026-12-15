@@ -429,14 +429,7 @@ public class BlackBerryKeyboardView extends View {
                     // with haptic/sound ticks every frame as if still actively deleting.
                     return;
                 }
-                long nowUp = SystemClock.uptimeMillis();
-                if (nowUp - lastBackspaceFeedbackUptime >= BACKSPACE_FEEDBACK_MIN_MS) {
-                    lastBackspaceFeedbackUptime = nowUp;
-                    // 0 at the normal pace, 1 at full speed.
-                    float speed = (BACKSPACE_REPEAT_BASE_MS - backspaceRepeatDelayMs)
-                            / (float) (BACKSPACE_REPEAT_BASE_MS - BACKSPACE_REPEAT_FLOOR_MS);
-                    soundController.playBackspaceClick(0.95f + 0.25f * speed);
-                }
+                // Holding Backspace is silent: only the first press clicks, in every sound style.
 
                 long heldMs = SystemClock.uptimeMillis() - backspaceRepeatStartUptime;
                 long nextDelay = BACKSPACE_REPEAT_BASE_MS;
