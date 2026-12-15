@@ -89,7 +89,7 @@ public class SoundController {
 
     private void loadOrBuildSounds() {
         try {
-            File cacheDir = new File(context.getCacheDir(), "bb_sounds_v12_" + SAMPLE_RATE);
+            File cacheDir = new File(context.getCacheDir(), "bb_sounds_v13_" + SAMPLE_RATE);
             if (!cacheDir.exists()) {
                 cacheDir.mkdirs();
             }
@@ -197,10 +197,13 @@ public class SoundController {
     }
 
     private int finishSound(File dir, String name, double[] buf, double peak) {
+        return finishSound(dir, name, buf, peak, Math.min(buf.length / 8, ms(3)));
+    }
+
+    private int finishSound(File dir, String name, double[] buf, double peak, int fade) {
         try {
             double max = 1e-9;
             for (double v : buf) max = Math.max(max, Math.abs(v));
-            int fade = Math.min(buf.length / 8, (SAMPLE_RATE * 3) / 1000);
             short[] pcm = new short[buf.length];
             for (int i = 0; i < buf.length; i++) {
                 double v = buf[i] / max * peak;
@@ -215,62 +218,65 @@ public class SoundController {
 
     private static int ms(int millis) { return (SAMPLE_RATE * millis) / 1000; }
 
+    // Letter taps end in a 5 ms fade so fast typing stays crisp without a cut-off click.
+    private static final int TAP_FADE_MS = 5;
+
     private int buildBlackBerryClassicTapWav(File dir, String name) {
-        double[] b = new double[ms(38)];
+        double[] b = new double[ms(15)];
         addNoiseBurst(b, 0, 3200.0, 1.6, 2.2, 0.9, 11);
-        addResonance(b, 0, 1250.0, 900.0, 5.0, 0.55, 0.15);
-        addResonance(b, ms(1), 240.0, 180.0, 13.0, 0.85, 0.5);
-        return finishSound(dir, name, b, 0.80);
+        addResonance(b, 0, 1250.0, 900.0, 2.5, 0.55, 0.15);
+        addResonance(b, ms(1), 240.0, 180.0, 4.0, 0.85, 0.5);
+        return finishSound(dir, name, b, 0.80, ms(TAP_FADE_MS));
     }
 
     private int buildBlackBerryOriginalTapWav(File dir, String name) {
-        double[] b = new double[ms(14)];
+        double[] b = new double[ms(12)];
         addResonance(b, 0, 115.0, 95.0, 3.5, 1.0, 0.3);
         addResonance(b, 0, 205.0, 170.0, 2.5, 0.75, 0.3);
         addResonance(b, ms(3), 170.0, 130.0, 2.8, 0.45, 0.3);
         addNoiseBurst(b, 0, 520.0, 1.1, 2.2, 0.32, 101);
         addNoiseBurst(b, 0, 1500.0, 1.2, 1.2, 0.10, 103);
-        return finishSound(dir, name, b, 0.78);
+        return finishSound(dir, name, b, 0.78, ms(TAP_FADE_MS));
     }
 
     private int buildBlackBerryQ10DeepWav(File dir, String name) {
-        double[] b = new double[ms(52)];
-        addNoiseBurst(b, 0, 700.0, 1.2, 4.0, 0.45, 23);
-        addResonance(b, 0, 165.0, 120.0, 22.0, 1.0, 0.8);
-        addResonance(b, 0, 330.0, 240.0, 12.0, 0.35, 0.8);
-        return finishSound(dir, name, b, 0.85);
+        double[] b = new double[ms(15)];
+        addNoiseBurst(b, 0, 700.0, 1.2, 2.5, 0.45, 23);
+        addResonance(b, 0, 165.0, 120.0, 4.5, 1.0, 0.8);
+        addResonance(b, 0, 330.0, 240.0, 3.0, 0.35, 0.8);
+        return finishSound(dir, name, b, 0.85, ms(TAP_FADE_MS));
     }
 
     private int buildGboardRisingPopWav(File dir, String name) {
-        double[] b = new double[ms(46)];
-        addResonance(b, 0, 1150.0, 480.0, 11.0, 1.0, 0.35);
-        addResonance(b, 0, 2300.0, 960.0, 5.0, 0.18, 0.3);
+        double[] b = new double[ms(15)];
+        addResonance(b, 0, 1150.0, 480.0, 4.0, 1.0, 0.35);
+        addResonance(b, 0, 2300.0, 960.0, 2.5, 0.18, 0.3);
         addNoiseBurst(b, 0, 1800.0, 1.0, 1.5, 0.12, 31);
-        return finishSound(dir, name, b, 0.72);
+        return finishSound(dir, name, b, 0.72, ms(TAP_FADE_MS));
     }
 
     private int buildMechanicalDoubleClickWav(File dir, String name) {
-        double[] b = new double[ms(55)];
+        double[] b = new double[ms(15)];
         addNoiseBurst(b, 0, 4200.0, 2.2, 1.6, 0.9, 41);
-        addResonance(b, 0, 2600.0, 2200.0, 3.0, 0.35, 0.1);
-        int s2 = ms(9);
-        addNoiseBurst(b, s2, 1700.0, 1.4, 3.0, 0.95, 42);
-        addResonance(b, s2, 420.0, 300.0, 14.0, 0.9, 0.4);
-        return finishSound(dir, name, b, 0.85);
+        addResonance(b, 0, 2600.0, 2200.0, 2.0, 0.35, 0.1);
+        int s2 = ms(5);
+        addNoiseBurst(b, s2, 1700.0, 1.4, 1.8, 0.95, 42);
+        addResonance(b, s2, 420.0, 300.0, 3.0, 0.9, 0.4);
+        return finishSound(dir, name, b, 0.85, ms(TAP_FADE_MS));
     }
 
     private int buildIosCrispTickWav(File dir, String name) {
-        double[] b = new double[ms(22)];
+        double[] b = new double[ms(12)];
         addResonance(b, 0, 2800.0, 2300.0, 2.6, 1.0, 0.08);
         addResonance(b, 0, 4300.0, 3600.0, 1.6, 0.4, 0.08);
         addNoiseBurst(b, 0, 5200.0, 1.5, 1.0, 0.25, 51);
-        return finishSound(dir, name, b, 0.70);
+        return finishSound(dir, name, b, 0.70, ms(TAP_FADE_MS));
     }
 
     private int buildSoftBackspaceWav(File dir, String name) {
-        double[] b = new double[ms(40)];
-        addNoiseBurst(b, 0, 900.0, 1.2, 3.0, 0.4, 61);
-        addResonance(b, 0, 205.0, 135.0, 14.0, 1.0, 0.6);
+        double[] b = new double[ms(20)];
+        addNoiseBurst(b, 0, 900.0, 1.2, 2.0, 0.4, 61);
+        addResonance(b, 0, 205.0, 135.0, 6.0, 1.0, 0.6);
         return finishSound(dir, name, b, 0.70);
     }
 
@@ -366,24 +372,24 @@ public class SoundController {
     }
 
     private int buildTypewriterTapWav(File dir, String name) {
-        double[] b = new double[ms(60)];
-        addNoiseBurst(b, 0, 2600.0, 1.0, 3.0, 0.9, 101);
-        addResonance(b, 0, 1750.0, 1500.0, 9.0, 0.8, 0.1);
-        addResonance(b, 0, 3400.0, 3000.0, 6.0, 0.35, 0.1);
-        addResonance(b, ms(2), 150.0, 110.0, 16.0, 0.9, 0.4);
-        return finishSound(dir, name, b, 0.82);
+        double[] b = new double[ms(15)];
+        addNoiseBurst(b, 0, 2600.0, 1.0, 2.0, 0.9, 101);
+        addResonance(b, 0, 1750.0, 1500.0, 3.0, 0.8, 0.1);
+        addResonance(b, 0, 3400.0, 3000.0, 2.0, 0.35, 0.1);
+        addResonance(b, ms(2), 150.0, 110.0, 4.0, 0.9, 0.4);
+        return finishSound(dir, name, b, 0.82, ms(TAP_FADE_MS));
     }
 
     private int buildWoodenTapWav(File dir, String name) {
-        double[] b = new double[ms(50)];
-        addNoiseBurst(b, 0, 1300.0, 1.4, 2.5, 0.4, 111);
-        addResonance(b, 0, 540.0, 420.0, 14.0, 1.0, 0.3);
-        addResonance(b, 0, 1130.0, 900.0, 8.0, 0.30, 0.3);
-        return finishSound(dir, name, b, 0.80);
+        double[] b = new double[ms(15)];
+        addNoiseBurst(b, 0, 1300.0, 1.4, 1.8, 0.4, 111);
+        addResonance(b, 0, 540.0, 420.0, 4.0, 1.0, 0.3);
+        addResonance(b, 0, 1130.0, 900.0, 2.5, 0.30, 0.3);
+        return finishSound(dir, name, b, 0.80, ms(TAP_FADE_MS));
     }
 
     private int buildWaterDropTapWav(File dir, String name) {
-        int n = ms(70);
+        int n = ms(15);
         double[] b = new double[n];
         double ph = 0.0;
         for (int i = 0; i < n; i++) {
@@ -393,15 +399,15 @@ public class SoundController {
             double env = Math.min(1.0, i / 30.0) * Math.exp(-p * 7.0);
             b[i] = Math.sin(ph) * env;
         }
-        return finishSound(dir, name, b, 0.72);
+        return finishSound(dir, name, b, 0.72, ms(TAP_FADE_MS));
     }
 
     private int buildSoftGlassTapWav(File dir, String name) {
-        double[] b = new double[ms(70)];
-        addResonance(b, 0, 1760.0, 1760.0, 20.0, 1.0, 0.8);
-        addResonance(b, 0, 2637.0, 2637.0, 12.0, 0.45, 0.8);
-        addResonance(b, 0, 3520.0, 3520.0, 6.0, 0.15, 0.8);
-        return finishSound(dir, name, b, 0.62);
+        double[] b = new double[ms(15)];
+        addResonance(b, 0, 1760.0, 1760.0, 4.0, 1.0, 0.8);
+        addResonance(b, 0, 2637.0, 2637.0, 2.5, 0.45, 0.8);
+        addResonance(b, 0, 3520.0, 3520.0, 1.5, 0.15, 0.8);
+        return finishSound(dir, name, b, 0.62, ms(TAP_FADE_MS));
     }
 
     private int buildSwipeGlassPingWav(File dir, String name) {
