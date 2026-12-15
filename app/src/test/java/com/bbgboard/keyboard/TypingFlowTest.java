@@ -440,23 +440,4 @@ public class TypingFlowTest {
         type("spokeswoman ", true);
         assertEquals("spokeswoman ", text());
     }
-
-    @Test
-    public void spaceAboveTheKeyboardDoesNotTakeTouches() throws Exception {
-        Field f = BlackBerryImeService.class.getDeclaredField("imeFrame");
-        f.setAccessible(true);
-        android.widget.FrameLayout frame = (android.widget.FrameLayout) f.get(ime);
-        Field r = BlackBerryImeService.class.getDeclaredField("rootContainer");
-        r.setAccessible(true);
-        android.view.View root = (android.view.View) r.get(ime);
-        frame.measure(android.view.View.MeasureSpec.makeMeasureSpec(1080, android.view.View.MeasureSpec.EXACTLY),
-                android.view.View.MeasureSpec.makeMeasureSpec(0, android.view.View.MeasureSpec.UNSPECIFIED));
-        frame.layout(0, 0, frame.getMeasuredWidth(), frame.getMeasuredHeight());
-        float d = frame.getResources().getDisplayMetrics().density;
-        // The flying words' space sits above the keyboard, and the keyboard keeps its own height.
-        assertEquals(Math.round(110 * d), root.getTop());
-        assertEquals(frame.getHeight(), root.getBottom());
-        BlackBerryKeyboardView view = laidOutView();
-        assertTrue(view.flyingWordLayer().getParent() == frame);
-    }
 }

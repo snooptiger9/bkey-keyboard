@@ -160,7 +160,7 @@ public class BlackBerryKeyboardView extends View {
 
     private boolean toolbarIdleMode = false;
 
-    /** Where picked words fly: a layer of the keyboard window above the keys (see flyingWordLayer()). */
+    private PopupWindow topOverlayPopup;
     private TopOverlayCanvasView topOverlayView;
 
     // The resize-drag preview: a genuinely separate floating popup window, matching
@@ -170,6 +170,7 @@ public class BlackBerryKeyboardView extends View {
     private ResizePreviewOverlayView resizePreviewView;
     private String flyingWordText = null;
     private float flyingWordCenterX = 0f;
+    private float overlayOffsetX = 0f;
     private long flyingStartTime = 0L;
     private int animatingSlotIndex = -1;
     /** A picked word flies 80dp up (as on the BlackBerry keyboard) in 0.9 seconds. */
@@ -471,19 +472,15 @@ public class BlackBerryKeyboardView extends View {
                 flyingWordText = null;
                 animatingSlotIndex = -1;
                 BlackBerryKeyboardView.this.invalidate();
+                // Close the see-through window once the word has flown: left open above the
+                // keyboard, newer Android blocks taps through it, such as an app's send button.
+                post(BlackBerryKeyboardView.this::hideTopOverlay);
                 return;
             }
 
-            // The keyboard's place inside this layer.
-            int[] mine = new int[2];
-            int[] kb = new int[2];
-            getLocationInWindow(mine);
-            BlackBerryKeyboardView.this.getLocationInWindow(kb);
-            float dx = kb[0] - mine[0];
-            float dy = kb[1] - mine[1];
             float progress = (float) elapsed / (float) FLY_OUTSIDE_DURATION_MS;
-            float startY = dy + getSuggestionBarHeight() * 0.55f;
-            drawGhostFlyingWord(canvas, flyingWordText, flyingWordCenterX + dx, startY, progress);
+            float startYInPopup = getHeight() - (getSuggestionBarHeight() * 0.45f);
+            drawGhostFlyingWord(canvas, flyingWordText, flyingWordCenterX + overlayOffsetX, startYInPopup, progress);
 
             postInvalidateOnAnimation();
             BlackBerryKeyboardView.this.postInvalidateOnAnimation();
@@ -913,23 +910,15 @@ public class BlackBerryKeyboardView extends View {
         isLongPressPopupVisible = false;
         longPressAwaitingTap = false;
         activePreviewKey = null;
-        flyingWordText = null;
-        animatingSlotIndex = -1;
-        if (topOverlayView != null) topOverlayView.invalidate();
-    }
-
-    /**
-     * The see-through layer above the keys where picked words fly. The keyboard service puts it
-     * in the keyboard window, over the space above the keyboard, as the BlackBerry keyboard does:
-     * no separate window, so Android never blocks taps on the app below it.
-     */
-    public View flyingWordLayer() {
-        if (topOverlayView == null) topOverlayView = new TopOverlayCanvasView(getContext());
-        return topOverlayView;
-    }
-
-    private boolean flyingLayerShown() {
-        return topOverlayView != null && topOverlayView.isAttachedToWindow();
+        if (topOverlayPopup != null) {
+            try {
+                if (topOverlayPopup.isShowing()) {
+                    topOverlayPopup.dismiss();
+                }
+            } catch (Exception e) {
+                AppLogger.log("BlackBerryKeyboardView", "dismissFlyingPopup()", e);
+            }
+        }
     }
 
     public void reloadAppearanceFromPrefs() {
@@ -1515,6 +1504,15 @@ public class BlackBerryKeyboardView extends View {
         postInvalidateOnAnimation();
     }
 
+    private void hideTopOverlay() {
+        if (flyingWordText != null || topOverlayPopup == null) return;
+        try {
+            if (topOverlayPopup.isShowing()) topOverlayPopup.dismiss();
+        } catch (Exception e) {
+            AppLogger.log("BlackBerryKeyboardView", "hideTopOverlay()", e);
+        }
+    }
+
     private void launchWordFromKey(String word, float centerX) {
         if (!prefs.isSwipeUpAnimationEnabled() || word == null || word.isEmpty()) return;
         disableParentClipping();
@@ -1526,9 +1524,37 @@ public class BlackBerryKeyboardView extends View {
         postInvalidateOnAnimation();
     }
 
-    /** Starts drawing the flying word in the layer above the keys. */
+    /** Shows the see-through window above the keyboard that flying words use. */
     private void showTopOverlay() {
-        if (topOverlayView != null) topOverlayView.postInvalidateOnAnimation();
+        try {
+            int popupH = (int) (135f * density);
+            int w = Math.max(getWidth(), getResources().getDisplayMetrics().widthPixels);
+            if (topOverlayView == null) {
+                topOverlayView = new TopOverlayCanvasView(getContext());
+            }
+            if (topOverlayPopup == null) {
+                topOverlayPopup = new PopupWindow(topOverlayView, w, popupH, false);
+                topOverlayPopup.setTouchable(false);
+                topOverlayPopup.setFocusable(false);
+                topOverlayPopup.setClippingEnabled(false);
+                topOverlayPopup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            } else {
+                topOverlayPopup.setWidth(w);
+                topOverlayPopup.setHeight(popupH);
+            }
+
+            if (!topOverlayPopup.isShowing() && getWindowToken() != null) {
+                int[] loc = new int[2];
+                getLocationInWindow(loc);
+                overlayOffsetX = loc[0];
+                int sugBottomY = loc[1] + (int) getSuggestionBarHeight();
+                int popupTopY = sugBottomY - popupH;
+                topOverlayPopup.showAtLocation(this, Gravity.NO_GRAVITY, 0, popupTopY);
+            }
+            topOverlayView.invalidate();
+        } catch (Exception e) {
+            AppLogger.log("BlackBerryKeyboardView", "showTopOverlay()", e);
+        }
     }
 
     private void openLongPressPopupForKey(KeyDef key) {
@@ -3022,7 +3048,7 @@ public class BlackBerryKeyboardView extends View {
 
         drawDeleteTagAnimation(canvas, now);
 
-        if (isFlyingActive && !flyingLayerShown()) {
+        if (isFlyingActive && (topOverlayPopup == null || !topOverlayPopup.isShowing())) {
             float progress = (float) (now - flyingStartTime) / (float) FLY_OUTSIDE_DURATION_MS;
             float startYCanvas = sugTop + getSuggestionBarHeight() * 0.62f;
             drawGhostFlyingWord(canvas, flyingWordText, flyingWordCenterX, startYCanvas, progress);

@@ -174,13 +174,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private ClipboardManager clipboardManager;
 
     private FrameLayout rootContainer;
-    /**
-     * The keyboard window's view: the keyboard plus a see-through space above it where picked
-     * words fly, as on the BlackBerry keyboard and LatinIME. Only the keyboard takes touches
-     * (onComputeInsets), so taps above it reach the app.
-     */
-    private FrameLayout imeFrame;
-    private static final int FLY_SPACE_DP = 110;
     private BlackBerryKeyboardView keyboardView;
 
     private static final java.util.Set<String> APPEARANCE_PREF_KEYS = new java.util.HashSet<>(java.util.Arrays.asList(
@@ -1106,16 +1099,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         refreshPredictions();
         applyNavigationBarColor();
         applyOneHandedMode();
-        imeFrame = new FrameLayout(this);
-        imeFrame.setClipChildren(false);
-        imeFrame.setClipToPadding(false);
-        FrameLayout.LayoutParams lpRoot = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
-        lpRoot.topMargin = dp(FLY_SPACE_DP);
-        imeFrame.addView(rootContainer, lpRoot);
-        imeFrame.addView(keyboardView.flyingWordLayer(), new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        return imeFrame;
+        return rootContainer;
     }
 
     private int drawersTheme = -1;
@@ -1708,20 +1692,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     public void onComputeInsets(InputMethodService.Insets outInsets) {
         super.onComputeInsets(outInsets);
         if (!isInputViewShown()) return;
-        if (imeFrame != null && rootContainer != null && !isFullscreenMode() && rootContainer.isShown()) {
-            // As the BlackBerry keyboard and LatinIME do: the app sees the keyboard's top as the
-            // keyboard's edge, and only the keyboard takes touches, not the space above it.
-            int[] root = new int[2];
-            int[] frame = new int[2];
-            rootContainer.getLocationInWindow(root);
-            imeFrame.getLocationInWindow(frame);
-            int top = root[1];
-            outInsets.contentTopInsets = top;
-            outInsets.visibleTopInsets = top;
-            outInsets.touchableInsets = InputMethodService.Insets.TOUCHABLE_INSETS_REGION;
-            outInsets.touchableRegion.set(0, top, frame[0] + imeFrame.getWidth(), frame[1] + imeFrame.getHeight());
-            return;
-        }
         outInsets.contentTopInsets = outInsets.visibleTopInsets;
     }
 
