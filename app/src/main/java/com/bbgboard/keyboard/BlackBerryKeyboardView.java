@@ -178,7 +178,7 @@ public class BlackBerryKeyboardView extends View {
     private int animatingSlotIndex = -1;
     /** A picked word flies 80dp up (as on the BlackBerry keyboard) in 0.82 seconds. */
     private static final long FLY_OUTSIDE_DURATION_MS = 820L;
-    private static final float FLY_DISTANCE_DP = 80f;
+    private static final float FLY_DISTANCE_DP = 78f;
     /**
      * Ease in and out like the BlackBerry keyboard's default curve, leaving a little faster at the
      * start (first control point 0.30 instead of 0.42); the end is unchanged.
@@ -785,8 +785,8 @@ public class BlackBerryKeyboardView extends View {
         float y = startBaselineY - eased * FLY_DISTANCE_DP * density;
 
         // As on the BlackBerry keyboard: clear from the start, fading evenly to half by the end,
-        // at a steady size. It starts at 75% here.
-        int alpha = Math.max(0, Math.min(255, (int) (0.75f * (1f - 0.5f * p) * 255f)));
+        // at a steady size. It starts at 70% here.
+        int alpha = Math.max(0, Math.min(255, (int) (0.70f * (1f - 0.5f * p) * 255f)));
         float scale = 1.0f;
 
         flyingWordPaint.setTextSize((flyingTextSize > 0f ? flyingTextSize : 16.5f * scaledDensity) * scale);
