@@ -527,7 +527,10 @@ public class KeyboardPreferences {
     }
 
     public void setSoundEnabled(boolean enabled) {
-        prefs.edit().putBoolean("sound_enabled", enabled).apply();
+        SharedPreferences.Editor e = prefs.edit().putBoolean("sound_enabled", enabled);
+        // The person turned sounds on themselves, so from now on they follow the System volume.
+        if (enabled) e.remove("sound_off_until_user_on");
+        e.apply();
     }
 
     /**
@@ -542,6 +545,11 @@ public class KeyboardPreferences {
             if (am == null) return;
             int sys = am.getStreamVolume(android.media.AudioManager.STREAM_SYSTEM) > 0 ? 1 : 0;
             if (prefs.getInt("system_volume_on_seen", -1) == sys) return;
+            // New installs keep sounds off until the person turns them on; the System volume never turns them on first.
+            if (sys == 1 && prefs.getBoolean("sound_off_until_user_on", false)) {
+                prefs.edit().putInt("system_volume_on_seen", sys).apply();
+                return;
+            }
             // Typing and swipe sounds both follow the system sound switch together.
             prefs.edit().putInt("system_volume_on_seen", sys).putBoolean("sound_enabled", sys == 1)
                     .putBoolean("swipe_sound_enabled", sys == 1).apply();
@@ -866,6 +874,9 @@ public class KeyboardPreferences {
             if (!prefs.contains("clip_retention_hours") && !prefs.contains("clip_retention_days")) prefs.edit().putInt("clip_retention_hours", 1).apply();
             // Fresh install: key taps use the phone's own system click (upgrades keep their sound).
             if (!prefs.contains("sound_profile")) prefs.edit().putInt("sound_profile", SOUND_PROFILE_SYSTEM).apply();
+            // Fresh install: every keyboard sound starts off until the person turns it on (upgrades keep theirs).
+            prefs.edit().putBoolean("sound_enabled", false).putBoolean("swipe_sound_enabled", false)
+                    .putBoolean("sound_off_until_user_on", true).apply();
             android.os.LocaleList locales = android.content.res.Resources.getSystem().getConfiguration().getLocales();
             List<String> supported = Arrays.asList(ALL_LANGUAGES);
             List<String> out = new ArrayList<>();
