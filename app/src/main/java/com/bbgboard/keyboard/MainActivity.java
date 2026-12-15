@@ -699,7 +699,28 @@ public class MainActivity extends Activity {
             mainFrame.setBackgroundColor(Color.parseColor(dm("#F2F4F8")));
             reopenKeepingScroll(this::showHomeGboardSettingsMenu);
         });
-        titleRowTop.addView(themeToggleBtn);
+
+        // Settings search: the same chip as the dark mode button, just to its left.
+        ModernIconView searchBtn = new ModernIconView(this,
+                ModernIconView.ICON_SEARCH,
+                Color.parseColor(dm("#2563EB")), Color.parseColor(dm("#DBEAFE")));
+        searchBtn.setStyle(0.78f, 2.0f);
+        LinearLayout.LayoutParams lpSearch = new LinearLayout.LayoutParams(dp(42), dp(42));
+        lpSearch.leftMargin = dp(6);
+        searchBtn.setLayoutParams(lpSearch);
+        searchBtn.setTranslationY(-dp(4));
+        searchBtn.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            settingsSearchQuery = "";
+            openSettingsSearchScreen();
+        });
+        if (isRtlUi()) {
+            titleRowTop.addView(themeToggleBtn);
+            titleRowTop.addView(searchBtn);
+        } else {
+            titleRowTop.addView(searchBtn);
+            titleRowTop.addView(themeToggleBtn);
+        }
 
         pageContainer.addView(titleRowTop);
 
@@ -849,6 +870,208 @@ public class MainActivity extends Activity {
         mainFrame.addView(pageContainer);
         currentBack = null;
         restoreScroll(scroll);
+    }
+
+    // ---- Settings search: option titles only (see SettingsSearch), like Android's own Settings.
+
+    // The words in the search field, kept so back from an opened option returns to the results.
+    private String settingsSearchQuery = "";
+
+    private void openSettingsSearchScreen() {
+        final LinearLayout root = createSubScreenTemplate(tr("البحث في الإعدادات", "Search settings"));
+
+        EditText[] out = new EditText[1];
+        LinearLayout field = createFieldPill(ModernIconView.ICON_SEARCH, tr("اسم الإعداد", "Setting name"),
+                Color.parseColor(dm("#6B7280")), out);
+        field.setBackground(roundedCard(dm("#FFFFFF"), 26));
+        LinearLayout.LayoutParams lpF = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpF.bottomMargin = dp(10);
+        field.setLayoutParams(lpF);
+        root.addView(field);
+        final EditText et = out[0];
+        et.setSingleLine(true);
+        et.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+
+        final LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        root.addView(list);
+
+        final Runnable fill = () -> {
+            list.removeAllViews();
+            String q = et.getText().toString();
+            if (q.trim().isEmpty()) return;
+            List<SettingsSearch.Entry> found = SettingsSearch.search(q, this::tr,
+                    BuildConfig.OTP_FEATURES_ENABLED, SupportBilling.isAvailable());
+            if (found.isEmpty()) {
+                TextView none = languageSectionLabel(tr("لا توجد إعدادات بهذا الاسم", "No settings found"));
+                none.setGravity(Gravity.CENTER);
+                none.setPadding(dp(4), dp(24), dp(4), dp(24));
+                list.addView(none);
+                return;
+            }
+            for (SettingsSearch.Entry e : found) list.addView(createSettingsSearchRow(e, et));
+        };
+        et.setText(settingsSearchQuery);
+        et.setSelection(et.length());
+        fill.run();
+        et.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void afterTextChanged(android.text.Editable s) {
+                settingsSearchQuery = s.toString();
+                fill.run();
+            }
+        });
+        if (settingsSearchQuery.isEmpty()) {
+            et.requestFocus();
+            et.post(() -> {
+                InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) imm.showSoftInput(et, InputMethodManager.SHOW_IMPLICIT);
+            });
+        }
+    }
+
+    /** One result: the option's title, and under it the page it is on. */
+    private View createSettingsSearchRow(final SettingsSearch.Entry e, final EditText field) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setBackground(roundedCard(dm("#FFFFFF"), 16));
+        row.setPadding(dp(18), dp(14), dp(18), dp(14));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(6);
+        row.setLayoutParams(lp);
+        TextView title = new TextView(this);
+        title.setText(SettingsSearch.shownTitle(tr(e.ar, e.en)));
+        styleOptionTitle(title);
+        row.addView(title);
+        if (!e.page) {
+            TextView where = new TextView(this);
+            where.setText(SettingsSearch.screenTitle(e.screen, this::tr));
+            styleOptionSummary(where);
+            row.addView(where);
+        }
+        TypedValue ripple = new TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
+        row.setForeground(getDrawable(ripple.resourceId));
+        row.setClipToOutline(true);
+        row.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) imm.hideSoftInputFromWindow(field.getWindowToken(), 0);
+            openSettingsSearchResult(e);
+        });
+        return row;
+    }
+
+    private void openSettingsSearchResult(SettingsSearch.Entry e) {
+        switch (e.screen) {
+            case SettingsSearch.LANGUAGE: openLanguagesScreen(); break;
+            case SettingsSearch.THEME: openThemeAndStyleScreen(); break;
+            case SettingsSearch.PREFERENCES: openPreferencesScreen(); break;
+            case SettingsSearch.CORRECTIONS: openCorrectionsAndMemoryScreen(); break;
+            case SettingsSearch.OTP: openOtpSettingsScreen(); break;
+            case SettingsSearch.GESTURES: openGesturesScreen(); break;
+            case SettingsSearch.SOUND: openSoundAndVibrationScreen(); break;
+            case SettingsSearch.EMOJI: openEmojiScreen(); break;
+            case SettingsSearch.CLIPBOARD: openClipboardScreen(); break;
+            case SettingsSearch.SHORTCUTS: openShortcutsScreen(); break;
+            case SettingsSearch.STATS: openStatsScreen(); break;
+            case SettingsSearch.ABOUT: openAboutScreen(); break;
+            case SettingsSearch.BACKUP: openBackupScreen(); break;
+            case SettingsSearch.SUPPORT: openSupportScreen(); break;
+            default: return;
+        }
+        // Back from the opened page returns to the search results, as in Android's Settings.
+        currentBack = this::openSettingsSearchScreen;
+        if (!e.page) {
+            highlightSettingOption(tr(e.ar, e.en), e.foldEn == null ? null : tr(e.foldAr, e.foldEn));
+        }
+    }
+
+    /** Scrolls the page just opened to the searched option and makes it glow for a moment. An
+     *  option inside a folded section opens the fold first. */
+    private void highlightSettingOption(final String title, final String foldTitle) {
+        if (mainFrame.getChildCount() == 0) return;
+        final ScrollView scroll = findScrollViewIn(mainFrame.getChildAt(0));
+        if (scroll == null) return;
+        scroll.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override public boolean onPreDraw() {
+                scroll.getViewTreeObserver().removeOnPreDrawListener(this);
+                View header = foldTitle == null ? null : findOptionTitle(scroll, foldTitle, null);
+                while (header != null && !header.hasOnClickListeners()) {
+                    header = header.getParent() instanceof View && header.getParent() != scroll
+                            ? (View) header.getParent() : null;
+                }
+                if (header != null && header.getParent() instanceof ViewGroup) {
+                    ViewGroup parent = (ViewGroup) header.getParent();
+                    int i = parent.indexOfChild(header);
+                    View box = i + 1 < parent.getChildCount() ? parent.getChildAt(i + 1) : null;
+                    if (box != null && box.getVisibility() != View.VISIBLE) {
+                        header.performClick();
+                        final View h = header;
+                        scroll.postDelayed(() -> glowSettingOption(scroll, title, h), 300);
+                        return true;
+                    }
+                }
+                glowSettingOption(scroll, title, header);
+                return true;
+            }
+        });
+    }
+
+    private void glowSettingOption(final ScrollView scroll, String title, View foldHeader) {
+        View tv = findOptionTitle(scroll, title, foldHeader);
+        if (tv == null) tv = foldHeader;
+        if (tv == null) return;
+        // The option's own card or row: the nearest view around the title that draws a background.
+        final View content = scroll.getChildAt(0);
+        View row = tv;
+        while (row.getBackground() == null && row.getParent() instanceof View && row.getParent() != content) {
+            row = (View) row.getParent();
+        }
+        Rect r = new Rect(0, 0, row.getWidth(), row.getHeight());
+        scroll.offsetDescendantRectToMyCoords(row, r);
+        scroll.smoothScrollTo(0, Math.max(0, r.top - scroll.getHeight() / 4));
+
+        final View target = row;
+        final GradientDrawable glow = new GradientDrawable();
+        glow.setColor(Color.parseColor(dm("#2563EB")));
+        glow.setCornerRadius(dp(16));
+        glow.setBounds(0, 0, target.getWidth(), target.getHeight());
+        glow.setAlpha(0);
+        target.getOverlay().add(glow);
+        android.animation.ValueAnimator pulse = android.animation.ValueAnimator.ofFloat(0f, 1f);
+        pulse.setStartDelay(250);
+        pulse.setDuration(1600);
+        // Two soft pulses, then gone.
+        pulse.addUpdateListener(a -> glow.setAlpha((int) (60 * Math.abs(Math.sin(a.getAnimatedFraction() * Math.PI * 2)))));
+        pulse.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(android.animation.Animator a) { target.getOverlay().remove(glow); }
+        });
+        pulse.start();
+    }
+
+    /** The first shown text on the page that is the given title (or starts with it, for a slider
+     *  label with its value or a title with a tag after it), skipping one part of the page. */
+    private View findOptionTitle(View page, String title, View skip) {
+        View exact = findOptionTitle(page, title, skip, true);
+        return exact != null ? exact : findOptionTitle(page, title, skip, false);
+    }
+
+    private View findOptionTitle(View v, String title, View skip, boolean exact) {
+        if (v == skip || v.getVisibility() != View.VISIBLE) return null;
+        if (v instanceof TextView && !(v instanceof EditText)) {
+            String s = ((TextView) v).getText().toString();
+            if (exact ? s.equals(title) : s.startsWith(title)) return v;
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                View found = findOptionTitle(g.getChildAt(i), title, skip, exact);
+                if (found != null) return found;
+            }
+        }
+        return null;
     }
 
     // The setup step shown last (0 = settings), so the page only plays its entrance once per step.
