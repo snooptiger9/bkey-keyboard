@@ -513,7 +513,8 @@ public class SoundController {
         int profile = prefs.getSoundProfile();
         if (profile == KeyboardPreferences.SOUND_PROFILE_SYSTEM) {
             if (audioManager != null) {
-                audioManager.playSoundEffect(AudioManager.FX_KEY_CLICK, vol * 0.70f);
+                // Like LatinIME: -1 lets Android play the click at its own key-click volume until the person sets one.
+                audioManager.playSoundEffect(AudioManager.FX_KEY_CLICK, prefs.hasCustomSoundVolume() ? vol * 0.70f : -1f);
             }
             return;
         }
@@ -548,7 +549,7 @@ public class SoundController {
         int profile = prefs.getSoundProfile();
         if (profile == KeyboardPreferences.SOUND_PROFILE_SYSTEM) {
             if (audioManager != null) {
-                audioManager.playSoundEffect(AudioManager.FX_KEY_CLICK, vol * 0.50f);
+                audioManager.playSoundEffect(AudioManager.FX_KEY_CLICK, prefs.hasCustomSoundVolume() ? vol * 0.50f : -1f);
             }
             return;
         }

@@ -582,6 +582,11 @@ public class KeyboardPreferences {
         return prefs.getInt("sound_volume", 30);
     }
 
+    /** True once the person has set the typing-sound volume; until then the System sound uses Android's own volume. */
+    public boolean hasCustomSoundVolume() {
+        return prefs.contains("sound_volume");
+    }
+
     public void setSoundVolume(int volume) {
         int clamped = Math.max(0, Math.min(100, volume));
         prefs.edit().putInt("sound_volume", clamped).apply();
