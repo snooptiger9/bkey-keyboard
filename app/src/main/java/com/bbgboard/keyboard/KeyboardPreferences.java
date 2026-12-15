@@ -859,6 +859,8 @@ public class KeyboardPreferences {
             if (!prefs.contains("always_uppercase_keycaps_en")) prefs.edit().putBoolean("always_uppercase_keycaps_en", false).apply();
             // Fresh install: old clipboard items are deleted after 1 hour (upgrades keep 7 days).
             if (!prefs.contains("clip_retention_hours") && !prefs.contains("clip_retention_days")) prefs.edit().putInt("clip_retention_hours", 1).apply();
+            // Fresh install: key taps use the phone's own system click (upgrades keep their sound).
+            if (!prefs.contains("sound_profile")) prefs.edit().putInt("sound_profile", SOUND_PROFILE_SYSTEM).apply();
             android.os.LocaleList locales = android.content.res.Resources.getSystem().getConfiguration().getLocales();
             List<String> supported = Arrays.asList(ALL_LANGUAGES);
             List<String> out = new ArrayList<>();
