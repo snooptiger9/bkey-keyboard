@@ -12,7 +12,11 @@ import java.nio.ByteOrder;
 
 public class SoundController {
 
-    private static final int SAMPLE_RATE = 44100;
+    /**
+     * The sounds are made at the phone's own output rate, so Android plays them on its fast,
+     * low-latency path without resampling (Android's audio latency guidance). 44100 until known.
+     */
+    private static volatile int SAMPLE_RATE = 44100;
     private final Context context;
     private final KeyboardPreferences prefs;
     private final AudioManager audioManager;
@@ -26,7 +30,19 @@ public class SoundController {
         this.context = context.getApplicationContext();
         this.prefs = prefs;
         this.audioManager = (AudioManager) this.context.getSystemService(Context.AUDIO_SERVICE);
+        SAMPLE_RATE = outputSampleRate(audioManager);
         ensureLoaded();
+    }
+
+    /** The phone's native output sample rate, or 44100 when it does not say. */
+    private static int outputSampleRate(AudioManager am) {
+        try {
+            String r = am == null ? null : am.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE);
+            int rate = r == null ? 0 : Integer.parseInt(r.trim());
+            if (rate >= 8000 && rate <= 192000) return rate;
+        } catch (Exception ignored) {
+        }
+        return 44100;
     }
 
     public synchronized void ensureLoaded() {
@@ -73,7 +89,7 @@ public class SoundController {
 
     private void loadOrBuildSounds() {
         try {
-            File cacheDir = new File(context.getCacheDir(), "bb_sounds_v11");
+            File cacheDir = new File(context.getCacheDir(), "bb_sounds_v11_" + SAMPLE_RATE);
             if (!cacheDir.exists()) {
                 cacheDir.mkdirs();
             }
