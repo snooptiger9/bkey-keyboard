@@ -13,9 +13,7 @@ final class TypingTextCache {
     private String text = null;
     private long time = 0L;
     private int selStart = -1, selEnd = -1, candidatesStart = -1;
-    /** Where the cursor should land after each of our commits the app has not reported yet,
-     *  oldest first (fast typing sends several before the first report comes back). */
-    private final java.util.ArrayDeque<Integer> pending = new java.util.ArrayDeque<>();
+    private int expected = -1;
 
     /** The known text, or null when it must be read from the app. */
     String get(long now) {
@@ -30,7 +28,7 @@ final class TypingTextCache {
 
     void invalidate() {
         text = null;
-        pending.clear();
+        expected = -1;
     }
 
     /** A new text field: nothing is known; the cursor is where the app says. */
@@ -46,7 +44,7 @@ final class TypingTextCache {
      * known text is fresh; anything else drops it.
      */
     void onCommit(CharSequence committed, int newCursorPosition, boolean composing, long now) {
-        int base = pending.isEmpty() ? selEnd : pending.peekLast();
+        int base = expected >= 0 ? expected : selEnd;
         if (text == null || committed == null || newCursorPosition != 1 || composing || candidatesStart >= 0
                 || base < 0 || selStart != selEnd || now - time >= MAX_AGE_MS) {
             invalidate();
@@ -55,27 +53,21 @@ final class TypingTextCache {
         String all = text + committed.toString().replace('￼', ' ');
         text = all.length() > SIZE ? all.substring(all.length() - SIZE) : all;
         time = now;
-        if (pending.size() >= 64) { invalidate(); return; }
-        pending.addLast(base + committed.length());
+        expected = base + committed.length();
     }
 
     /**
-     * The app's cursor report. One of our own commits landing where expected (also a late report
-     * of an earlier one) keeps the text and returns true; anything else drops it.
+     * The app's cursor report: only where our last commit was expected keeps the text and
+     * returns true; anything else (also a late report of an earlier commit) drops it.
      */
     boolean onSelection(int newSelStart, int newSelEnd, int newCandidatesStart) {
-        boolean ours = newSelStart == newSelEnd && newCandidatesStart < 0 && text != null
-                && pending.contains(newSelStart);
+        boolean ours = expected >= 0 && newSelStart == expected && newSelEnd == expected
+                && newCandidatesStart < 0 && text != null;
         selStart = newSelStart;
         selEnd = newSelEnd;
         candidatesStart = newCandidatesStart;
-        if (ours) {
-            while (!pending.isEmpty()) {
-                if (pending.pollFirst() == newSelStart) break;
-            }
-        } else {
-            invalidate();
-        }
+        if (ours) expected = -1;
+        else invalidate();
         return ours;
     }
 }
