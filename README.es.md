@@ -162,14 +162,14 @@ totalmente compatible con árabe, inglés, español, hindi, francés, urdu, indo
 
 Dos versiones: elige la que mejor te venga:
 
-| | <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recomendada) | <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus |
+| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey<br><sub>(recomendada)</sub> | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
 |---|:---:|:---:|
-| Se instala sin advertencia de Play Protect | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> [ver Privacidad y seguridad](#es-privacy) |
-| Búsqueda de GIF y pegado de imágenes/stickers | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| Buscador de actualizaciones integrado | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| Sugerencias de códigos de verificación (OTP) | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> (opcional, desactivado por defecto) |
-| Captura de pantalla al portapapeles | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| Sugerencia del texto copiado | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
+| <sub>Se instala sin advertencia de Play Protect</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[ver Privacidad y seguridad](#es-privacy)</sub> |
+| <sub>Búsqueda de GIF y pegado de imágenes/stickers</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Buscador de actualizaciones integrado</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Sugerencias de códigos de verificación (OTP)</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(opcional, desactivado por defecto)</sub> |
+| <sub>Captura de pantalla al portapapeles</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Sugerencia del texto copiado</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
 #### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recomendada)
 

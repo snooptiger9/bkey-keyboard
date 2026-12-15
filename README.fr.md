@@ -162,14 +162,14 @@ charge l'arabe, l'anglais, l'espagnol, l'hindi, le français, l'ourdou, l'indon�
 
 Deux versions, choisissez celle qui vous convient :
 
-| | <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recommandé) | <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus |
+| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey<br><sub>(recommandé)</sub> | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
 |---|:---:|:---:|
-| S'installe sans avertissement Play Protect | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> [voir Confidentialité et sécurité](#fr-privacy) |
-| Recherche de GIF et collage d'images/stickers | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| Vérification des mises à jour intégrée | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| Suggestions de codes de vérification (OTP) | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> (facultatif, désactivé par défaut) |
-| Capture d'écran vers le presse-papiers | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| Suggestion du texte copié | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
+| <sub>S'installe sans avertissement Play Protect</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[voir Confidentialité et sécurité](#fr-privacy)</sub> |
+| <sub>Recherche de GIF et collage d'images/stickers</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Vérification des mises à jour intégrée</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Suggestions de codes de vérification (OTP)</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(facultatif, désactivé par défaut)</sub> |
+| <sub>Capture d'écran vers le presse-papiers</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Suggestion du texte copié</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
 #### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recommandé)
 

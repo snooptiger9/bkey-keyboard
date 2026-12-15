@@ -162,14 +162,14 @@ tailored experience for each.
 
 Two builds — pick the one that fits you:
 
-| | <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recommended) | <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus |
+| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey<br><sub>(recommended)</sub> | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
 |---|:---:|:---:|
-| Installs with no Play Protect warning | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> [see Privacy & security](#en-privacy) |
-| GIF search & image/sticker pasting | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| In-app update checker | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| Verification-code (OTP) suggestions | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> (optional, off by default) |
-| Screenshot-to-clipboard | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| Copied-text suggestion | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
+| <sub>Installs with no Play Protect warning</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[see Privacy & security](#en-privacy)</sub> |
+| <sub>GIF search & image/sticker pasting</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>In-app update checker</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Verification-code (OTP) suggestions</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(optional, off by default)</sub> |
+| <sub>Screenshot-to-clipboard</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Copied-text suggestion</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
 #### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recommended)
 

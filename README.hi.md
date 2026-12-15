@@ -161,14 +161,14 @@
 
 दो संस्करण: जो आपके लिए बेहतर हो वह चुनें:
 
-| | <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (अनुशंसित) | <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus |
+| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey<br><sub>(अनुशंसित)</sub> | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
 |---|:---:|:---:|
-| Play Protect चेतावनी के बिना इंस्टॉल होता है | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> [देखें गोपनीयता और सुरक्षा](#hi-privacy) |
-| GIF खोज और छवि/स्टिकर पेस्ट | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| इन-ऐप अपडेट जाँच | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| सत्यापन कोड (OTP) सुझाव | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> (वैकल्पिक, डिफ़ॉल्ट रूप से बंद) |
-| क्लिपबोर्ड में स्क्रीनशॉट | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| कॉपी किए टेक्स्ट का सुझाव | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
+| <sub>Play Protect चेतावनी के बिना इंस्टॉल होता है</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[देखें गोपनीयता और सुरक्षा](#hi-privacy)</sub> |
+| <sub>GIF खोज और छवि/स्टिकर पेस्ट</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>इन-ऐप अपडेट जाँच</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>सत्यापन कोड (OTP) सुझाव</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(वैकल्पिक, डिफ़ॉल्ट रूप से बंद)</sub> |
+| <sub>क्लिपबोर्ड में स्क्रीनशॉट</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>कॉपी किए टेक्स्ट का सुझाव</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
 #### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (अनुशंसित)
 

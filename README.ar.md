@@ -183,14 +183,14 @@
 
 <div dir="rtl">
 
-| | <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> نسخة bkey (موصى بها) | <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> نسخة bkey Plus |
+| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey<br><sub>(موصى بها)</sub> | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey Plus |
 |---|:---:|:---:|
-| تتثبت بدون أي تحذير من Play Protect | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> [شوف الخصوصية والأمان](#ar-privacy) |
-| بحث GIF ولصق الصور/الستيكرات | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| تحديث تلقائي من داخل التطبيق | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| اقتراح رمز التحقق (OTP) | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> (اختياري، معطّل افتراضياً) |
-| حفظ لقطة الشاشة بالحافظة | — | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
-| اقتراح آخر نص منسوخ | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="18" height="18" align="absmiddle" alt=""> |
+| <sub>تتثبت بدون أي تحذير من Play Protect</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[شوف الخصوصية والأمان](#ar-privacy)</sub> |
+| <sub>بحث GIF ولصق الصور/الستيكرات</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>تحديث تلقائي من داخل التطبيق</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>اقتراح رمز التحقق (OTP)</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(اختياري، معطّل افتراضياً)</sub> |
+| <sub>حفظ لقطة الشاشة بالحافظة</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>اقتراح آخر نص منسوخ</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
 </div>
 
