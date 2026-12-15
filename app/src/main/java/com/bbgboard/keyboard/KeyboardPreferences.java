@@ -857,6 +857,8 @@ public class KeyboardPreferences {
             if (!prefs.contains("enter_color")) prefs.edit().putInt("enter_color", 0xFF8AB4F8).apply();
             // Fresh install: English keycaps follow Shift instead of always showing capitals.
             if (!prefs.contains("always_uppercase_keycaps_en")) prefs.edit().putBoolean("always_uppercase_keycaps_en", false).apply();
+            // Fresh install: old clipboard items are deleted after 1 hour (upgrades keep 7 days).
+            if (!prefs.contains("clip_retention_hours") && !prefs.contains("clip_retention_days")) prefs.edit().putInt("clip_retention_hours", 1).apply();
             android.os.LocaleList locales = android.content.res.Resources.getSystem().getConfiguration().getLocales();
             List<String> supported = Arrays.asList(ALL_LANGUAGES);
             List<String> out = new ArrayList<>();
@@ -943,7 +945,7 @@ public class KeyboardPreferences {
             int d = prefs.getInt("clip_retention_days", 7);
             return d <= 0 ? 720 : d * 24;
         }
-        return 1;
+        return 168;
     }
 
     public void setClipRetentionHours(int hours) {
