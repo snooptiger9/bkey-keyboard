@@ -578,7 +578,7 @@ public class KeyboardPreferences {
     }
 
     public int getSoundVolume() {
-        return prefs.getInt("sound_volume", 35);
+        return prefs.getInt("sound_volume", 30);
     }
 
     public void setSoundVolume(int volume) {
@@ -587,7 +587,7 @@ public class KeyboardPreferences {
     }
 
     public int getSwipeSoundVolume() {
-        return prefs.getInt("swipe_sound_volume", 35);
+        return prefs.getInt("swipe_sound_volume", 30);
     }
 
     public void setSwipeSoundVolume(int volume) {
