@@ -1171,19 +1171,29 @@ public class BlackBerryKeyboardView extends View {
         return getSuggestionBarHeight() + barKeyGapPx() + keyRowHeightForScale(scale) * keyRowCount() + bottomRowHeightForScale(scale) + extraBottomRowGapPx();
     }
 
+    /** The vibrator and what it can do, looked up once (as LatinIME's AudioAndHapticFeedbackManager does). */
+    private android.os.Vibrator vibrator;
+    private boolean vibratorChecked, vibratorPresent, vibratorClicks;
+
     private void vibrateTap(boolean longPress) {
         if (!prefs.isVibrationEnabled()) return;
         int ms = prefs.getVibrationMs();
         if (ms > 0) {
             try {
-                android.os.Vibrator vib = (android.os.Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
-                if (vib != null && vib.hasVibrator()) {
+                if (!vibratorChecked) {
+                    vibratorChecked = true;
+                    vibrator = (android.os.Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+                    vibratorPresent = vibrator != null && vibrator.hasVibrator();
+                    vibratorClicks = vibratorPresent && android.os.Build.VERSION.SDK_INT >= 30
+                            && vibrator.areAllPrimitivesSupported(android.os.VibrationEffect.Composition.PRIMITIVE_CLICK);
+                }
+                android.os.Vibrator vib = vibrator;
+                if (vibratorPresent) {
                     int d = longPress ? Math.min(60, ms * 3 / 2) : ms;
                     // Android 11+: a short, sharp "click" from the phone's haptics, its strength
                     // following the slider, instead of a buzz of that many milliseconds. Phones
                     // without it keep the buzz.
-                    if (android.os.Build.VERSION.SDK_INT >= 30
-                            && vib.areAllPrimitivesSupported(android.os.VibrationEffect.Composition.PRIMITIVE_CLICK)) {
+                    if (vibratorClicks) {
                         float scale = Math.max(0.3f, Math.min(1f, 0.3f + 0.7f * (Math.min(d, 30) - 5) / 25f));
                         vib.vibrate(android.os.VibrationEffect.startComposition()
                                 .addPrimitive(android.os.VibrationEffect.Composition.PRIMITIVE_CLICK, longPress ? 1f : scale)
