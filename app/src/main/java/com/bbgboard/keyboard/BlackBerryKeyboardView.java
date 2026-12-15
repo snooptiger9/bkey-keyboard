@@ -1156,11 +1156,25 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private float getKeyRowHeight() {
-        return keyRowHeightForScale(keyboardScale);
+        return keyRowHeightForScale(fittedScale());
     }
 
     private float getBottomRowHeight() {
-        return bottomRowHeightForScale(keyboardScale);
+        return bottomRowHeightForScale(fittedScale());
+    }
+
+    /** The keys never take more than this part of the screen's height (LatinIME and BlackBerry: 46%). */
+    private static final float MAX_KEYS_SCREEN_FRACTION = 0.46f;
+
+    /**
+     * The chosen keyboard size, made smaller only when the keys would take more than 46% of the
+     * screen's height (landscape, small screens), as LatinIME and the BlackBerry keyboard do.
+     */
+    private float fittedScale() {
+        float keysAtOne = keyRowHeightForScale(1f) * keyRowCount() + bottomRowHeightForScale(1f);
+        float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
+        if (keysAtOne <= 0f || maxKeys <= 0f) return keyboardScale;
+        return Math.min(keyboardScale, Math.max(0.5f, maxKeys / keysAtOne));
     }
 
     private float keyRowHeightForScale(float scale) {
@@ -2661,7 +2675,7 @@ public class BlackBerryKeyboardView extends View {
         // when commitResizePreview() applies the final chosen scale.
         // A little free space under the bottom row, so its lower edge stays clear of the
         // system's navigation-gesture zone (touches inside it never reach the keys).
-        int totalHeight = (int) contentHeightForScale(keyboardScale) + Math.round(bottomSafeDp * density);
+        int totalHeight = (int) contentHeightForScale(fittedScale()) + Math.round(bottomSafeDp * density);
         setMeasuredDimension(w, totalHeight);
     }
 
