@@ -3570,14 +3570,18 @@ public class BlackBerryKeyboardView extends View {
         deleteTagPath.lineTo(left, bottom);
         deleteTagPath.close();
 
+        // Light tag with a dark cross on dark keyboards; the other way round on light ones, so it
+        // stands out the same on both.
+        boolean light = isLightTheme();
+        int tagShade = light ? 40 : 232, crossShade = light ? 232 : 40;
         deleteTagFill.setStyle(Paint.Style.FILL);
-        deleteTagFill.setColor(Color.argb((int) (230 * alpha), 232, 232, 232));
+        deleteTagFill.setColor(Color.argb((int) (230 * alpha), tagShade, tagShade, tagShade));
         canvas.drawPath(deleteTagPath, deleteTagFill);
 
         deleteTagCross.setStyle(Paint.Style.STROKE);
         deleteTagCross.setStrokeCap(Paint.Cap.ROUND);
         deleteTagCross.setStrokeWidth(Math.max(1f, 1.6f * density * scale));
-        deleteTagCross.setColor(Color.argb((int) (255 * alpha), 40, 40, 40));
+        deleteTagCross.setColor(Color.argb((int) (255 * alpha), crossShade, crossShade, crossShade));
         float ccx = cx - d * tip * 0.25f;
         float r = th * 0.2f;
         canvas.drawLine(ccx - r, deleteTagY - r, ccx + r, deleteTagY + r, deleteTagCross);
