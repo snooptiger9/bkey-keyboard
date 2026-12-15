@@ -171,6 +171,8 @@ public class BlackBerryKeyboardView extends View {
     private String flyingWordText = null;
     private float flyingWordCenterX = 0f;
     private long flyingStartTime = 0L;
+    /** Where a word picked from above a letter starts flying (its baseline); NaN: from the suggestion bar. */
+    private float flyingStartBaselineY = Float.NaN;
     private int animatingSlotIndex = -1;
     /** A picked word flies 80dp up (as on the BlackBerry keyboard) in 0.85 seconds. */
     private static final long FLY_OUTSIDE_DURATION_MS = 850L;
@@ -495,7 +497,7 @@ public class BlackBerryKeyboardView extends View {
             float dx = kb[0] - mine[0];
             float dy = kb[1] - mine[1];
             float progress = (float) elapsed / (float) FLY_OUTSIDE_DURATION_MS;
-            float startY = dy + getSuggestionBarHeight() * 0.55f;
+            float startY = dy + (Float.isNaN(flyingStartBaselineY) ? getSuggestionBarHeight() * 0.55f : flyingStartBaselineY);
             drawGhostFlyingWord(canvas, flyingWordText, flyingWordCenterX + dx, startY, progress);
 
             postInvalidateOnAnimation();
@@ -1534,6 +1536,7 @@ public class BlackBerryKeyboardView extends View {
         disableParentClipping();
         flyingWordText = word;
         flyingWordCenterX = suggestionRects[slotIndex].centerX();
+        flyingStartBaselineY = Float.NaN;
         flyingStartTime = SystemClock.uptimeMillis();
         animatingSlotIndex = slotIndex;
 
@@ -1541,11 +1544,16 @@ public class BlackBerryKeyboardView extends View {
         postInvalidateOnAnimation();
     }
 
-    private void launchWordFromKey(String word, float centerX) {
+    /** A word picked from above a letter flies up from where it is shown, as on the BlackBerry keyboard. */
+    private void launchWordFromKey(String word, KeyDef key) {
         if (!prefs.isSwipeUpAnimationEnabled() || word == null || word.isEmpty()) return;
         disableParentClipping();
         flyingWordText = word;
-        flyingWordCenterX = centerX;
+        float[] span = keyWords.labelSpan(key, word, getWidth(), 3f * density);
+        flyingWordCenterX = (span[0] + span[1]) / 2f;
+        // The word above a letter is centred on the key's top edge: start there.
+        flyingWordPaint.setTextSize(16.5f * scaledDensity);
+        flyingStartBaselineY = key.rect.top - (flyingWordPaint.ascent() + flyingWordPaint.descent()) / 2f;
         flyingStartTime = SystemClock.uptimeMillis();
         animatingSlotIndex = -1;
         showTopOverlay();
@@ -3050,7 +3058,7 @@ public class BlackBerryKeyboardView extends View {
 
         if (isFlyingActive && !flyingLayerShown()) {
             float progress = (float) (now - flyingStartTime) / (float) FLY_OUTSIDE_DURATION_MS;
-            float startYCanvas = sugTop + getSuggestionBarHeight() * 0.62f;
+            float startYCanvas = Float.isNaN(flyingStartBaselineY) ? sugTop + getSuggestionBarHeight() * 0.62f : flyingStartBaselineY;
             drawGhostFlyingWord(canvas, flyingWordText, flyingWordCenterX, startYCanvas, progress);
             postInvalidateOnAnimation();
         } else if (!isFlyingActive && flyingWordText != null) {
@@ -5430,7 +5438,7 @@ public class BlackBerryKeyboardView extends View {
                         vibrateTap(false);
                         soundController.playSwipeUpSound();
                         // The same fly-out as a word picked from the suggestion bar, from its key.
-                        launchWordFromKey(keyWords.wordFor(wordKey), wordKey.rect.centerX());
+                        launchWordFromKey(keyWords.wordFor(wordKey), wordKey);
                         keyWords.clear();
                         if (listener != null) listener.onKeyWordFlick(idx);
                     }
