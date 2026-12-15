@@ -440,4 +440,31 @@ public class TypingFlowTest {
         type("spokeswoman ", true);
         assertEquals("spokeswoman ", text());
     }
+
+    @Test
+    public void spaceAboveTheKeyboardDoesNotTakeTouches() throws Exception {
+        Field f = BlackBerryImeService.class.getDeclaredField("imeFrame");
+        f.setAccessible(true);
+        android.widget.FrameLayout frame = (android.widget.FrameLayout) f.get(ime);
+        Field r = BlackBerryImeService.class.getDeclaredField("rootContainer");
+        r.setAccessible(true);
+        android.view.View root = (android.view.View) r.get(ime);
+        // Measured as Android measures the keyboard window: at most the whole screen.
+        frame.measure(android.view.View.MeasureSpec.makeMeasureSpec(1080, android.view.View.MeasureSpec.EXACTLY),
+                android.view.View.MeasureSpec.makeMeasureSpec(2400, android.view.View.MeasureSpec.AT_MOST));
+        frame.layout(0, 0, frame.getMeasuredWidth(), frame.getMeasuredHeight());
+        float d = frame.getResources().getDisplayMetrics().density;
+        // Only the keyboard plus the flying words' space, never the whole screen.
+        assertTrue("window " + frame.getHeight() + " of 2400", frame.getHeight() < 2400);
+        assertEquals(Math.round(110 * d), root.getTop());
+        assertEquals(frame.getHeight(), root.getBottom());
+        BlackBerryKeyboardView kv = laidOutView();
+        android.view.View layer = kv.flyingWordLayer();
+        assertTrue(layer.getParent() == frame);
+        assertEquals(frame.getHeight(), layer.getHeight());
+        // The window itself is see-through: only the keyboard paints a colour.
+        android.view.Window w = ime.getWindow().getWindow();
+        android.graphics.drawable.Drawable bg = w.getDecorView().getBackground();
+        assertTrue("window background " + bg, bg == null || bg.getOpacity() != android.graphics.PixelFormat.OPAQUE);
+    }
 }
