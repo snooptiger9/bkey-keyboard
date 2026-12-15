@@ -626,6 +626,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_RO.equals(currentLangCode) ? "Resetează"
                     : KeyboardPreferences.LANG_CS.equals(currentLangCode) ? "Obnovit"
                     : KeyboardPreferences.LANG_CA.equals(currentLangCode) ? "Restableix"
+                    : KeyboardPreferences.LANG_SV.equals(currentLangCode) ? "Återställ"
                     : KeyboardPreferences.LANG_UK.equals(currentLangCode) ? "Скинути"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "রিসেট"
                     : "Reset";
@@ -652,6 +653,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_RO.equals(currentLangCode) ? "Gata"
                     : KeyboardPreferences.LANG_CS.equals(currentLangCode) ? "Hotovo"
                     : KeyboardPreferences.LANG_CA.equals(currentLangCode) ? "Fet"
+                    : KeyboardPreferences.LANG_SV.equals(currentLangCode) ? "Klar"
                     : KeyboardPreferences.LANG_UK.equals(currentLangCode) ? "Готово"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "হয়ে গেছে"
                     : "Done";
@@ -1735,6 +1737,8 @@ public class BlackBerryKeyboardView extends View {
                 rows.addAll(buildUkrainianRows());
             } else if (isGerman) {
                 rows.addAll(buildGermanRows());
+            } else if (KeyboardPreferences.LANG_SV.equals(currentLangCode)) {
+                rows.addAll(buildSwedishRows());
             } else if (isTurkish) {
                 rows.addAll(prefs.getTurkishLayout() == 1 ? buildTurkishQRows() : buildTurkishQwertyRows());
             } else if (KeyboardPreferences.LANG_FR.equals(currentLangCode) && prefs.isFrenchAzerty()) {
@@ -2412,6 +2416,40 @@ public class BlackBerryKeyboardView extends View {
         return Arrays.asList(row1, row2, row3);
     }
 
+    // Swedish long-press letters: é (idé, kafé) and the Nordic forms of ä and ö. Digits stay on the
+    // numbers/symbols page.
+    private static final Map<String, String> SWEDISH_ALTS = new HashMap<>();
+    static {
+        SWEDISH_ALTS.put("e", "é,è");
+        SWEDISH_ALTS.put("a", "à");
+        SWEDISH_ALTS.put("u", "ü");
+        SWEDISH_ALTS.put("ä", "æ");
+        SWEDISH_ALTS.put("ö", "ø");
+    }
+
+    /** Swedish QWERTY as on Gboard: q w e r t y u i o p å / a s d f g h j k l ö ä / Shift, z x c v
+     *  b n m, Backspace. The same shape as the German keys, so Shift and Backspace are as wide. */
+    private List<List<KeyDef>> buildSwedishRows() {
+        boolean up = isShift || isCapsLock;
+        String[] letters = {"qwertyuiopå", "asdfghjklöä", "zxcvbnm"};
+        List<List<KeyDef>> out = new ArrayList<>();
+        for (int r = 0; r < letters.length; r++) {
+            List<KeyDef> row = new ArrayList<>();
+            if (r == 2) row.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 2f));
+            for (char c : letters[r].toCharArray()) {
+                String l = String.valueOf(c);
+                List<String> alts = new ArrayList<>();
+                String list = SWEDISH_ALTS.get(l);
+                if (list != null) for (String a : list.split(",")) alts.add(up ? a.toUpperCase(Locale.ROOT) : a);
+                if (!up) alts.add(l.toUpperCase(Locale.ROOT));
+                row.add(new KeyDef(getTypedEnglishChar(l), "", alts));
+            }
+            if (r == 2) row.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 2f));
+            out.add(row);
+        }
+        return out;
+    }
+
     /** French AZERTY, as used in France and Belgium: 10 + 10 letters, then w x c v b n and an
      *  apostrophe key (French needs it all the time: l', d', j', qu'). Digits on the top row's
      *  long-press by position; accents come from FRENCH_ALTS. */
@@ -2544,7 +2582,7 @@ public class BlackBerryKeyboardView extends View {
 
     /**
      * The currency key: the typed language's own currency sign when it has one (₹ ৳ ₨ ₽ ₴ ₺ ₱ ﷼
-     * zł Kč, € for German, Italian, Dutch and Catalan), otherwise $. The other signs are on its long-press,
+     * zł Kč kr, € for German, Italian, Dutch and Catalan), otherwise $. The other signs are on its long-press,
      * with those of the other languages turned on.
      */
     private KeyDef currencyKey(boolean arabicEnabled, boolean hindiOn, boolean urduOn) {
@@ -2560,6 +2598,7 @@ public class BlackBerryKeyboardView extends View {
         else if (KeyboardPreferences.LANG_FIL.equals(currentLangCode)) own = "₱";
         else if (KeyboardPreferences.LANG_PL.equals(currentLangCode)) own = "zł";
         else if (KeyboardPreferences.LANG_CS.equals(currentLangCode)) own = "Kč";
+        else if (KeyboardPreferences.LANG_SV.equals(currentLangCode)) own = "kr";
         else if (isGerman || KeyboardPreferences.LANG_IT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_NL.equals(currentLangCode)
                 || KeyboardPreferences.LANG_CA.equals(currentLangCode)) own = "€";
@@ -4130,6 +4169,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_RO.equals(code)) return "Română";
         if (KeyboardPreferences.LANG_CS.equals(code)) return "Čeština";
         if (KeyboardPreferences.LANG_CA.equals(code)) return "Català";
+        if (KeyboardPreferences.LANG_SV.equals(code)) return "Svenska";
         if (KeyboardPreferences.LANG_UK.equals(code)) return "Українська";
         return "English";
     }

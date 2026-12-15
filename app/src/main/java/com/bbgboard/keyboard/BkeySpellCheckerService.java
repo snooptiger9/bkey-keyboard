@@ -130,6 +130,7 @@ public class BkeySpellCheckerService extends SpellCheckerService {
         s.add(KeyboardPreferences.LANG_RO, RomanianTypos.all());
         s.add(KeyboardPreferences.LANG_CS, CzechTypos.all());
         s.add(KeyboardPreferences.LANG_CA, CatalanTypos.all());
+        s.add(KeyboardPreferences.LANG_SV, SwedishTypos.all());
         s.add(KeyboardPreferences.LANG_TR, TurkishTypos.all());
         s.add(KeyboardPreferences.LANG_ID, IndonesianTypos.all());
         s.add(KeyboardPreferences.LANG_MS, MalayTypos.all());

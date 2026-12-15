@@ -39,6 +39,8 @@ final class EmojiSuggester {
     private static final Map<String, String> CS_MAP = new HashMap<>();
     // Catalan, used only on the Catalan keyboard (some look like Spanish words with another meaning: "vi", "pa").
     private static final Map<String, String> CA_MAP = new HashMap<>();
+    // Swedish, used only on the Swedish keyboard (some look like words of other languages: "bil", "kram").
+    private static final Map<String, String> SV_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -399,6 +401,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(SV_MAP,
+            "kärlek|❤️ älskar|❤️ hjärta|❤️ saknar|🥺 kram|🤗 kramar|🤗 puss|😘 pussar|😘 glad|😊 lycklig|😊 glädje|😊 leende|😊 haha|😂 ledsen|😢 gråta|😭 gråter|😭 arg|😠 trött|😴 sova|😴 sjuk|🤒 grym|🤩 perfekt|👌 bra|👍 ",
+            "tack|🙏 förlåt|🙏 hej|👋 hejdå|👋 grattis|🎉 godmorgon|☀️ godnatt|🌙 födelsedag|🎂 tårta|🎂 present|🎁 fest|🎉 vän|🤝 vänner|🤝 kompis|🤝 familj|👨‍👩‍👧 mamma|👩 pappa|👨 bebis|👶 bröllop|💒 ",
+            "mat|🍽️ hungrig|🍽️ frukost|🍳 lunch|🍽️ middag|🍽️ kaffe|☕ fika|☕ vatten|💧 bröd|🍞 mjölk|🥛 pizza|🍕 glass|🍦 choklad|🍫 äpple|🍎 banan|🍌 öl|🍺 vin|🍷 kanelbulle|🥐 ",
+            "hem|🏠 skola|🏫 jobb|💼 sjukhus|🏥 läkare|👨‍⚕️ pengar|💰 bil|🚗 tåg|🚆 flyg|✈️ hav|🌊 strand|🏖️ berg|⛰️ sol|☀️ regn|🌧️ snö|❄️ varmt|🥵 kallt|🥶 stjärna|⭐ blommor|💐 eld|🔥 hund|🐶 katt|🐱 musik|🎵 låt|🎶 film|🎬 bok|📚 foto|📸 fotboll|⚽ vinst|🏆 jul|🎄 midsommar|🌸 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -460,6 +471,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_CA.equals(langCode)) {
             // Catalan words only: some look like Spanish words with another meaning ("vi", "pa").
             return CA_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_SV.equals(langCode)) {
+            // Swedish words only: some look like words of other languages ("bil", "kram").
+            return SV_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_UK.equals(langCode)) {
             // Ukrainian words only, never the Russian list.

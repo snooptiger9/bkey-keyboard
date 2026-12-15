@@ -1,0 +1,69 @@
+package com.bbgboard.keyboard;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Swedish text for the keyboard's own drawers (clipboard, emoji, GIF, text editing), keyed by the
+ * English string the drawer code already carries. Anything missing falls back to the English text.
+ */
+final class SwedishUi {
+    private SwedishUi() {}
+
+    private static final Map<String, String> TEXT = new HashMap<>();
+    static {
+        TEXT.put("Screenshot copied — paste it here", "Skärmbild kopierad — klistra in den här");
+        TEXT.put("Delete", "Radera");
+        TEXT.put("Screenshot", "Skärmbild");
+        TEXT.put("Incognito mode is on\nClipboard is hidden and nothing new is being saved", "Inkognitoläget är på\nUrklipp är dolt och inget nytt sparas");
+        TEXT.put("Nothing copied yet", "Inget kopierat än");
+        TEXT.put("Unpin", "Lossa");
+        TEXT.put("Pin", "Fäst");
+        TEXT.put("Expand", "Visa mer");
+        TEXT.put("Collapse", "Visa mindre");
+        TEXT.put("Powered by KLIPY", "Drivs av KLIPY");
+        TEXT.put("Search KLIPY...", "Sök på KLIPY...");
+        TEXT.put("Search emoji...", "Sök emoji...");
+        TEXT.put("No emoji found", "Ingen emoji hittades");
+        TEXT.put("Undo", "Ångra");
+        TEXT.put("No recent emojis yet", "Inga senaste emojier än");
+        TEXT.put("  •  Long-press any emoji to delete it", "  •  Håll ned en emoji för att radera den");
+        TEXT.put("  •  Long-press any GIF to delete it", "  •  Håll ned en GIF för att radera den");
+        TEXT.put("Loading...", "Läser in...");
+        TEXT.put("Couldn't load: ", "Kunde inte läsa in: ");
+        TEXT.put("No results", "Inga resultat");
+        TEXT.put("Recently used", "Senast använda");
+        TEXT.put("Search results", "Sökresultat");
+        TEXT.put("Trending now", "Populärt just nu");
+        TEXT.put("This app doesn't allow sending GIFs here", "Den här appen tillåter inte att GIF:ar skickas här");
+        TEXT.put("This app doesn't allow sending screenshots here", "Den här appen tillåter inte att skärmbilder skickas här");
+        TEXT.put("Couldn't load GIF", "Kunde inte läsa in GIF:en");
+        TEXT.put("Microphone permission is needed", "Behörighet till mikrofonen krävs");
+        TEXT.put("No internet connection for voice typing", "Ingen internetanslutning för röstinmatning");
+        TEXT.put("Voice typing failed", "Röstinmatningen misslyckades");
+        TEXT.put("Voice typing isn't available on this device", "Röstinmatning är inte tillgänglig på den här enheten");
+        TEXT.put("GIF copied — paste it here", "GIF kopierad — klistra in den här");
+        TEXT.put("Text editing", "Textredigering");
+        TEXT.put("Select", "Markera");
+        TEXT.put("Select all", "Markera allt");
+        TEXT.put("Copy", "Kopiera");
+        TEXT.put("Paste", "Klistra in");
+    }
+
+    /** Swedish for the given English drawer text, or the English text itself if not translated yet. */
+    static String get(String english) {
+        String sv = TEXT.get(english);
+        return sv != null ? sv : english;
+    }
+
+    static final String[] EMOJI_CATEGORIES = {
+        "Senast använda",
+        "Smileys och känslor",
+        "Människor och kropp",
+        "Natur och händelser",
+        "Djur",
+        "Mat och dryck",
+        "Resor och platser",
+        "Symboler och flaggor"
+    };
+}

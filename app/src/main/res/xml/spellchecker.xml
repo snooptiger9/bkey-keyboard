@@ -95,4 +95,8 @@
         android:label="@string/spell_subtype"
         android:subtypeLocale="ca"
         android:languageTag="ca" />
+    <subtype
+        android:label="@string/spell_subtype"
+        android:subtypeLocale="sv"
+        android:languageTag="sv" />
 </spell-checker>

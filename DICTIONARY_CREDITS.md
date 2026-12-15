@@ -319,8 +319,27 @@ most common words of the Catalan frequencies of wordfreq (data CC-BY-SA-4.0) and
 Catalan Hunspell dictionary accepts them, with the same safety rules; they are only used as known
 words, ranked below every word of the main list. The Catalan next-word pairs in PredictionEngine.java
 are everyday phrases.
+dict_sv.txt (Swedish) comes from the Swedish list of the same FrequencyWords project (CC-BY-SA-4.0). It
+was cleaned with three rules and any word the rules were unsure about was dropped, so the list keeps
+15,000 words:
+1. Form: Swedish letters only (with å ä ö and é), seen at least 5 times, no more than 20 letters.
+2. Validity: accepted by the Swedish Hunspell dictionary of LibreOffice (Göran Andersson, LGPL-3.0,
+   taken from wooorm/dictionaries) and found in the Swedish frequencies of wordfreq; words much more
+   common in English, Norwegian or Danish were dropped, and so were short abbreviations. Words typed
+   without their Å Ä Ö (varfor, nagot) are rejected by Hunspell, so they are not in the list.
+3. Safety: vulgar, sexual and offensive words, slurs and personal names were dropped. Names of
+   places keep their capital (Sverige, Stockholm, Göteborg, Malmö).
+These lists were used only as filters and are not included. SwedishTypos.java fixes 466 common words
+typed without their Å Ä Ö ("varfor" -> "varför", "ocksa" -> "också") only when the plain form is
+rejected by the Swedish Hunspell dictionary, is not a word in any of the keyboard's dictionaries nor
+common in another language, and only one word gives it. Words like "for"/"för" or "har"/"här" are
+never changed silently and show the other form as a suggestion. extra_sv.txt holds common Swedish
+words that dict_sv.txt lacks, taken from the 25,000 most common words of the Swedish frequencies of
+wordfreq (data CC-BY-SA-4.0) and kept only when the Swedish Hunspell dictionary accepts them, with
+the same safety rules; they are only used as known words, ranked below every word of the main list.
+The Swedish next-word pairs in PredictionEngine.java are everyday phrases.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
-Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Swedish, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
 (5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
 is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
 language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for Dutch; Ukrainian slips are also rejected by the
