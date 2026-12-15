@@ -359,7 +359,7 @@ final class PolishTypos {
             + "odpuscic=odpuścić|trwalo=trwało|zaczely=zaczęły|zmieniles=zmieniłeś|chorobe=chorobę|"
             + "dowiedza=dowiedzą|bylabym=byłabym|radosci=radości|poczulem=poczułem|uzyskac=uzyskać|"
             + "biora=biorą|predkosc=prędkość|zaprosil=zaprosił|umieraja=umierają|"
-            + "diabel=diabeł|zlapal=złapał|powinnysmy=powinnyśmy|umierac=umierać|glebi=głębi|tanca=tańca|"
+            + "diabel=diabeł|zlapal=złapał|powinnysmy=powinnyśmy|umierac=umierać|glebi=głębi|"
             + "probowalismy=próbowaliśmy|przestrzen=przestrzeń|wspanialym=wspaniałym|wrog=wróg|"
             + "ksiazce=książce|spalem=spałem|zbierac=zbierać|wyspe=wyspę|slyszelismy=słyszeliśmy|"
             + "rzadzi=rządzi|szczegolow=szczegółów|przyjazni=przyjaźni|odchodz=odchodź|wzdluz=wzdłuż|"

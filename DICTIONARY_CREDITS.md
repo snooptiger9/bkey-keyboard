@@ -298,8 +298,29 @@ form is rejected by the Czech Hunspell dictionary, is not a word in any of the k
 dictionaries nor common in another language, and only one word gives it; each pair was checked
 twice. Other words typed without marks are not changed silently and show the form with marks as a
 suggestion. The Czech next-word pairs in PredictionEngine.java are everyday phrases.
+dict_ca.txt (Catalan) comes from the Catalan list of the same FrequencyWords project (CC-BY-SA-4.0). It
+was cleaned with three rules and any word the rules were unsure about was dropped, so the list keeps
+15,000 words:
+1. Form: Catalan letters only (with à è é í ï ò ó ú ü ç and the middle dot of l·l), seen at least 5
+   times. Words with l·l (col·legi, pel·lícula) were taken from the Catalan frequencies of wordfreq.
+2. Validity: accepted by the Catalan Hunspell dictionary of LibreOffice (Softcatalà, GPL/LGPL) and
+   found in the Catalan frequencies of wordfreq; words much more common in Spanish or English were
+   dropped. Words typed without their accents (perque, tambe) are rejected by Hunspell, so they are
+   not in the list.
+3. Safety: vulgar, sexual and offensive words, slurs and personal names were dropped. Names of
+   places and feasts keep their capital (Catalunya, Barcelona, València, Nadal).
+These lists were used only as filters and are not included. CatalanTypos.java fixes 200 common words
+typed without their accents ("perque" -> "perquè", "tambe" -> "també") only when the plain form is
+rejected by the Catalan Hunspell dictionary, is not a word in any of the keyboard's dictionaries nor
+common in another language (Spanish "facil" and Portuguese "aqui" stay as typed), and only one word
+gives it. Words like "mes"/"més" or "que"/"què" are never changed silently and show the other form as
+a suggestion. extra_ca.txt holds common Catalan words that dict_ca.txt lacks, taken from the 25,000
+most common words of the Catalan frequencies of wordfreq (data CC-BY-SA-4.0) and kept only when the
+Catalan Hunspell dictionary accepts them, with the same safety rules; they are only used as known
+words, ranked below every word of the main list. The Catalan next-word pairs in PredictionEngine.java
+are everyday phrases.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
-Polish, Dutch, Ukrainian, Romanian, Czech, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
 (5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
 is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
 language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for Dutch; Ukrainian slips are also rejected by the

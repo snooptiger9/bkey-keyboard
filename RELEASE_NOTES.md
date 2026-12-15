@@ -2,6 +2,7 @@
 ### Release v336.0
 
 - **Czech:** New typing language, with its own dictionary, corrections, emoji search and Kč currency, on the QWERTZ layout (QWERTY as an option).
+- **Catalan:** New typing language, with its own dictionary, corrections, emoji search and the € currency, on the QWERTY layout with its own Ç key.
 - **Bangla Probhat:** New Bangla layout, next to Phonetic and BSTI ([#13](https://github.com/snooptiger9/bkey-keyboard/discussions/13)).
 - **Typing in two languages:** Turn it on from a language's page and get suggestions from both languages at once. The space bar shows both (EN • FR), and they work as one keyboard when you switch languages.
 - **Words above the letters (beta):** Optional. Up to five predicted words show above their next letter, and you flick up from that letter to type one. The part you've typed is brighter, words are spaced so they never collide, and common words fill in when there are few predictions.

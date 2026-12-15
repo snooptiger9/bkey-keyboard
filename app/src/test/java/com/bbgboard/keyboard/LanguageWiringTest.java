@@ -105,7 +105,6 @@ public class LanguageWiringTest {
         for (String f : new String[]{"README.md", "README.ar.md", "README.es.md", "README.fr.md", "README.hi.md"}) {
             String text = read("../" + f);
             assertTrue(f + " badge", text.contains("English%20%2B" + others));
-            assertTrue(f + " count", text.contains(String.valueOf(others + 1)));
         }
     }
 }

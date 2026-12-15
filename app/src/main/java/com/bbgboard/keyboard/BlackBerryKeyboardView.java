@@ -632,6 +632,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_NL.equals(currentLangCode) ? "Resetten"
                     : KeyboardPreferences.LANG_RO.equals(currentLangCode) ? "Resetează"
                     : KeyboardPreferences.LANG_CS.equals(currentLangCode) ? "Obnovit"
+                    : KeyboardPreferences.LANG_CA.equals(currentLangCode) ? "Restableix"
                     : KeyboardPreferences.LANG_UK.equals(currentLangCode) ? "Скинути"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "রিসেট"
                     : "Reset";
@@ -657,6 +658,7 @@ public class BlackBerryKeyboardView extends View {
                     : KeyboardPreferences.LANG_NL.equals(currentLangCode) ? "Klaar"
                     : KeyboardPreferences.LANG_RO.equals(currentLangCode) ? "Gata"
                     : KeyboardPreferences.LANG_CS.equals(currentLangCode) ? "Hotovo"
+                    : KeyboardPreferences.LANG_CA.equals(currentLangCode) ? "Fet"
                     : KeyboardPreferences.LANG_UK.equals(currentLangCode) ? "Готово"
                     : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "হয়ে গেছে"
                     : "Done";
@@ -1938,6 +1940,17 @@ public class BlackBerryKeyboardView extends View {
         CZECH_ALTS.put("z", "ž");
     }
 
+    // Catalan: grave before acute on e and o (the more used first), and l·l on L; ç has its own key.
+    private static final Map<String, String> CATALAN_ALTS = new HashMap<>();
+    static {
+        CATALAN_ALTS.put("a", "à");
+        CATALAN_ALTS.put("e", "è,é");
+        CATALAN_ALTS.put("i", "í,ï");
+        CATALAN_ALTS.put("o", "ò,ó");
+        CATALAN_ALTS.put("u", "ú,ü");
+        CATALAN_ALTS.put("l", "l·l");
+    }
+
     private List<String> latinAlts(String letter, List<String> raw) {
         boolean french = KeyboardPreferences.LANG_FR.equals(currentLangCode);
         boolean italian = KeyboardPreferences.LANG_IT.equals(currentLangCode);
@@ -1945,6 +1958,7 @@ public class BlackBerryKeyboardView extends View {
         boolean dutch = KeyboardPreferences.LANG_NL.equals(currentLangCode);
         boolean romanian = KeyboardPreferences.LANG_RO.equals(currentLangCode);
         boolean czech = KeyboardPreferences.LANG_CS.equals(currentLangCode);
+        boolean catalan = KeyboardPreferences.LANG_CA.equals(currentLangCode);
         boolean portuguese = KeyboardPreferences.LANG_PT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_PT_BR.equals(currentLangCode);
         boolean spanish = KeyboardPreferences.LANG_ES.equals(currentLangCode) || french || portuguese;
@@ -1956,10 +1970,10 @@ public class BlackBerryKeyboardView extends View {
             if (!shifted) fil.add(letter.toUpperCase(Locale.ROOT));
             return fil;
         }
-        if (italian || polish || dutch || romanian || czech) {
-            // Italian / Polish / Dutch / Romanian / Czech: its own letters, then the capital. Digits stay on the numbers/symbols page.
+        if (italian || polish || dutch || romanian || czech || catalan) {
+            // Italian / Polish / Dutch / Romanian / Czech / Catalan: its own letters, then the capital. Digits stay on the numbers/symbols page.
             List<String> it = new ArrayList<>();
-            String acc = (polish ? POLISH_ALTS : dutch ? DUTCH_ALTS : romanian ? ROMANIAN_ALTS : czech ? CZECH_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
+            String acc = (polish ? POLISH_ALTS : dutch ? DUTCH_ALTS : romanian ? ROMANIAN_ALTS : czech ? CZECH_ALTS : catalan ? CATALAN_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
             if (acc != null) for (String a : acc.split(",")) it.add(shifted ? a.toUpperCase(Locale.ROOT) : a);
             if (!shifted) it.add(letter.toUpperCase(Locale.ROOT));
             return it;
@@ -2208,6 +2222,10 @@ public class BlackBerryKeyboardView extends View {
             // Spanish keyboards give ñ its own key at the end of the middle row.
             row2 = new ArrayList<>(row2);
             row2.add(new KeyDef(getTypedEnglishChar("Ñ"), "", latinAlts("Ñ", Collections.<String>emptyList())));
+        } else if (KeyboardPreferences.LANG_CA.equals(currentLangCode)) {
+            // Catalan keyboards give ç its own key at the end of the middle row.
+            row2 = new ArrayList<>(row2);
+            row2.add(new KeyDef(getTypedEnglishChar("Ç"), "", latinAlts("Ç", Collections.<String>emptyList())));
         }
         List<KeyDef> row3 = Arrays.asList(
             new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.35f),
@@ -2533,7 +2551,7 @@ public class BlackBerryKeyboardView extends View {
 
     /**
      * The currency key: the typed language's own currency sign when it has one (₹ ৳ ₨ ₽ ₴ ₺ ₱ ﷼
-     * zł Kč, € for German, Italian and Dutch), otherwise $. The other signs are on its long-press,
+     * zł Kč, € for German, Italian, Dutch and Catalan), otherwise $. The other signs are on its long-press,
      * with those of the other languages turned on.
      */
     private KeyDef currencyKey(boolean arabicEnabled, boolean hindiOn, boolean urduOn) {
@@ -2550,7 +2568,8 @@ public class BlackBerryKeyboardView extends View {
         else if (KeyboardPreferences.LANG_PL.equals(currentLangCode)) own = "zł";
         else if (KeyboardPreferences.LANG_CS.equals(currentLangCode)) own = "Kč";
         else if (isGerman || KeyboardPreferences.LANG_IT.equals(currentLangCode)
-                || KeyboardPreferences.LANG_NL.equals(currentLangCode)) own = "€";
+                || KeyboardPreferences.LANG_NL.equals(currentLangCode)
+                || KeyboardPreferences.LANG_CA.equals(currentLangCode)) own = "€";
 
         List<String> alts = new ArrayList<>();
         if (own != null) alts.add("$");
@@ -4113,6 +4132,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_NL.equals(code)) return "Nederlands";
         if (KeyboardPreferences.LANG_RO.equals(code)) return "Română";
         if (KeyboardPreferences.LANG_CS.equals(code)) return "Čeština";
+        if (KeyboardPreferences.LANG_CA.equals(code)) return "Català";
         if (KeyboardPreferences.LANG_UK.equals(code)) return "Українська";
         return "English";
     }

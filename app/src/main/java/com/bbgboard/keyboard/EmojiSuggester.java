@@ -37,6 +37,8 @@ final class EmojiSuggester {
     private static final Map<String, String> RO_MAP = new HashMap<>();
     // Czech, used only on the Czech keyboard.
     private static final Map<String, String> CS_MAP = new HashMap<>();
+    // Catalan, used only on the Catalan keyboard (some look like Spanish words with another meaning: "vi", "pa").
+    private static final Map<String, String> CA_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -388,6 +390,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(CA_MAP,
+            "amor|❤️ estimo|❤️ cor|❤️ enyoro|🥺 abraçada|🤗 abraçades|🤗 petó|😘 petons|😘 feliç|😊 content|😊 contenta|😊 alegria|😊 somriure|😊 haha|😂 trist|😢 trista|😢 plorar|😭 ploro|😭 enfadat|😠 enfadada|😠 cansat|😴 cansada|😴 dormir|😴 malalt|🤒 malalta|🤒 genial|🤩 perfecte|👌 bé|👍 ",
+            "gràcies|🙏 mercès|🙏 perdó|🙏 hola|👋 adéu|👋 felicitats|🎉 enhorabona|🎉 bon dia|☀️ bona nit|🌙 aniversari|🎂 pastís|🎂 regal|🎁 festa|🎉 amic|🤝 amiga|🤝 amics|🤝 família|👨‍👩‍👧 mare|👩 pare|👨 nen|👶 nena|👶 casament|💒 ",
+            "menjar|🍽️ gana|🍽️ esmorzar|🍳 dinar|🍽️ sopar|🍽️ cafè|☕ aigua|💧 pa|🍞 llet|🥛 pizza|🍕 gelat|🍦 xocolata|🍫 poma|🍎 plàtan|🍌 cervesa|🍺 vi|🍷 paella|🥘 ",
+            "casa|🏠 escola|🏫 feina|💼 hospital|🏥 metge|👨‍⚕️ diners|💰 cotxe|🚗 tren|🚆 avió|✈️ mar|🌊 platja|🏖️ muntanya|⛰️ sol|☀️ pluja|🌧️ neu|❄️ calor|🥵 fred|🥶 estrella|⭐ flors|💐 foc|🔥 gos|🐶 gat|🐱 música|🎵 cançó|🎶 pel·lícula|🎬 llibre|📚 foto|📸 futbol|⚽ victòria|🏆 nadal|🎄 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -445,6 +456,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_CS.equals(langCode)) {
             // Czech words only: some look like words of other languages ("pes", "auto").
             return CS_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_CA.equals(langCode)) {
+            // Catalan words only: some look like Spanish words with another meaning ("vi", "pa").
+            return CA_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_UK.equals(langCode)) {
             // Ukrainian words only, never the Russian list.

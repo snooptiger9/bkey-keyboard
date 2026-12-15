@@ -49,7 +49,9 @@ final class OtpDetector {
             // Romanian (specific forms, so no other language gains a hint)
             "codul", "cod de", "cod:", "verificare", "parola", "parolă", "unică",
             // Czech (specific forms, so no other language gains a hint)
-            "kód", "ověřovací", "jednorázov"
+            "kód", "ověřovací", "jednorázov",
+            // Catalan (specific forms, so no other language gains a hint; "verificació" is inside the Spanish "verificación")
+            "codi de", "codi:", "teu codi", "vostre codi", "verificació", "contrasenya", "d'un sol ús"
     };
 
     private static final String[] NOT_CODE_HINTS = {
@@ -94,7 +96,9 @@ final class OtpDetector {
             // Romanian ("lei" is left out: it is also Italian for "she")
             "sumă", "suma de", "plată", "plata", "cardul", "contul",
             // Czech
-            "částka", "částku", "platba", "platbu", "kartou", "zůstatek", "účet č", "kč"
+            "částka", "částku", "platba", "platbu", "kartou", "zůstatek", "účet č", "kč",
+            // Catalan ("compte", "saldo", "€" are covered above; "import" alone would also match English "important")
+            "targeta", "import de", "pagament", "telèfon", "segons"
     };
 
     private static final Pattern DIGIT_RUN = Pattern.compile("\\d+(?:[ \\-]\\d+)*");

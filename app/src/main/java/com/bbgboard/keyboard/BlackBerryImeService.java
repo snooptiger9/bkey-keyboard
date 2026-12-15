@@ -601,6 +601,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (KeyboardPreferences.LANG_UK.equals(code)) return UkrainianUi.EMOJI_CATEGORIES;
         if (KeyboardPreferences.LANG_RO.equals(code)) return RomanianUi.EMOJI_CATEGORIES;
         if (KeyboardPreferences.LANG_CS.equals(code)) return CzechUi.EMOJI_CATEGORIES;
+        if (KeyboardPreferences.LANG_CA.equals(code)) return CatalanUi.EMOJI_CATEGORIES;
         return EMOJI_CAT_TITLES_EN;
     }
 
@@ -1340,7 +1341,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 : KeyboardPreferences.LANG_NL.equals(voiceLang) ? "nl-NL"
                 : KeyboardPreferences.LANG_UK.equals(voiceLang) ? "uk-UA"
                 : KeyboardPreferences.LANG_RO.equals(voiceLang) ? "ro-RO"
-                : KeyboardPreferences.LANG_CS.equals(voiceLang) ? "cs-CZ" : "en-US");
+                : KeyboardPreferences.LANG_CS.equals(voiceLang) ? "cs-CZ"
+                : KeyboardPreferences.LANG_CA.equals(voiceLang) ? "ca-ES" : "en-US");
     }
 
     private final ExecutorService predictionExecutor = Executors.newSingleThreadExecutor(r -> {
@@ -2591,6 +2593,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (KeyboardPreferences.LANG_UK.equals(code)) return UkrainianUi.get(en);
         if (KeyboardPreferences.LANG_RO.equals(code)) return RomanianUi.get(en);
         if (KeyboardPreferences.LANG_CS.equals(code)) return CzechUi.get(en);
+        if (KeyboardPreferences.LANG_CA.equals(code)) return CatalanUi.get(en);
         return en;
     }
 
@@ -3873,7 +3876,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         while (n < a.length()) {
             char c = a.charAt(n);
             int t = Character.getType(c);
-            if (Character.isLetterOrDigit(c) || c == '\'' || c == '\u2019'
+            // ' and ’ join French and Catalan words, · the Catalan l·l (col·legi).
+            if (Character.isLetterOrDigit(c) || c == '\'' || c == '\u2019' || c == '\u00B7'
                     || t == Character.NON_SPACING_MARK || t == Character.COMBINING_SPACING_MARK) n++;
             else break;
         }
