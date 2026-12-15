@@ -943,7 +943,7 @@ public class KeyboardPreferences {
             int d = prefs.getInt("clip_retention_days", 7);
             return d <= 0 ? 720 : d * 24;
         }
-        return 168;
+        return 1;
     }
 
     public void setClipRetentionHours(int hours) {
