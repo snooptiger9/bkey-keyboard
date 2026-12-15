@@ -4221,8 +4221,6 @@ public class BlackBerryKeyboardView extends View {
 
     /** Centre of a corner mark of the given radius, following each key style's own corner curve. */
     private float[] emojiCornerCenter(RectF rect, float badgeR) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
         // Tiny drawn face in the corner hints that a long-press on this key opens the emoji panel
         // — a small drawing like the key's other corner marks, not a real emoji character.
         // Placed in the top-right corner, well inside the key's edges so it never pokes outside it.
@@ -4230,7 +4228,14 @@ public class BlackBerryKeyboardView extends View {
         // that the visible key surface actually draws with — several styles (Pill, Glass, Outline,
         // Soft raised, Circles) round that corner enough that just clearing the straight edges
         // isn't enough; badgeCornerPos() follows the corner's own curve instead.
-        float marginIn = 1.6f * density;
+        float[] v = visibleKeyBox(rect);
+        return badgeCornerPos(v[0], v[1], v[2], v[3], v[4], badgeR, 1.6f * density);
+    }
+
+    /** The key's visible surface inside its layout cell: {left, top, right, bottom, corner radius}. */
+    private float[] visibleKeyBox(RectF rect) {
+        float cx = rect.centerX();
+        float cy = rect.centerY();
         float visLeft, visTop, visRight, visBottom, cornerR;
         if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
             float w = rect.width(), h = rect.height();
@@ -4248,7 +4253,17 @@ public class BlackBerryKeyboardView extends View {
             visRight = rect.right - inset[0]; visBottom = rect.bottom - inset[1];
             cornerR = inset[2];
         }
-        return badgeCornerPos(visLeft, visTop, visRight, visBottom, cornerR, badgeR, marginIn);
+        return new float[]{visLeft, visTop, visRight, visBottom, cornerR};
+    }
+
+    /**
+     * The face's centre, kept as far in from the corner as the ? hint on the period key: its
+     * top-right lies the hint's margin (a share of the corner's rounding) inside the key.
+     */
+    private float[] emojiBadgeCenter(RectF rect, float badgeR) {
+        float[] v = visibleKeyBox(rect);
+        float margin = v[4] * 0.38f + 1.0f * density;
+        return new float[]{v[2] - margin - badgeR, v[1] + margin + badgeR};
     }
 
     /** The emoji suggestion, drawn small and centred in the key's top-right corner. */
@@ -4267,7 +4282,7 @@ public class BlackBerryKeyboardView extends View {
 
     private void drawEmojiBadge(Canvas canvas, RectF rect) {
         float badgeR = 4.5f * density;
-        float[] badgePos = emojiCornerCenter(rect, badgeR);
+        float[] badgePos = emojiBadgeCenter(rect, badgeR);
         float bcx = badgePos[0], bcy = badgePos[1];
         float prevBadgeW = iconStrokePaint.getStrokeWidth();
         Paint.Style prevBadgeStyle = iconStrokePaint.getStyle();
