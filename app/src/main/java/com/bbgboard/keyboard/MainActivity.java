@@ -6133,10 +6133,10 @@ public class MainActivity extends Activity {
         final String[] btnIds = KeyboardPreferences.CLIP_BUTTONS_ALL;
         final String[][] btnText = {
                 {tr("الإعدادات", "Settings"), null},
-                {tr("وضع اليد الواحدة", "One-handed mode"), tr("يظهر فقط إذا كان وضع اليد الواحدة مطفأ", "Shows only while one-handed mode is off")},
+                {tr("وضع اليد الواحدة", "One-handed mode"), null},
                 {tr("ارتفاع الكيبورد", "Keyboard height"), null},
-                {tr("الكتابة بالصوت", "Voice typing"), tr("يظهر فقط إذا كان زر المايك مطفأ في شريط الاقتراحات", "Shows only when the mic is off in the suggestion bar")},
-                {tr("تحرير النص", "Text editing"), tr("أسهم وتحديد ونسخ ولصق لتحريك المؤشر وتحرير النص", "Arrows, select, copy and paste to move the cursor and edit text")},
+                {tr("الكتابة بالصوت", "Voice typing"), null},
+                {tr("تحرير النص", "Text editing"), null},
         };
         final List<String> chosen = new ArrayList<>(prefs.getClipHeaderButtons());
         final View[] btnTiles = new View[btnIds.length];

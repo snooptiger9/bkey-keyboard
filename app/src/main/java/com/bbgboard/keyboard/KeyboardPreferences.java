@@ -1111,7 +1111,7 @@ public class KeyboardPreferences {
     public static final String CLIP_BTN_EDIT = "edit";
     public static final String[] CLIP_BUTTONS_ALL = {CLIP_BTN_SETTINGS, CLIP_BTN_ONE_HAND, CLIP_BTN_RESIZE, CLIP_BTN_MIC, CLIP_BTN_EDIT};
     public static final int CLIP_BUTTONS_MAX = 4;
-    private static final String CLIP_BUTTONS_DEFAULT = "settings,onehand,resize,mic";
+    private static final String CLIP_BUTTONS_DEFAULT = "settings,onehand,resize,edit";
 
     public List<String> getClipHeaderButtons() {
         List<String> out = new ArrayList<>();
