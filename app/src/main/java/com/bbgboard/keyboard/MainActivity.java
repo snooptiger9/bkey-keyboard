@@ -567,39 +567,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    // Setup step 1: once bkey is switched on in the system's keyboard list, come straight back
-    // to step 2 (as Gboard does) instead of making the user press back out of the settings.
-    private android.database.ContentObserver imeEnabledObserver;
-
-    private void watchForImeEnabled() {
-        stopWatchingImeEnabled();
-        imeEnabledObserver = new android.database.ContentObserver(new android.os.Handler(android.os.Looper.getMainLooper())) {
-            @Override
-            public void onChange(boolean selfChange) {
-                if (!isOwnImeEnabled()) return;
-                stopWatchingImeEnabled();
-                try {
-                    startActivity(new Intent(MainActivity.this, MainActivity.class)
-                            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
-                } catch (Exception ignored) {
-                    // If Android doesn't allow it, the user just presses back as before.
-                }
-            }
-        };
-        try {
-            getContentResolver().registerContentObserver(
-                    Settings.Secure.getUriFor(Settings.Secure.ENABLED_INPUT_METHODS), false, imeEnabledObserver);
-        } catch (Exception e) {
-            imeEnabledObserver = null;
-        }
-    }
-
-    private void stopWatchingImeEnabled() {
-        if (imeEnabledObserver == null) return;
-        try { getContentResolver().unregisterContentObserver(imeEnabledObserver); } catch (Exception ignored) { }
-        imeEnabledObserver = null;
-    }
-
     // What the home page showed: bit 1 = bkey enabled, bit 2 = bkey is the current keyboard.
     private int homeImeState = -1;
 
@@ -1172,7 +1139,6 @@ public class MainActivity extends Activity {
         cta.setOnClickListener(v -> {
             soundController.playKeyClick();
             if (step == 1) {
-                watchForImeEnabled();
                 startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
             } else {
                 InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
@@ -5075,7 +5041,6 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        stopWatchingImeEnabled();
         if (supportBilling != null) {
             supportBilling.destroy();
             supportBilling = null;

@@ -10,4 +10,14 @@
         <item name="android:windowIsTranslucent">false</item>
         <item name="android:windowAnimationStyle">@null</item>
     </style>
+
+    <!-- Only bkey's own click sound plays: Android's touch sound is off for every view. -->
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+
+    <!-- The keyboard's own theme (what Android gives a keyboard), with Android's touch sound off. -->
+    <style name="ImeTheme" parent="@android:style/Theme.DeviceDefault.InputMethod">
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
 </resources>

@@ -830,6 +830,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onCreate() {
+        setTheme(R.style.ImeTheme);
         super.onCreate();
         AppLogger.init(this);
         // Glide's default on-disk cache is 250 MB, which GIF previews filled to ~90 MB
