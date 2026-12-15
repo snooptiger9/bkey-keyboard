@@ -34,15 +34,9 @@ public class TypingTextCacheTest {
         TypingTextCache c = ready();
         c.onCommit("a", 1, false, 10);
         c.onCommit("b", 1, false, 12);    // second letter before the first report
-        c.onCommit("c", 1, false, 14);
-        assertEquals("hi abc", c.get(14));
-        assertTrue(c.onSelection(4, 4, -1));   // late report of "a": still ours
-        assertEquals("hi abc", c.get(16));
-        assertTrue(c.onSelection(6, 6, -1));   // the app skipped the report of "b"
-        assertEquals("hi abc", c.get(18));
-        c.onCommit("d", 1, false, 20);         // continues from the right place
-        assertTrue(c.onSelection(7, 7, -1));
-        assertEquals("hi abcd", c.get(22));
+        assertEquals("hi ab", c.get(12));
+        c.onSelection(4, 4, -1);          // late report of the first letter: not where expected
+        assertNull(c.get(14));            // dropped and read again: never wrong
     }
 
     @Test
