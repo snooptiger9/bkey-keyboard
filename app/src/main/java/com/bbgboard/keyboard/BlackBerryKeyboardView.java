@@ -172,8 +172,8 @@ public class BlackBerryKeyboardView extends View {
     private float flyingWordCenterX = 0f;
     private long flyingStartTime = 0L;
     private int animatingSlotIndex = -1;
-    /** A picked word flies 80dp up in one second, as on the BlackBerry keyboard. */
-    private static final long FLY_OUTSIDE_DURATION_MS = 1000L;
+    /** A picked word flies 80dp up (as on the BlackBerry keyboard) in 0.9 seconds. */
+    private static final long FLY_OUTSIDE_DURATION_MS = 900L;
     private static final float FLY_DISTANCE_DP = 80f;
 
     private KeyDef activePreviewKey = null;
