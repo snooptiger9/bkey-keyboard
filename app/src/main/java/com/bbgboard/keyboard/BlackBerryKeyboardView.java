@@ -173,6 +173,8 @@ public class BlackBerryKeyboardView extends View {
     private long flyingStartTime = 0L;
     /** Where a word picked from above a letter starts flying (its baseline); NaN: from the suggestion bar. */
     private float flyingStartBaselineY = Float.NaN;
+    /** The flying word keeps the size it had where it was picked, as on the BlackBerry keyboard. */
+    private float flyingTextSize = 0f;
     private int animatingSlotIndex = -1;
     /** A picked word flies 80dp up (as on the BlackBerry keyboard) in 0.85 seconds. */
     private static final long FLY_OUTSIDE_DURATION_MS = 850L;
@@ -785,7 +787,7 @@ public class BlackBerryKeyboardView extends View {
         int alpha = Math.max(0, Math.min(255, (int) (0.75f * (1f - 0.5f * p) * 255f)));
         float scale = 1.0f;
 
-        flyingWordPaint.setTextSize(16.5f * scaledDensity * scale);
+        flyingWordPaint.setTextSize((flyingTextSize > 0f ? flyingTextSize : 16.5f * scaledDensity) * scale);
         flyingWordPaint.setAlpha(alpha);
         flyingWordPaint.setShadowLayer(3f * density, 0f, 1f * density, Color.argb((int) (alpha * 0.5f), 0, 0, 0));
         canvas.drawText(word, cx, y, flyingWordPaint);
@@ -1537,6 +1539,7 @@ public class BlackBerryKeyboardView extends View {
         flyingWordText = word;
         flyingWordCenterX = suggestionRects[slotIndex].centerX();
         flyingStartBaselineY = Float.NaN;
+        flyingTextSize = (slotIndex == 1 ? sugPrimaryTextPaint : sugTextPaint).getTextSize();
         flyingStartTime = SystemClock.uptimeMillis();
         animatingSlotIndex = slotIndex;
 
@@ -1552,7 +1555,8 @@ public class BlackBerryKeyboardView extends View {
         float[] span = keyWords.labelSpan(key, word, getWidth(), 3f * density);
         flyingWordCenterX = (span[0] + span[1]) / 2f;
         // The word above a letter is centred on the key's top edge: start there.
-        flyingWordPaint.setTextSize(16.5f * scaledDensity);
+        flyingTextSize = keyWords.paint.getTextSize();
+        flyingWordPaint.setTextSize(flyingTextSize);
         flyingStartBaselineY = key.rect.top - (flyingWordPaint.ascent() + flyingWordPaint.descent()) / 2f;
         flyingStartTime = SystemClock.uptimeMillis();
         animatingSlotIndex = -1;
