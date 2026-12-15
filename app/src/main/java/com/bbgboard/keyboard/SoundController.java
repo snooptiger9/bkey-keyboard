@@ -73,7 +73,7 @@ public class SoundController {
 
     private void loadOrBuildSounds() {
         try {
-            File cacheDir = new File(context.getCacheDir(), "bb_sounds_v10");
+            File cacheDir = new File(context.getCacheDir(), "bb_sounds_v11");
             if (!cacheDir.exists()) {
                 cacheDir.mkdirs();
             }
@@ -208,10 +208,10 @@ public class SoundController {
     }
 
     private int buildBlackBerryOriginalTapWav(File dir, String name) {
-        double[] b = new double[ms(26)];
-        addResonance(b, 0, 115.0, 95.0, 6.5, 1.0, 0.3);
-        addResonance(b, 0, 205.0, 170.0, 4.5, 0.75, 0.3);
-        addResonance(b, ms(5), 170.0, 130.0, 5.0, 0.45, 0.3);
+        double[] b = new double[ms(18)];
+        addResonance(b, 0, 115.0, 95.0, 4.5, 1.0, 0.3);
+        addResonance(b, 0, 205.0, 170.0, 3.2, 0.75, 0.3);
+        addResonance(b, ms(4), 170.0, 130.0, 3.5, 0.45, 0.3);
         addNoiseBurst(b, 0, 520.0, 1.1, 2.2, 0.32, 101);
         addNoiseBurst(b, 0, 1500.0, 1.2, 1.2, 0.10, 103);
         return finishSound(dir, name, b, 0.78);
