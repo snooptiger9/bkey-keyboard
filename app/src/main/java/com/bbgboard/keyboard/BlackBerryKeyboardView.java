@@ -175,6 +175,12 @@ public class BlackBerryKeyboardView extends View {
     /** A picked word flies 80dp up (as on the BlackBerry keyboard) in 0.9 seconds. */
     private static final long FLY_OUTSIDE_DURATION_MS = 900L;
     private static final float FLY_DISTANCE_DP = 80f;
+    /**
+     * Ease in and out like the BlackBerry keyboard's default curve, leaving a little faster at the
+     * start (first control point 0.30 instead of 0.42); the end is unchanged.
+     */
+    private static final android.view.animation.Interpolator FLY_CURVE =
+            new android.view.animation.PathInterpolator(0.30f, 0f, 0.58f, 1f);
 
     private KeyDef activePreviewKey = null;
 
@@ -769,8 +775,7 @@ public class BlackBerryKeyboardView extends View {
 
     private void drawGhostFlyingWord(Canvas canvas, String word, float cx, float startBaselineY, float progress) {
         float p = Math.max(0f, Math.min(1f, progress));
-        // Android's default animation curve (accelerate-decelerate), as the BlackBerry keyboard uses.
-        float eased = (float) (Math.cos((p + 1f) * Math.PI) / 2.0 + 0.5);
+        float eased = FLY_CURVE.getInterpolation(p);
         float y = startBaselineY - eased * FLY_DISTANCE_DP * density;
 
         // As on the BlackBerry keyboard: clear from the start, fading evenly to half by the end,
