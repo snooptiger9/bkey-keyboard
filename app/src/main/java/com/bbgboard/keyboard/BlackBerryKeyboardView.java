@@ -766,15 +766,10 @@ public class BlackBerryKeyboardView extends View {
         float eased = (float) (Math.cos((p + 1f) * Math.PI) / 2.0 + 0.5);
         float y = startBaselineY - eased * FLY_DISTANCE_DP * density;
 
-        float alphaFactor;
-        if (p < 0.12f) {
-            alphaFactor = p / 0.12f;
-        } else {
-            float t = (p - 0.12f) / 0.88f;
-            alphaFactor = 1f - t * t;
-        }
-        int alpha = Math.max(0, Math.min(255, (int) (alphaFactor * 0.62f * 255f)));
-        float scale = 1.0f + 0.10f * eased;
+        // As on the BlackBerry keyboard: clear from the start, fading evenly to half by the end,
+        // at a steady size. It starts at 75% here.
+        int alpha = Math.max(0, Math.min(255, (int) (0.75f * (1f - 0.5f * p) * 255f)));
+        float scale = 1.0f;
 
         flyingWordPaint.setTextSize(16.5f * scaledDensity * scale);
         flyingWordPaint.setAlpha(alpha);
