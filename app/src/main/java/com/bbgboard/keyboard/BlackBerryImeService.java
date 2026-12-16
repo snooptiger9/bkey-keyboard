@@ -203,6 +203,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 || "bangla_layout".equals(key) || "urdu_layout".equals(key) || "hindi_layout".equals(key) || "turkish_layout".equals(key)
                 || "czech_layout".equals(key)) {
             // Languages turned on/off or reordered in Settings apply to the open keyboard at once.
+            if ("enabled_languages".equals(key)) ImeSubtypes.sync(this, keyboardPrefs.getEnabledLanguages());
             if (keyboardView == null) return;
             keyboardView.post(() -> {
                 if (keyboardView == null) return;
@@ -842,6 +843,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         keyboardPrefs = new KeyboardPreferences(this);
         keyboardPrefs.autoSetupLanguagesOnFirstRun(this);
         keyboardPrefs.registerChangeListener(appearanceChangeListener);
+        ImeSubtypes.sync(this, keyboardPrefs.getEnabledLanguages());
         soundController = new SoundController(this, keyboardPrefs);
 
         predictionEngine = new PredictionEngine(this, keyboardPrefs, true);
