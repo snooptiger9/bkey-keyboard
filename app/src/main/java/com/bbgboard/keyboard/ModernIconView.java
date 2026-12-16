@@ -36,7 +36,7 @@ public class ModernIconView extends View {
     public static final int ICON_PAW_PRINT = 24;
     public static final int ICON_CUP_DRINK = 25;
     public static final int ICON_CAR = 26;
-    public static final int ICON_HASH_SYMBOLS = 27;
+    public static final int ICON_WARNING_SIGN = 27;
     public static final int ICON_SUN = 28;
     public static final int ICON_REFRESH_UPDATE = 29;
     public static final int ICON_MESSAGE_TEXT = 30;
@@ -59,6 +59,7 @@ public class ModernIconView extends View {
     public static final int ICON_CODE = 47;
     public static final int ICON_COLLAPSE_CORNERS = 48;
     public static final int ICON_TEXT_CURSOR = 49;
+    public static final int ICON_HEART_OUTLINE = 50;
 
     private boolean filled = false;
     private float iconScale = 1f;
@@ -447,6 +448,21 @@ public class ModernIconView extends View {
                 canvas.drawPath(heart, fillPaint);
                 break;
             }
+            case ICON_HEART_OUTLINE: {
+                // Two round lobes (radius 5 at x = +-4.5, y = -3.4) joined by their tangents to the
+                // point at y = 8.4: 19 wide, centred, in the clock's 20-step box.
+                float u = r * 0.088f;
+                RectF left = new RectF(cx - u * 9.5f, cy - u * 8.4f, cx + u * 0.5f, cy + u * 1.6f);
+                RectF right = new RectF(cx - u * 0.5f, cy - u * 8.4f, cx + u * 9.5f, cy + u * 1.6f);
+                Path heart = new Path();
+                heart.moveTo(cx, cy - u * 5.58f);
+                heart.arcTo(left, -25.84f, -198.36f);
+                heart.lineTo(cx, cy + u * 8.4f);
+                heart.arcTo(right, 44.2f, -198.36f);
+                heart.close();
+                canvas.drawPath(heart, strokePaint);
+                break;
+            }
             case ICON_CRESCENT_MOON: {
                 Path full = new Path();
                 full.addCircle(cx, cy, r * 0.85f, Path.Direction.CW);
@@ -457,49 +473,78 @@ public class ModernIconView extends View {
                 canvas.drawPath(full, filled ? fillPaint : strokePaint);
                 break;
             }
+            // The emoji tab icons below share the clock's frame: u is one step of a 20-step box
+            // that fits the clock's circle, every shape is centred on (cx, cy) inside it and drawn
+            // with the same stroke, so all tabs read as one set at one size.
             case ICON_PAW_PRINT: {
-                // Toe-circle layout matches the standard "pets" paw-print icon's proportions
-                // (outer toes lower/wider, inner toes higher/closer together).
-                RectF pad = new RectF(cx - r * 0.70f, cy - r * 0.10f, cx + r * 0.70f, cy + r * 1.0f);
-                canvas.drawRoundRect(pad, r * 0.45f, r * 0.45f, fillPaint);
-                float outerToeR = r * 0.25f;
-                float innerToeR = r * 0.25f;
-                canvas.drawCircle(cx - r * 0.75f, cy - r * 0.25f, outerToeR, fillPaint);
-                canvas.drawCircle(cx - r * 0.30f, cy - r * 0.65f, innerToeR, fillPaint);
-                canvas.drawCircle(cx + r * 0.30f, cy - r * 0.65f, innerToeR, fillPaint);
-                canvas.drawCircle(cx + r * 0.75f, cy - r * 0.25f, outerToeR, fillPaint);
+                float u = r * 0.088f;
+                Path pad = new Path();
+                pad.moveTo(cx, cy + u * 0.6f);
+                pad.cubicTo(cx + u * 2.6f, cy + u * 0.6f, cx + u * 3.6f, cy + u * 3.0f, cx + u * 5.0f, cy + u * 4.8f);
+                pad.cubicTo(cx + u * 6.4f, cy + u * 6.6f, cx + u * 5.2f, cy + u * 8.6f, cx + u * 3.0f, cy + u * 8.4f);
+                pad.cubicTo(cx + u * 1.6f, cy + u * 8.3f, cx + u * 0.9f, cy + u * 7.8f, cx, cy + u * 7.8f);
+                pad.cubicTo(cx - u * 0.9f, cy + u * 7.8f, cx - u * 1.6f, cy + u * 8.3f, cx - u * 3.0f, cy + u * 8.4f);
+                pad.cubicTo(cx - u * 5.2f, cy + u * 8.6f, cx - u * 6.4f, cy + u * 6.6f, cx - u * 5.0f, cy + u * 4.8f);
+                pad.cubicTo(cx - u * 3.6f, cy + u * 3.0f, cx - u * 2.6f, cy + u * 0.6f, cx, cy + u * 0.6f);
+                pad.close();
+                canvas.drawPath(pad, strokePaint);
+                float toe = u * 1.8f;
+                canvas.drawCircle(cx - u * 7.4f, cy - u * 1.6f, toe, fillPaint);
+                canvas.drawCircle(cx - u * 3.0f, cy - u * 6.4f, toe, fillPaint);
+                canvas.drawCircle(cx + u * 3.0f, cy - u * 6.4f, toe, fillPaint);
+                canvas.drawCircle(cx + u * 7.4f, cy - u * 1.6f, toe, fillPaint);
                 break;
             }
             case ICON_CUP_DRINK: {
-                RectF cup = new RectF(cx - r * 0.58f, cy - r * 0.40f, cx + r * 0.30f, cy + r * 0.80f);
-                canvas.drawRoundRect(cup, 3f * density, 3f * density, strokePaint);
-                RectF handle = new RectF(cx + r * 0.10f, cy - r * 0.05f, cx + r * 0.72f, cy + r * 0.55f);
-                canvas.drawArc(handle, -90f, 180f, false, strokePaint);
-                canvas.drawLine(cx - r * 0.18f, cy - r * 0.95f, cx - r * 0.08f, cy - r * 0.62f, strokePaint);
-                canvas.drawLine(cx + r * 0.12f, cy - r * 0.95f, cx + r * 0.02f, cy - r * 0.62f, strokePaint);
+                float u = r * 0.088f;
+                Path cup = new Path();
+                cup.moveTo(cx - u * 6.0f, cy - u * 3.0f);
+                cup.lineTo(cx - u * 4.6f, cy + u * 8.0f);
+                cup.quadTo(cx - u * 4.4f, cy + u * 9.4f, cx - u * 3.0f, cy + u * 9.4f);
+                cup.lineTo(cx + u * 3.0f, cy + u * 9.4f);
+                cup.quadTo(cx + u * 4.4f, cy + u * 9.4f, cx + u * 4.6f, cy + u * 8.0f);
+                cup.lineTo(cx + u * 6.0f, cy - u * 3.0f);
+                canvas.drawPath(cup, strokePaint);
+                canvas.drawLine(cx - u * 7.4f, cy - u * 3.0f, cx + u * 7.4f, cy - u * 3.0f, strokePaint);
+                Path straw = new Path();
+                straw.moveTo(cx + u * 1.0f, cy - u * 3.0f);
+                straw.lineTo(cx + u * 2.4f, cy - u * 9.0f);
+                straw.lineTo(cx + u * 5.4f, cy - u * 9.0f);
+                canvas.drawPath(straw, strokePaint);
                 break;
             }
             case ICON_CAR: {
-                Path body = new Path();
-                body.moveTo(cx - r * 0.85f, cy + r * 0.25f);
-                body.lineTo(cx - r * 0.85f, cy - r * 0.05f);
-                body.lineTo(cx - r * 0.55f, cy - r * 0.45f);
-                body.lineTo(cx + r * 0.35f, cy - r * 0.45f);
-                body.lineTo(cx + r * 0.70f, cy - r * 0.05f);
-                body.lineTo(cx + r * 0.85f, cy - r * 0.05f);
-                body.lineTo(cx + r * 0.85f, cy + r * 0.25f);
-                body.close();
-                canvas.drawPath(body, strokePaint);
-                canvas.drawCircle(cx - r * 0.45f, cy + r * 0.32f, r * 0.20f, strokePaint);
-                canvas.drawCircle(cx + r * 0.45f, cy + r * 0.32f, r * 0.20f, strokePaint);
+                float u = r * 0.088f;
+                float y0 = cy - u * 0.8f;
+                RectF body = new RectF(cx - u * 9.4f, y0 - u * 0.6f, cx + u * 9.4f, y0 + u * 6.4f);
+                canvas.drawRoundRect(body, u * 2.2f, u * 2.2f, strokePaint);
+                Path cabin = new Path();
+                cabin.moveTo(cx - u * 7.4f, y0 - u * 0.6f);
+                cabin.lineTo(cx - u * 5.6f, y0 - u * 5.6f);
+                cabin.quadTo(cx - u * 5.2f, y0 - u * 6.6f, cx - u * 4.0f, y0 - u * 6.6f);
+                cabin.lineTo(cx + u * 4.0f, y0 - u * 6.6f);
+                cabin.quadTo(cx + u * 5.2f, y0 - u * 6.6f, cx + u * 5.6f, y0 - u * 5.6f);
+                cabin.lineTo(cx + u * 7.4f, y0 - u * 0.6f);
+                canvas.drawPath(cabin, strokePaint);
+                canvas.drawLine(cx - u * 6.2f, y0 + u * 6.4f, cx - u * 6.2f, y0 + u * 9.0f, strokePaint);
+                canvas.drawLine(cx + u * 6.2f, y0 + u * 6.4f, cx + u * 6.2f, y0 + u * 9.0f, strokePaint);
+                canvas.drawCircle(cx - u * 5.4f, y0 + u * 2.9f, u * 1.3f, fillPaint);
+                canvas.drawCircle(cx + u * 5.4f, y0 + u * 2.9f, u * 1.3f, fillPaint);
                 break;
             }
-            case ICON_HASH_SYMBOLS: {
-                float v = r * 0.32f;
-                canvas.drawLine(cx - v, cy - r * 0.78f, cx - v, cy + r * 0.78f, strokePaint);
-                canvas.drawLine(cx + v, cy - r * 0.78f, cx + v, cy + r * 0.78f, strokePaint);
-                canvas.drawLine(cx - r * 0.78f, cy - v, cx + r * 0.78f, cy - v, strokePaint);
-                canvas.drawLine(cx - r * 0.78f, cy + v, cx + r * 0.78f, cy + v, strokePaint);
+            case ICON_WARNING_SIGN: {
+                float u = r * 0.088f;
+                Path tri = new Path();
+                tri.moveTo(cx - u * 1.4f, cy - u * 8.0f);
+                tri.quadTo(cx, cy - u * 10.2f, cx + u * 1.4f, cy - u * 8.0f);
+                tri.lineTo(cx + u * 9.4f, cy + u * 6.4f);
+                tri.quadTo(cx + u * 10.4f, cy + u * 8.6f, cx + u * 8.0f, cy + u * 8.6f);
+                tri.lineTo(cx - u * 8.0f, cy + u * 8.6f);
+                tri.quadTo(cx - u * 10.4f, cy + u * 8.6f, cx - u * 9.4f, cy + u * 6.4f);
+                tri.close();
+                canvas.drawPath(tri, strokePaint);
+                canvas.drawLine(cx, cy - u * 3.2f, cx, cy + u * 1.8f, strokePaint);
+                canvas.drawCircle(cx, cy + u * 5.0f, u * 1.2f, fillPaint);
                 break;
             }
             case ICON_MESSAGE_TEXT: {
