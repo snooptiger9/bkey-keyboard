@@ -3354,7 +3354,8 @@ public class BlackBerryKeyboardView extends View {
         private boolean recorded;
 
         boolean isCurrent(long s, int top, int w, int h) {
-            return recorded && sig == s && node.getTop() == top && node.getWidth() == w && node.getHeight() == h;
+            // The system drops the recording when the keyboard window is hidden, as View does for its own.
+            return recorded && node.hasDisplayList() && sig == s && node.getTop() == top && node.getWidth() == w && node.getHeight() == h;
         }
 
         Canvas beginRecording(int top, int w, int h) {
