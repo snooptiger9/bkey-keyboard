@@ -44,6 +44,15 @@ final class UkrainianUi {
         TEXT.put("Voice typing isn't available on this device", "Голосове введення недоступне на цьому пристрої");
         TEXT.put("GIF copied — paste it here", "GIF скопійовано — вставте його сюди");
         TEXT.put("Text editing", "Редагування тексту");
+        TEXT.put("Settings", "Налаштування");
+        TEXT.put("Emoji", "Емодзі");
+        TEXT.put("Clipboard", "Буфер обміну");
+        TEXT.put("One-handed", "Однією рукою");
+        TEXT.put("Resize", "Змінити розмір");
+        TEXT.put("Themes", "Теми");
+        TEXT.put("Languages", "Мови");
+        TEXT.put("Tap + or − to pick the bar's tools", "Торкніться + або −, щоб вибрати інструменти панелі");
+        TEXT.put("The bar is full; remove a tool first", "Панель заповнена; спершу приберіть інструмент");
         TEXT.put("Select", "Виділити");
         TEXT.put("Select all", "Виділити все");
         TEXT.put("Copy", "Копіювати");

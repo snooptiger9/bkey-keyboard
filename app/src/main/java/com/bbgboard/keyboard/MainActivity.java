@@ -288,6 +288,8 @@ public class MainActivity extends Activity {
         btn.setElevation(0f);
     }
 
+    static final String EXTRA_OPEN_SCREEN = "open_screen";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -308,6 +310,10 @@ public class MainActivity extends Activity {
         ));
 
         showHomeGboardSettingsMenu();
+        // The keyboard's tools panel can open a page straight away (Themes, Languages).
+        String openScreen = getIntent() != null ? getIntent().getStringExtra(EXTRA_OPEN_SCREEN) : null;
+        if ("themes".equals(openScreen)) openThemeAndStyleScreen();
+        else if ("languages".equals(openScreen)) openLanguagesScreen();
 
         FrameLayout rootContainer = new FrameLayout(this);
         rootContainer.setLayoutParams(new ViewGroup.LayoutParams(
@@ -3109,6 +3115,34 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** "Comma icon": a comma key in place of the emoji key; emoji then opens on a long-press. */
+    private View createCommaIconTile() {
+        boolean swipeLangOn = prefs.isSpaceSwipeLangEnabled();
+        View tile = createSwitchTile(
+                tr("أيقونة الفاصلة", "Comma icon"),
+                tr("يحط مفتاح فاصلة مكان مفتاح الإيموجي، والإيموجي تفتح بالضغط المطوّل على الفاصلة",
+                        "Puts a comma key in place of the emoji key; long-press the comma to open emoji")
+                        + (swipeLangOn ? "" : "\n" + tr("إذا كانت البطاقة رمادية فمعناه أن مفتاح اللغة ظاهر بدل الإيموجي",
+                                "If this card is grey, the language key is shown in place of the emoji key")),
+                // With the swipe switch off the emoji key is already hidden (the language key hosts
+                // emoji), so show it as on, greyed, and let a tap explain why it doesn't change.
+                swipeLangOn ? prefs.isHideEmojiKey() : true,
+                swipeLangOn,
+                checked -> prefs.setHideEmojiKey(checked)
+        );
+        if (!swipeLangOn) {
+            tile.setBackground(roundedCard(dm("#E5E7EB"), 16));
+            tile.setAlpha(0.8f);
+            View swView = ((ViewGroup) tile).getChildAt(1);
+            if (swView instanceof ModernToggleSwitch) {
+                ((ModernToggleSwitch) swView).setColors(
+                        Color.parseColor(dm("#C4C8CF")), Color.parseColor(dm("#D1D5DB")),
+                        Color.parseColor(dm("#9CA3AF")), Color.parseColor(dm("#9CA3AF")));
+            }
+        }
+        return tile;
+    }
+
     private void openPreferencesScreen() {
         LinearLayout root = createSubScreenTemplate(tr("التفضيلات", "Preferences"));
         final List<View> prefTiles = new ArrayList<>();
@@ -3151,9 +3185,9 @@ public class MainActivity extends Activity {
         ));
 
         prefTiles.add(createSwitchTile(
-                tr("حذف المسافة قبل النقطة والفاصلة", "Remove the space before . and ,"),
-                tr("بعد اختيار اقتراح، تلتصق النقطة والفاصلة بالكلمة",
-                        "After a suggestion, . and , stick to the word"),
+                tr("حذف المسافة قبل النقطة والفاصلة والاستفهام", "Remove the space before . , and ?"),
+                tr("بعد اختيار اقتراح، تلتصق النقطة والفاصلة وعلامة الاستفهام بالكلمة",
+                        "After a suggestion, . , and ? stick to the word"),
                 prefs.isRemoveSpaceBeforePunct(),
                 checked -> prefs.setRemoveSpaceBeforePunct(checked)
         ));
@@ -3187,12 +3221,12 @@ public class MainActivity extends Activity {
         ));
 
         // 0 auto-capitalize, 1 uppercase keycaps, 2 double-space period, 3 apostrophe switch,
-        // 4 space after ? !, 5 no space before . , 6 number row, 7 number row for passwords,
-        // 8 Arabic-Indic digits.
+        // 4 space after ? !, 5 no space before . , ?, 6 undo after deleting, 7 number row,
+        // 8 number row for passwords, 9 Arabic-Indic digits.
         addGroup(root, tr("الكتابة", "Typing"),
-                prefTiles.get(0), prefTiles.get(2), prefTiles.get(4), prefTiles.get(5), prefTiles.get(3));
+                prefTiles.get(0), prefTiles.get(2), prefTiles.get(4), prefTiles.get(5), prefTiles.get(6), prefTiles.get(3));
         addGroup(root, tr("الأزرار والأرقام", "Keys & numbers"),
-                prefTiles.get(1), prefTiles.get(6), prefTiles.get(7), prefTiles.get(8));
+                prefTiles.get(1), createCommaIconTile(), prefTiles.get(7), prefTiles.get(8), prefTiles.get(9));
 
         addFoldSection(root, tr("وضع التخفي", "Incognito mode"),
                 createSwitchTile(
@@ -4741,30 +4775,6 @@ public class MainActivity extends Activity {
                 });
         clearCard.setPadding(dp(14), dp(10), dp(14), dp(10));
         root.addView(clearCard);
-        boolean swipeLangOn = prefs.isSpaceSwipeLangEnabled();
-        View hideEmojiTile = createSwitchTile(
-                tr("إخفاء مفتاح الإيموجي", "Hide the emoji key"),
-                tr("يصير مكانه مفتاح فاصلة، والضغط المطوّل عليه يفتح الإيموجي",
-                        "A comma key takes its place; long-press it to open emoji")
-                        + (swipeLangOn ? "" : "\n" + tr("إذا كانت البطاقة رمادية فمعناه أن مفتاح اللغة ظاهر بدل الإيموجي",
-                                "If this card is grey, the language key is shown in place of the emoji key")),
-                // With the swipe switch off the emoji key is already hidden (the language key hosts
-                // emoji), so show it as on, greyed, and let a tap explain why it doesn't change.
-                swipeLangOn ? prefs.isHideEmojiKey() : true,
-                swipeLangOn,
-                checked -> prefs.setHideEmojiKey(checked)
-        );
-        if (!swipeLangOn) {
-            hideEmojiTile.setBackground(roundedCard(dm("#E5E7EB"), 16));
-            hideEmojiTile.setAlpha(0.8f);
-            View swView = ((ViewGroup) hideEmojiTile).getChildAt(1);
-            if (swView instanceof ModernToggleSwitch) {
-                ((ModernToggleSwitch) swView).setColors(
-                        Color.parseColor(dm("#C4C8CF")), Color.parseColor(dm("#D1D5DB")),
-                        Color.parseColor(dm("#9CA3AF")), Color.parseColor(dm("#9CA3AF")));
-            }
-        }
-        root.addView(hideEmojiTile);
         // GIF search only exists in bkey Plus, so its tab switch does too.
         if (BuildConfig.OTP_FEATURES_ENABLED) {
             root.addView(createSwitchTile(
@@ -6116,46 +6126,6 @@ public class MainActivity extends Activity {
 
         root.addView(createClipRetentionTile());
 
-        // Which buttons sit in the clipboard panel's top bar: 1 to 4 of them.
-        final String[] btnIds = KeyboardPreferences.CLIP_BUTTONS_ALL;
-        final String[][] btnText = {
-                {tr("الإعدادات", "Settings"), null},
-                {tr("وضع اليد الواحدة", "One-handed mode"), null},
-                {tr("ارتفاع الكيبورد", "Keyboard height"), null},
-                {tr("الكتابة بالصوت", "Voice typing"), null},
-                {tr("تحرير النص", "Text editing"), null},
-        };
-        final List<String> chosen = new ArrayList<>(prefs.getClipHeaderButtons());
-        final View[] btnTiles = new View[btnIds.length];
-        for (int i = 0; i < btnIds.length; i++) {
-            final String id = btnIds[i];
-            final ModernToggleSwitch[] sw = new ModernToggleSwitch[1];
-            btnTiles[i] = createSwitchTile(btnText[i][0], btnText[i][1], chosen.contains(id), checked -> {
-                if (checked) {
-                    if (chosen.size() >= KeyboardPreferences.CLIP_BUTTONS_MAX) {
-                        if (sw[0] != null) sw[0].setChecked(false, true);
-                        showCoolToast(tr("الحد الأقصى 4 أزرار، أطفئ زراً أولاً", "Up to 4 buttons. Turn one off first"), false);
-                        return;
-                    }
-                    if (!chosen.contains(id)) chosen.add(id);
-                } else {
-                    if (chosen.size() <= 1) {
-                        if (sw[0] != null) sw[0].setChecked(true, true);
-                        showCoolToast(tr("لازم يبقى زر واحد على الأقل", "Keep at least one button"), false);
-                        return;
-                    }
-                    chosen.remove(id);
-                }
-                prefs.setClipHeaderButtons(chosen);
-            });
-            if (btnTiles[i] instanceof ViewGroup && ((ViewGroup) btnTiles[i]).getChildCount() > 1
-                    && ((ViewGroup) btnTiles[i]).getChildAt(1) instanceof ModernToggleSwitch) {
-                sw[0] = (ModernToggleSwitch) ((ViewGroup) btnTiles[i]).getChildAt(1);
-            }
-        }
-        // A blue section title like the other screens, with its switches in one card under it.
-        addGroup(root, tr("الأيقونات اللي تظهر أعلى نافذة الحافظة (من 1 إلى 4)",
-                "Icons shown at the top of the clipboard panel (1 to 4)"), btnTiles);
     }
 
     private void openShortcutsScreen() {

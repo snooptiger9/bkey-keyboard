@@ -44,6 +44,15 @@ final class RussianUi {
         TEXT.put("Voice typing isn't available on this device", "Голосовой ввод недоступен на этом устройстве");
         TEXT.put("GIF copied — paste it here", "GIF скопирован — вставьте его сюда");
         TEXT.put("Text editing", "Редактирование текста");
+        TEXT.put("Settings", "Настройки");
+        TEXT.put("Emoji", "Эмодзи");
+        TEXT.put("Clipboard", "Буфер обмена");
+        TEXT.put("One-handed", "Одной рукой");
+        TEXT.put("Resize", "Изменить размер");
+        TEXT.put("Themes", "Темы");
+        TEXT.put("Languages", "Языки");
+        TEXT.put("Tap + or − to pick the bar's tools", "Нажмите + или −, чтобы выбрать инструменты панели");
+        TEXT.put("The bar is full; remove a tool first", "Панель заполнена; сначала уберите инструмент");
         TEXT.put("Select", "Выделить");
         TEXT.put("Select all", "Выделить всё");
         TEXT.put("Copy", "Копировать");

@@ -44,6 +44,15 @@ final class MalayUi {
         TEXT.put("Voice typing isn't available on this device", "Taipan suara tidak tersedia pada peranti ini");
         TEXT.put("GIF copied — paste it here", "GIF disalin — tampalkannya di sini");
         TEXT.put("Text editing", "Pengeditan teks");
+        TEXT.put("Settings", "Tetapan");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Papan keratan");
+        TEXT.put("One-handed", "Satu tangan");
+        TEXT.put("Resize", "Ubah saiz");
+        TEXT.put("Themes", "Tema");
+        TEXT.put("Languages", "Bahasa");
+        TEXT.put("Tap + or − to pick the bar's tools", "Ketik + atau − untuk memilih alat bar");
+        TEXT.put("The bar is full; remove a tool first", "Bar penuh; buang satu alat dahulu");
         TEXT.put("Select", "Pilih");
         TEXT.put("Select all", "Pilih semua");
         TEXT.put("Copy", "Salin");

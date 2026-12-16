@@ -44,6 +44,15 @@ final class CzechUi {
         TEXT.put("Voice typing isn't available on this device", "Hlasové zadávání není na tomto zařízení dostupné");
         TEXT.put("GIF copied — paste it here", "GIF zkopírován — vložte ho sem");
         TEXT.put("Text editing", "Úprava textu");
+        TEXT.put("Settings", "Nastavení");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Schránka");
+        TEXT.put("One-handed", "Jedna ruka");
+        TEXT.put("Resize", "Změnit velikost");
+        TEXT.put("Themes", "Motivy");
+        TEXT.put("Languages", "Jazyky");
+        TEXT.put("Tap + or − to pick the bar's tools", "Klepnutím na + nebo − vyberte nástroje lišty");
+        TEXT.put("The bar is full; remove a tool first", "Lišta je plná; nejdřív odeberte nástroj");
         TEXT.put("Select", "Vybrat");
         TEXT.put("Select all", "Vybrat vše");
         TEXT.put("Copy", "Kopírovat");

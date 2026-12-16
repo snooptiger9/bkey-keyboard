@@ -44,6 +44,15 @@ final class RomanianUi {
         TEXT.put("Voice typing isn't available on this device", "Dictarea nu este disponibilă pe acest dispozitiv");
         TEXT.put("GIF copied — paste it here", "GIF copiat — lipește-l aici");
         TEXT.put("Text editing", "Editare text");
+        TEXT.put("Settings", "Setări");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Clipboard");
+        TEXT.put("One-handed", "O mână");
+        TEXT.put("Resize", "Redimensionează");
+        TEXT.put("Themes", "Teme");
+        TEXT.put("Languages", "Limbi");
+        TEXT.put("Tap + or − to pick the bar's tools", "Atinge + sau − pentru a alege instrumentele barei");
+        TEXT.put("The bar is full; remove a tool first", "Bara e plină; elimină mai întâi un instrument");
         TEXT.put("Select", "Selectează");
         TEXT.put("Select all", "Selectează tot");
         TEXT.put("Copy", "Copiază");

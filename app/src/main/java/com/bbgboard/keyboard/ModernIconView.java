@@ -60,6 +60,9 @@ public class ModernIconView extends View {
     public static final int ICON_COLLAPSE_CORNERS = 48;
     public static final int ICON_TEXT_CURSOR = 49;
     public static final int ICON_HEART_OUTLINE = 50;
+    public static final int ICON_EDIT_PENCIL = 51;
+    public static final int ICON_CHECK = 52;
+    public static final int ICON_GIF_BOX = 53;
 
     private boolean filled = false;
     private float iconScale = 1f;
@@ -158,7 +161,7 @@ public class ModernIconView extends View {
     }
 
     /** Google's Material Symbols (Rounded, Apache 2.0) for each icon type. */
-    private static int iconRes(int type, boolean filled) {
+    static int iconRes(int type, boolean filled) {
         switch (type) {
             case ICON_BACK_KEYBOARD: return R.drawable.ms_keyboard;
             case ICON_RESIZE_HEIGHT: return R.drawable.ms_height;
@@ -211,6 +214,9 @@ public class ModernIconView extends View {
             case ICON_SHARE: return R.drawable.ms_share;
             case ICON_INFO: return R.drawable.ms_info;
             case ICON_TEXT_CURSOR: return R.drawable.ms_text_select_start;
+            case ICON_EDIT_PENCIL: return R.drawable.ms_edit;
+            case ICON_CHECK: return R.drawable.ms_check;
+            case ICON_GIF_BOX: return R.drawable.ms_gif_box;
             default: return 0;
         }
     }

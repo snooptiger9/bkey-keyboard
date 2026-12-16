@@ -44,6 +44,15 @@ final class SwedishUi {
         TEXT.put("Voice typing isn't available on this device", "Röstinmatning är inte tillgänglig på den här enheten");
         TEXT.put("GIF copied — paste it here", "GIF kopierad — klistra in den här");
         TEXT.put("Text editing", "Textredigering");
+        TEXT.put("Settings", "Inställningar");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Urklipp");
+        TEXT.put("One-handed", "En hand");
+        TEXT.put("Resize", "Ändra storlek");
+        TEXT.put("Themes", "Teman");
+        TEXT.put("Languages", "Språk");
+        TEXT.put("Tap + or − to pick the bar's tools", "Tryck på + eller − för att välja fältets verktyg");
+        TEXT.put("The bar is full; remove a tool first", "Fältet är fullt; ta bort ett verktyg först");
         TEXT.put("Select", "Markera");
         TEXT.put("Select all", "Markera allt");
         TEXT.put("Copy", "Kopiera");

@@ -45,6 +45,15 @@ final class ItalianUi {
         TEXT.put("Voice typing isn't available on this device", "La digitazione vocale non è disponibile su questo dispositivo");
         TEXT.put("GIF copied — paste it here", "GIF copiata — incollala qui");
         TEXT.put("Text editing", "Modifica del testo");
+        TEXT.put("Settings", "Impostazioni");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Appunti");
+        TEXT.put("One-handed", "Una mano");
+        TEXT.put("Resize", "Ridimensiona");
+        TEXT.put("Themes", "Temi");
+        TEXT.put("Languages", "Lingue");
+        TEXT.put("Tap + or − to pick the bar's tools", "Tocca + o − per scegliere gli strumenti della barra");
+        TEXT.put("The bar is full; remove a tool first", "La barra è piena; rimuovi prima uno strumento");
         TEXT.put("Select", "Seleziona");
         TEXT.put("Select all", "Seleziona tutto");
         TEXT.put("Copy", "Copia");

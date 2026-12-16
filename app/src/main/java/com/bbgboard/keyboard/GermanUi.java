@@ -44,6 +44,15 @@ final class GermanUi {
         TEXT.put("Voice typing isn't available on this device", "Spracheingabe ist auf diesem Gerät nicht verfügbar");
         TEXT.put("GIF copied — paste it here", "GIF kopiert – hier einfügen");
         TEXT.put("Text editing", "Textbearbeitung");
+        TEXT.put("Settings", "Einstellungen");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Zwischenablage");
+        TEXT.put("One-handed", "Einhandmodus");
+        TEXT.put("Resize", "Größe ändern");
+        TEXT.put("Themes", "Designs");
+        TEXT.put("Languages", "Sprachen");
+        TEXT.put("Tap + or − to pick the bar's tools", "Tippe auf + oder −, um die Tools der Leiste zu wählen");
+        TEXT.put("The bar is full; remove a tool first", "Die Leiste ist voll; entferne zuerst ein Tool");
         TEXT.put("Select", "Auswählen");
         TEXT.put("Select all", "Alles auswählen");
         TEXT.put("Copy", "Kopieren");

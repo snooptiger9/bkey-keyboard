@@ -44,6 +44,15 @@ final class IndonesianUi {
         TEXT.put("Voice typing isn't available on this device", "Pengetikan suara tidak tersedia di perangkat ini");
         TEXT.put("GIF copied — paste it here", "GIF disalin — tempel di sini");
         TEXT.put("Text editing", "Edit teks");
+        TEXT.put("Settings", "Setelan");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Papan klip");
+        TEXT.put("One-handed", "Satu tangan");
+        TEXT.put("Resize", "Ubah ukuran");
+        TEXT.put("Themes", "Tema");
+        TEXT.put("Languages", "Bahasa");
+        TEXT.put("Tap + or − to pick the bar's tools", "Ketuk + atau − untuk memilih alat bilah");
+        TEXT.put("The bar is full; remove a tool first", "Bilah penuh; hapus satu alat dulu");
         TEXT.put("Select", "Pilih");
         TEXT.put("Select all", "Pilih semua");
         TEXT.put("Copy", "Salin");

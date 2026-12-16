@@ -44,6 +44,15 @@ final class DutchUi {
         TEXT.put("Voice typing isn't available on this device", "Spraakinvoer is niet beschikbaar op dit apparaat");
         TEXT.put("GIF copied — paste it here", "GIF gekopieerd — plak hem hier");
         TEXT.put("Text editing", "Tekst bewerken");
+        TEXT.put("Settings", "Instellingen");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Klembord");
+        TEXT.put("One-handed", "Eén hand");
+        TEXT.put("Resize", "Formaat wijzigen");
+        TEXT.put("Themes", "Thema's");
+        TEXT.put("Languages", "Talen");
+        TEXT.put("Tap + or − to pick the bar's tools", "Tik op + of − om de tools van de balk te kiezen");
+        TEXT.put("The bar is full; remove a tool first", "De balk is vol; verwijder eerst een tool");
         TEXT.put("Select", "Selecteren");
         TEXT.put("Select all", "Alles selecteren");
         TEXT.put("Copy", "Kopiëren");

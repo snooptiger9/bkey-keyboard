@@ -44,6 +44,15 @@ final class PolishUi {
         TEXT.put("Voice typing isn't available on this device", "Pisanie głosowe nie jest dostępne na tym urządzeniu");
         TEXT.put("GIF copied — paste it here", "GIF skopiowany — wklej go tutaj");
         TEXT.put("Text editing", "Edycja tekstu");
+        TEXT.put("Settings", "Ustawienia");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Schowek");
+        TEXT.put("One-handed", "Jedna ręka");
+        TEXT.put("Resize", "Zmień rozmiar");
+        TEXT.put("Themes", "Motywy");
+        TEXT.put("Languages", "Języki");
+        TEXT.put("Tap + or − to pick the bar's tools", "Dotknij + lub −, aby wybrać narzędzia paska");
+        TEXT.put("The bar is full; remove a tool first", "Pasek jest pełny; najpierw usuń narzędzie");
         TEXT.put("Select", "Zaznacz");
         TEXT.put("Select all", "Zaznacz wszystko");
         TEXT.put("Copy", "Kopiuj");

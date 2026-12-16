@@ -91,7 +91,8 @@ final class SettingsSearch {
         opt(PREFERENCES, "أحرف كبيرة تلقائياً بداية كل جملة", "Auto-capitalize sentences");
         opt(PREFERENCES, "نقطة ومسافة تلقائياً عند ضغط المسافة مرتين", "Double-tap space for period");
         opt(PREFERENCES, "مسافة تلقائية بعد ؟ و !", "Auto-space after ? and !");
-        opt(PREFERENCES, "حذف المسافة قبل النقطة والفاصلة", "Remove the space before . and ,");
+        opt(PREFERENCES, "حذف المسافة قبل النقطة والفاصلة والاستفهام", "Remove the space before . , and ?");
+        opt(PREFERENCES, "أيقونة الفاصلة", "Comma icon");
         opt(PREFERENCES, "زر التراجع بعد المسح", "Undo after deleting");
         opt(PREFERENCES, "الرجوع للحروف بعد الفاصلة العليا", "Auto-switch after apostrophe");
         opt(PREFERENCES, "عرض الحروف الإنجليزية كابيتال دائماً", "Always show uppercase English keycaps");
@@ -138,15 +139,12 @@ final class SettingsSearch {
 
         opt(EMOJI, "حجم الإيموجي في القائمة", "Emoji size in the list");
         opt(EMOJI, "مسح قسم «مستخدم حديثاً»", "Clear \"Recently used\" section");
-        opt(EMOJI, "إخفاء مفتاح الإيموجي", "Hide the emoji key");
         opt(EMOJI, "إظهار تبويب GIF في نافذة الإيموجي", "Show the GIF tab in the emoji panel", PLUS);
 
         opt(CLIPBOARD, "حفظ آخر لقطة شاشة في الحافظة", "Save last screenshot to clipboard", PLUS);
         opt(CLIPBOARD, "إظهار آخر نص منسوخ في الاقتراحات", "Show last copied text in suggestions");
         opt(CLIPBOARD, "زر الاتصال للأرقام المنسوخة", "Call button for copied numbers");
         opt(CLIPBOARD, "زر البريد للإيميلات المنسوخة", "Mail button for copied emails");
-        opt(CLIPBOARD, "الأيقونات اللي تظهر أعلى نافذة الحافظة (من 1 إلى 4)",
-                "Icons shown at the top of the clipboard panel (1 to 4)");
 
         opt(SHORTCUTS, "توسيع الاختصار تلقائياً فور ضغط المسافة", "Auto-expand shortcut on space");
 

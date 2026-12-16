@@ -44,6 +44,15 @@ final class FilipinoUi {
         TEXT.put("Voice typing isn't available on this device", "Hindi available ang voice typing sa device na ito");
         TEXT.put("GIF copied — paste it here", "Nakopya ang GIF — i-paste dito");
         TEXT.put("Text editing", "Pag-edit ng teksto");
+        TEXT.put("Settings", "Mga Setting");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Clipboard");
+        TEXT.put("One-handed", "Isang kamay");
+        TEXT.put("Resize", "Baguhin ang laki");
+        TEXT.put("Themes", "Mga tema");
+        TEXT.put("Languages", "Mga wika");
+        TEXT.put("Tap + or − to pick the bar's tools", "I-tap ang + o − para piliin ang mga tool ng bar");
+        TEXT.put("The bar is full; remove a tool first", "Puno na ang bar; mag-alis muna ng tool");
         TEXT.put("Select", "Piliin");
         TEXT.put("Select all", "Piliin lahat");
         TEXT.put("Copy", "Kopyahin");

@@ -45,6 +45,15 @@ final class UrduUi {
         TEXT.put("Voice typing isn't available on this device", "اس ڈیوائس پر وائس ٹائپنگ دستیاب نہیں ہے");
         TEXT.put("GIF copied — paste it here", "GIF کاپی ہو گیا — یہاں پیسٹ کریں");
         TEXT.put("Text editing", "متن میں ترمیم");
+        TEXT.put("Settings", "ترتیبات");
+        TEXT.put("Emoji", "ایموجی");
+        TEXT.put("Clipboard", "کلپ بورڈ");
+        TEXT.put("One-handed", "ایک ہاتھ");
+        TEXT.put("Resize", "سائز بدلیں");
+        TEXT.put("Themes", "تھیمز");
+        TEXT.put("Languages", "زبانیں");
+        TEXT.put("Tap + or − to pick the bar's tools", "بار کے ٹول چننے کے لیے + یا − دبائیں");
+        TEXT.put("The bar is full; remove a tool first", "بار بھرا ہوا ہے؛ پہلے ایک ٹول ہٹائیں");
         TEXT.put("Select", "منتخب کریں");
         TEXT.put("Select all", "سب منتخب کریں");
         TEXT.put("Copy", "کاپی کریں");

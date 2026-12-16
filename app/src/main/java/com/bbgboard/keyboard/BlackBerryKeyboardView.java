@@ -90,6 +90,10 @@ public class BlackBerryKeyboardView extends View {
         default void onKeyWordFlick(int suggestionIndex) {}
         void onEnterKey();
         void onToggleClipboardMenu();
+        /** The bar's left button: the tools panel. */
+        default void onMenuButton() { onToggleClipboardMenu(); }
+        /** A tap on one of the bar's tools (a StripTools id). */
+        default void onStripTool(String tool) {}
 
         void onVoiceInputRequested();
         void onToggleEmoji();
@@ -160,6 +164,18 @@ public class BlackBerryKeyboardView extends View {
     private final Paint voicePulsePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private boolean toolbarIdleMode = false;
+
+    // The bar's tools (Gboard-style), drawn left-aligned after the left button while the bar has
+    // no words. They come in only once deleting has gone quiet, so holding Backspace through an
+    // empty field never makes them blink in and out.
+    private static final long STRIP_TOOLS_SETTLE_MS = 450L;
+    private final List<String> stripTools = new ArrayList<>();
+    private final List<KeyIcon> stripToolIcons = new ArrayList<>();
+    private final List<RectF> stripToolRects = new ArrayList<>();
+    private boolean stripToolsShown = false;
+    private int stripToolPressed = -1;
+    private long lastDeleteUptime = 0L;
+    private final Runnable showStripToolsRunnable = this::showStripToolsWhenSettled;
 
     /** Where picked words fly: a layer of the keyboard window above the keys (see flyingWordLayer()). */
     private TopOverlayCanvasView topOverlayView;
@@ -1034,7 +1050,8 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(0x4DFFFFFF);
             fretLinePaint.setColor(0x26FFFFFF);
             keyDividerPaint.setColor(0x24FFFFFF);
-            mainTextPaint.setColor(Color.WHITE);
+            // Dark themes: a soft off-white for the letters (as Gboard does), not pure white.
+            mainTextPaint.setColor(Color.parseColor("#ECE9F6"));
             subTextPaint.setColor(Color.parseColor("#D8CFF2"));
             sugTextPaint.setColor(Color.parseColor("#E9E4FF"));
             sugPrimaryTextPaint.setColor(Color.WHITE);
@@ -1082,7 +1099,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#334155"));
             fretLinePaint.setColor(Color.parseColor("#26334D"));
             keyDividerPaint.setColor(Color.parseColor("#172236"));
-            mainTextPaint.setColor(Color.parseColor("#F8FAFC"));
+            mainTextPaint.setColor(Color.parseColor("#E2E8F0"));
             subTextPaint.setColor(Color.parseColor("#94A3B8"));
             sugTextPaint.setColor(Color.parseColor("#E2E8F0"));
             sugPrimaryTextPaint.setColor(Color.WHITE);
@@ -1106,7 +1123,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#2A4A39"));
             fretLinePaint.setColor(Color.parseColor("#264034"));
             keyDividerPaint.setColor(Color.parseColor("#16281F"));
-            mainTextPaint.setColor(Color.parseColor("#F0FDF4"));
+            mainTextPaint.setColor(Color.parseColor("#DCEBE2"));
             subTextPaint.setColor(Color.parseColor("#86A896"));
             sugTextPaint.setColor(Color.parseColor("#DCFCE7"));
             sugPrimaryTextPaint.setColor(Color.WHITE);
@@ -1130,7 +1147,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#3A3A3A"));
             fretLinePaint.setColor(Color.parseColor("#3B3B3B"));
             keyDividerPaint.setColor(Color.parseColor("#363636"));
-            mainTextPaint.setColor(Color.WHITE);
+            mainTextPaint.setColor(Color.parseColor("#E3E3E3"));
             subTextPaint.setColor(Color.parseColor("#9CA3AF"));
             sugTextPaint.setColor(Color.parseColor("#E5E7EB"));
             sugPrimaryTextPaint.setColor(Color.WHITE);
@@ -1442,7 +1459,75 @@ public class BlackBerryKeyboardView extends View {
     public void setToolbarIdleMode(boolean idle) {
         if (this.toolbarIdleMode == idle) return;
         this.toolbarIdleMode = idle;
+        if (idle) {
+            showStripToolsWhenSettled();
+        } else {
+            handler.removeCallbacks(showStripToolsRunnable);
+            stripToolsShown = false;
+            stripToolPressed = -1;
+        }
         invalidate();
+    }
+
+    /** The tools for the empty bar, as StripTools ids, in order. */
+    public void setStripTools(List<String> tools) {
+        if (stripTools.equals(tools)) return;
+        stripTools.clear();
+        stripTools.addAll(tools);
+        stripToolIcons.clear();
+        stripToolRects.clear();
+        for (String t : tools) {
+            stripToolIcons.add(new KeyIcon(getContext(), ModernIconView.iconRes(StripTools.iconType(t), false)));
+            stripToolRects.add(new RectF());
+        }
+        stripToolPressed = -1;
+        invalidate();
+    }
+
+    private boolean deletingNow() {
+        return touchDownKey != null && touchDownKey.type == KeyType.BACKSPACE;
+    }
+
+    private void showStripToolsWhenSettled() {
+        handler.removeCallbacks(showStripToolsRunnable);
+        if (!toolbarIdleMode || stripToolsShown) return;
+        long quiet = SystemClock.uptimeMillis() - lastDeleteUptime;
+        if (deletingNow() || quiet < STRIP_TOOLS_SETTLE_MS) {
+            handler.postDelayed(showStripToolsRunnable, deletingNow() ? STRIP_TOOLS_SETTLE_MS : STRIP_TOOLS_SETTLE_MS - quiet);
+            return;
+        }
+        stripToolsShown = true;
+        invalidate();
+    }
+
+    private boolean stripToolsShowing() {
+        return toolbarIdleMode && stripToolsShown && !stripTools.isEmpty();
+    }
+
+    private int stripToolAt(float x, float y) {
+        for (int i = 0; i < stripToolRects.size(); i++) {
+            if (stripToolRects.get(i).contains(x, y)) return i;
+        }
+        return -1;
+    }
+
+    private void drawStripTools(Canvas canvas) {
+        // Spread evenly over the words' space, like the three suggestion slots.
+        RectF first = suggestionRects[0];
+        float slot = (suggestionRects[2].right - first.left) / Math.max(1, stripTools.size());
+        float left = first.left;
+        float iconSize = 23f * density * Math.min(1.15f, suggestionBarScale);
+        int color = iconStrokePaint.getColor();
+        for (int i = 0; i < stripTools.size(); i++) {
+            RectF r = stripToolRects.get(i);
+            r.set(left + i * slot, first.top, left + (i + 1) * slot, first.bottom);
+            if (i == stripToolPressed) {
+                float ph = Math.min(r.height() - 6f * density, 32f * density);
+                drawRectB.set(r.left + 3f * density, r.centerY() - ph / 2f, r.right - 3f * density, r.centerY() + ph / 2f);
+                canvas.drawRoundRect(drawRectB, ph / 2f, ph / 2f, sugFlashPaint);
+            }
+            stripToolIcons.get(i).draw(canvas, r.centerX(), r.centerY(), iconSize, color, false);
+        }
     }
 
     public boolean isToolbarIdleMode() {
@@ -3076,6 +3161,8 @@ public class BlackBerryKeyboardView extends View {
 
         }
 
+        if (stripToolsShowing()) drawStripTools(canvas);
+
         // The line under the suggestion bar is a touch softer than the theme's line color.
         int fretAlpha = fretLinePaint.getAlpha();
         fretLinePaint.setAlpha(Math.round(fretAlpha * 0.4f));
@@ -3506,12 +3593,7 @@ public class BlackBerryKeyboardView extends View {
             subTextPaint.setTextSize(11.5f * scaledDensity);
             // Text centred on the drawn key (the Material styles leave more room above
             // the bottom-row keys than below them).
-            float bodyCenterY = k.rect.centerY();
-            if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL
-                    || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
-                boolean soft = keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND;
-                bodyCenterY += (materialTopInsetDp(k.type, soft) - materialBottomInsetDp(k.type, soft)) * density / 2f;
-            }
+            float bodyCenterY = keyBodyCenterY(k);
             float spaceY = bodyCenterY - (subTextPaint.descent() + subTextPaint.ascent()) / 2f;
             long slideEl = now - langSlideStart;
             if (langSlideOld != null && slideEl >= 0 && slideEl < LANG_SLIDE_MS) {
@@ -3559,7 +3641,7 @@ public class BlackBerryKeyboardView extends View {
         } else if (k.type == KeyType.BACKSPACE) {
             drawBackspaceIcon(canvas, k.rect);
         } else if (k.type == KeyType.ENTER) {
-            drawLargeEnterIcon(canvas, k.rect);
+            drawLargeEnterIcon(canvas, k.rect, keyBodyCenterY(k));
         } else if (k.type == KeyType.SHIFT) {
             drawShiftKeyIcon(canvas, k.rect);
         } else if (k.type == KeyType.LANGUAGE) {
@@ -4437,6 +4519,18 @@ public class BlackBerryKeyboardView extends View {
         iconStrokePaint.setStyle(prevStyle);
     }
 
+    /** The middle of the key as drawn (the Material styles leave more room above the bottom-row
+     *  keys than below them), so a label or icon sits in the centre of what the eye sees. */
+    private float keyBodyCenterY(KeyDef k) {
+        float cy = k.rect.centerY();
+        if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL
+                || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
+            boolean soft = keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND;
+            cy += (materialTopInsetDp(k.type, soft) - materialBottomInsetDp(k.type, soft)) * density / 2f;
+        }
+        return cy;
+    }
+
     private float materialTopInsetDp(KeyType type, boolean soft) {
         if (soft) return 4.0f;
         boolean letterRowKey = type == KeyType.CHAR || type == KeyType.SHIFT || type == KeyType.BACKSPACE
@@ -4792,38 +4886,24 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    private void drawLargeEnterIcon(Canvas canvas, RectF rect) {
+    private void drawLargeEnterIcon(Canvas canvas, RectF rect, float cy) {
+        // One step larger than the other key icons, centred on the drawn key.
+        int color = enterArrowPaint.getColor();
+        float cx = rect.centerX();
         switch (enterActionId) {
             case android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH:
-                drawSearchIcon(canvas, rect); return;
+                msSearch.draw(canvas, cx, cy, 30f * density, color, false); return;
             case android.view.inputmethod.EditorInfo.IME_ACTION_GO:
-                drawArrowRightIcon(canvas, rect); return;
-            case android.view.inputmethod.EditorInfo.IME_ACTION_DONE:
-                drawCheckIcon(canvas, rect); return;
-            case android.view.inputmethod.EditorInfo.IME_ACTION_SEND:
-                drawSendIcon(canvas, rect); return;
             case android.view.inputmethod.EditorInfo.IME_ACTION_NEXT:
-                drawArrowRightIcon(canvas, rect); return;
+                msArrowForward.draw(canvas, cx, cy, 30f * density, color, isRtlScript()); return;
+            case android.view.inputmethod.EditorInfo.IME_ACTION_DONE:
+                msCheck.draw(canvas, cx, cy, 30f * density, color, false); return;
+            case android.view.inputmethod.EditorInfo.IME_ACTION_SEND:
+                msSend.draw(canvas, cx, cy, 28f * density, color, isRtlScript()); return;
             default:
                 break;
         }
-        msEnter.draw(canvas, rect.centerX(), rect.centerY(), 28f * density, enterArrowPaint.getColor(), false);
-    }
-
-    private void drawSearchIcon(Canvas canvas, RectF rect) {
-        msSearch.draw(canvas, rect.centerX(), rect.centerY(), 27f * density, enterArrowPaint.getColor(), false);
-    }
-
-    private void drawCheckIcon(Canvas canvas, RectF rect) {
-        msCheck.draw(canvas, rect.centerX(), rect.centerY(), 27f * density, enterArrowPaint.getColor(), false);
-    }
-
-    private void drawArrowRightIcon(Canvas canvas, RectF rect) {
-        msArrowForward.draw(canvas, rect.centerX(), rect.centerY(), 27f * density, enterArrowPaint.getColor(), isRtlScript());
-    }
-
-    private void drawSendIcon(Canvas canvas, RectF rect) {
-        msSend.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, enterArrowPaint.getColor(), isRtlScript());
+        msEnter.draw(canvas, cx, cy, 31f * density, color, false);
     }
 
     // Letters that can follow the word being typed (folded), and how to fold a key's letter the
@@ -5062,6 +5142,7 @@ public class BlackBerryKeyboardView extends View {
                 touchDownSuggestionSlot = -1;
                 menuButtonPressed = false;
                 micButtonPressed = false;
+                stripToolPressed = -1;
                 touchDownKey = null;
                 visualPressedKey = null;
                 activePreviewKey = null;
@@ -5097,6 +5178,17 @@ public class BlackBerryKeyboardView extends View {
                     soundController.playKeyClick();
                     invalidate();
                     return true;
+                }
+
+                if (y <= sugBottom && stripToolsShowing()) {
+                    stripToolPressed = stripToolAt(x, y);
+                    if (stripToolPressed >= 0) {
+                        suggestionTouchDownTime = SystemClock.uptimeMillis();
+                        vibrateTap(false);
+                        soundController.playKeyClick();
+                        invalidate();
+                        return true;
+                    }
                 }
 
                 if (y <= sugBottom) {
@@ -5281,6 +5373,7 @@ public class BlackBerryKeyboardView extends View {
                     isDragging = true;
                     menuButtonPressed = false;
                     micButtonPressed = false;
+                    stripToolPressed = -1;
                     handler.removeCallbacks(longPressRunnable);
                     handler.removeCallbacks(repeatBackspaceRunnable);
                     handler.removeCallbacks(suggestionLongPressRunnable);
@@ -5388,12 +5481,15 @@ public class BlackBerryKeyboardView extends View {
                 KeyDef key = touchDownKey;
                 boolean wasMenuPressed = menuButtonPressed;
                 boolean wasMicPressed = micButtonPressed;
+                int wasToolPressed = stripToolPressed;
+                if (key != null && key.type == KeyType.BACKSPACE) lastDeleteUptime = SystemClock.uptimeMillis();
 
                 touchDownKey = null;
                 visualPressedKey = null;
                 activePreviewKey = null;
                 menuButtonPressed = false;
                 micButtonPressed = false;
+                stripToolPressed = -1;
                 isDragging = false;
                 invalidate();
 
@@ -5412,7 +5508,15 @@ public class BlackBerryKeyboardView extends View {
                 }
 
                 if (wasMenuPressed && menuButtonRect.contains(x, y)) {
-                    if (listener != null) listener.onToggleClipboardMenu();
+                    if (listener != null) listener.onMenuButton();
+                    return true;
+                }
+
+                if (wasToolPressed >= 0) {
+                    if (event.getActionMasked() == MotionEvent.ACTION_UP && stripToolsShowing()
+                            && stripToolAt(x, y) == wasToolPressed && listener != null) {
+                        listener.onStripTool(stripTools.get(wasToolPressed));
+                    }
                     return true;
                 }
 

@@ -45,6 +45,15 @@ final class FrenchUi {
         TEXT.put("Voice typing isn't available on this device", "La saisie vocale n'est pas disponible sur cet appareil");
         TEXT.put("GIF copied — paste it here", "GIF copié — collez-le ici");
         TEXT.put("Text editing", "Modification du texte");
+        TEXT.put("Settings", "Paramètres");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Presse-papiers");
+        TEXT.put("One-handed", "Une main");
+        TEXT.put("Resize", "Redimensionner");
+        TEXT.put("Themes", "Thèmes");
+        TEXT.put("Languages", "Langues");
+        TEXT.put("Tap + or − to pick the bar's tools", "Touchez + ou − pour choisir les outils de la barre");
+        TEXT.put("The bar is full; remove a tool first", "La barre est pleine ; retirez d'abord un outil");
         TEXT.put("Select", "Sélectionner");
         TEXT.put("Select all", "Tout sélectionner");
         TEXT.put("Copy", "Copier");

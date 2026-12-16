@@ -45,6 +45,15 @@ final class TurkishUi {
         TEXT.put("Voice typing isn't available on this device", "Sesle yazma bu cihazda kullanılamıyor");
         TEXT.put("GIF copied — paste it here", "GIF kopyalandı — buraya yapıştırın");
         TEXT.put("Text editing", "Metin düzenleme");
+        TEXT.put("Settings", "Ayarlar");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Pano");
+        TEXT.put("One-handed", "Tek el");
+        TEXT.put("Resize", "Yeniden boyutlandır");
+        TEXT.put("Themes", "Temalar");
+        TEXT.put("Languages", "Diller");
+        TEXT.put("Tap + or − to pick the bar's tools", "Çubuğun araçlarını seçmek için + veya −'ye dokunun");
+        TEXT.put("The bar is full; remove a tool first", "Çubuk dolu; önce bir aracı kaldırın");
         TEXT.put("Select", "Seç");
         TEXT.put("Select all", "Tümünü seç");
         TEXT.put("Copy", "Kopyala");

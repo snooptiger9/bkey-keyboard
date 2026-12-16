@@ -313,13 +313,13 @@ public class KeyboardPreferences {
     }
 
     /** Key letter size shown as 100%. */
-    public static final float DEFAULT_KEY_FONT_SCALE = 1.02f;
+    public static final float DEFAULT_KEY_FONT_SCALE = 1.03f;
     public static final float MAX_KEY_FONT_SCALE = DEFAULT_KEY_FONT_SCALE * 1.30f;
 
     public float getKeyFontScale() {
         float v = prefs.getFloat("key_font_scale", DEFAULT_KEY_FONT_SCALE);
-        // 1.0 was the old default (shown as 100%): keep those users on the default, now 1.02.
-        if (Math.abs(v - 1.0f) < 0.0005f) return DEFAULT_KEY_FONT_SCALE;
+        // 1.0 and 1.02 were earlier defaults (shown as 100%): keep those users on the default.
+        if (Math.abs(v - 1.0f) < 0.0005f || Math.abs(v - 1.02f) < 0.0005f) return DEFAULT_KEY_FONT_SCALE;
         // 130% is the largest size now; bigger values saved before are shown at 130%.
         return Math.min(v, MAX_KEY_FONT_SCALE);
     }
@@ -1142,36 +1142,24 @@ public class KeyboardPreferences {
     }
 
     // Buttons that can sit in the clipboard panel's top bar (1 to 4 of them, in this order).
-    public static final String CLIP_BTN_SETTINGS = "settings";
-    public static final String CLIP_BTN_ONE_HAND = "onehand";
-    public static final String CLIP_BTN_RESIZE = "resize";
-    public static final String CLIP_BTN_MIC = "mic";
-    public static final String CLIP_BTN_EDIT = "edit";
-    public static final String[] CLIP_BUTTONS_ALL = {CLIP_BTN_SETTINGS, CLIP_BTN_ONE_HAND, CLIP_BTN_RESIZE, CLIP_BTN_MIC, CLIP_BTN_EDIT};
-    public static final int CLIP_BUTTONS_MAX = 4;
-    private static final String CLIP_BUTTONS_DEFAULT = "settings,onehand,resize,edit";
 
-    public List<String> getClipHeaderButtons() {
-        List<String> out = new ArrayList<>();
-        String raw = prefs.getString("clip_header_buttons", CLIP_BUTTONS_DEFAULT);
-        List<String> known = Arrays.asList(CLIP_BUTTONS_ALL);
-        for (String b : raw.split(",")) {
-            String t = b.trim();
-            if (known.contains(t) && !out.contains(t) && out.size() < CLIP_BUTTONS_MAX) out.add(t);
-        }
-        if (out.isEmpty()) out.addAll(Arrays.asList(CLIP_BUTTONS_DEFAULT.split(",")));
-        return out;
+    /** The tools shown in the suggestion bar while it has no words (StripTools ids, in order).
+     *  Empty when the user removed them all. */
+    public List<String> getStripTools(boolean gifAvailable) {
+        if (!prefs.contains("strip_tools")) return new ArrayList<>(StripTools.DEFAULT_BAR);
+        String raw = prefs.getString("strip_tools", "");
+        List<String> ids = new ArrayList<>();
+        for (String t : raw.split(",")) if (!t.trim().isEmpty()) ids.add(t.trim());
+        return StripTools.clean(ids, gifAvailable);
     }
 
-    public void setClipHeaderButtons(List<String> buttons) {
+    public void setStripTools(List<String> tools) {
         StringBuilder sb = new StringBuilder();
-        for (String b : CLIP_BUTTONS_ALL) {
-            if (buttons.contains(b)) {
-                if (sb.length() > 0) sb.append(',');
-                sb.append(b);
-            }
+        for (String t : tools) {
+            if (sb.length() > 0) sb.append(',');
+            sb.append(t);
         }
-        prefs.edit().putString("clip_header_buttons", sb.toString()).apply();
+        prefs.edit().putString("strip_tools", sb.toString()).apply();
     }
 
     /** Quick swipes to delete in a row start removing two words, then three. Off by default. */

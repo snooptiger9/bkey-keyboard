@@ -1,0 +1,59 @@
+package com.bbgboard.keyboard;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * The tools of the suggestion bar and of the tools panel the bar's left button opens (as on
+ * Gboard): their ids, icons, and which of them sit in the bar.
+ */
+final class StripTools {
+    private StripTools() {}
+
+    static final String SETTINGS = "settings";
+    static final String EMOJI = "emoji";
+    static final String TEXT_EDIT = "edit";
+    static final String CLIPBOARD = "clipboard";
+    static final String ONE_HAND = "onehand";
+    static final String RESIZE = "resize";
+    static final String THEMES = "themes";
+    static final String LANGUAGES = "languages";
+    static final String GIF = "gif";
+
+    /** How many tools the bar holds at most. */
+    static final int MAX_IN_BAR = 5;
+    static final List<String> DEFAULT_BAR = Arrays.asList(CLIPBOARD, EMOJI, SETTINGS);
+
+    /** Every tool, in the order of the panel's tiles. GIF exists only in bkey Plus. */
+    static List<String> all(boolean gifAvailable) {
+        List<String> out = new ArrayList<>(Arrays.asList(
+                ONE_HAND, RESIZE, SETTINGS, EMOJI, CLIPBOARD, THEMES, LANGUAGES, TEXT_EDIT));
+        if (gifAvailable) out.add(GIF);
+        return out;
+    }
+
+    /** Keeps known tools only, once each, at most MAX_IN_BAR of them. */
+    static List<String> clean(List<String> ids, boolean gifAvailable) {
+        List<String> known = all(gifAvailable);
+        List<String> out = new ArrayList<>();
+        for (String id : ids) {
+            if (known.contains(id) && !out.contains(id) && out.size() < MAX_IN_BAR) out.add(id);
+        }
+        return out;
+    }
+
+    static int iconType(String id) {
+        switch (id) {
+            case SETTINGS: return ModernIconView.ICON_SETTINGS_GEAR;
+            case EMOJI: return ModernIconView.ICON_EMOJI_SMILE;
+            case CLIPBOARD: return ModernIconView.ICON_CLIPBOARD_PAD;
+            case ONE_HAND: return ModernIconView.ICON_ONE_HAND;
+            case RESIZE: return ModernIconView.ICON_RESIZE_HEIGHT;
+            case THEMES: return ModernIconView.ICON_THEME_PALETTE;
+            case LANGUAGES: return ModernIconView.ICON_GLOBE_LANG;
+            case GIF: return ModernIconView.ICON_GIF_BOX;
+            default: return ModernIconView.ICON_TEXT_CURSOR;
+        }
+    }
+}

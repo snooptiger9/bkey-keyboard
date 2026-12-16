@@ -46,6 +46,15 @@ final class HindiUi {
         TEXT.put("Voice typing isn't available on this device", "इस डिवाइस पर वॉइस टाइपिंग उपलब्ध नहीं है");
         TEXT.put("GIF copied — paste it here", "GIF कॉपी हो गया — यहाँ पेस्ट करें");
         TEXT.put("Text editing", "टेक्स्ट संपादन");
+        TEXT.put("Settings", "सेटिंग्स");
+        TEXT.put("Emoji", "इमोजी");
+        TEXT.put("Clipboard", "क्लिपबोर्ड");
+        TEXT.put("One-handed", "एक हाथ");
+        TEXT.put("Resize", "आकार बदलें");
+        TEXT.put("Themes", "थीम");
+        TEXT.put("Languages", "भाषाएं");
+        TEXT.put("Tap + or − to pick the bar's tools", "बार के टूल चुनने के लिए + या − दबाएं");
+        TEXT.put("The bar is full; remove a tool first", "बार भरा है; पहले एक टूल हटाएं");
         TEXT.put("Select", "चुनें");
         TEXT.put("Select all", "सभी चुनें");
         TEXT.put("Copy", "कॉपी करें");

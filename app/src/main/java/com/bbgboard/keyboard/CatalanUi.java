@@ -44,6 +44,15 @@ final class CatalanUi {
         TEXT.put("Voice typing isn't available on this device", "L'escriptura per veu no està disponible en aquest dispositiu");
         TEXT.put("GIF copied — paste it here", "GIF copiat — enganxa'l aquí");
         TEXT.put("Text editing", "Edició de text");
+        TEXT.put("Settings", "Configuració");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Porta-retalls");
+        TEXT.put("One-handed", "Una mà");
+        TEXT.put("Resize", "Canvia la mida");
+        TEXT.put("Themes", "Temes");
+        TEXT.put("Languages", "Idiomes");
+        TEXT.put("Tap + or − to pick the bar's tools", "Toca + o − per triar les eines de la barra");
+        TEXT.put("The bar is full; remove a tool first", "La barra és plena; treu-ne una eina primer");
         TEXT.put("Select", "Selecciona");
         TEXT.put("Select all", "Selecciona-ho tot");
         TEXT.put("Copy", "Copia");

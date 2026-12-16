@@ -47,6 +47,15 @@ final class PortugueseUi {
         TEXT.put("Voice typing isn't available on this device", "A escrita por voz não está disponível neste dispositivo");
         TEXT.put("GIF copied — paste it here", "GIF copiado — cole-o aqui");
         TEXT.put("Text editing", "Edição de texto");
+        TEXT.put("Settings", "Configurações");
+        TEXT.put("Emoji", "Emoji");
+        TEXT.put("Clipboard", "Área de transferência");
+        TEXT.put("One-handed", "Uma mão");
+        TEXT.put("Resize", "Redimensionar");
+        TEXT.put("Themes", "Temas");
+        TEXT.put("Languages", "Idiomas");
+        TEXT.put("Tap + or − to pick the bar's tools", "Toque em + ou − para escolher as ferramentas da barra");
+        TEXT.put("The bar is full; remove a tool first", "A barra está cheia; remova uma ferramenta primeiro");
         TEXT.put("Select", "Selecionar");
         TEXT.put("Select all", "Selecionar tudo");
         TEXT.put("Copy", "Copiar");

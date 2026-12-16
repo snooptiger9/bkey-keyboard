@@ -45,6 +45,15 @@ final class FarsiUi {
         TEXT.put("Voice typing isn't available on this device", "تایپ صوتی در این دستگاه در دسترس نیست");
         TEXT.put("GIF copied — paste it here", "GIF کپی شد — اینجا جای‌گذاری کنید");
         TEXT.put("Text editing", "ویرایش متن");
+        TEXT.put("Settings", "تنظیمات");
+        TEXT.put("Emoji", "ایموجی");
+        TEXT.put("Clipboard", "کلیپ‌بورد");
+        TEXT.put("One-handed", "یک‌دستی");
+        TEXT.put("Resize", "تغییر اندازه");
+        TEXT.put("Themes", "پوسته‌ها");
+        TEXT.put("Languages", "زبان‌ها");
+        TEXT.put("Tap + or − to pick the bar's tools", "برای انتخاب ابزارهای نوار، + یا − را بزنید");
+        TEXT.put("The bar is full; remove a tool first", "نوار پر است؛ اول یک ابزار را بردارید");
         TEXT.put("Select", "انتخاب");
         TEXT.put("Select all", "انتخاب همه");
         TEXT.put("Copy", "کپی");

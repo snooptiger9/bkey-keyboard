@@ -46,6 +46,15 @@ final class BanglaUi {
         TEXT.put("Voice typing isn't available on this device", "এই ডিভাইসে ভয়েস টাইপিং উপলব্ধ নয়");
         TEXT.put("GIF copied — paste it here", "GIF কপি হয়েছে — এখানে পেস্ট করুন");
         TEXT.put("Text editing", "টেক্সট সম্পাদনা");
+        TEXT.put("Settings", "সেটিংস");
+        TEXT.put("Emoji", "ইমোজি");
+        TEXT.put("Clipboard", "ক্লিপবোর্ড");
+        TEXT.put("One-handed", "এক হাতে");
+        TEXT.put("Resize", "আকার বদলান");
+        TEXT.put("Themes", "থিম");
+        TEXT.put("Languages", "ভাষা");
+        TEXT.put("Tap + or − to pick the bar's tools", "বারের টুল বাছতে + বা − চাপুন");
+        TEXT.put("The bar is full; remove a tool first", "বার ভরা; আগে একটি টুল সরান");
         TEXT.put("Select", "নির্বাচন করুন");
         TEXT.put("Select all", "সব নির্বাচন করুন");
         TEXT.put("Copy", "কপি করুন");
