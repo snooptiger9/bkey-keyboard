@@ -92,6 +92,14 @@ public class KeyboardPreferences {
         this.appCtx = context.getApplicationContext() != null ? context.getApplicationContext() : context;
         this.prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         removeDefaultShortcutsOnce();
+        turnSoundsOffOnce();
+    }
+
+    /** One time after this update: every keyboard sound turns off for everyone until the person turns it on. */
+    private void turnSoundsOffOnce() {
+        if (prefs.contains("sounds_off_once_v1")) return;
+        prefs.edit().putBoolean("sound_enabled", false).putBoolean("swipe_sound_enabled", false)
+                .putBoolean("sound_off_until_user_on", true).putBoolean("sounds_off_once_v1", true).apply();
     }
 
     private void removeDefaultShortcutsOnce() {
@@ -114,6 +122,15 @@ public class KeyboardPreferences {
         }
         if (changed) saveShortcutsMap(current);
         prefs.edit().putBoolean("default_shortcuts_removed_v7", true).apply();
+    }
+
+    // Undo card after deleting. New key so it starts on for everyone (the old "undo_after_delete" key may hold false).
+    public boolean isUndoAfterDeleteEnabled() {
+        return prefs.getBoolean("undo_card_enabled", true);
+    }
+
+    public void setUndoAfterDeleteEnabled(boolean enabled) {
+        prefs.edit().putBoolean("undo_card_enabled", enabled).apply();
     }
 
     public boolean isKeyPreviewPopupEnabled() {

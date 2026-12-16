@@ -92,6 +92,7 @@ final class SettingsSearch {
         opt(PREFERENCES, "نقطة ومسافة تلقائياً عند ضغط المسافة مرتين", "Double-tap space for period");
         opt(PREFERENCES, "مسافة تلقائية بعد ؟ و !", "Auto-space after ? and !");
         opt(PREFERENCES, "حذف المسافة قبل النقطة والفاصلة", "Remove the space before . and ,");
+        opt(PREFERENCES, "زر التراجع بعد المسح", "Undo after deleting");
         opt(PREFERENCES, "الرجوع للحروف بعد الفاصلة العليا", "Auto-switch after apostrophe");
         opt(PREFERENCES, "عرض الحروف الإنجليزية كابيتال دائماً", "Always show uppercase English keycaps");
         opt(PREFERENCES, "صف الأرقام أعلى الحروف", "Number row");

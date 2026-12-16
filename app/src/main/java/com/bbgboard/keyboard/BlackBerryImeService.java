@@ -381,7 +381,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private boolean undoAllowed() {
-        return keyboardPrefs != null && !passwordFieldActive;
+        return keyboardPrefs != null && keyboardPrefs.isUndoAfterDeleteEnabled() && !passwordFieldActive;
     }
 
     private int cursorNow(InputConnection ic) {

@@ -3159,6 +3159,13 @@ public class MainActivity extends Activity {
         ));
 
         prefTiles.add(createSwitchTile(
+                tr("زر التراجع بعد المسح", "Undo after deleting"),
+                tr("تظهر بطاقة «تراجع» ترجع النص المحذوف", "An Undo card brings back the deleted text"),
+                prefs.isUndoAfterDeleteEnabled(),
+                checked -> prefs.setUndoAfterDeleteEnabled(checked)
+        ));
+
+        prefTiles.add(createSwitchTile(
                 tr("صف الأرقام أعلى الحروف", "Number row"),
                 tr("يضيف صفاً دائماً من الأرقام 1-0 أعلى الكيبورد", "Adds a permanent 1-0 row above the keyboard"),
                 prefs.isNumberRowEnabled(),
