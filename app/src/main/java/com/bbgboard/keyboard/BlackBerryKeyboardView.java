@@ -4697,16 +4697,16 @@ public class BlackBerryKeyboardView extends View {
     private final Path iconScratchPath = new Path();
 
     // Key icons from Google's Material Symbols (Rounded, Apache 2.0), kept as vector drawables
-    // and tinted with the theme's colors when drawn.
+    // and tinted with the theme's colors when drawn. Weight 300, except Enter's icons (400).
     private final KeyIcon msShift = new KeyIcon(getContext(), R.drawable.ms_shift);
     private final KeyIcon msBackspace = new KeyIcon(getContext(), R.drawable.ms_backspace);
     private final KeyIcon msEmoji = new KeyIcon(getContext(), R.drawable.ms_sentiment_satisfied);
     private final KeyIcon msLanguage = new KeyIcon(getContext(), R.drawable.ms_language);
-    private final KeyIcon msEnter = new KeyIcon(getContext(), R.drawable.ms_keyboard_return);
-    private final KeyIcon msSearch = new KeyIcon(getContext(), R.drawable.ms_search);
-    private final KeyIcon msCheck = new KeyIcon(getContext(), R.drawable.ms_check);
-    private final KeyIcon msArrowForward = new KeyIcon(getContext(), R.drawable.ms_arrow_forward);
-    private final KeyIcon msSend = new KeyIcon(getContext(), R.drawable.ms_send);
+    private final KeyIcon msEnter = new KeyIcon(getContext(), R.drawable.ms_enter_return);
+    private final KeyIcon msSearch = new KeyIcon(getContext(), R.drawable.ms_enter_search);
+    private final KeyIcon msCheck = new KeyIcon(getContext(), R.drawable.ms_enter_check);
+    private final KeyIcon msArrowForward = new KeyIcon(getContext(), R.drawable.ms_enter_arrow_forward);
+    private final KeyIcon msSend = new KeyIcon(getContext(), R.drawable.ms_enter_send);
     private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_menu);
     private final KeyIcon msMic = new KeyIcon(getContext(), R.drawable.ms_mic);
 
