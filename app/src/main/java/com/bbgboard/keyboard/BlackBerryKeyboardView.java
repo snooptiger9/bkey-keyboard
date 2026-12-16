@@ -909,6 +909,7 @@ public class BlackBerryKeyboardView extends View {
             keyLayer.recycle();
             keyLayer = null;
         }
+        if (keyNode != null) keyNode.discard();
         super.onDetachedFromWindow();
     }
 
@@ -3135,17 +3136,23 @@ public class BlackBerryKeyboardView extends View {
     // Shift, language, theme, style, sizes, the Enter icon, the emoji key...), which is checked
     // by a fingerprint of all of it. While the space bar's language-name slide runs, or if the
     // picture can't be made, the keys are simply drawn as before.
+    // On Android 10+ with hardware drawing, the picture is kept as recorded GPU drawing commands
+    // (a RenderNode) instead of a bitmap: no pixel buffer, and nothing to upload when it changes.
+    // Older Android, software drawing, or a failed recording use the bitmap.
     private android.graphics.Bitmap keyLayer;
     private int keyLayerTop;
     private long keyLayerSig;
     private boolean keyLayerFailed;
+    private KeyNodeApi29 keyNode;
+    private boolean keyNodeFailed;
+    private boolean keyLayerOnGpu;
     // The hint text's size and alignment as each key saw them while the picture was drawn, so a
     // key drawn again on top gets exactly the same hint (the space bar changes them mid-loop).
     private final java.util.IdentityHashMap<KeyDef, float[]> keyLayerSubState = new java.util.IdentityHashMap<>();
 
     private void drawKeyRows(Canvas canvas, long now) {
         boolean slide = langSlideOld != null && now - langSlideStart >= 0 && now - langSlideStart < LANG_SLIDE_MS;
-        if (slide || keyLayerFailed || rows.isEmpty() || getWidth() <= 0 || getHeight() <= 0 || !ensureKeyLayer(now)) {
+        if (slide || rows.isEmpty() || getWidth() <= 0 || getHeight() <= 0 || !ensureKeyLayer(canvas, now)) {
             drawKeyRowsDirect(canvas, now, false);
             drawFretLines(canvas);
             drawKeyWords(canvas);
@@ -3156,7 +3163,8 @@ public class BlackBerryKeyboardView extends View {
         int save = canvas.save();
         if (pressed != null) clipOut(canvas, pressed.rect);
         if (bouncing != null && bouncing != pressed) clipOut(canvas, bouncing.rect);
-        canvas.drawBitmap(keyLayer, 0f, keyLayerTop, null);
+        if (keyLayerOnGpu) keyNode.draw(canvas);
+        else canvas.drawBitmap(keyLayer, 0f, keyLayerTop, null);
         canvas.restoreToCount(save);
         if (pressed != null) drawKeyAgain(canvas, pressed, now);
         if (bouncing != null && bouncing != pressed) drawKeyAgain(canvas, bouncing, now);
@@ -3262,7 +3270,7 @@ public class BlackBerryKeyboardView extends View {
         return h;
     }
 
-    private boolean ensureKeyLayer(long now) {
+    private boolean ensureKeyLayer(Canvas target, long now) {
         float top = Float.MAX_VALUE, bottom = 0f;
         for (List<KeyDef> row : rows) for (KeyDef k : row) {
             top = Math.min(top, k.rect.top);
@@ -3273,6 +3281,27 @@ public class BlackBerryKeyboardView extends View {
         int layerH = Math.min(getHeight(), (int) Math.ceil(bottom)) - layerTop;
         if (layerH <= 0) return false;
         long sig = keyLayerSignature();
+        keyLayerOnGpu = false;
+        if (android.os.Build.VERSION.SDK_INT >= 29 && !keyNodeFailed && target.isHardwareAccelerated()) {
+            try {
+                if (keyNode == null) keyNode = new KeyNodeApi29();
+                if (!keyNode.isCurrent(sig, layerTop, getWidth(), layerH)) {
+                    Canvas c = keyNode.beginRecording(layerTop, getWidth(), layerH);
+                    try {
+                        drawKeyLayer(c, layerTop, now);
+                    } finally {
+                        keyNode.endRecording(keyLayerSignature());
+                    }
+                }
+                keyLayerTop = layerTop;
+                keyLayerOnGpu = true;
+                return true;
+            } catch (Throwable t) {
+                if (keyNode != null) keyNode.discard();
+                keyNodeFailed = true; // keep the bitmap from now on
+            }
+        }
+        if (keyLayerFailed) return false;
         if (keyLayer != null && keyLayerSig == sig && keyLayerTop == layerTop
                 && keyLayer.getWidth() == getWidth() && keyLayer.getHeight() == layerH) {
             return true;
@@ -3289,7 +3318,14 @@ public class BlackBerryKeyboardView extends View {
             keyLayerFailed = true; // not enough memory: draw the keys directly from now on
             return false;
         }
-        Canvas c = new Canvas(keyLayer);
+        drawKeyLayer(new Canvas(keyLayer), layerTop, now);
+        keyLayerTop = layerTop;
+        keyLayerSig = keyLayerSignature();
+        return true;
+    }
+
+    /** Draws the keys in their resting state, with the key area's top at the canvas's top. */
+    private void drawKeyLayer(Canvas c, int layerTop, long now) {
         c.translate(0f, -layerTop);
         float prevSub = subTextPaint.getTextSize();
         Paint.Align prevAlign = subTextPaint.getTextAlign();
@@ -3297,9 +3333,39 @@ public class BlackBerryKeyboardView extends View {
         drawKeyRowsDirect(c, now, true);
         subTextPaint.setTextSize(prevSub);
         subTextPaint.setTextAlign(prevAlign);
-        keyLayerTop = layerTop;
-        keyLayerSig = keyLayerSignature();
-        return true;
+    }
+
+    /** The key picture as a RenderNode; its own class so older Android never loads RenderNode. */
+    @android.annotation.TargetApi(29)
+    private static final class KeyNodeApi29 {
+        private final android.graphics.RenderNode node = new android.graphics.RenderNode("bkeyKeys");
+        private long sig;
+        private boolean recorded;
+
+        boolean isCurrent(long s, int top, int w, int h) {
+            return recorded && sig == s && node.getTop() == top && node.getWidth() == w && node.getHeight() == h;
+        }
+
+        Canvas beginRecording(int top, int w, int h) {
+            recorded = false;
+            node.setPosition(0, top, w, top + h);
+            return node.beginRecording(w, h);
+        }
+
+        void endRecording(long s) {
+            node.endRecording();
+            sig = s;
+            recorded = true;
+        }
+
+        void draw(Canvas canvas) {
+            canvas.drawRenderNode(node);
+        }
+
+        void discard() {
+            node.discardDisplayList();
+            recorded = false;
+        }
     }
 
     private void drawOneKey(Canvas canvas, KeyDef k, long now, boolean staticPass) {
