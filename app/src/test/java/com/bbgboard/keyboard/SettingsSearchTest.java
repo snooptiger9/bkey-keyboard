@@ -72,7 +72,7 @@ public class SettingsSearchTest {
 
     @Test
     public void arabicIgnoresHamzaAndMarks() {
-        assertTrue(titles("اخفاء", AR, false, false).contains("إخفاء مفتاح الإيموجي"));
+        assertTrue(titles("ايقونة", AR, false, false).contains("أيقونة الفاصلة"));
         assertTrue(titles("المتعلمة", AR, false, false).contains("إخفاء كلماتي المتعلَّمة أثناء التخفي"));
         assertTrue(titles("الكلمة التالية", AR, false, false).contains("توقع الكلمة التالية تلقائياً"));
     }
