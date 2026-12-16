@@ -61,6 +61,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private HindiComposer hindiComposer;
     // True while the settings training field has focus: nothing may be pasted into it.
     private boolean noPasteField = false;
+    // Android's keyboard picker is set to bkey's language once per start; later switches update it.
+    private boolean subtypeSelected = false;
 
     /** API 30+ code kept in its own class so older phones never load it. */
     private static final class NavBarSpace {
@@ -1154,6 +1156,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     @Override
     public void onStartInputView(EditorInfo info, boolean restarting) {
         super.onStartInputView(info, restarting);
+        if (!subtypeSelected && keyboardView != null) {
+            subtypeSelected = true;
+            ImeSubtypes.select(this, keyboardView.getActiveLanguageCode());
+        }
         // A new field: nothing known about its text yet; the cursor is where the app says.
         textCache.newField(info != null ? info.initialSelStart : -1, info != null ? info.initialSelEnd : -1);
         shownFor = null;   // the words on show belonged to the last field
@@ -2537,7 +2543,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     @Override
+    protected void onCurrentInputMethodSubtypeChanged(android.view.inputmethod.InputMethodSubtype newSubtype) {
+        // A language picked in Android's keyboard picker switches bkey to it.
+        if (keyboardView != null && newSubtype != null) keyboardView.switchToLanguage(ImeSubtypes.bkeyCode(newSubtype));
+    }
+
+    @Override
     public void onLanguageChanged(boolean isArabic) {
+        if (keyboardView != null) ImeSubtypes.select(this, keyboardView.getActiveLanguageCode());
         finishRomanComposing();
         // A word half-typed in the old language is not learned or auto-corrected in the new one.
         try {

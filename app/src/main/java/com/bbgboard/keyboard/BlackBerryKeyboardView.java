@@ -4296,6 +4296,18 @@ public class BlackBerryKeyboardView extends View {
         if (listener != null) listener.onLanguageChanged(isArabic);
     }
 
+    /** Switches to an enabled language picked outside the keyboard (Android's keyboard picker). */
+    public void switchToLanguage(String code) {
+        if (code == null || code.equals(currentLangCode) || code.equals(prefs.multilingualPartner(currentLangCode))
+                || !prefs.getEnabledLanguages().contains(code)) return;
+        isSymbols = false;
+        setCurrentLanguage(code);
+        isShift = false;
+        isCapsLock = false;
+        rebuildKeys();
+        if (listener != null) listener.onLanguageChanged(isArabic);
+    }
+
     private void commitLongPressChoice(String chosen) {
         if (listener == null) return;
         if (longPressOpensEmoji) {
