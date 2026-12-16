@@ -2375,7 +2375,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private LinearLayout toolsHeaderTools;
     private LinearLayout toolsGrid;
     private ModernIconView toolsEditBtn;
-    private TextView toolsEditHint;
 
     /** Gboard-style tools panel: the bar keeps its tools with an X in place of the left button,
      *  and the keys give way to tiles. The pencil lets the user pick the bar's tools. */
@@ -2425,12 +2424,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             refreshToolsPanel();
         });
 
-        toolsEditHint = new TextView(this);
-        toolsEditHint.setTextColor(subC());
-        toolsEditHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        toolsEditHint.setGravity(Gravity.CENTER);
-        toolsEditHint.setPadding(dp(12), dp(8), dp(12), 0);
-        panel.addView(toolsEditHint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         toolsGrid = new LinearLayout(this);
         toolsGrid.setOrientation(LinearLayout.VERTICAL);
@@ -2469,18 +2462,22 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         toolsEditBtn.setIconType(toolsEditMode ? ModernIconView.ICON_CHECK : ModernIconView.ICON_EDIT_PENCIL);
         toolsEditBtn.setColors(toolsEditMode ? labelC() : labelC(), toolsEditMode ? pressedC() : Color.TRANSPARENT);
         toolsEditBtn.setPillBackground(toolsEditMode);
-        toolsEditHint.setText(uiText("اضغط + أو − لتختار أدوات الشريط",
-                "Tap + or − to pick the bar's tools",
-                "Toca + o − para elegir las herramientas de la barra"));
-        toolsEditHint.setVisibility(toolsEditMode ? View.VISIBLE : View.GONE);
 
         toolsHeaderTools.removeAllViews();
+        // Same drawn size as the icons on the main bar (BlackBerryKeyboardView.drawStripTools).
+        int iconPx = Math.round(dp(23) * Math.min(1.15f, keyboardPrefs.getSuggestionBarScale()));
         for (final String id : bar) {
             FrameLayout slot = new FrameLayout(this);
             ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
-            icon.setStyle(0.6f, 1.7f);
-            slot.addView(icon, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            if (toolsEditMode) slot.addView(editBadge(false), editBadgeLp(Gravity.TOP | Gravity.RIGHT));
+            icon.setStyle(1f / 0.828f, 1.7f);
+            slot.addView(icon, new FrameLayout.LayoutParams(iconPx, iconPx, Gravity.CENTER));
+            if (toolsEditMode) {
+                View badge = editBadge(false);
+                FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER);
+                badge.setTranslationX(iconPx / 2f + dp(4));
+                badge.setTranslationY(-iconPx / 2f);
+                slot.addView(badge, blp);
+            }
             slot.setAlpha(toolUsable(id) ? 1f : 0.4f);
             slot.setContentDescription(toolLabel(id));
             slot.setOnClickListener(v -> {
@@ -2488,6 +2485,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 if (toolsEditMode) toggleBarTool(id);
                 else runTool(id);
             });
+            attachToolDrag(slot, id, true);
             toolsHeaderTools.addView(slot, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         }
 
@@ -2501,6 +2499,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 : keyboardView != null && keyboardView.getWidth() > 0 ? keyboardView.getWidth()
                 : getResources().getDisplayMetrics().widthPixels;
         pageW -= toolsGrid.getPaddingLeft() + toolsGrid.getPaddingRight();
+        // Rows are 56dp, or less on a short keyboard so three always fit above the page dots.
+        int rowH = dp(56);
+        int kbH = keyboardView != null ? keyboardView.getHeight() : 0;
+        if (kbH > 0) {
+            int barH = Math.round(keyboardView.getSuggestionBarHeightPx());
+            int avail = kbH - barH - toolsGrid.getPaddingTop() - toolsGrid.getPaddingBottom()
+                    - (pages > 1 ? dp(18) : 0) - dp(20);
+            rowH = Math.max(dp(40), Math.min(rowH, avail / 3));
+        }
 
         final HorizontalScrollView pager = new HorizontalScrollView(this);
         pager.setHorizontalScrollBarEnabled(false);
@@ -2521,7 +2528,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 LinearLayout row = new LinearLayout(this);
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_HORIZONTAL);
-                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56));
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowH);
                 rlp.topMargin = i == from ? 0 : dp(10);
                 page.addView(row, rlp);
                 int half = (pageW - dp(8)) / 2;
@@ -2578,7 +2585,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         tile.setPadding(dp(18), 0, dp(12), 0);
         ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
         icon.setStyle(0.9f, 1.7f);
-        tile.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
+        tile.addView(icon, new LinearLayout.LayoutParams(dp(25), dp(25)));
         TextView label = new TextView(this);
         label.setText(toolLabel(id));
         label.setTextColor(labelC());
@@ -2597,6 +2604,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (toolsEditMode) toggleBarTool(id);
             else runTool(id);
         });
+        attachToolDrag(tile, id, false);
         return tile;
     }
 
@@ -2616,11 +2624,117 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return b;
     }
 
-    private FrameLayout.LayoutParams editBadgeLp(int gravity) {
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(dp(16), dp(16), gravity);
-        lp.topMargin = dp(3);
-        lp.rightMargin = dp(5);
-        return lp;
+    private View toolDragFloat;
+    private String toolDragId;
+    private boolean toolDragFromBar;
+
+    /** In edit mode a tool can be dragged: from the tiles onto the bar (at the spot it's let go),
+     *  along the bar to reorder it, or off the bar to take it away. A tap still adds or removes. */
+    private void attachToolDrag(final View v, final String id, final boolean fromBar) {
+        final int slop = android.view.ViewConfiguration.get(this).getScaledTouchSlop();
+        final float[] down = new float[2];
+        v.setOnTouchListener((view, e) -> {
+            if (!toolsEditMode) return false;
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    down[0] = e.getRawX();
+                    down[1] = e.getRawY();
+                    view.setPressed(true);
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    if (toolDragFloat == null) {
+                        if (Math.hypot(e.getRawX() - down[0], e.getRawY() - down[1]) < slop) return true;
+                        view.setPressed(false);
+                        startToolDrag(view, id, fromBar);
+                    }
+                    moveToolDrag(e.getRawX(), e.getRawY());
+                    return true;
+                case MotionEvent.ACTION_UP:
+                    view.setPressed(false);
+                    if (toolDragFloat == null) view.performClick();
+                    else endToolDrag(e.getRawX(), e.getRawY(), false);
+                    return true;
+                case MotionEvent.ACTION_CANCEL:
+                    view.setPressed(false);
+                    if (toolDragFloat != null) endToolDrag(e.getRawX(), e.getRawY(), true);
+                    return true;
+                default:
+                    return true;
+            }
+        });
+    }
+
+    private void startToolDrag(View source, String id, boolean fromBar) {
+        if (rootContainer == null) return;
+        source.getParent().requestDisallowInterceptTouchEvent(true);
+        source.setAlpha(0.3f);
+        toolDragId = id;
+        toolDragFromBar = fromBar;
+        ModernIconView f = new ModernIconView(this, StripTools.iconType(id), labelC(), keyBgC());
+        f.setPillBackground(true);
+        f.setStyle(0.75f, 1.7f);
+        f.setElevation(dp(6));
+        rootContainer.addView(f, new FrameLayout.LayoutParams(dp(48), dp(48)));
+        toolDragFloat = f;
+    }
+
+    private void moveToolDrag(float rawX, float rawY) {
+        if (toolDragFloat == null) return;
+        int[] o = new int[2];
+        rootContainer.getLocationOnScreen(o);
+        toolDragFloat.setTranslationX(rawX - o[0] - dp(24));
+        toolDragFloat.setTranslationY(rawY - o[1] - dp(24));
+        boolean overBar = overToolsBar(rawY);
+        toolsHeaderTools.setBackground(overBar ? roundedBg(pressedC(), 12) : null);
+    }
+
+    private boolean overToolsBar(float rawY) {
+        int[] h = new int[2];
+        toolsHeaderTools.getLocationOnScreen(h);
+        return rawY < h[1] + toolsHeaderTools.getHeight() + dp(12);
+    }
+
+    private void endToolDrag(float rawX, float rawY, boolean cancelled) {
+        if (toolDragFloat != null) rootContainer.removeView(toolDragFloat);
+        toolDragFloat = null;
+        toolsHeaderTools.setBackground(null);
+        String id = toolDragId;
+        boolean fromBar = toolDragFromBar;
+        toolDragId = null;
+        if (id == null || cancelled) {
+            refreshToolsPanel();
+            return;
+        }
+        List<String> bar = new ArrayList<>(keyboardPrefs.getStripTools(gifToolAvailable()));
+        if (overToolsBar(rawY)) {
+            // Insert where the finger is: after every other bar icon whose middle is to its left.
+            List<String> shown = new ArrayList<>(bar);
+            bar.remove(id);
+            int[] h = new int[2];
+            toolsHeaderTools.getLocationOnScreen(h);
+            float slotW = toolsHeaderTools.getWidth() / (float) Math.max(1, shown.size());
+            int at = 0;
+            for (int i = 0; i < shown.size(); i++) {
+                if (!shown.get(i).equals(id) && h[0] + slotW * (i + 0.5f) < rawX) at++;
+            }
+            if (!fromBar && bar.size() >= StripTools.MAX_IN_BAR) {
+                showKbToast(uiText("الشريط ممتلئ، شيل أداة أول",
+                        "The bar is full; remove a tool first",
+                        "La barra está llena; quita una herramienta primero"));
+                refreshToolsPanel();
+                return;
+            }
+            bar.add(Math.min(at, bar.size()), id);
+        } else if (fromBar) {
+            bar.remove(id);
+        } else {
+            refreshToolsPanel();
+            return;
+        }
+        soundController.playKeyClick();
+        keyboardPrefs.setStripTools(bar);
+        updateStripTools();
+        refreshToolsPanel();
     }
 
     private void toggleBarTool(String id) {
@@ -5405,12 +5519,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiScroll.setVerticalScrollBarEnabled(false);
         emojiScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> {
             updateActiveEmojiTabFromScroll(sy);
-            slideEmojiBar(sy - oy);
+            // A jump to a category (tab tap) is not the user scrolling, so the bar stays put.
+            if (emojiBarFollowsScroll) slideEmojiBar(v, sy - oy);
         });
 
         emojiScroll.setOnTouchListener((v, event) -> {
             if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                 suppressEmojiTabScrollSync = false;
+                emojiBarFollowsScroll = true;
             }
             return false;
         });
@@ -5513,7 +5629,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiBody.addView(gifPanel);
         emojiBarView = buildEmojiBottomBar();
         emojiBody.addView(emojiBarView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48), Gravity.BOTTOM));
-        gifScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(sy - oy));
+        gifScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
         selectEmojiBarTab(false);
 
         rebuildEmojiSections();
@@ -5742,6 +5858,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifPanelShown) hideGifPanel();
         if (emojiScroll == null || index < 0 || index >= emojiSectionHeaders.size()) return;
         updateEmojiTabHighlight(index);
+        emojiBarFollowsScroll = false;
+        showEmojiBar();
         emojiScroll.smoothScrollTo(0, emojiSectionHeaders.get(index).getTop());
     }
 
@@ -5875,15 +5993,29 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
-    /** The bottom bar slides away while the page scrolls down and comes back on the way up. */
-    private void slideEmojiBar(int dy) {
+    private boolean emojiBarHidden = false;
+    /** Only the user's own scrolling moves the bar, not a jump to a category. */
+    private boolean emojiBarFollowsScroll = false;
+
+    /** The bottom bar slides away while the page scrolls down and comes back on the way up; it
+     *  always comes back at the top or the end of the page, so it can never stay out of reach.
+     *  Only a change of direction starts an animation, so a fling can't leave it half way. */
+    private void slideEmojiBar(View scroller, int dy) {
         if (emojiBarView == null || dy == 0) return;
+        if (!scroller.canScrollVertically(-1) || !scroller.canScrollVertically(1)) {
+            setEmojiBarHidden(false);
+            return;
+        }
         emojiBarScrollAcc = (emojiBarScrollAcc > 0) == (dy > 0) ? emojiBarScrollAcc + dy : dy;
-        if (Math.abs(emojiBarScrollAcc) < dp(12)) return;
-        float target = emojiBarScrollAcc > 0 ? emojiBarView.getHeight() : 0f;
-        if (emojiBarView.getTranslationY() == target) return;
+        if (Math.abs(emojiBarScrollAcc) < dp(16)) return;
+        setEmojiBarHidden(emojiBarScrollAcc > 0);
+    }
+
+    private void setEmojiBarHidden(boolean hide) {
+        if (hide == emojiBarHidden) return;
+        emojiBarHidden = hide;
         emojiBarView.animate().cancel();
-        emojiBarView.animate().translationY(target).setDuration(200)
+        emojiBarView.animate().translationY(hide ? emojiBarView.getHeight() : 0f).setDuration(180)
                 .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
     }
 
@@ -5891,12 +6023,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (emojiBarView == null) return;
         emojiBarView.animate().cancel();
         emojiBarView.setTranslationY(0f);
+        emojiBarHidden = false;
         emojiBarScrollAcc = 0;
     }
 
     private void showGifPanel() {
         if (gifPanel == null) return;
         gifPanelShown = true;
+        showEmojiBar();
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.GONE);
         gifPanel.setVisibility(View.VISIBLE);
 
@@ -5919,6 +6053,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifSearchFocused) closeGifSearchKeyboard(false);
         if (!gifPanelShown) return;
         gifPanelShown = false;
+        showEmojiBar();
         if (gifPanel != null) gifPanel.setVisibility(View.GONE);
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.VISIBLE);
         selectEmojiBarTab(false);
