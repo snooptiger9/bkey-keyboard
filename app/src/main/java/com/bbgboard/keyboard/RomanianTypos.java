@@ -29,7 +29,7 @@ final class RomanianTypos {
             "vorbesti", "vorbești", "simti", "simți", "intotdeauna", "întotdeauna", "incercat", "încercat",
             "vreodata", "vreodată", "puteti", "puteți", "baieti", "băieți", "usor", "ușor",
             "incredere", "încredere", "faceti", "faceți", "lasat", "lăsat", "gasi", "găsi",
-            "langa", "lângă", "sotia", "soția", "veti", "veți", "odata", "odată",
+            "sotia", "soția", "veti", "veți", "odata", "odată",
             "pleaca", "pleacă", "curand", "curând", "intors", "întors", "incepe", "începe",
             "stiti", "știți", "stiam", "știam", "adevarul", "adevărul", "incearca", "încearcă",
             "iesi", "ieși", "ramane", "rămâne", "intoarce", "întoarce", "conteaza", "contează",

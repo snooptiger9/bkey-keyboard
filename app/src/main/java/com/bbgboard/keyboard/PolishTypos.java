@@ -306,7 +306,7 @@ final class PolishTypos {
             + "sprawiedliwosc=sprawiedliwość|zmusic=zmusić|wezmie=weźmie|zaatakowal=zaatakował|"
             + "podzielic=podzielić|checia=chęcią|wspolnie=wspólnie|"
             + "wlasciciel=właściciel|zrobilo=zrobiło|butow=butów|krzyczec=krzyczeć|najwiekszym=największym|"
-            + "zgadne=zgadnę|stol=stół|wrazeniem=wrażeniem|wiekszosci=większości|zaklad=zakład|"
+            + "zgadne=zgadnę|wrazeniem=wrażeniem|wiekszosci=większości|zaklad=zakład|"
             + "garazu=garażu|gardlo=gardło|bialego=białego|zywy=żywy|kosciele=kościele|aniol=anioł|"
             + "ponizej=poniżej|probowales=próbowałeś|probowac=próbować|znalezliscie=znaleźliście|"
             + "pocalowac=pocałować|zauwazyl=zauważył|uczuc=uczuć|powtorzyc=powtórzyć|robilismy=robiliśmy|"
