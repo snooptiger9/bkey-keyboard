@@ -5136,7 +5136,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // Search first in the tab row, as on Gboard (no longer a floating key over the grid).
         // It opens the normal keyboard with the emoji search bar above it.
         ModernIconView searchTab = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
-        searchTab.setStyle(0.86f, 2.0f);
+        searchTab.setStyle(0.86f, 1.7f);
         LinearLayout.LayoutParams lpSearchTab = new LinearLayout.LayoutParams(0, dp(38), 1f);
         lpSearchTab.leftMargin = dp(2);
         lpSearchTab.rightMargin = dp(2);
@@ -5152,7 +5152,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         for (int i = 0; i < EMOJI_CAT_ICON_TYPES.length; i++) {
             final int catIdx = i;
             ModernIconView tab = new ModernIconView(this, EMOJI_CAT_ICON_TYPES[i], labelC(), Color.TRANSPARENT);
-            tab.setStyle(0.86f, 2.0f);
+            tab.setStyle(0.86f, 1.7f);
             LinearLayout.LayoutParams lpTab = new LinearLayout.LayoutParams(0, dp(38), 1f);
             lpTab.leftMargin = dp(2);
             lpTab.rightMargin = dp(2);
