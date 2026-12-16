@@ -588,7 +588,7 @@ public class KeyboardPreferences {
     }
 
     public int getSoundVolume() {
-        return prefs.getInt("sound_volume", 30);
+        return prefs.getInt("sound_volume", 20);
     }
 
     /** True once the person has set the typing-sound volume; until then the System sound uses Android's own volume. */
@@ -602,7 +602,7 @@ public class KeyboardPreferences {
     }
 
     public int getSwipeSoundVolume() {
-        return prefs.getInt("swipe_sound_volume", 30);
+        return prefs.getInt("swipe_sound_volume", 40);
     }
 
     public void setSwipeSoundVolume(int volume) {

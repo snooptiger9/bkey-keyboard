@@ -4,7 +4,6 @@ import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.SoundPool;
-import android.os.SystemClock;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.ByteBuffer;
@@ -43,6 +42,11 @@ public class SoundController {
         } catch (Exception ignored) {
         }
         return 44100;
+    }
+
+    /** Settings previews: load the sounds even while they are off or on the system tone, so a tapped tone plays. */
+    public synchronized void loadForPreview() {
+        if (soundPool == null) initSoundPool();
     }
 
     public synchronized void ensureLoaded() {
@@ -89,7 +93,7 @@ public class SoundController {
 
     private void loadOrBuildSounds() {
         try {
-            File cacheDir = new File(context.getCacheDir(), "bb_sounds_v13_" + SAMPLE_RATE);
+            File cacheDir = new File(context.getCacheDir(), "bb_sounds_v14_" + SAMPLE_RATE);
             if (!cacheDir.exists()) {
                 cacheDir.mkdirs();
             }
@@ -230,7 +234,7 @@ public class SoundController {
     }
 
     private int buildBlackBerryOriginalTapWav(File dir, String name) {
-        double[] b = new double[ms(12)];
+        double[] b = new double[ms(9)];
         addResonance(b, 0, 115.0, 95.0, 3.5, 1.0, 0.3);
         addResonance(b, 0, 205.0, 170.0, 2.5, 0.75, 0.3);
         addResonance(b, ms(3), 170.0, 130.0, 2.8, 0.45, 0.3);
@@ -490,24 +494,10 @@ public class SoundController {
         }
     }
 
-    // Two fingers landing together would start the same click twice at once, which sounds
-    // louder and different. A second click within this window is skipped; normal typing is far slower.
-    private static final long KEY_CLICK_MIN_GAP_MS = 25L;
-    // A click that starts while the previous one is still ringing (two fingers a few ms apart)
-    // is played a little quieter so the two together are not louder than one. Normal typing,
-    // even fast, is slower than this, so it is never touched.
-    private static final long KEY_CLICK_OVERLAP_MS = 45L;
-    private static final float KEY_CLICK_OVERLAP_GAIN = 0.65f;
-    private long lastKeyClickUptime = 0L;
-
+    /** Like LatinIME: every key press plays its own click on its own stream, and Android mixes them. */
     public void playKeyClick() {
         if (!prefs.isSoundEnabled()) return;
-        long now = SystemClock.uptimeMillis();
-        long gap = now - lastKeyClickUptime;
-        if (gap < KEY_CLICK_MIN_GAP_MS) return;
-        lastKeyClickUptime = now;
         float vol = prefs.getSoundVolume() / 100f;
-        if (gap < KEY_CLICK_OVERLAP_MS) vol *= KEY_CLICK_OVERLAP_GAIN;
         if (vol <= 0.01f) return;
 
         int profile = prefs.getSoundProfile();
@@ -527,24 +517,15 @@ public class SoundController {
         }
     }
 
-    /** Backspace press: same overlap rule as a normal key, so a delete plus another key at once is not louder. */
+    /** Backspace press. */
     public void playBackspaceClick() {
-        if (!prefs.isSoundEnabled()) return;
-        long now = SystemClock.uptimeMillis();
-        long gap = now - lastKeyClickUptime;
-        if (gap < KEY_CLICK_MIN_GAP_MS) return;
-        lastKeyClickUptime = now;
-        playBackspaceClick(0.95f, gap < KEY_CLICK_OVERLAP_MS ? KEY_CLICK_OVERLAP_GAIN : 1f);
+        playBackspaceClick(0.95f);
     }
 
     /** rate: playback pitch/speed (0.95 normal); held-delete repeat raises it as it speeds up. */
     public void playBackspaceClick(float rate) {
-        playBackspaceClick(rate, 1f);
-    }
-
-    private void playBackspaceClick(float rate, float gain) {
         if (!prefs.isSoundEnabled()) return;
-        float vol = (prefs.getSoundVolume() / 100f) * 0.45f * gain;
+        float vol = (prefs.getSoundVolume() / 100f) * 0.45f;
         if (vol <= 0.01f) return;
 
         int profile = prefs.getSoundProfile();

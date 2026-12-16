@@ -5862,6 +5862,7 @@ public class MainActivity extends Activity {
 
     private void openSoundAndVibrationScreen() {
         prefs.syncSoundWithSystem();
+        soundController.loadForPreview();
         LinearLayout root = createSubScreenTemplate(tr("الصوت والاهتزاز", "Sound & vibration"));
 
         // One switch for both sounds, with their two sliders right under it. The sliders are gray
