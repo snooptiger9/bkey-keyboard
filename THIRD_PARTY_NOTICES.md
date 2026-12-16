@@ -88,3 +88,10 @@ authorization of the copyright holder.
 
 SPDX-License-Identifier: Unicode-3.0
 ```
+
+## Material Symbols icons (Apache-2.0)
+
+The `app/src/main/res/drawable/ms_*.xml` icons are Google's Material Symbols (Rounded style), from
+https://github.com/google/material-design-icons, licensed Apache-2.0
+(https://www.apache.org/licenses/LICENSE-2.0). Used unchanged apart from removing the default
+tint, so bkey can color them for each theme.

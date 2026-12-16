@@ -4142,11 +4142,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
             delWrap.setBackground(buildFloatingCapsuleDrawable());
 
-            TextView delIcon = new TextView(this);
-            delIcon.setText("⌫");
-            delIcon.setTextColor(labelColor);
-            delIcon.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-            delIcon.setGravity(Gravity.CENTER);
+            ImageView delIcon = new ImageView(this);
+            delIcon.setImageResource(R.drawable.ms_backspace);
+            delIcon.setImageTintList(android.content.res.ColorStateList.valueOf(labelColor));
+            delIcon.setScaleType(ImageView.ScaleType.CENTER);
             delIcon.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             delWrap.addView(delIcon);
             delWrap.setOnClickListener(v -> {

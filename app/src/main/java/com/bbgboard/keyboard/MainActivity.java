@@ -1535,23 +1535,7 @@ public class MainActivity extends Activity {
         }
         card.addView(textCol);
 
-        View chevron = new View(this) {
-            private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            private final android.graphics.Path path = new android.graphics.Path();
-            @Override protected void onDraw(android.graphics.Canvas canvas) {
-                paint.setStyle(android.graphics.Paint.Style.STROKE);
-                paint.setStrokeWidth(dp(2));
-                paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-                paint.setStrokeJoin(android.graphics.Paint.Join.ROUND);
-                paint.setColor(Color.parseColor(dm("#6B7280")));
-                float w = getWidth(), h = getHeight();
-                path.reset();
-                path.moveTo(w * 0.25f, h * 0.38f);
-                path.lineTo(w * 0.5f, h * 0.62f);
-                path.lineTo(w * 0.75f, h * 0.38f);
-                canvas.drawPath(path, paint);
-            }
-        };
+        View chevron = greyIcon(R.drawable.ms_expand_more);
         boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
         chevron.setRotation(rtl ? 90f : -90f);
         LinearLayout.LayoutParams lpChevron = new LinearLayout.LayoutParams(dp(24), dp(24));
@@ -2419,11 +2403,7 @@ public class MainActivity extends Activity {
         final boolean manyLayouts = layoutNames(code).length > 1;
         final boolean canRemove = prefs.getEnabledLanguages().size() > 1;
         if (manyLayouts || canRemove) {
-            TextView more = new TextView(this);
-            more.setText("⋮");
-            more.setTextColor(Color.parseColor(dm("#6B7280")));
-            more.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22f);
-            more.setGravity(Gravity.CENTER);
+            View more = greyIcon(R.drawable.ms_more_vert);
             more.setLayoutParams(new LinearLayout.LayoutParams(dp(44), dp(44)));
             more.setBackground(roundedCard(dm("#FFFFFF"), 22));
             more.setClickable(true);
@@ -2537,6 +2517,15 @@ public class MainActivity extends Activity {
      * The choice mark: a filled blue circle with the same drawn tick as the layout pills (two
      * round-capped strokes), or the same empty grey ring as an unchosen layout pill.
      */
+    /** A Material Symbols icon in the grey used for row chevrons and menus. */
+    private View greyIcon(int resId) {
+        android.widget.ImageView v = new android.widget.ImageView(this);
+        v.setImageResource(resId);
+        v.setImageTintList(android.content.res.ColorStateList.valueOf(Color.parseColor(dm("#6B7280"))));
+        v.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+        return v;
+    }
+
     private View createChoiceCircle(final boolean selected) {
         final float d = getResources().getDisplayMetrics().density;
         final int blue = Color.parseColor(dm("#2563EB"));
@@ -3295,23 +3284,7 @@ public class MainActivity extends Activity {
             card.addView(texts);
         }
 
-        final View chevron = new View(this) {
-            private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            private final android.graphics.Path path = new android.graphics.Path();
-            @Override protected void onDraw(android.graphics.Canvas canvas) {
-                paint.setStyle(android.graphics.Paint.Style.STROKE);
-                paint.setStrokeWidth(dp(2));
-                paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-                paint.setStrokeJoin(android.graphics.Paint.Join.ROUND);
-                paint.setColor(Color.parseColor(dm("#6B7280")));
-                float w = getWidth(), h = getHeight();
-                path.reset();
-                path.moveTo(w * 0.25f, h * 0.38f);
-                path.lineTo(w * 0.5f, h * 0.62f);
-                path.lineTo(w * 0.75f, h * 0.38f);
-                canvas.drawPath(path, paint);
-            }
-        };
+        final View chevron = greyIcon(R.drawable.ms_expand_more);
         LinearLayout.LayoutParams lpChevron = new LinearLayout.LayoutParams(dp(24), dp(24));
         lpChevron.setMarginStart(dp(16));
         chevron.setLayoutParams(lpChevron);

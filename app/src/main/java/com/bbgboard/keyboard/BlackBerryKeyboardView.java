@@ -11,6 +11,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -3255,7 +3256,7 @@ public class BlackBerryKeyboardView extends View {
         if (signaturePaints == null) {
             signaturePaints = new Paint[]{keyBgPaint, keyShadowPaint, keySpecialBgPaint, keyPressedPaint, fretLinePaint,
                     keyDividerPaint, mainTextPaint, subTextPaint, iconStrokePaint, enterArrowPaint, enterFillPaint,
-                    stylePaint, shiftActiveAccentPaint, gradientGlowPaint, outlinePaint, shiftArrowPaint};
+                    stylePaint, shiftActiveAccentPaint, gradientGlowPaint, outlinePaint};
         }
         for (Paint p : signaturePaints) {
             h = mixPaint(h, p);
@@ -3555,6 +3556,8 @@ public class BlackBerryKeyboardView extends View {
                 }
             }
             subTextPaint.setTextAlign(Paint.Align.RIGHT);
+        } else if (k.type == KeyType.BACKSPACE) {
+            drawBackspaceIcon(canvas, k.rect);
         } else if (k.type == KeyType.ENTER) {
             drawLargeEnterIcon(canvas, k.rect);
         } else if (k.type == KeyType.SHIFT) {
@@ -3581,18 +3584,13 @@ public class BlackBerryKeyboardView extends View {
                 float fitW = k.rect.width() * 0.78f;
                 float tw = mainTextPaint.measureText(k.main);
                 if (tw > fitW && tw > 0f) mainTextPaint.setTextSize(16f * scaledDensity * fitW / tw);
-            } else if (k.type == KeyType.BACKSPACE) {
-                // An icon like Shift, Enter and ?123: the "letter size" slider changes the
-                // letters only, so the icon keeps the size it has at the default (100%).
-                float letterScale = keyFontScale > 0f ? KeyboardPreferences.DEFAULT_KEY_FONT_SCALE / keyFontScale : 1f;
-                mainTextPaint.setTextSize(prevSize * 0.97f * letterScale);
             }
             String displayLabel = hindiDisplay(k.main);
             if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
                 displayLabel = k.main.toUpperCase(isTurkish ? TURKISH : Locale.ROOT);
             }
             float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
-            if (k.type != KeyType.BACKSPACE) textY = fitLabelInKey(k, displayLabel, textY);
+            textY = fitLabelInKey(k, displayLabel, textY);
             canvas.drawText(displayLabel, k.rect.centerX(), textY, mainTextPaint);
             mainTextPaint.setTextSize(prevSize);
         }
@@ -4324,46 +4322,13 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawGlobeIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        float r = 8.2f * density;
-        float prevW = iconStrokePaint.getStrokeWidth();
-        Paint.Style prevStyle = iconStrokePaint.getStyle();
-        iconStrokePaint.setStrokeWidth(1.7f * density);
-        iconStrokePaint.setStyle(Paint.Style.STROKE);
-
-        canvas.drawCircle(cx, cy, r, iconStrokePaint);
-        RectF meridian = drawRectA;
-        meridian.set(cx - r * 0.42f, cy - r, cx + r * 0.42f, cy + r);
-        canvas.drawOval(meridian, iconStrokePaint);
-        canvas.drawLine(cx - r, cy, cx + r, cy, iconStrokePaint);
-
-        iconStrokePaint.setStrokeWidth(prevW);
-        iconStrokePaint.setStyle(prevStyle);
+        msLanguage.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, iconStrokePaint.getColor(), false);
     }
 
     /** A simple outlined smiley for the emoji key: ring, two dot eyes and a smile. */
+    /** The emoji key's smiley. */
     private void drawEmojiLineIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        float r = 8.2f * density;
-        float prevW = iconStrokePaint.getStrokeWidth();
-        Paint.Style prevStyle = iconStrokePaint.getStyle();
-        Paint.Cap prevCap = iconStrokePaint.getStrokeCap();
-        iconStrokePaint.setStrokeWidth(1.7f * density);
-        iconStrokePaint.setStyle(Paint.Style.STROKE);
-        iconStrokePaint.setStrokeCap(Paint.Cap.ROUND);
-        canvas.drawCircle(cx, cy, r, iconStrokePaint);
-        RectF smile = drawRectA;
-        smile.set(cx - r * 0.5f, cy - r * 0.42f, cx + r * 0.5f, cy + r * 0.5f);
-        canvas.drawArc(smile, 25f, 130f, false, iconStrokePaint);
-        iconStrokePaint.setStyle(Paint.Style.FILL);
-        float eyeR = 1.1f * density;
-        canvas.drawCircle(cx - r * 0.36f, cy - r * 0.26f, eyeR, iconStrokePaint);
-        canvas.drawCircle(cx + r * 0.36f, cy - r * 0.26f, eyeR, iconStrokePaint);
-        iconStrokePaint.setStrokeWidth(prevW);
-        iconStrokePaint.setStyle(prevStyle);
-        iconStrokePaint.setStrokeCap(prevCap);
+        msEmoji.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, iconStrokePaint.getColor(), false);
     }
 
     /** Centre of a corner mark of the given radius, following each key style's own corner curve. */
@@ -4428,68 +4393,20 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawEmojiBadge(Canvas canvas, RectF rect) {
+        // The emoji key's smiley drawn small, in the hint color like the small alt-character
+        // hint (k.sub), so it reads as a subtle hint mark rather than a full icon.
         float badgeR = 4.5f * density;
         float[] badgePos = emojiBadgeCenter(rect, badgeR);
-        float bcx = badgePos[0], bcy = badgePos[1];
-        float prevBadgeW = iconStrokePaint.getStrokeWidth();
-        Paint.Style prevBadgeStyle = iconStrokePaint.getStyle();
-        int prevBadgeColor = iconStrokePaint.getColor();
-        // Colored like the small alt-character hint (k.sub) instead of the main key-glyph
-        // color, so this badge reads as a subtle hint mark rather than a full icon.
-        iconStrokePaint.setColor(subTextPaint.getColor());
-        iconStrokePaint.setStrokeWidth(1.25f * density);
-        iconStrokePaint.setStyle(Paint.Style.STROKE);
-        canvas.drawCircle(bcx, bcy, badgeR, iconStrokePaint);
-
-        // Same face as the emoji key's line icon (drawEmojiLineIcon), drawn small.
-        Paint.Cap prevBadgeCap = iconStrokePaint.getStrokeCap();
-        iconStrokePaint.setStrokeCap(Paint.Cap.ROUND);
-        RectF smileRect = drawRectA;
-        smileRect.set(bcx - badgeR * 0.5f, bcy - badgeR * 0.42f, bcx + badgeR * 0.5f, bcy + badgeR * 0.5f);
-        canvas.drawArc(smileRect, 25f, 130f, false, iconStrokePaint);
-        iconStrokePaint.setStrokeCap(prevBadgeCap);
-
-        iconStrokePaint.setStyle(Paint.Style.FILL);
-        float eyeR = 0.6f * density;
-        canvas.drawCircle(bcx - badgeR * 0.36f, bcy - badgeR * 0.26f, eyeR, iconStrokePaint);
-        canvas.drawCircle(bcx + badgeR * 0.36f, bcy - badgeR * 0.26f, eyeR, iconStrokePaint);
-
-        iconStrokePaint.setStrokeWidth(prevBadgeW);
-        iconStrokePaint.setStyle(prevBadgeStyle);
-        iconStrokePaint.setColor(prevBadgeColor);
+        msEmoji.draw(canvas, badgePos[0], badgePos[1], badgeR * 2.4f, subTextPaint.getColor(), false);
     }
 
     /**
-     * Drawn arrow-box + small "x" instead of the plain ⌫ glyph, so the box stays full key size
-     * while only the x mark (a fixed small fraction of it) stays small — the two can't be sized
-     * independently when it's a single rendered character.
+     * The delete key as an icon rather than the ⌫ character, which most phone fonts lack (the
+     * fallback font's glyph looked different on every phone). Its size does not follow the
+     * "letter size" slider, like Shift and Enter.
      */
     private void drawBackspaceIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        float r = 10.2f * density;
-        float prevW = iconStrokePaint.getStrokeWidth();
-        Paint.Style prevStyle = iconStrokePaint.getStyle();
-        iconStrokePaint.setStrokeWidth(2.0f * density);
-        iconStrokePaint.setStyle(Paint.Style.STROKE);
-
-        Path body = iconScratchPath;
-        body.reset();
-        body.moveTo(cx + r * 0.72f, cy - r * 0.55f);
-        body.lineTo(cx - r * 0.05f, cy - r * 0.55f);
-        body.lineTo(cx - r * 0.75f, cy);
-        body.lineTo(cx - r * 0.05f, cy + r * 0.55f);
-        body.lineTo(cx + r * 0.72f, cy + r * 0.55f);
-        body.close();
-        canvas.drawPath(body, iconStrokePaint);
-
-        float k = 1.2f * density;
-        float xc = cx + r * 0.18f;
-        canvas.drawLine(xc - k, cy - k, xc + k, cy + k, iconStrokePaint);
-        canvas.drawLine(xc - k, cy + k, xc + k, cy - k, iconStrokePaint);
-
-        iconStrokePaint.setStrokeWidth(prevW);
-        iconStrokePaint.setStyle(prevStyle);
+        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), 27f * density, mainTextPaint.getColor(), false);
     }
 
     private void drawEmojiIcon(Canvas canvas, RectF rect) {
@@ -4683,26 +4600,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawMicIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        float prevW = iconStrokePaint.getStrokeWidth();
-        Paint.Style prevStyle = iconStrokePaint.getStyle();
-        iconStrokePaint.setStrokeWidth(1.7f * density);
-        iconStrokePaint.setStyle(Paint.Style.STROKE);
-
-        RectF body = drawRectA;
-        body.set(cx - 3.5f * density, cy - 9.2f * density, cx + 3.5f * density, cy + 2.6f * density);
-        canvas.drawRoundRect(body, 3.5f * density, 3.5f * density, iconStrokePaint);
-
-        RectF arc = drawRectC;
-        arc.set(cx - 6.8f * density, cy - 5.4f * density, cx + 6.8f * density, cy + 8.0f * density);
-        canvas.drawArc(arc, 0f, 180f, false, iconStrokePaint);
-
-        canvas.drawLine(cx, cy + 8.0f * density, cx, cy + 9.8f * density, iconStrokePaint);
-        canvas.drawLine(cx - 3.6f * density, cy + 9.8f * density, cx + 3.6f * density, cy + 9.8f * density, iconStrokePaint);
-
-        iconStrokePaint.setStrokeWidth(prevW);
-        iconStrokePaint.setStyle(prevStyle);
+        msMic.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, iconStrokePaint.getColor(), false);
     }
 
     private void drawImageIcon(Canvas canvas, RectF rect) {
@@ -4792,50 +4690,62 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawToolbarIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        float prevW = iconStrokePaint.getStrokeWidth();
-        iconStrokePaint.setStrokeWidth(1.6f * density);
-        float halfW = 8f * density;
-        float gap = 4.6f * density;
-        canvas.drawLine(cx - halfW, cy - gap, cx + halfW, cy - gap, iconStrokePaint);
-        canvas.drawLine(cx - halfW, cy, cx + halfW, cy, iconStrokePaint);
-        canvas.drawLine(cx - halfW, cy + gap, cx + halfW, cy + gap, iconStrokePaint);
-        iconStrokePaint.setStrokeWidth(prevW);
+        msMenu.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, iconStrokePaint.getColor(), false);
     }
 
     // Reused by the icon drawing below instead of a new Path/Paint on every frame.
     private final Path iconScratchPath = new Path();
-    private final Paint shiftArrowPaint = newShiftArrowPaint();
 
-    private static Paint newShiftArrowPaint() {
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeJoin(Paint.Join.ROUND);
-        p.setStrokeCap(Paint.Cap.ROUND);
-        return p;
+    // Key icons from Google's Material Symbols (Rounded, Apache 2.0), kept as vector drawables
+    // and tinted with the theme's colors when drawn.
+    private final KeyIcon msShift = new KeyIcon(getContext(), R.drawable.ms_shift);
+    private final KeyIcon msBackspace = new KeyIcon(getContext(), R.drawable.ms_backspace);
+    private final KeyIcon msEmoji = new KeyIcon(getContext(), R.drawable.ms_sentiment_satisfied);
+    private final KeyIcon msLanguage = new KeyIcon(getContext(), R.drawable.ms_language);
+    private final KeyIcon msEnter = new KeyIcon(getContext(), R.drawable.ms_keyboard_return);
+    private final KeyIcon msSearch = new KeyIcon(getContext(), R.drawable.ms_search);
+    private final KeyIcon msCheck = new KeyIcon(getContext(), R.drawable.ms_check);
+    private final KeyIcon msArrowForward = new KeyIcon(getContext(), R.drawable.ms_arrow_forward);
+    private final KeyIcon msSend = new KeyIcon(getContext(), R.drawable.ms_send);
+    private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_menu);
+    private final KeyIcon msMic = new KeyIcon(getContext(), R.drawable.ms_mic);
+
+    /** One vector icon, drawn centred and square at a given size, tinted only when its color changes. */
+    private static final class KeyIcon {
+        private final Drawable drawable;
+        private int tint;
+        private boolean tinted;
+
+        KeyIcon(Context context, int resId) {
+            Drawable d = context.getDrawable(resId);
+            drawable = d != null ? d.mutate() : null;
+        }
+
+        void draw(Canvas canvas, float cx, float cy, float sizePx, int color, boolean mirror) {
+            if (drawable == null) return;
+            if (!tinted || tint != color) {
+                drawable.setTint(color);
+                tint = color;
+                tinted = true;
+            }
+            int half = Math.round(sizePx / 2f);
+            int x = Math.round(cx), y = Math.round(cy);
+            drawable.setBounds(x - half, y - half, x + half, y + half);
+            if (mirror) {
+                int saved = canvas.save();
+                canvas.scale(-1f, 1f, x, y);
+                drawable.draw(canvas);
+                canvas.restoreToCount(saved);
+            } else {
+                drawable.draw(canvas);
+            }
+        }
     }
 
     private void drawShiftKeyIcon(Canvas canvas, RectF rect) {
         int prevColor = mainTextPaint.getColor();
         int color = (isCapsLock || isShift) ? 0xFF3B82F6 : prevColor;
-        float u = density * 1.08f;
-        float cx = rect.centerX();
-        float cy = rect.centerY() + 1f * density;
-        Path arrow = iconScratchPath;
-        arrow.reset();
-        arrow.moveTo(cx, cy - 7.5f * u);
-        arrow.lineTo(cx + 7.5f * u, cy + 0.5f * u);
-        arrow.lineTo(cx + 3.8f * u, cy + 0.5f * u);
-        arrow.lineTo(cx + 3.8f * u, cy + 6.6f * u);
-        arrow.lineTo(cx - 3.8f * u, cy + 6.6f * u);
-        arrow.lineTo(cx - 3.8f * u, cy + 0.5f * u);
-        arrow.lineTo(cx - 7.5f * u, cy + 0.5f * u);
-        arrow.close();
-        Paint ap = shiftArrowPaint;
-        ap.setStrokeWidth(2.0f * density);
-        ap.setColor(color);
-        canvas.drawPath(arrow, ap);
+        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, 27f * density, color, false);
 
         if (isCapsLock) {
             float lineHalfW = 9f * density;
@@ -4897,78 +4807,23 @@ public class BlackBerryKeyboardView extends View {
             default:
                 break;
         }
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        float halfW = 12.0f * density;
-        float halfH = 7.8f * density;
-        float arrowHead = 5.8f * density;
-
-        Path path = iconScratchPath;
-        path.reset();
-        path.moveTo(cx + halfW, cy - halfH);
-        path.lineTo(cx + halfW, cy + 2f * density);
-        path.lineTo(cx - halfW, cy + 2f * density);
-
-        path.moveTo(cx - halfW + arrowHead, cy + 2f * density - arrowHead);
-        path.lineTo(cx - halfW, cy + 2f * density);
-        path.lineTo(cx - halfW + arrowHead, cy + 2f * density + arrowHead);
-
-        canvas.drawPath(path, enterArrowPaint);
+        msEnter.draw(canvas, rect.centerX(), rect.centerY(), 28f * density, enterArrowPaint.getColor(), false);
     }
 
     private void drawSearchIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX() - 1.5f * density;
-        float cy = rect.centerY() - 1.5f * density;
-        float r = 6.2f * density;
-        canvas.drawCircle(cx, cy, r, enterArrowPaint);
-        float hx1 = cx + r * 0.72f, hy1 = cy + r * 0.72f;
-        canvas.drawLine(hx1, hy1, hx1 + 5.5f * density, hy1 + 5.5f * density, enterArrowPaint);
+        msSearch.draw(canvas, rect.centerX(), rect.centerY(), 27f * density, enterArrowPaint.getColor(), false);
     }
 
     private void drawCheckIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        Path path = iconScratchPath;
-        path.reset();
-        path.moveTo(cx - 9f * density, cy);
-        path.lineTo(cx - 2.5f * density, cy + 6.5f * density);
-        path.lineTo(cx + 9f * density, cy - 7f * density);
-        canvas.drawPath(path, enterArrowPaint);
+        msCheck.draw(canvas, rect.centerX(), rect.centerY(), 27f * density, enterArrowPaint.getColor(), false);
     }
 
     private void drawArrowRightIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        float halfW = 9f * density;
-        float head = 6f * density;
-        boolean rtl = isRtlScript();
-        float dir = rtl ? -1f : 1f;
-        Path path = iconScratchPath;
-        path.reset();
-        path.moveTo(cx - dir * halfW, cy);
-        path.lineTo(cx + dir * halfW, cy);
-        path.moveTo(cx + dir * (halfW - head), cy - head);
-        path.lineTo(cx + dir * halfW, cy);
-        path.lineTo(cx + dir * (halfW - head), cy + head);
-        canvas.drawPath(path, enterArrowPaint);
+        msArrowForward.draw(canvas, rect.centerX(), rect.centerY(), 27f * density, enterArrowPaint.getColor(), isRtlScript());
     }
 
     private void drawSendIcon(Canvas canvas, RectF rect) {
-        float cx = rect.centerX();
-        float cy = rect.centerY();
-        boolean rtl = isRtlScript();
-        float dir = rtl ? -1f : 1f;
-        Path path = iconScratchPath;
-        path.reset();
-        path.moveTo(cx - dir * 8.5f * density, cy - 6.5f * density);
-        path.lineTo(cx + dir * 9f * density, cy);
-        path.lineTo(cx - dir * 8.5f * density, cy + 6.5f * density);
-        path.lineTo(cx - dir * 2.5f * density, cy);
-        path.close();
-        Paint.Style prevStyle = enterArrowPaint.getStyle();
-        enterArrowPaint.setStyle(Paint.Style.FILL);
-        canvas.drawPath(path, enterArrowPaint);
-        enterArrowPaint.setStyle(prevStyle);
+        msSend.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, enterArrowPaint.getColor(), isRtlScript());
     }
 
     // Letters that can follow the word being typed (folded), and how to fold a key's letter the
