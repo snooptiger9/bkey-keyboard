@@ -126,8 +126,11 @@ public class ModernIconView extends View {
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        float w = getWidth();
-        float h = getHeight();
+        drawIcon(canvas, getWidth(), getHeight());
+    }
+
+    /** Draws the icon in a w x h box at the canvas origin; the keyboard's bar paints its tools with it too. */
+    void drawIcon(Canvas canvas, float w, float h) {
         float cx = w / 2f;
         float cy = h / 2f;
         float r = Math.min(w, h) * 0.36f * iconScale;

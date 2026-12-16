@@ -89,6 +89,8 @@ public class BlackBerryKeyboardView extends View {
         default void onKeyWordFlick(int suggestionIndex) {}
         void onEnterKey();
         void onToggleClipboardMenu();
+        /** A tap on one of the empty bar's tools (a KeyboardPreferences.CLIP_BTN_* id). */
+        default void onBarTool(String tool) {}
 
         void onVoiceInputRequested();
         void onToggleEmoji();
@@ -159,6 +161,15 @@ public class BlackBerryKeyboardView extends View {
     private final Paint voicePulsePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private boolean toolbarIdleMode = false;
+
+    // Tools in the empty bar (the buttons chosen for the clipboard header), shown only while it
+    // has nothing else to show: an empty field, or words-above-the-letters mode.
+    private final List<String> barTools = new ArrayList<>();
+    private final List<ModernIconView> barToolIcons = new ArrayList<>();
+    private final List<RectF> barToolRects = new ArrayList<>();
+    private int barToolColor = 0;
+    private boolean barToolsAllowed = false;
+    private int barToolPressed = -1;
 
     /** Where picked words fly: a layer of the keyboard window above the keys (see flyingWordLayer()). */
     private TopOverlayCanvasView topOverlayView;
@@ -1446,6 +1457,72 @@ public class BlackBerryKeyboardView extends View {
 
     public boolean isToolbarIdleMode() {
         return toolbarIdleMode;
+    }
+
+    /** The tools for the empty bar, as KeyboardPreferences.CLIP_BTN_* ids, in order. */
+    public void setBarTools(List<String> tools) {
+        if (barTools.equals(tools)) return;
+        barTools.clear();
+        barTools.addAll(tools);
+        barToolIcons.clear();
+        barToolRects.clear();
+        barToolColor = iconStrokePaint.getColor();
+        for (String t : tools) {
+            ModernIconView icon = new ModernIconView(getContext(), barToolIconType(t), barToolColor, Color.TRANSPARENT);
+            icon.setStyle(0.64f, 1.7f);
+            barToolIcons.add(icon);
+            barToolRects.add(new RectF());
+        }
+        barToolPressed = -1;
+        invalidate();
+    }
+
+    /** Whether the bar may show its tools while it is idle. */
+    public void setBarToolsAllowed(boolean allowed) {
+        if (barToolsAllowed == allowed) return;
+        barToolsAllowed = allowed;
+        barToolPressed = -1;
+        invalidate();
+    }
+
+    private boolean barToolsShowing() {
+        return toolbarIdleMode && barToolsAllowed && !barTools.isEmpty();
+    }
+
+    private static int barToolIconType(String tool) {
+        if (KeyboardPreferences.CLIP_BTN_SETTINGS.equals(tool)) return ModernIconView.ICON_SETTINGS_GEAR;
+        if (KeyboardPreferences.CLIP_BTN_ONE_HAND.equals(tool)) return ModernIconView.ICON_ONE_HAND;
+        if (KeyboardPreferences.CLIP_BTN_RESIZE.equals(tool)) return ModernIconView.ICON_RESIZE_HEIGHT;
+        if (KeyboardPreferences.CLIP_BTN_MIC.equals(tool)) return ModernIconView.ICON_MIC;
+        return ModernIconView.ICON_TEXT_CURSOR;
+    }
+
+    private int barToolAt(float x, float y) {
+        for (int i = 0; i < barToolRects.size(); i++) {
+            if (barToolRects.get(i).contains(x, y)) return i;
+        }
+        return -1;
+    }
+
+    private void drawBarTools(Canvas canvas) {
+        float left = suggestionRects[0].left;
+        float right = suggestionRects[2].right;
+        float step = (right - left) / barTools.size();
+        float box = 38f * density;
+        int color = iconStrokePaint.getColor();
+        boolean recolor = color != barToolColor;
+        barToolColor = color;
+        for (int i = 0; i < barTools.size(); i++) {
+            RectF r = barToolRects.get(i);
+            r.set(left + i * step, suggestionRects[0].top, left + (i + 1) * step, suggestionRects[0].bottom);
+            if (i == barToolPressed) canvas.drawRect(r, sugFlashPaint);
+            ModernIconView icon = barToolIcons.get(i);
+            if (recolor) icon.setColors(color, Color.TRANSPARENT);
+            int save = canvas.save();
+            canvas.translate(r.centerX() - box / 2f, r.centerY() - box / 2f);
+            icon.drawIcon(canvas, box, box);
+            canvas.restoreToCount(save);
+        }
     }
 
     public void resetShiftState() {
@@ -3074,6 +3151,7 @@ public class BlackBerryKeyboardView extends View {
             }
 
         }
+        if (barToolsShowing()) drawBarTools(canvas);
 
         // The line under the suggestion bar is a touch softer than the theme's line color.
         int fretAlpha = fretLinePaint.getAlpha();
@@ -5207,6 +5285,7 @@ public class BlackBerryKeyboardView extends View {
                 touchDownSuggestionSlot = -1;
                 menuButtonPressed = false;
                 micButtonPressed = false;
+                barToolPressed = -1;
                 touchDownKey = null;
                 visualPressedKey = null;
                 activePreviewKey = null;
@@ -5242,6 +5321,17 @@ public class BlackBerryKeyboardView extends View {
                     soundController.playKeyClick();
                     invalidate();
                     return true;
+                }
+
+                if (y <= sugBottom && barToolsShowing()) {
+                    barToolPressed = barToolAt(x, y);
+                    if (barToolPressed >= 0) {
+                        suggestionTouchDownTime = SystemClock.uptimeMillis();
+                        vibrateTap(false);
+                        soundController.playKeyClick();
+                        invalidate();
+                        return true;
+                    }
                 }
 
                 if (y <= sugBottom) {
@@ -5426,6 +5516,7 @@ public class BlackBerryKeyboardView extends View {
                     isDragging = true;
                     menuButtonPressed = false;
                     micButtonPressed = false;
+                    barToolPressed = -1;
                     handler.removeCallbacks(longPressRunnable);
                     handler.removeCallbacks(repeatBackspaceRunnable);
                     handler.removeCallbacks(suggestionLongPressRunnable);
@@ -5533,12 +5624,14 @@ public class BlackBerryKeyboardView extends View {
                 KeyDef key = touchDownKey;
                 boolean wasMenuPressed = menuButtonPressed;
                 boolean wasMicPressed = micButtonPressed;
+                int wasToolPressed = barToolPressed;
 
                 touchDownKey = null;
                 visualPressedKey = null;
                 activePreviewKey = null;
                 menuButtonPressed = false;
                 micButtonPressed = false;
+                barToolPressed = -1;
                 isDragging = false;
                 invalidate();
 
@@ -5558,6 +5651,17 @@ public class BlackBerryKeyboardView extends View {
 
                 if (wasMenuPressed && menuButtonRect.contains(x, y)) {
                     if (listener != null) listener.onToggleClipboardMenu();
+                    return true;
+                }
+
+                if (wasToolPressed >= 0) {
+                    // A finger grazing the bar on its way to the keys is not a tap (see MIN_SUGGESTION_TAP_HOLD_MS).
+                    if (event.getActionMasked() == MotionEvent.ACTION_UP && barToolsShowing()
+                            && barToolAt(x, y) == wasToolPressed
+                            && SystemClock.uptimeMillis() - suggestionTouchDownTime >= MIN_SUGGESTION_TAP_HOLD_MS
+                            && listener != null) {
+                        listener.onBarTool(barTools.get(wasToolPressed));
+                    }
                     return true;
                 }
 

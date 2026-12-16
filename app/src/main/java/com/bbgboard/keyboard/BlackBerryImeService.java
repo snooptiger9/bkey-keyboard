@@ -2078,6 +2078,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.setNumericFieldMode(numericOnly);
         }
         updateClipMicVisibility();
+        updateBarTools();
     }
 
     private void applyOneHandedMode() {
@@ -2097,6 +2098,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         matchDrawerHeightToKeyboard(emojiDrawerView);
         // The "one-hand" shortcut in the clipboard header is pointless once it is already on.
         applyClipHeaderButtons();
+        updateBarTools();
         updateOneHandedSwitchButton();
     }
 
@@ -2251,6 +2253,47 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (clipMicHeaderBtn == null || keyboardPrefs == null) return;
         boolean chosen = keyboardPrefs.getClipHeaderButtons().contains(KeyboardPreferences.CLIP_BTN_MIC);
         clipMicHeaderBtn.setVisibility(!chosen || keyboardPrefs.isVoiceButtonEnabled() || passwordFieldActive ? View.GONE : View.VISIBLE);
+    }
+
+    /** The empty bar's tools: the buttons chosen for the clipboard header, in its order and by its rules. */
+    private void updateBarTools() {
+        if (keyboardView == null || keyboardPrefs == null) return;
+        List<String> chosen = keyboardPrefs.getClipHeaderButtons();
+        List<String> tools = new ArrayList<>();
+        for (String b : KeyboardPreferences.CLIP_BUTTONS_ALL) {
+            if (!chosen.contains(b)) continue;
+            if (KeyboardPreferences.CLIP_BTN_ONE_HAND.equals(b) && keyboardPrefs.getOneHandedMode() != 0) continue;
+            if (KeyboardPreferences.CLIP_BTN_MIC.equals(b)
+                    && (keyboardPrefs.isVoiceButtonEnabled() || passwordFieldActive)) continue;
+            tools.add(b);
+        }
+        keyboardView.setBarTools(tools);
+    }
+
+    @Override
+    public void onBarTool(String tool) {
+        try {
+            if (KeyboardPreferences.CLIP_BTN_SETTINGS.equals(tool)) {
+                openAppSettingsActivity();
+            } else if (KeyboardPreferences.CLIP_BTN_ONE_HAND.equals(tool)) {
+                keyboardPrefs.setOneHandedMode(2);
+                applyOneHandedMode();
+            } else if (KeyboardPreferences.CLIP_BTN_RESIZE.equals(tool)) {
+                keyboardView.setResizeDragMode(!keyboardView.isResizeDragMode());
+            } else if (KeyboardPreferences.CLIP_BTN_MIC.equals(tool)) {
+                onVoiceInputRequested();
+            } else if (KeyboardPreferences.CLIP_BTN_EDIT.equals(tool)) {
+                onToggleClipboardMenu();
+                showTextEditPanel(true);
+            }
+        } catch (Exception e) {
+            AppLogger.log("BlackBerryImeService", "onBarTool()", e);
+        }
+    }
+
+    /** Words above the letters: the bar shows no words, only its tools. */
+    private boolean keyWordsModeActive() {
+        return keyboardPrefs.isWordsOnKeysEnabled() && !hindiTranslitActive() && !banglaPhoneticActive();
     }
 
     @Override
@@ -3026,6 +3069,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
 
         if (ctx[0].isEmpty() && (ctx[1] == null || ctx[1].isEmpty())) {
+            // The tools show only in a fully empty field (or in words-above-the-letters mode).
+            keyboardView.setBarToolsAllowed(keyWordsModeActive() || fieldIsEmpty(chipIc));
             keyboardView.setToolbarIdleMode(true);
             keyboardView.setSuggestions(java.util.Collections.<String>emptyList());
             keyboardView.setEmojiKeySuggestion(null);
@@ -3056,7 +3101,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // Composing languages (abc → Hindi/Bangla) type Latin keys into another script, so their
         // keys cannot be checked against the words.
         final boolean touchHintOk = !c0.isEmpty() && !hindiTranslitActive() && !banglaPhoneticActive();
-        final boolean keyWordsMode = keyboardPrefs.isWordsOnKeysEnabled() && !hindiTranslitActive() && !banglaPhoneticActive();
+        final boolean keyWordsMode = keyWordsModeActive();
         final boolean strongCorrect = keyboardPrefs.isAutoCorrectStrong();
         final boolean latinCase = latinCaseLanguage();
         final String shownContext = shownKey(c0, c1);   // taken now, with the language of this request
@@ -3095,6 +3140,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     if (keyWordsMode) {
                         // Words above the letters: the bar shows its tools, the words sit on the keys.
                         barWordsHidden = true;
+                        keyboardView.setBarToolsAllowed(true);
                         keyboardView.setToolbarIdleMode(true);
                         keyboardView.setSuggestions(java.util.Collections.<String>emptyList());
                         // The three slots, then the next-best words to fill a key two slots would share.
