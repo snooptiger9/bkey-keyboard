@@ -3146,6 +3146,8 @@ public class BlackBerryKeyboardView extends View {
     private KeyNodeApi29 keyNode;
     private boolean keyNodeFailed;
     private boolean keyLayerOnGpu;
+    // Each drawing path is written to the error log once per app run, so it can be checked on a phone.
+    private static int keyPathLogged;
     // The hint text's size and alignment as each key saw them while the picture was drawn, so a
     // key drawn again on top gets exactly the same hint (the space bar changes them mid-loop).
     private final java.util.IdentityHashMap<KeyDef, float[]> keyLayerSubState = new java.util.IdentityHashMap<>();
@@ -3295,10 +3297,12 @@ public class BlackBerryKeyboardView extends View {
                 }
                 keyLayerTop = layerTop;
                 keyLayerOnGpu = true;
+                logKeyPath(1, "keys drawn on the GPU (RenderNode)", null);
                 return true;
             } catch (Throwable t) {
                 if (keyNode != null) keyNode.discard();
                 keyNodeFailed = true; // keep the bitmap from now on
+                logKeyPath(4, "GPU key drawing failed, using the bitmap", t);
             }
         }
         if (keyLayerFailed) return false;
@@ -3319,9 +3323,16 @@ public class BlackBerryKeyboardView extends View {
             return false;
         }
         drawKeyLayer(new Canvas(keyLayer), layerTop, now);
+        logKeyPath(2, "keys drawn from the bitmap", null);
         keyLayerTop = layerTop;
         keyLayerSig = keyLayerSignature();
         return true;
+    }
+
+    private static void logKeyPath(int bit, String msg, Throwable t) {
+        if ((keyPathLogged & bit) != 0) return;
+        keyPathLogged |= bit;
+        android.util.Log.e("bkey", msg, t);
     }
 
     /** Draws the keys in their resting state, with the key area's top at the canvas's top. */
