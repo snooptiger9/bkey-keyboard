@@ -1062,7 +1062,7 @@ public class BlackBerryKeyboardView extends View {
             popupCardBorderPaint.setColor(Color.parseColor("#8E7CC3"));
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#5B4E9A"));
-            iconStrokePaint.setColor(Color.parseColor("#EDE9FE"));
+            iconStrokePaint.setColor(mainTextPaint.getColor());
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
             bgShellPaint.setColor(Color.parseColor("#EAEEF3"));
@@ -1110,7 +1110,7 @@ public class BlackBerryKeyboardView extends View {
             popupCardBorderPaint.setColor(Color.parseColor("#475569"));
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#334155"));
-            iconStrokePaint.setColor(Color.parseColor("#E2E8F0"));
+            iconStrokePaint.setColor(mainTextPaint.getColor());
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_FOREST_GREEN) {
             bgShellPaint.setColor(Color.parseColor("#0A1511"));
@@ -1134,7 +1134,7 @@ public class BlackBerryKeyboardView extends View {
             popupCardBorderPaint.setColor(Color.parseColor("#3F6B52"));
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#2A4A39"));
-            iconStrokePaint.setColor(Color.parseColor("#DCFCE7"));
+            iconStrokePaint.setColor(mainTextPaint.getColor());
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else {
             bgShellPaint.setColor(Color.parseColor("#111111"));
@@ -1158,7 +1158,7 @@ public class BlackBerryKeyboardView extends View {
             popupCardBorderPaint.setColor(Color.parseColor("#525B6C"));
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#3A3A3A"));
-            iconStrokePaint.setColor(Color.parseColor("#E5E7EB"));
+            iconStrokePaint.setColor(mainTextPaint.getColor());
             enterArrowPaint.setColor(mainTextPaint.getColor());
         }
     }
@@ -1498,6 +1498,12 @@ public class BlackBerryKeyboardView extends View {
         }
         stripToolsShown = true;
         invalidate();
+    }
+
+    /** The bar looks like the toolbar only once its tools are in; while they wait for deleting to
+     *  settle it keeps the plain bar, so it never shows a half-built toolbar. */
+    private boolean toolbarLook() {
+        return toolbarIdleMode && (stripToolsShown || stripTools.isEmpty());
     }
 
     private boolean stripToolsShowing() {
@@ -3082,7 +3088,7 @@ public class BlackBerryKeyboardView extends View {
 
         drawToolbarIcon(canvas, menuButtonRect);
         // Like Gboard, the toolbar has no dividers; they only separate the suggestions.
-        if (!toolbarIdleMode) {
+        if (!toolbarLook()) {
             canvas.drawLine(menuButtonRect.right, sugTop + 5f * density, menuButtonRect.right, sugBottom - 5f * density, keyDividerPaint);
         }
         if (voiceEnabled) {
@@ -3104,7 +3110,7 @@ public class BlackBerryKeyboardView extends View {
 
         for (int i = 0; i < 3; i++) {
             RectF r = suggestionRects[i];
-            if (i < 2 && !toolbarIdleMode) {
+            if (i < 2 && !toolbarLook()) {
                 canvas.drawLine(r.right, sugTop + 5f * density, r.right, sugBottom - 5f * density, keyDividerPaint);
             }
 

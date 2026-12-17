@@ -3526,6 +3526,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             uiHandler.removeCallbacks(undoChipReveal);
             uiHandler.postDelayed(undoChipReveal,
                     Math.max(30L, UNDO_CHIP_DELAY_MS - (SystemClock.uptimeMillis() - undoRecordTime) + 20L));
+            // The field was emptied: stay on the plain bar until the Undo card comes in, rather
+            // than starting the toolbar only for the card to replace it a moment later.
+            if (ctx[0].isEmpty() && (ctx[1] == null || ctx[1].isEmpty()) && waitingChip(chipIc, ctx[0]) == null) {
+                keyboardView.setToolbarIdleMode(false);
+                keyboardView.setSuggestions(java.util.Collections.<String>emptyList());
+                keyboardView.setEmojiKeySuggestion(null);
+                keyboardView.clearKeyWords();
+                return;
+            }
         }
         if (otpChipWins(chipIc) && ctx[0].isEmpty() && fieldIsEmpty(chipIc)) {
 
