@@ -65,6 +65,7 @@ public class ModernIconView extends View {
     public static final int ICON_GIF_BOX = 53;
 
     private boolean filled = false;
+    private boolean bold = false;
     private float iconScale = 1f;
     private boolean pillBackground = false;
 
@@ -76,6 +77,12 @@ public class ModernIconView extends View {
     /** Icon size as a share of the view. The stroke width is part of each icon's art now, so strokeDp is not used. */
     public void setStyle(float scale, float strokeDp) {
         this.iconScale = scale;
+        invalidate();
+    }
+
+    /** Weight 400 art, as in Gboard's toolbar, for the icons that have it. */
+    public void setBold(boolean bold) {
+        this.bold = bold;
         invalidate();
     }
 
@@ -144,7 +151,7 @@ public class ModernIconView extends View {
 
     /** The icon's vector drawable, loaded again only when the type, fill or color changed. */
     private Drawable iconDrawable() {
-        int res = iconRes(iconType, filled);
+        int res = bold ? iconResBold(iconType) : iconRes(iconType, filled);
         if (res != drawableRes) {
             Drawable d = res != 0 ? getContext().getDrawable(res) : null;
             drawable = d != null ? d.mutate() : null;
@@ -161,6 +168,26 @@ public class ModernIconView extends View {
     }
 
     /** Google's Material Symbols (Rounded, Apache 2.0) for each icon type. */
+    /** The toolbar's icons at weight 400, a little bolder than the rest of the keyboard's. */
+    static int iconResBold(int type) {
+        switch (type) {
+            case ICON_SETTINGS_GEAR: return R.drawable.ms_settings_w400;
+            case ICON_EMOJI_SMILE: return R.drawable.ms_sentiment_satisfied_w400;
+            case ICON_CLIPBOARD_PAD: return R.drawable.ms_content_paste_w400;
+            case ICON_ONE_HAND: return R.drawable.ms_mobile_hand_w400;
+            case ICON_RESIZE_HEIGHT: return R.drawable.ms_height_w400;
+            case ICON_THEME_PALETTE: return R.drawable.ms_palette_w400;
+            case ICON_GLOBE_LANG: return R.drawable.ms_language_w400;
+            case ICON_TEXT_CURSOR: return R.drawable.ms_text_select_start_w400;
+            case ICON_GIF_BOX: return R.drawable.ms_gif_box_w400;
+            case ICON_CLOSE: return R.drawable.ms_close_w400;
+            case ICON_EDIT_PENCIL: return R.drawable.ms_edit_w400;
+            case ICON_CHECK: return R.drawable.ms_enter_check;
+            case ICON_MIC: return R.drawable.ms_mic_w400;
+            default: return iconRes(type, false);
+        }
+    }
+
     static int iconRes(int type, boolean filled) {
         switch (type) {
             case ICON_BACK_KEYBOARD: return R.drawable.ms_keyboard;

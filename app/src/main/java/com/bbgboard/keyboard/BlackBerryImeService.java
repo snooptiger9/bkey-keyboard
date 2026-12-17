@@ -2396,6 +2396,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int edge = keyboardView != null ? Math.round(keyboardView.getBottomRowEdgeInsetPx(getResources().getDisplayMetrics().widthPixels)) : 0;
         ModernIconView close = new ModernIconView(this, ModernIconView.ICON_CLOSE, labelC(), pressedC());
         close.setPillBackground(true);
+        close.setBold(true);
         close.setStyle(0.76f, 1.7f);
         LinearLayout.LayoutParams lpClose = new LinearLayout.LayoutParams(dp(38), Math.min(barH, dp(38)));
         lpClose.leftMargin = edge + dp(2);
@@ -2457,6 +2458,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         for (final String id : bar) {
             FrameLayout slot = new FrameLayout(this);
             ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
+            icon.setBold(true);
             icon.setStyle(1f / 0.828f, 1.7f);
             slot.addView(icon, new FrameLayout.LayoutParams(iconPx, iconPx, Gravity.CENTER));
             if (toolsEditMode) {
@@ -2557,6 +2559,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         edit.setBackground(editBg);
         ModernIconView editIcon = new ModernIconView(this,
                 toolsEditMode ? ModernIconView.ICON_CHECK : ModernIconView.ICON_EDIT_PENCIL, labelC(), Color.TRANSPARENT);
+        editIcon.setBold(true);
         editIcon.setStyle(1f / 0.828f, 1.7f);
         edit.addView(editIcon, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
         edit.setContentDescription(toolsEditMode ? "Done" : "Edit");
@@ -2581,6 +2584,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         tile.setBackground(bg);
         tile.setPaddingRelative(dp(13), 0, toolsEditMode ? dp(8) : dp(12), 0);
         ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
+        icon.setBold(true);
         icon.setStyle(1f / 0.828f, 1.7f);
         tile.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
         TextView label = new TextView(this);
@@ -2694,6 +2698,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         toolDragFromBar = fromBar;
         ModernIconView f = new ModernIconView(this, StripTools.iconType(id), labelC(), keyBgC());
         f.setPillBackground(true);
+        f.setBold(true);
         f.setStyle(0.75f, 1.7f);
         f.setElevation(dp(6));
         rootContainer.addView(f, new FrameLayout.LayoutParams(dp(48), dp(48)));

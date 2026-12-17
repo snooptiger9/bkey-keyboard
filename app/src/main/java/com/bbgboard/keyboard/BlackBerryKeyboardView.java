@@ -1172,7 +1172,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private float getSuggestionBarHeight() {
-        return 36f * density * suggestionBarScale;
+        return 44f * density * suggestionBarScale;
     }
 
     private float getKeyRowHeight() {
@@ -1477,7 +1477,7 @@ public class BlackBerryKeyboardView extends View {
         stripToolIcons.clear();
         stripToolRects.clear();
         for (String t : tools) {
-            stripToolIcons.add(new KeyIcon(getContext(), ModernIconView.iconRes(StripTools.iconType(t), false)));
+            stripToolIcons.add(new KeyIcon(getContext(), ModernIconView.iconResBold(StripTools.iconType(t))));
             stripToolRects.add(new RectF());
         }
         stripToolPressed = -1;
@@ -4801,8 +4801,8 @@ public class BlackBerryKeyboardView extends View {
     private final KeyIcon msCheck = new KeyIcon(getContext(), R.drawable.ms_enter_check);
     private final KeyIcon msArrowForward = new KeyIcon(getContext(), R.drawable.ms_enter_arrow_forward);
     private final KeyIcon msSend = new KeyIcon(getContext(), R.drawable.ms_enter_send);
-    private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_menu);
-    private final KeyIcon msMic = new KeyIcon(getContext(), R.drawable.ms_mic);
+    private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_menu_w400);
+    private final KeyIcon msMic = new KeyIcon(getContext(), R.drawable.ms_mic_w400);
 
     /** One vector icon, drawn centred and square at a given size, tinted only when its color changes. */
     private static final class KeyIcon {
