@@ -1516,7 +1516,7 @@ public class BlackBerryKeyboardView extends View {
         RectF first = suggestionRects[0];
         float slot = (suggestionRects[2].right - first.left) / Math.max(1, stripTools.size());
         float left = first.left;
-        float iconSize = 23f * density * Math.min(1.15f, suggestionBarScale);
+        float iconSize = 25f * density * Math.min(1.15f, suggestionBarScale);
         int color = iconStrokePaint.getColor();
         for (int i = 0; i < stripTools.size(); i++) {
             RectF r = stripToolRects.get(i);

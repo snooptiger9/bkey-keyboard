@@ -2374,7 +2374,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private LinearLayout toolsHeaderTools;
     private LinearLayout toolsGrid;
-    private ModernIconView toolsEditBtn;
 
     /** Gboard-style tools panel: the bar keeps its tools with an X in place of the left button,
      *  and the keys give way to tiles. The pencil lets the user pick the bar's tools. */
@@ -2397,7 +2396,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int edge = keyboardView != null ? Math.round(keyboardView.getBottomRowEdgeInsetPx(getResources().getDisplayMetrics().widthPixels)) : 0;
         ModernIconView close = new ModernIconView(this, ModernIconView.ICON_CLOSE, labelC(), pressedC());
         close.setPillBackground(true);
-        close.setStyle(0.62f, 1.7f);
+        close.setStyle(0.76f, 1.7f);
         LinearLayout.LayoutParams lpClose = new LinearLayout.LayoutParams(dp(38), Math.min(barH, dp(38)));
         lpClose.leftMargin = edge + dp(2);
         lpClose.rightMargin = dp(2);
@@ -2413,21 +2412,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         toolsHeaderTools.setGravity(Gravity.CENTER_VERTICAL);
         header.addView(toolsHeaderTools, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
-        toolsEditBtn = new ModernIconView(this, ModernIconView.ICON_EDIT_PENCIL, labelC(), Color.TRANSPARENT);
-        toolsEditBtn.setStyle(0.6f, 1.7f);
-        LinearLayout.LayoutParams lpEdit = new LinearLayout.LayoutParams(dp(42), ViewGroup.LayoutParams.MATCH_PARENT);
-        lpEdit.rightMargin = edge;
-        header.addView(toolsEditBtn, lpEdit);
-        toolsEditBtn.setOnClickListener(v -> {
-            soundController.playKeyClick();
-            toolsEditMode = !toolsEditMode;
-            refreshToolsPanel();
-        });
-
+        // Same room on the right as the X takes on the left, so the tools sit centred.
+        LinearLayout.LayoutParams lpEnd = new LinearLayout.LayoutParams(dp(42), ViewGroup.LayoutParams.MATCH_PARENT);
+        lpEnd.rightMargin = edge;
+        header.addView(new View(this), lpEnd);
 
         toolsGrid = new LinearLayout(this);
         toolsGrid.setOrientation(LinearLayout.VERTICAL);
-        toolsGrid.setPadding(edge + dp(8), dp(8), edge + dp(8), dp(10));
+        toolsGrid.setPadding(edge + dp(27), dp(16), edge + dp(27), dp(10));
         panel.addView(toolsGrid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         return panel;
     }
@@ -2459,13 +2451,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void refreshToolsPanel() {
         if (toolsHeaderTools == null || toolsGrid == null) return;
         final List<String> bar = keyboardPrefs.getStripTools(gifToolAvailable());
-        toolsEditBtn.setIconType(toolsEditMode ? ModernIconView.ICON_CHECK : ModernIconView.ICON_EDIT_PENCIL);
-        toolsEditBtn.setColors(toolsEditMode ? labelC() : labelC(), toolsEditMode ? pressedC() : Color.TRANSPARENT);
-        toolsEditBtn.setPillBackground(toolsEditMode);
-
         toolsHeaderTools.removeAllViews();
         // Same drawn size as the icons on the main bar (BlackBerryKeyboardView.drawStripTools).
-        int iconPx = Math.round(dp(23) * Math.min(1.15f, keyboardPrefs.getSuggestionBarScale()));
+        int iconPx = Math.round(dp(25) * Math.min(1.15f, keyboardPrefs.getSuggestionBarScale()));
         for (final String id : bar) {
             FrameLayout slot = new FrameLayout(this);
             ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
@@ -2474,8 +2462,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (toolsEditMode) {
                 View badge = editBadge(false);
                 FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER);
-                badge.setTranslationX(iconPx / 2f + dp(4));
-                badge.setTranslationY(-iconPx / 2f);
+                badge.setTranslationX(iconPx / 2f + dp(2));
+                badge.setTranslationY(-iconPx / 2f + dp(5));
                 slot.addView(badge, blp);
             }
             slot.setAlpha(toolUsable(id) ? 1f : 0.4f);
@@ -2499,20 +2487,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 : keyboardView != null && keyboardView.getWidth() > 0 ? keyboardView.getWidth()
                 : getResources().getDisplayMetrics().widthPixels;
         pageW -= toolsGrid.getPaddingLeft() + toolsGrid.getPaddingRight();
-        // Rows are 56dp, or less on a short keyboard so three always fit above the page dots.
-        int rowH = dp(56);
+        // Rows are 52dp, or less on a short keyboard so three always fit above the edit button.
+        final int colGap = dp(14), rowGap = dp(8), bottomRowH = dp(31);
+        int rowH = dp(52);
         int kbH = keyboardView != null ? keyboardView.getHeight() : 0;
         if (kbH > 0) {
             int barH = Math.round(keyboardView.getSuggestionBarHeightPx());
             int avail = kbH - barH - toolsGrid.getPaddingTop() - toolsGrid.getPaddingBottom()
-                    - (pages > 1 ? dp(18) : 0) - dp(20);
+                    - bottomRowH - dp(8) - 2 * rowGap;
             rowH = Math.max(dp(40), Math.min(rowH, avail / 3));
         }
 
-        final HorizontalScrollView pager = new HorizontalScrollView(this);
-        pager.setHorizontalScrollBarEnabled(false);
-        pager.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        pager.setFillViewport(true);
+        final ToolsPager pager = new ToolsPager(this);
         LinearLayout strip = new LinearLayout(this);
         strip.setOrientation(LinearLayout.HORIZONTAL);
         pager.addView(strip, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -2529,73 +2515,87 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_HORIZONTAL);
                 LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowH);
-                rlp.topMargin = i == from ? 0 : dp(10);
+                rlp.topMargin = i == from ? 0 : rowGap;
                 page.addView(row, rlp);
-                int half = (pageW - dp(8)) / 2;
+                int half = (pageW - colGap) / 2;
                 for (int j = i; j < Math.min(to, i + 2); j++) {
                     LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(half, ViewGroup.LayoutParams.MATCH_PARENT);
-                    if (j > i) tlp.leftMargin = dp(8);
-                    row.addView(buildToolTile(tiles.get(j)), tlp);
+                    if (j > i) tlp.leftMargin = colGap;
+                    row.addView(buildToolTile(tiles.get(j), rowH), tlp);
                 }
             }
         }
 
+        FrameLayout bottom = new FrameLayout(this);
+        LinearLayout.LayoutParams bottomLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, bottomRowH);
+        bottomLp.topMargin = dp(8);
+        toolsGrid.addView(bottom, bottomLp);
+
+        final LinearLayout dots = new LinearLayout(this);
+        dots.setGravity(Gravity.CENTER);
         if (pages > 1) {
-            final LinearLayout dots = new LinearLayout(this);
-            dots.setGravity(Gravity.CENTER);
             for (int p = 0; p < pages; p++) {
                 View dot = new View(this);
-                dot.setBackground(roundedBg(labelC(), 3));
+                dot.setBackground(roundedBg(labelC(), 4));
                 dot.setAlpha(p == 0 ? 0.9f : 0.3f);
                 LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(6), dp(6));
-                dlp.leftMargin = dp(4);
-                dlp.rightMargin = dp(4);
+                dlp.leftMargin = dp(3);
+                dlp.rightMargin = dp(3);
                 dots.addView(dot, dlp);
             }
-            LinearLayout.LayoutParams dotsLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(14));
-            dotsLp.topMargin = dp(4);
-            toolsGrid.addView(dots, dotsLp);
-            final int fPageW = pageW;
-            final int[] downX = {0};
-            pager.setOnTouchListener((v, e) -> {
-                int act = e.getActionMasked();
-                if (act == MotionEvent.ACTION_DOWN) downX[0] = pager.getScrollX();
-                if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
-                    int start = Math.round(downX[0] / (float) fPageW);
-                    int moved = pager.getScrollX() - downX[0];
-                    int target = start + (moved > fPageW / 6 ? 1 : moved < -fPageW / 6 ? -1 : 0);
-                    final int dest = Math.max(0, Math.min(pages - 1, target));
-                    pager.post(() -> pager.smoothScrollTo(dest * fPageW, 0));
-                    for (int p = 0; p < dots.getChildCount(); p++) dots.getChildAt(p).setAlpha(p == dest ? 0.9f : 0.3f);
-                    return true;
-                }
-                return false;
-            });
         }
+        bottom.addView(dots, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER));
+        pager.setPageListener(page -> {
+            for (int p = 0; p < dots.getChildCount(); p++) dots.getChildAt(p).setAlpha(p == page ? 0.9f : 0.3f);
+        });
+
+        FrameLayout edit = new FrameLayout(this);
+        GradientDrawable editBg = new GradientDrawable();
+        editBg.setCornerRadius(bottomRowH / 2f);
+        if (toolsEditMode) editBg.setColor(pressedC());
+        else editBg.setStroke(Math.max(1, dp(1)), (labelC() & 0x00FFFFFF) | (110 << 24));
+        edit.setBackground(editBg);
+        ModernIconView editIcon = new ModernIconView(this,
+                toolsEditMode ? ModernIconView.ICON_CHECK : ModernIconView.ICON_EDIT_PENCIL, labelC(), Color.TRANSPARENT);
+        editIcon.setStyle(1f / 0.828f, 1.7f);
+        edit.addView(editIcon, new FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER));
+        edit.setContentDescription(toolsEditMode ? "Done" : "Edit");
+        edit.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            toolsEditMode = !toolsEditMode;
+            refreshToolsPanel();
+        });
+        bottom.addView(edit, new FrameLayout.LayoutParams(dp(71), bottomRowH, Gravity.END | Gravity.CENTER_VERTICAL));
     }
 
-    private View buildToolTile(final String id) {
+    private View buildToolTile(final String id, int height) {
+        String text = toolLabel(id);
         LinearLayout tile = new LinearLayout(this);
         tile.setOrientation(LinearLayout.HORIZONTAL);
         tile.setGravity(Gravity.CENTER_VERTICAL);
+        tile.setLayoutDirection(android.text.BidiFormatter.getInstance().isRtl(text)
+                ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(keyBgC());
-        bg.setCornerRadius(dp(28));
+        bg.setCornerRadius(height / 2f);
         tile.setBackground(bg);
-        tile.setPadding(dp(18), 0, dp(12), 0);
+        tile.setPaddingRelative(dp(13), 0, toolsEditMode ? dp(8) : dp(12), 0);
         ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
-        icon.setStyle(0.9f, 1.7f);
-        tile.addView(icon, new LinearLayout.LayoutParams(dp(25), dp(25)));
+        icon.setStyle(1f / 0.828f, 1.7f);
+        tile.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
         TextView label = new TextView(this);
-        label.setText(toolLabel(id));
+        label.setText(text);
         label.setTextColor(labelC());
-        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+        // Edit mode gives room to the + badge, so every name there is a little smaller alike.
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, toolsEditMode ? 15f : 18f);
         label.setSingleLine(true);
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        label.setPadding(dp(12), 0, dp(4), 0);
-        tile.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        label.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        label.setPaddingRelative(dp(13), 0, dp(2), 0);
+        label.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        tile.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         if (toolsEditMode) {
-            tile.addView(editBadge(true), new LinearLayout.LayoutParams(dp(24), dp(24)));
+            tile.addView(editBadge(true), new LinearLayout.LayoutParams(dp(22), dp(22)));
         }
         boolean usable = toolUsable(id);
         if (!usable && !toolsEditMode) tile.setAlpha(0.4f);
@@ -2633,6 +2633,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void attachToolDrag(final View v, final String id, final boolean fromBar) {
         final int slop = android.view.ViewConfiguration.get(this).getScaledTouchSlop();
         final float[] down = new float[2];
+        // A tile on the pages starts its drag on a long press or a mostly vertical move,
+        // so a sideways swipe still turns the page (like a launcher's home screen).
+        final Runnable longPress = () -> {
+            if (toolsEditMode && toolDragFloat == null && v.isPressed()) {
+                v.setPressed(false);
+                v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+                startToolDrag(v, id, fromBar);
+                moveToolDrag(down[0], down[1]);
+            }
+        };
         v.setOnTouchListener((view, e) -> {
             if (!toolsEditMode) return false;
             switch (e.getActionMasked()) {
@@ -2640,21 +2650,33 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     down[0] = e.getRawX();
                     down[1] = e.getRawY();
                     view.setPressed(true);
+                    if (!fromBar) view.postDelayed(longPress, android.view.ViewConfiguration.getLongPressTimeout());
                     return true;
                 case MotionEvent.ACTION_MOVE:
                     if (toolDragFloat == null) {
-                        if (Math.hypot(e.getRawX() - down[0], e.getRawY() - down[1]) < slop) return true;
+                        float dx = e.getRawX() - down[0], dy = e.getRawY() - down[1];
+                        if (Math.hypot(dx, dy) < slop) return true;
+                        if (!fromBar && Math.abs(dx) > Math.abs(dy)) {
+                            // Sideways: leave it to the pages.
+                            view.removeCallbacks(longPress);
+                            view.setPressed(false);
+                            return false;
+                        }
+                        view.removeCallbacks(longPress);
                         view.setPressed(false);
                         startToolDrag(view, id, fromBar);
                     }
                     moveToolDrag(e.getRawX(), e.getRawY());
                     return true;
                 case MotionEvent.ACTION_UP:
-                    view.setPressed(false);
-                    if (toolDragFloat == null) view.performClick();
-                    else endToolDrag(e.getRawX(), e.getRawY(), false);
+                    view.removeCallbacks(longPress);
+                    if (toolDragFloat == null) {
+                        if (view.isPressed()) view.performClick();
+                        view.setPressed(false);
+                    } else endToolDrag(e.getRawX(), e.getRawY(), false);
                     return true;
                 case MotionEvent.ACTION_CANCEL:
+                    view.removeCallbacks(longPress);
                     view.setPressed(false);
                     if (toolDragFloat != null) endToolDrag(e.getRawX(), e.getRawY(), true);
                     return true;
@@ -6487,5 +6509,66 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
 
         selectEmojiBarTab(false);
+    }
+
+    /** The tool tiles' pages: a swipe or a flick in either direction moves one whole page,
+     *  the way a ViewPager snaps, and the dots follow. */
+    private static final class ToolsPager extends HorizontalScrollView {
+        interface PageListener { void onPage(int page); }
+        private PageListener listener;
+        private boolean flung;
+        private int startPage;
+
+        ToolsPager(android.content.Context context) {
+            super(context);
+            setHorizontalScrollBarEnabled(false);
+            setOverScrollMode(View.OVER_SCROLL_NEVER);
+            setFillViewport(true);
+        }
+
+        void setPageListener(PageListener l) {
+            listener = l;
+        }
+
+        private int pageCount() {
+            View child = getChildAt(0);
+            return child == null || getWidth() == 0 ? 1 : Math.max(1, Math.round(child.getWidth() / (float) getWidth()));
+        }
+
+        @Override
+        public boolean onInterceptTouchEvent(MotionEvent e) {
+            if (e.getActionMasked() == MotionEvent.ACTION_DOWN && getWidth() > 0) {
+                startPage = Math.round(getScrollX() / (float) getWidth());
+            }
+            return super.onInterceptTouchEvent(e);
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent e) {
+            int act = e.getActionMasked();
+            if (act == MotionEvent.ACTION_DOWN && getWidth() > 0) startPage = Math.round(getScrollX() / (float) getWidth());
+            if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) flung = false;
+            boolean handled = super.onTouchEvent(e);
+            if ((act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) && !flung && getWidth() > 0) {
+                // A slow swipe past a fifth of the page still turns it.
+                float moved = getScrollX() - startPage * getWidth();
+                int dir = Math.abs(moved) > getWidth() / 5f ? (moved > 0 ? 1 : -1) : 0;
+                goTo(startPage + dir);
+            }
+            return handled;
+        }
+
+        @Override
+        public void fling(int velocityX) {
+            if (getWidth() == 0) return;
+            flung = true;
+            goTo(startPage + (velocityX > 0 ? 1 : -1));
+        }
+
+        private void goTo(int page) {
+            int dest = Math.max(0, Math.min(pageCount() - 1, page));
+            smoothScrollTo(dest * getWidth(), 0);
+            if (listener != null) listener.onPage(dest);
+        }
     }
 }
