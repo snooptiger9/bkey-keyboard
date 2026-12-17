@@ -4499,11 +4499,14 @@ public class BlackBerryKeyboardView extends View {
     /** The emoji suggestion, drawn small and centred in the key's top-right corner. */
     private void drawCornerEmojiSuggestion(Canvas canvas, RectF rect, String emoji) {
         float size = 9.5f * scaledDensity;
-        float[] pos = emojiCornerCenter(rect, size * 0.5f);
         float prevSize = mainTextPaint.getTextSize();
         Paint.Align prevAlign = mainTextPaint.getTextAlign();
         mainTextPaint.setTextSize(size);
         mainTextPaint.setTextAlign(Paint.Align.CENTER);
+        // Placed by the glyph's real size (an emoji is wider than its font size) and in the same
+        // spot as the smiley mark it replaces, so it keeps clear of the key's edges.
+        float half = Math.max(mainTextPaint.measureText(emoji), mainTextPaint.descent() - mainTextPaint.ascent()) / 2f;
+        float[] pos = emojiBadgeCenter(rect, half);
         float baseline = pos[1] - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f;
         canvas.drawText(emoji, pos[0], baseline, mainTextPaint);
         mainTextPaint.setTextSize(prevSize);
