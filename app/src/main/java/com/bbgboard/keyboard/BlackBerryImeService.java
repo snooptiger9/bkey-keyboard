@@ -2405,6 +2405,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private FrameLayout toolsHeaderTools;
+    private ModernIconView toolsHeaderMic;
     private LinearLayout toolsGrid;
 
     /** Gboard-style tools panel: the bar keeps its tools with an X in place of the left button,
@@ -2441,6 +2442,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // Placed in refreshToolsPanel, where the toolbar's own tools are.
         toolsHeaderTools = new FrameLayout(this);
         header.addView(toolsHeaderTools, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        // The mic stays where it is on the toolbar, as on Gboard; a tap goes back to the keys and listens.
+        toolsHeaderMic = new ModernIconView(this, ModernIconView.ICON_MIC, labelC(), keyBgC());
+        toolsHeaderMic.setBold(true);
+        toolsHeaderMic.setPillBackground(true);
+        toolsHeaderMic.setContentDescription("Voice typing");
+        toolsHeaderMic.setOnClickListener(v -> {
+            showKeyboardMain();
+            onVoiceInputRequested();
+        });
+        header.addView(toolsHeaderMic, new FrameLayout.LayoutParams(dp(37), dp(37), Gravity.RIGHT | Gravity.CENTER_VERTICAL));
 
         toolsGrid = new LinearLayout(this);
         toolsGrid.setOrientation(LinearLayout.VERTICAL);
@@ -2493,6 +2505,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         toolsHeaderTools.setLayoutParams(areaLp);
         int iconPx = Math.round(keyboardView.getStripIconSizePx());
         int slotW = Math.round(pitch);
+        if (toolsHeaderMic != null) {
+            boolean mic = keyboardView.isVoiceButtonShown();
+            toolsHeaderMic.setVisibility(mic ? View.VISIBLE : View.GONE);
+            if (mic) {
+                // Same middle as the toolbar's mic (42dp wide, at the keyboard's edge), same icon size.
+                FrameLayout.LayoutParams mlp = (FrameLayout.LayoutParams) toolsHeaderMic.getLayoutParams();
+                mlp.rightMargin = Math.round(keyboardView.getBottomRowEdgeInsetPx(kbW) + dp(21) - mlp.width / 2f);
+                toolsHeaderMic.setLayoutParams(mlp);
+                toolsHeaderMic.setColors(keyboardView.getToolbarIconColor(), keyBgC());
+                toolsHeaderMic.setStyle(keyboardView.getStripIconSizePx() / (mlp.width * 0.36f * 2.3f), 1.7f);
+            }
+        }
         for (int i = 0; i < n; i++) {
             final String id = bar.get(i);
             FrameLayout slot = new FrameLayout(this);
@@ -3273,6 +3297,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         ic.setSelection(target, target);
         curSelStart = target;
         curSelEnd = target;
+    }
+
+    @Override
+    public void onCursorLine(boolean down) {
+        // Only where there are lines: in a one-line field the arrow keys would move focus away.
+        if (getCurrentInputConnection() == null || !isMultiLineTextField(getCurrentInputEditorInfo())) return;
+        finishRomanComposing();
+        sendDownUpKeyEvents(down ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
+        // The app placed the cursor itself, so the next sideways step reads where it is now.
+        curSelStart = -1;
+        curSelEnd = -1;
+        lastCursorStepTime = 0L;
+        invalidateTextCache();
     }
 
     private boolean isRtlAroundCursor(CharSequence before, CharSequence after) {

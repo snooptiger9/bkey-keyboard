@@ -102,6 +102,9 @@ public class BlackBerryKeyboardView extends View {
 
         void onCursorStep(boolean moveRight);
 
+        /** Space-bar cursor moved up or down a line, like BlackBerry's touch keyboard. */
+        default void onCursorLine(boolean down) {}
+
         void onEmojiSuggestionAccepted(String emoji);
     }
 
@@ -465,6 +468,7 @@ public class BlackBerryKeyboardView extends View {
 
     private boolean spaceCursorModeActive = false;
     private float spaceCursorStepBaseX = 0f;
+    private float spaceCursorStepBaseY = 0f;
     private final Runnable spaceCursorHoldRunnable = new Runnable() {
         @Override
         public void run() {
@@ -473,6 +477,7 @@ public class BlackBerryKeyboardView extends View {
                     && Math.abs(lastTouchX - startX) < 14f * density) {
                 spaceCursorModeActive = true;
                 spaceCursorStepBaseX = startX;
+                spaceCursorStepBaseY = lastTouchY;
                 vibrateTap(true);
             }
         }
@@ -1570,6 +1575,11 @@ public class BlackBerryKeyboardView extends View {
     public float stripToolCenterX(int i, int count, int w) {
         float left = stripToolsLeft(w), slot = stripToolPitch(count, w);
         return left + (stripToolsRight(w) - left - slot * count) / 2f + (i + 0.5f) * slot;
+    }
+
+    /** Whether the bar shows the mic (off in password fields and when turned off in settings). */
+    public boolean isVoiceButtonShown() {
+        return voiceEnabled;
     }
 
     public float getStripIconSizePx() {
@@ -5476,6 +5486,20 @@ public class BlackBerryKeyboardView extends View {
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorStep(false);
                         spaceCursorStepBaseX -= cursorStepPx;
+                    }
+                    // Up and down a line take a longer move, so a sideways slide never changes line.
+                    float lineStepPx = 28f * density;
+                    while (y - spaceCursorStepBaseY >= lineStepPx) {
+                        spaceCursorStepped = true;
+                        handler.removeCallbacks(spacePickerRunnable);
+                        listener.onCursorLine(true);
+                        spaceCursorStepBaseY += lineStepPx;
+                    }
+                    while (y - spaceCursorStepBaseY <= -lineStepPx) {
+                        spaceCursorStepped = true;
+                        handler.removeCallbacks(spacePickerRunnable);
+                        listener.onCursorLine(false);
+                        spaceCursorStepBaseY -= lineStepPx;
                     }
                     return true;
                 }
