@@ -3111,10 +3111,7 @@ public class BlackBerryKeyboardView extends View {
         }
 
         drawToolbarIcon(canvas, menuButtonRect);
-        // Like Gboard, the toolbar has no dividers; they only separate the suggestions.
-        if (!toolbarLook()) {
-            canvas.drawLine(menuButtonRect.right, sugTop + 5f * density, menuButtonRect.right, sugBottom - 5f * density, keyDividerPaint);
-        }
+        // Like Gboard, no line beside the tools button (or the mic); lines only separate the suggestions.
         if (voiceEnabled) {
             long vNow = SystemClock.uptimeMillis();
             boolean voiceFading = !voiceListening && vNow - voiceStopTime < VOICE_FADE_MS;
