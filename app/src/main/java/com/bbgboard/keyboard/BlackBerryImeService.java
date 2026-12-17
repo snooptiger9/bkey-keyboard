@@ -2495,10 +2495,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int kbW = keyboardLayoutWidth();
         int n = bar.size();
         float pitch = keyboardView.stripToolPitch(n, kbW);
-        // The area is the toolbar's whole words' space (four slots fill it), also the drop target.
-        float quarter = keyboardView.stripToolPitch(4, kbW);
-        int areaLeft = Math.round(keyboardView.stripToolCenterX(0, 4, kbW) - quarter / 2f);
-        int areaRight = Math.round(keyboardView.stripToolCenterX(3, 4, kbW) + quarter / 2f);
+        // The area is the toolbar's words' space, also the drop target.
+        int areaLeft = Math.round(keyboardView.stripToolsLeft(kbW));
+        int areaRight = Math.round(keyboardView.stripToolsRight(kbW));
         FrameLayout.LayoutParams areaLp = (FrameLayout.LayoutParams) toolsHeaderTools.getLayoutParams();
         areaLp.leftMargin = areaLeft;
         areaLp.width = Math.max(0, areaRight - areaLeft);

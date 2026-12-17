@@ -1558,23 +1558,33 @@ public class BlackBerryKeyboardView extends View {
     }
 
     /** The words' space between the tools button and the mic, for a keyboard {@code w} wide. */
-    private float stripToolsLeft(int w) {
+    public float stripToolsLeft(int w) {
         return getBottomRowEdgeInsetPx(w) + 42f * density;
     }
 
-    private float stripToolsRight(int w) {
+    public float stripToolsRight(int w) {
         return w - getBottomRowEdgeInsetPx(w) - (voiceEnabled ? 42f * density : 0f);
     }
 
-    /** Toolbar tools keep the pitch they have when four share the bar, so three sit just as close. */
-    public float stripToolPitch(int count, int w) {
-        return (stripToolsRight(w) - stripToolsLeft(w)) / Math.max(4, count);
+    /** Middles of the tools button and of the mic's place (used even when the mic is off). */
+    private float menuCenterX(int w) {
+        return getBottomRowEdgeInsetPx(w) + 21f * density;
     }
 
-    /** Middle of tool {@code i} of {@code count}; the group is centred in the words' space. The tools panel uses it too. */
+    private float micCenterX(int w) {
+        return w - getBottomRowEdgeInsetPx(w) - 21f * density;
+    }
+
+    /** Every icon on the bar, the tools button and the mic included, sits the same distance
+     *  from the next; with the mic off, the last tool takes the mic's place. */
+    public float stripToolPitch(int count, int w) {
+        int gaps = Math.max(1, voiceEnabled ? count + 1 : count);
+        return (micCenterX(w) - menuCenterX(w)) / gaps;
+    }
+
+    /** Middle of tool {@code i} of {@code count}. The tools panel uses it too. */
     public float stripToolCenterX(int i, int count, int w) {
-        float left = stripToolsLeft(w), slot = stripToolPitch(count, w);
-        return left + (stripToolsRight(w) - left - slot * count) / 2f + (i + 0.5f) * slot;
+        return menuCenterX(w) + (i + 1) * stripToolPitch(count, w);
     }
 
     /** Whether the bar shows the mic (off in password fields and when turned off in settings). */
