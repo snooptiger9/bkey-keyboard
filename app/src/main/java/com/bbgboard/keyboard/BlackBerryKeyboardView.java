@@ -278,6 +278,8 @@ public class BlackBerryKeyboardView extends View {
     private final Paint popupHighlightPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint popupTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final android.graphics.Rect previewTextBounds = new android.graphics.Rect();
+    // The toolbar's icons, a step softer than the letters on dark themes.
+    private int toolbarIconColor = Color.WHITE;
     private final Paint iconStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint enterArrowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private int enterActionId = android.view.inputmethod.EditorInfo.IME_ACTION_NONE;
@@ -1051,7 +1053,7 @@ public class BlackBerryKeyboardView extends View {
             fretLinePaint.setColor(0x26FFFFFF);
             keyDividerPaint.setColor(0x24FFFFFF);
             // Dark themes: a soft off-white for the letters (as Gboard does), not pure white.
-            mainTextPaint.setColor(Color.parseColor("#ECE9F6"));
+            mainTextPaint.setColor(Color.parseColor("#E2DFEB"));
             subTextPaint.setColor(Color.parseColor("#D8CFF2"));
             sugTextPaint.setColor(Color.parseColor("#E9E4FF"));
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1063,6 +1065,7 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#5B4E9A"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
+            toolbarIconColor = Color.parseColor("#D7D4E0");
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
             bgShellPaint.setColor(Color.parseColor("#EAEEF3"));
@@ -1087,6 +1090,7 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(Color.parseColor("#0F172A"));
             popupEdgePaint.setColor(Color.parseColor("#C5CDD8"));
             iconStrokePaint.setColor(Color.parseColor("#334155"));
+            toolbarIconColor = iconStrokePaint.getColor();
             enterArrowPaint.setColor(Color.parseColor("#1E293B"));
         } else if (themeMode == KeyboardPreferences.THEME_MIDNIGHT_SLATE) {
             bgShellPaint.setColor(Color.parseColor("#0B1120"));
@@ -1099,7 +1103,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#334155"));
             fretLinePaint.setColor(Color.parseColor("#26334D"));
             keyDividerPaint.setColor(Color.parseColor("#172236"));
-            mainTextPaint.setColor(Color.parseColor("#E2E8F0"));
+            mainTextPaint.setColor(Color.parseColor("#D8DEE5"));
             subTextPaint.setColor(Color.parseColor("#94A3B8"));
             sugTextPaint.setColor(Color.parseColor("#E2E8F0"));
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1111,6 +1115,7 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#334155"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
+            toolbarIconColor = Color.parseColor("#CED4DB");
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_FOREST_GREEN) {
             bgShellPaint.setColor(Color.parseColor("#0A1511"));
@@ -1123,7 +1128,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#2A4A39"));
             fretLinePaint.setColor(Color.parseColor("#264034"));
             keyDividerPaint.setColor(Color.parseColor("#16281F"));
-            mainTextPaint.setColor(Color.parseColor("#DCEBE2"));
+            mainTextPaint.setColor(Color.parseColor("#D2E1D8"));
             subTextPaint.setColor(Color.parseColor("#86A896"));
             sugTextPaint.setColor(Color.parseColor("#DCFCE7"));
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1135,6 +1140,7 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#2A4A39"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
+            toolbarIconColor = Color.parseColor("#C9D6CE");
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else {
             bgShellPaint.setColor(Color.parseColor("#111111"));
@@ -1147,7 +1153,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#3A3A3A"));
             fretLinePaint.setColor(Color.parseColor("#3B3B3B"));
             keyDividerPaint.setColor(Color.parseColor("#363636"));
-            mainTextPaint.setColor(Color.parseColor("#E3E3E3"));
+            mainTextPaint.setColor(Color.parseColor("#D9D9D9"));
             subTextPaint.setColor(Color.parseColor("#9CA3AF"));
             sugTextPaint.setColor(Color.parseColor("#E5E7EB"));
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1159,6 +1165,7 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#3A3A3A"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
+            toolbarIconColor = Color.parseColor("#CFCFCF");
             enterArrowPaint.setColor(mainTextPaint.getColor());
         }
     }
@@ -1523,7 +1530,7 @@ public class BlackBerryKeyboardView extends View {
         float slot = (suggestionRects[2].right - first.left) / Math.max(1, stripTools.size());
         float left = first.left;
         float iconSize = 23f * density * Math.min(1.15f, suggestionBarScale);
-        int color = iconStrokePaint.getColor();
+        int color = toolbarIconColor;
         for (int i = 0; i < stripTools.size(); i++) {
             RectF r = stripToolRects.get(i);
             r.set(left + i * slot, first.top, left + (i + 1) * slot, first.bottom);
@@ -4706,7 +4713,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawMicIcon(Canvas canvas, RectF rect) {
-        msMic.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, iconStrokePaint.getColor(), false);
+        msMic.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, toolbarIconColor, false);
     }
 
     private void drawImageIcon(Canvas canvas, RectF rect) {
@@ -4797,7 +4804,7 @@ public class BlackBerryKeyboardView extends View {
 
     private void drawToolbarIcon(Canvas canvas, RectF rect) {
         // Gboard's four-square tools button.
-        msMenu.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, iconStrokePaint.getColor(), false);
+        msMenu.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, toolbarIconColor, false);
     }
 
     // Reused by the icon drawing below instead of a new Path/Paint on every frame.
