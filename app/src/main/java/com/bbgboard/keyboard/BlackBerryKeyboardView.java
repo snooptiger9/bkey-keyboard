@@ -1065,7 +1065,8 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#5B4E9A"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
-            toolbarIconColor = mainTextPaint.getColor();
+            // A step softer than the letters, so the toolbar stays quieter than the keys.
+            toolbarIconColor = Color.parseColor("#D7D4E0");
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
             bgShellPaint.setColor(Color.parseColor("#EAEEF3"));
@@ -1115,7 +1116,8 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#334155"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
-            toolbarIconColor = mainTextPaint.getColor();
+            // A step softer than the letters, so the toolbar stays quieter than the keys.
+            toolbarIconColor = Color.parseColor("#CED4DB");
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_FOREST_GREEN) {
             bgShellPaint.setColor(Color.parseColor("#0A1511"));
@@ -1140,7 +1142,8 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#2A4A39"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
-            toolbarIconColor = mainTextPaint.getColor();
+            // A step softer than the letters, so the toolbar stays quieter than the keys.
+            toolbarIconColor = Color.parseColor("#C9D6CE");
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else {
             bgShellPaint.setColor(Color.parseColor("#111111"));
@@ -1165,7 +1168,8 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#3A3A3A"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
-            toolbarIconColor = mainTextPaint.getColor();
+            // A step softer than the letters, so the toolbar stays quieter than the keys.
+            toolbarIconColor = Color.parseColor("#CFCFCF");
             enterArrowPaint.setColor(mainTextPaint.getColor());
         }
     }
@@ -1492,6 +1496,13 @@ public class BlackBerryKeyboardView extends View {
     }
 
     /** The tools for the empty bar, as StripTools ids, in order. */
+    private final java.util.Set<String> dimmedStripTools = new java.util.HashSet<>();
+
+    /** A tool that can't be used here (one-handed on a big screen) is drawn greyed out. */
+    public void setStripToolDimmed(String id, boolean dimmed) {
+        if (dimmed ? dimmedStripTools.add(id) : dimmedStripTools.remove(id)) invalidate();
+    }
+
     public void setStripTools(List<String> tools) {
         if (stripTools.equals(tools)) return;
         stripTools.clear();
@@ -1534,21 +1545,51 @@ public class BlackBerryKeyboardView extends View {
 
     private int stripToolAt(float x, float y) {
         for (int i = 0; i < stripToolRects.size(); i++) {
-            if (stripToolRects.get(i).contains(x, y)) return i;
+            if (stripToolRects.get(i).contains(x, y)) {
+                return i < stripTools.size() && dimmedStripTools.contains(stripTools.get(i)) ? -1 : i;
+            }
         }
         return -1;
     }
 
+    /** The words' space between the tools button and the mic, for a keyboard {@code w} wide. */
+    private float stripToolsLeft(int w) {
+        return getBottomRowEdgeInsetPx(w) + 42f * density;
+    }
+
+    private float stripToolsRight(int w) {
+        return w - getBottomRowEdgeInsetPx(w) - (voiceEnabled ? 42f * density : 0f);
+    }
+
+    /** Toolbar tools keep the pitch they have when four share the bar, so three sit just as close. */
+    public float stripToolPitch(int count, int w) {
+        return (stripToolsRight(w) - stripToolsLeft(w)) / Math.max(4, count);
+    }
+
+    /** Middle of tool {@code i} of {@code count}; the group is centred in the words' space. The tools panel uses it too. */
+    public float stripToolCenterX(int i, int count, int w) {
+        float left = stripToolsLeft(w), slot = stripToolPitch(count, w);
+        return left + (stripToolsRight(w) - left - slot * count) / 2f + (i + 0.5f) * slot;
+    }
+
+    public float getStripIconSizePx() {
+        return 23f * density * Math.min(1.15f, suggestionBarScale);
+    }
+
+    public int getToolbarIconColor() {
+        return toolbarIconColor;
+    }
+
     private void drawStripTools(Canvas canvas) {
-        // Spread evenly over the words' space, like the three suggestion slots.
         RectF first = suggestionRects[0];
-        float slot = (suggestionRects[2].right - first.left) / Math.max(1, stripTools.size());
-        float left = first.left;
-        float iconSize = 23f * density * Math.min(1.15f, suggestionBarScale);
+        int n = stripTools.size();
+        float slot = stripToolPitch(n, getWidth());
+        float iconSize = getStripIconSizePx();
         int color = toolbarIconColor;
-        for (int i = 0; i < stripTools.size(); i++) {
+        for (int i = 0; i < n; i++) {
             RectF r = stripToolRects.get(i);
-            r.set(left + i * slot, first.top, left + (i + 1) * slot, first.bottom);
+            float cx = stripToolCenterX(i, n, getWidth());
+            r.set(cx - slot / 2f, first.top, cx + slot / 2f, first.bottom);
             if (i == stripToolPressed) {
                 // A compact pill around the icon, not the whole slot.
                 float ph = Math.min(r.height() - 8f * density, 30f * density);
@@ -1556,7 +1597,8 @@ public class BlackBerryKeyboardView extends View {
                 drawRectB.set(r.centerX() - pw / 2f, r.centerY() - ph / 2f, r.centerX() + pw / 2f, r.centerY() + ph / 2f);
                 canvas.drawRoundRect(drawRectB, ph / 2f, ph / 2f, sugFlashPaint);
             }
-            stripToolIcons.get(i).draw(canvas, r.centerX(), r.centerY(), iconSize, color, false);
+            int c = dimmedStripTools.contains(stripTools.get(i)) ? (color & 0x00FFFFFF) | 0x66000000 : color;
+            stripToolIcons.get(i).draw(canvas, r.centerX(), r.centerY(), iconSize, c, false);
         }
     }
 
@@ -4524,7 +4566,7 @@ public class BlackBerryKeyboardView extends View {
      * "letter size" slider, like Shift and Enter.
      */
     private void drawBackspaceIcon(Canvas canvas, RectF rect) {
-        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), 27f * density, mainTextPaint.getColor(), false);
+        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), 29f * density, mainTextPaint.getColor(), false);
     }
 
     private void drawEmojiIcon(Canvas canvas, RectF rect) {
@@ -4730,7 +4772,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawMicIcon(Canvas canvas, RectF rect) {
-        msMic.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, toolbarIconColor, false);
+        msMic.draw(canvas, rect.centerX(), rect.centerY(), getStripIconSizePx(), toolbarIconColor, false);
     }
 
     private void drawImageIcon(Canvas canvas, RectF rect) {
@@ -4876,7 +4918,7 @@ public class BlackBerryKeyboardView extends View {
     private void drawShiftKeyIcon(Canvas canvas, RectF rect) {
         int prevColor = mainTextPaint.getColor();
         int color = (isCapsLock || isShift) ? 0xFF3B82F6 : prevColor;
-        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, 27f * density, color, false);
+        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, 29f * density, color, false);
 
         if (isCapsLock) {
             float lineHalfW = 9f * density;

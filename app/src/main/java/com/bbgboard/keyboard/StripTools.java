@@ -50,7 +50,7 @@ final class StripTools {
             case CLIPBOARD: return ModernIconView.ICON_CLIPBOARD_PAD;
             case ONE_HAND: return ModernIconView.ICON_ONE_HAND;
             case RESIZE: return ModernIconView.ICON_RESIZE_HEIGHT;
-            case THEMES: return ModernIconView.ICON_THEME_PALETTE;
+            case THEMES: return ModernIconView.ICON_PALETTE_BRUSH; // same brush as the Theme row in settings
             case LANGUAGES: return ModernIconView.ICON_GLOBE_LANG;
             case GIF: return ModernIconView.ICON_GIF_BOX;
             default: return ModernIconView.ICON_TEXT_CURSOR;

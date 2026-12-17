@@ -367,8 +367,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
      * blocked} for a code (3), screenshot (2) or copied text (4), or null.
      */
     private Object[] waitingChip(InputConnection ic, String prefix) {
-        if (prefix == null || !prefix.isEmpty()) return null;
-        if (otpChipWins(ic) && fieldIsEmpty(ic)) return new Object[]{currentOtpCode(), 3, false};
+        if (prefix == null) return null;
+        if (prefix.isEmpty() && otpChipWins(ic) && fieldIsEmpty(ic)) return new Object[]{currentOtpCode(), 3, false};
+        if (!chipPrefixOk(prefix)) return null;
         if (!numericFieldActive && hasValidShotChip() && chipFieldOk(ic)) {
             return new Object[]{uiText("لصق", "Paste", "Pegar"), 2, !editorAcceptsScreenshot()};
         }
@@ -461,6 +462,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         boolean beforeOk = b == null || b.length() == 0 || b.charAt(0) == '\n';
         boolean afterOk = a == null || a.length() == 0 || a.charAt(0) == '\n';
         return beforeOk && afterOk;
+    }
+
+    /** No word being typed, or, while the chips are fresh, one just closed by a period. */
+    private boolean chipPrefixOk(String prefix) {
+        return prefix.isEmpty() || (chipsFresh && prefix.endsWith("."));
     }
 
     private boolean chipFieldOk(InputConnection ic) {
@@ -2109,7 +2115,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private void applyOneHandedMode() {
         if (keyboardView == null) return;
-        int mode = keyboardPrefs.getOneHandedMode();
+        int mode = oneHandedModeNow();
         FrameLayout.LayoutParams lp;
         if (mode == 0) {
             lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
@@ -2175,7 +2181,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void updateOneHandedSwitchButton() {
         if (oneHandedSwitchBtn == null) return;
         styleOneHandedButtons();
-        int mode = keyboardPrefs.getOneHandedMode();
+        int mode = oneHandedModeNow();
         boolean keyboardShown = keyboardView != null && keyboardView.getVisibility() == View.VISIBLE;
         if (mode == 0 || !keyboardShown) {
             oneHandedSwitchBtn.setVisibility(View.GONE);
@@ -2307,6 +2313,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void updateStripTools() {
         if (keyboardView == null || keyboardPrefs == null) return;
         keyboardView.setStripTools(keyboardPrefs.getStripTools(gifToolAvailable()));
+        keyboardView.setStripToolDimmed(StripTools.ONE_HAND, !oneHandedAvailable());
     }
 
     private String toolLabel(String id) {
@@ -2325,7 +2332,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** A tool that can't do anything in this field is shown grey (GIF where the app takes none). */
     private boolean toolUsable(String id) {
+        if (StripTools.ONE_HAND.equals(id)) return oneHandedAvailable();
         return !StripTools.GIF.equals(id) || editorAcceptsGif();
+    }
+
+    /** One-handed mode is for phone-sized screens; an unfolded foldable or a tablet keeps the full keyboard. */
+    private boolean oneHandedAvailable() {
+        return getResources().getConfiguration().smallestScreenWidthDp < 600;
+    }
+
+    /** The saved one-handed side, or full width where one-handed mode isn't offered. */
+    private int oneHandedModeNow() {
+        return oneHandedAvailable() ? keyboardPrefs.getOneHandedMode() : 0;
     }
 
     @Override
@@ -2346,6 +2364,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 case StripTools.CLIPBOARD: onToggleClipboardMenu(); break;
                 case StripTools.TEXT_EDIT: onToggleClipboardMenu(); showTextEditPanel(true); break;
                 case StripTools.ONE_HAND:
+                    if (!oneHandedAvailable()) break;
                     showKeyboardMain();
                     keyboardPrefs.setOneHandedMode(keyboardPrefs.getOneHandedMode() == 0 ? 2 : 0);
                     applyOneHandedMode();
@@ -2385,7 +2404,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
-    private LinearLayout toolsHeaderTools;
+    private FrameLayout toolsHeaderTools;
     private LinearLayout toolsGrid;
 
     /** Gboard-style tools panel: the bar keeps its tools with an X in place of the left button,
@@ -2399,10 +2418,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         panel.setClickable(true);
 
         int barH = keyboardView != null ? Math.round(keyboardView.getSuggestionBarHeightPx()) : dp(36);
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
+        FrameLayout header = new FrameLayout(this);
         header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        header.setGravity(Gravity.CENTER_VERTICAL);
         // No band of its own: like the main toolbar, it sits on the panel's background.
         panel.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, barH));
 
@@ -2411,9 +2428,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         close.setPillBackground(true);
         close.setBold(true);
         close.setStyle(0.76f, 1.7f);
-        LinearLayout.LayoutParams lpClose = new LinearLayout.LayoutParams(dp(38), Math.min(barH, dp(38)));
+        FrameLayout.LayoutParams lpClose = new FrameLayout.LayoutParams(dp(38), Math.min(barH, dp(38)),
+                Gravity.LEFT | Gravity.CENTER_VERTICAL);
         lpClose.leftMargin = edge + dp(2);
-        lpClose.rightMargin = dp(2);
         header.addView(close, lpClose);
         close.setContentDescription("Close");
         close.setOnClickListener(v -> {
@@ -2421,15 +2438,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             showKeyboardMain();
         });
 
-        toolsHeaderTools = new LinearLayout(this);
-        toolsHeaderTools.setOrientation(LinearLayout.HORIZONTAL);
-        toolsHeaderTools.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(toolsHeaderTools, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-
-        // Same room on the right as the X takes on the left, so the tools sit centred.
-        LinearLayout.LayoutParams lpEnd = new LinearLayout.LayoutParams(dp(42), ViewGroup.LayoutParams.MATCH_PARENT);
-        lpEnd.rightMargin = edge;
-        header.addView(new View(this), lpEnd);
+        // Placed in refreshToolsPanel, where the toolbar's own tools are.
+        toolsHeaderTools = new FrameLayout(this);
+        header.addView(toolsHeaderTools, new FrameLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT));
 
         toolsGrid = new LinearLayout(this);
         toolsGrid.setOrientation(LinearLayout.VERTICAL);
@@ -2464,14 +2475,28 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** Lays out the bar's tools and the tiles; in edit mode a tap adds or removes a tool. */
     private void refreshToolsPanel() {
-        if (toolsHeaderTools == null || toolsGrid == null) return;
+        if (toolsHeaderTools == null || toolsGrid == null || keyboardView == null) return;
         final List<String> bar = keyboardPrefs.getStripTools(gifToolAvailable());
         toolsHeaderTools.removeAllViews();
-        // Same drawn size as the icons on the main bar (BlackBerryKeyboardView.drawStripTools).
-        int iconPx = Math.round(dp(23) * Math.min(1.15f, keyboardPrefs.getSuggestionBarScale()));
-        for (final String id : bar) {
+        // Each tool sits exactly where the main toolbar draws it, at the same size and color
+        // (BlackBerryKeyboardView.drawStripTools), so nothing shifts when the panel opens.
+        int kbW = keyboardLayoutWidth();
+        int n = bar.size();
+        float pitch = keyboardView.stripToolPitch(n, kbW);
+        // The area is the toolbar's whole words' space (four slots fill it), also the drop target.
+        float quarter = keyboardView.stripToolPitch(4, kbW);
+        int areaLeft = Math.round(keyboardView.stripToolCenterX(0, 4, kbW) - quarter / 2f);
+        int areaRight = Math.round(keyboardView.stripToolCenterX(3, 4, kbW) + quarter / 2f);
+        FrameLayout.LayoutParams areaLp = (FrameLayout.LayoutParams) toolsHeaderTools.getLayoutParams();
+        areaLp.leftMargin = areaLeft;
+        areaLp.width = Math.max(0, areaRight - areaLeft);
+        toolsHeaderTools.setLayoutParams(areaLp);
+        int iconPx = Math.round(keyboardView.getStripIconSizePx());
+        int slotW = Math.round(pitch);
+        for (int i = 0; i < n; i++) {
+            final String id = bar.get(i);
             FrameLayout slot = new FrameLayout(this);
-            ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
+            ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), keyboardView.getToolbarIconColor(), Color.TRANSPARENT);
             icon.setBold(true);
             icon.setStyle(1f / 0.828f, 1.7f);
             slot.addView(icon, new FrameLayout.LayoutParams(iconPx, iconPx, Gravity.CENTER));
@@ -2483,6 +2508,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 slot.addView(badge, blp);
             }
             slot.setAlpha(toolUsable(id) ? 1f : 0.4f);
+            if (!toolsEditMode && StripTools.ONE_HAND.equals(id) && !toolUsable(id)) slot.setEnabled(false);
             slot.setContentDescription(toolLabel(id));
             slot.setOnClickListener(v -> {
                 soundController.playKeyClick();
@@ -2490,7 +2516,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 else runTool(id);
             });
             attachToolDrag(slot, id, true);
-            toolsHeaderTools.addView(slot, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+            slot.setTranslationX(keyboardView.stripToolCenterX(i, n, kbW) - areaLeft - slotW / 2f);
+            toolsHeaderTools.addView(slot, new FrameLayout.LayoutParams(slotW, ViewGroup.LayoutParams.MATCH_PARENT));
         }
 
         // Tiles hold only what isn't already on the bar, six to a page (two columns, three rows).
@@ -2593,7 +2620,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         tile.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(keyBgC());
-        bg.setCornerRadius(height / 2f);
+        // Between sharp and round, the same 12dp corners as the emoji and GIF search fields.
+        bg.setCornerRadius(dp(12));
         tile.setBackground(bg);
         // Plain left/right paddings: relative ones set before the tile is attached could stay
         // resolved left-to-right, which pulled Arabic labels up against their icons.
@@ -2616,7 +2644,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             tile.addView(editBadge(true), new LinearLayout.LayoutParams(dp(22), dp(22)));
         }
         boolean usable = toolUsable(id);
-        if (!usable && !toolsEditMode) tile.setAlpha(0.4f);
+        if (!usable && !toolsEditMode) {
+            tile.setAlpha(0.4f);
+            // Greyed out and not pressable (one-handed on a big screen); GIF keeps its tap to explain.
+            if (StripTools.ONE_HAND.equals(id)) tile.setEnabled(false);
+        }
         tile.setOnClickListener(v -> {
             soundController.playKeyClick();
             if (toolsEditMode) toggleBarTool(id);
@@ -2753,10 +2785,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             bar.remove(id);
             int[] h = new int[2];
             toolsHeaderTools.getLocationOnScreen(h);
-            float slotW = toolsHeaderTools.getWidth() / (float) Math.max(1, shown.size());
             int at = 0;
-            for (int i = 0; i < shown.size(); i++) {
-                if (!shown.get(i).equals(id) && h[0] + slotW * (i + 0.5f) < rawX) at++;
+            for (int i = 0; i < shown.size() && i < toolsHeaderTools.getChildCount(); i++) {
+                View c = toolsHeaderTools.getChildAt(i);
+                float mid = h[0] + c.getLeft() + c.getTranslationX() + c.getWidth() / 2f;
+                if (!shown.get(i).equals(id) && mid < rawX) at++;
             }
             if (!fromBar && bar.size() >= StripTools.MAX_IN_BAR) {
                 showKbToast(uiText("الشريط ممتلئ، شيل أداة أول",
@@ -3555,7 +3588,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.clearKeyWords();
             return;
         }
-        if (!numericFieldActive && hasValidShotChip() && ctx[0].isEmpty() && chipFieldOk(chipIc)) {
+        if (!numericFieldActive && hasValidShotChip() && chipPrefixOk(ctx[0]) && chipFieldOk(chipIc)) {
             ensureShotThumb();
             keyboardView.setToolbarIdleMode(false);
             keyboardView.setMiddleBlocked(!editorAcceptsScreenshot());
@@ -3564,7 +3597,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.clearKeyWords();
             return;
         }
-        if (!noPasteField && !numericFieldActive && hasValidClipChip() && ctx[0].isEmpty() && chipFieldOk(chipIc)) {
+        if (!noPasteField && !numericFieldActive && hasValidClipChip() && chipPrefixOk(ctx[0]) && chipFieldOk(chipIc)) {
             keyboardView.setToolbarIdleMode(false);
             keyboardView.setSuggestions(Arrays.asList("", clipChipDisplay(clipChipText), ""), 4);
             keyboardView.setEmojiKeySuggestion(null);
@@ -3836,8 +3869,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         String prevWord2 = ctx[2];
 
         // The "fresh" state of the copied-text / screenshot chips ends on a typed character;
-        // spaces keep it.
-        if (!" ".equals(text)) chipsFresh = false;
+        // a space or a period alone keeps it.
+        if (!" ".equals(text) && !".".equals(text)) chipsFresh = false;
         // Typing only hides the code / screenshot / clipboard chips; they stay valid and show
         // again whenever their normal conditions hold, until their time window ends.
 
@@ -5572,21 +5605,24 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiContentFrame.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         emojiContentFrameView = emojiContentFrame;
 
-        emojiScroll = new ScrollView(this);
+        // The first touch of a swipe usually lands on an emoji, which takes it, so the scroll
+        // view's own touch listener would miss it; dispatchTouchEvent sees every touch.
+        emojiScroll = new ScrollView(this) {
+            @Override
+            public boolean dispatchTouchEvent(MotionEvent ev) {
+                if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    suppressEmojiTabScrollSync = false;
+                    emojiBarFollowsScroll = true;
+                }
+                return super.dispatchTouchEvent(ev);
+            }
+        };
         emojiScroll.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         emojiScroll.setVerticalScrollBarEnabled(false);
         emojiScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> {
             updateActiveEmojiTabFromScroll(sy);
             // A jump to a category (tab tap) is not the user scrolling, so the bar stays put.
             if (emojiBarFollowsScroll) slideEmojiBar(v, sy - oy);
-        });
-
-        emojiScroll.setOnTouchListener((v, event) -> {
-            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                suppressEmojiTabScrollSync = false;
-                emojiBarFollowsScroll = true;
-            }
-            return false;
         });
 
         emojiSectionsHost = new LinearLayout(this);
@@ -5977,7 +6013,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         abc.setText(keyboardView == null ? "أبجد" : lettersKeyLabel(keyboardView.isArabic()));
         abc.setTextColor(labelC());
         abc.setTypeface(Typeface.DEFAULT_BOLD);
-        abc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        abc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
         abc.setGravity(Gravity.CENTER);
         abc.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -5992,7 +6028,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         bar.addView(tabs, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         ModernIconView emojiTab = new ModernIconView(this, ModernIconView.ICON_EMOJI_SMILE, labelC(), Color.TRANSPARENT);
-        emojiTab.setStyle(0.74f, 1.7f);
+        emojiTab.setStyle(0.85f, 1.7f);
         emojiTab.setContentDescription("Emoji");
         emojiTab.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -6012,7 +6048,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             gifTab.setGravity(Gravity.CENTER);
             gifTab.setIncludeFontPadding(false);
             gifTab.setTextColor(labelC());
-            gifTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+            gifTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
             gifTab.setTypeface(Typeface.DEFAULT_BOLD);
             gifTabView = gifTab;
             gifTab.setOnClickListener(v -> {
@@ -6038,7 +6074,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaoTab.setGravity(Gravity.CENTER);
         kaoTab.setIncludeFontPadding(false);
         kaoTab.setTextColor(labelC());
-        kaoTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
+        kaoTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17.5f);
         kaoTab.setTypeface(Typeface.DEFAULT_BOLD);
         kaoTab.setContentDescription("Kaomoji");
         kaomojiTabView = kaoTab;
@@ -6052,7 +6088,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         tabs.addView(kaoTab, lpKao);
 
         ModernIconView del = new ModernIconView(this, ModernIconView.ICON_BACKSPACE, labelC(), Color.TRANSPARENT);
-        del.setStyle(0.8f, 1.7f);
+        del.setStyle(0.92f, 1.7f);
         del.setContentDescription("Delete");
         del.setOnClickListener(v -> {
             soundController.playKeyClick();
