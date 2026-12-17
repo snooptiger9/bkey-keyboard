@@ -1054,16 +1054,16 @@ public class BlackBerryKeyboardView extends View {
             mainTextPaint.setColor(Color.parseColor("#ECE9F6"));
             subTextPaint.setColor(Color.parseColor("#D8CFF2"));
             sugTextPaint.setColor(Color.parseColor("#E9E4FF"));
-            sugPrimaryTextPaint.setColor(Color.WHITE);
-            flyingWordPaint.setColor(Color.WHITE);
+            sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
+            flyingWordPaint.setColor(mainTextPaint.getColor());
             flyingBadgeBgPaint.setColor(Color.parseColor("#3B3C7E"));
             flyingBadgeBorderPaint.setColor(GRADIENT_ENTER);
             popupCardBgPaint.setColor(Color.parseColor("#3B3C7E"));
             popupCardBorderPaint.setColor(Color.parseColor("#8E7CC3"));
-            popupTextPaint.setColor(Color.WHITE);
+            popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#5B4E9A"));
             iconStrokePaint.setColor(Color.parseColor("#EDE9FE"));
-            enterArrowPaint.setColor(Color.WHITE);
+            enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
             bgShellPaint.setColor(Color.parseColor("#EAEEF3"));
             sugBarPaint.setColor(Color.parseColor("#F5F7FA"));
@@ -1102,16 +1102,16 @@ public class BlackBerryKeyboardView extends View {
             mainTextPaint.setColor(Color.parseColor("#E2E8F0"));
             subTextPaint.setColor(Color.parseColor("#94A3B8"));
             sugTextPaint.setColor(Color.parseColor("#E2E8F0"));
-            sugPrimaryTextPaint.setColor(Color.WHITE);
-            flyingWordPaint.setColor(Color.WHITE);
+            sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
+            flyingWordPaint.setColor(mainTextPaint.getColor());
             flyingBadgeBgPaint.setColor(Color.parseColor("#1E293B"));
             flyingBadgeBorderPaint.setColor(Color.parseColor("#38BDF8"));
             popupCardBgPaint.setColor(keyBgPaint.getColor());
             popupCardBorderPaint.setColor(Color.parseColor("#475569"));
-            popupTextPaint.setColor(Color.WHITE);
+            popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#334155"));
             iconStrokePaint.setColor(Color.parseColor("#E2E8F0"));
-            enterArrowPaint.setColor(Color.WHITE);
+            enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_FOREST_GREEN) {
             bgShellPaint.setColor(Color.parseColor("#0A1511"));
             sugBarPaint.setColor(Color.parseColor("#0F1D17"));
@@ -1126,16 +1126,16 @@ public class BlackBerryKeyboardView extends View {
             mainTextPaint.setColor(Color.parseColor("#DCEBE2"));
             subTextPaint.setColor(Color.parseColor("#86A896"));
             sugTextPaint.setColor(Color.parseColor("#DCFCE7"));
-            sugPrimaryTextPaint.setColor(Color.WHITE);
-            flyingWordPaint.setColor(Color.WHITE);
+            sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
+            flyingWordPaint.setColor(mainTextPaint.getColor());
             flyingBadgeBgPaint.setColor(Color.parseColor("#1B3126"));
             flyingBadgeBorderPaint.setColor(Color.parseColor("#34D399"));
             popupCardBgPaint.setColor(keyBgPaint.getColor());
             popupCardBorderPaint.setColor(Color.parseColor("#3F6B52"));
-            popupTextPaint.setColor(Color.WHITE);
+            popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#2A4A39"));
             iconStrokePaint.setColor(Color.parseColor("#DCFCE7"));
-            enterArrowPaint.setColor(Color.WHITE);
+            enterArrowPaint.setColor(mainTextPaint.getColor());
         } else {
             bgShellPaint.setColor(Color.parseColor("#111111"));
             sugBarPaint.setColor(Color.parseColor("#171717"));
@@ -1150,16 +1150,16 @@ public class BlackBerryKeyboardView extends View {
             mainTextPaint.setColor(Color.parseColor("#E3E3E3"));
             subTextPaint.setColor(Color.parseColor("#9CA3AF"));
             sugTextPaint.setColor(Color.parseColor("#E5E7EB"));
-            sugPrimaryTextPaint.setColor(Color.WHITE);
-            flyingWordPaint.setColor(Color.WHITE);
+            sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
+            flyingWordPaint.setColor(mainTextPaint.getColor());
             flyingBadgeBgPaint.setColor(Color.parseColor("#222631"));
             flyingBadgeBorderPaint.setColor(Color.parseColor("#10B981"));
             popupCardBgPaint.setColor(keyBgPaint.getColor());
             popupCardBorderPaint.setColor(Color.parseColor("#525B6C"));
-            popupTextPaint.setColor(Color.WHITE);
+            popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#3A3A3A"));
             iconStrokePaint.setColor(Color.parseColor("#E5E7EB"));
-            enterArrowPaint.setColor(Color.WHITE);
+            enterArrowPaint.setColor(mainTextPaint.getColor());
         }
     }
 
