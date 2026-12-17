@@ -2155,7 +2155,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void styleOneHandedButtons() {
         int shell = shellC();
         double lum = (0.299 * Color.red(shell) + 0.587 * Color.green(shell) + 0.114 * Color.blue(shell)) / 255.0;
-        int ink = lum > 0.55 ? Color.parseColor("#374151") : Color.WHITE;
+        int ink = lum > 0.55 ? Color.parseColor("#374151") : labelC();
         int fill = (ink & 0x00FFFFFF) | 0x26000000;
         int ring = (ink & 0x00FFFFFF) | 0x80000000;
         FrameLayout[] btns = {oneHandedSwitchBtn, oneHandedRestoreBtn};
