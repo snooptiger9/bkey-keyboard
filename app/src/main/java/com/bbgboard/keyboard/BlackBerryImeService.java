@@ -6209,13 +6209,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifPanelShown = true;
         showEmojiBar();
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.GONE);
+        // As on Gboard and the :-) tab: the GIF tab has its own search, so the emoji tab row goes.
+        if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.GONE);
         gifPanel.setVisibility(View.VISIBLE);
 
         selectEmojiBarTab(true);
-        for (View t : emojiTabViews) {
-            t.setAlpha(0.60f);
-            t.setBackgroundColor(Color.TRANSPARENT);
-        }
         String activeLangCode = keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
         if (gifLastQuery == null) {
             gifLastQuery = "";
@@ -6232,6 +6230,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifPanelShown = false;
         showEmojiBar();
         if (gifPanel != null) gifPanel.setVisibility(View.GONE);
+        if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.VISIBLE);
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.VISIBLE);
         selectEmojiBarTab(false);
     }
