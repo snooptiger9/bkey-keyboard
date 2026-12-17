@@ -1053,7 +1053,7 @@ public class BlackBerryKeyboardView extends View {
             fretLinePaint.setColor(0x26FFFFFF);
             keyDividerPaint.setColor(0x24FFFFFF);
             // Dark themes: a soft off-white for the letters (as Gboard does), not pure white.
-            mainTextPaint.setColor(Color.parseColor("#D7D4E0"));
+            mainTextPaint.setColor(Color.parseColor("#E2DFEB"));
             subTextPaint.setColor(Color.parseColor("#D8CFF2"));
             sugTextPaint.setColor(mainTextPaint.getColor());
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1103,7 +1103,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#334155"));
             fretLinePaint.setColor(Color.parseColor("#26334D"));
             keyDividerPaint.setColor(Color.parseColor("#172236"));
-            mainTextPaint.setColor(Color.parseColor("#CED4DB"));
+            mainTextPaint.setColor(Color.parseColor("#D8DEE5"));
             subTextPaint.setColor(Color.parseColor("#94A3B8"));
             sugTextPaint.setColor(mainTextPaint.getColor());
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1128,7 +1128,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#2A4A39"));
             fretLinePaint.setColor(Color.parseColor("#264034"));
             keyDividerPaint.setColor(Color.parseColor("#16281F"));
-            mainTextPaint.setColor(Color.parseColor("#C9D6CE"));
+            mainTextPaint.setColor(Color.parseColor("#D2E1D8"));
             subTextPaint.setColor(Color.parseColor("#86A896"));
             sugTextPaint.setColor(mainTextPaint.getColor());
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1153,7 +1153,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#3A3A3A"));
             fretLinePaint.setColor(Color.parseColor("#3B3B3B"));
             keyDividerPaint.setColor(Color.parseColor("#363636"));
-            mainTextPaint.setColor(Color.parseColor("#CFCFCF"));
+            mainTextPaint.setColor(Color.parseColor("#D9D9D9"));
             subTextPaint.setColor(Color.parseColor("#9CA3AF"));
             sugTextPaint.setColor(mainTextPaint.getColor());
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1535,8 +1535,10 @@ public class BlackBerryKeyboardView extends View {
             RectF r = stripToolRects.get(i);
             r.set(left + i * slot, first.top, left + (i + 1) * slot, first.bottom);
             if (i == stripToolPressed) {
-                float ph = Math.min(r.height() - 6f * density, 32f * density);
-                drawRectB.set(r.left + 3f * density, r.centerY() - ph / 2f, r.right - 3f * density, r.centerY() + ph / 2f);
+                // A compact pill around the icon, not the whole slot.
+                float ph = Math.min(r.height() - 8f * density, 30f * density);
+                float pw = Math.min(r.width() - 8f * density, 64f * density);
+                drawRectB.set(r.centerX() - pw / 2f, r.centerY() - ph / 2f, r.centerX() + pw / 2f, r.centerY() + ph / 2f);
                 canvas.drawRoundRect(drawRectB, ph / 2f, ph / 2f, sugFlashPaint);
             }
             stripToolIcons.get(i).draw(canvas, r.centerX(), r.centerY(), iconSize, color, false);

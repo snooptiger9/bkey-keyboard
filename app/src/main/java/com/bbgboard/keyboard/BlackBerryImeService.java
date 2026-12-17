@@ -5115,7 +5115,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (clipCountTv != null && !textEditShowing) {
             clipCountTv.setText(clipSelectMode ? uiText("اختر", "Select", "Seleccionar") : clipboardTitle());
         }
-        if (clips.isEmpty() && clipSelectMode) setClipSelectMode(false);
+        // Nothing to pick: leave select mode here instead of calling setClipSelectMode(false),
+        // which would rebuild this list from inside itself and add the empty state twice.
+        if (clips.isEmpty() && clipSelectMode) {
+            clipSelectMode = false;
+            clipSelected.clear();
+            setClipSelectModeLook();
+            if (clipCountTv != null && !textEditShowing) clipCountTv.setText(clipboardTitle());
+        }
         if (clips.isEmpty() && !hasShotThumb) {
             LinearLayout empty = new LinearLayout(this);
             empty.setOrientation(LinearLayout.VERTICAL);
