@@ -3074,7 +3074,7 @@ public class BlackBerryKeyboardView extends View {
 
         float sugTop = 0f;
         float sugBottom = sugTop + getSuggestionBarHeight();
-        canvas.drawRect(0f, sugTop, getWidth(), sugBottom, sugBarPaint);
+        // The strip sits on the keyboard's own background (drawn above), as on Gboard.
 
         if (menuButtonPressed) {
             canvas.drawRect(menuButtonRect, sugFlashPaint);
@@ -3166,11 +3166,14 @@ public class BlackBerryKeyboardView extends View {
 
         if (stripToolsShowing()) drawStripTools(canvas);
 
-        // The line under the suggestion bar is a touch softer than the theme's line color.
+        // A faint hairline under the strip, much softer than the theme's line color.
         int fretAlpha = fretLinePaint.getAlpha();
-        fretLinePaint.setAlpha(Math.round(fretAlpha * 0.4f));
+        float fretWidth = fretLinePaint.getStrokeWidth();
+        fretLinePaint.setAlpha(Math.round(fretAlpha * 0.25f));
+        fretLinePaint.setStrokeWidth(1.2f * density);
         canvas.drawLine(0f, sugBottom, getWidth(), sugBottom, fretLinePaint);
         fretLinePaint.setAlpha(fretAlpha);
+        fretLinePaint.setStrokeWidth(fretWidth);
 
         drawKeyRows(canvas, now);
         if (bounceKey != null && now - bounceStartTime < KEY_BOUNCE_MS) {
