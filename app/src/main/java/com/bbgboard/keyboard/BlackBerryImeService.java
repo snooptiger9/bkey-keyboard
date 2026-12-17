@@ -3300,8 +3300,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onCursorLine(boolean down) {
-        // Only where there are lines: in a one-line field the arrow keys would move focus away.
-        if (getCurrentInputConnection() == null || !isMultiLineTextField(getCurrentInputEditorInfo())) return;
+        InputConnection ic = getCurrentInputConnection();
+        EditorInfo info = getCurrentInputEditorInfo();
+        // Terminals take up and down as command history, not as a line move.
+        if (ic == null || info == null || info.inputType == android.text.InputType.TYPE_NULL) return;
+        // Arrow keys, as a hardware keyboard sends them: the app's own editor knows its wrapped
+        // lines (many note apps don't mark their field as multi-line). Already at the very start
+        // or end, an editor passes the arrow on and focus leaves the field, so stop there.
+        CharSequence side = down ? ic.getTextAfterCursor(1, 0) : ic.getTextBeforeCursor(1, 0);
+        if (side != null && side.length() == 0) return;
         finishRomanComposing();
         sendDownUpKeyEvents(down ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
         // The app placed the cursor itself, so the next sideways step reads where it is now.
