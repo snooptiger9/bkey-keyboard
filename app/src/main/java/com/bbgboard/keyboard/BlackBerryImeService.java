@@ -5687,7 +5687,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiBody.addView(gifPanel);
         emojiBody.addView(buildKaomojiPanel());
         emojiBarView = buildEmojiBottomBar();
-        emojiBody.addView(emojiBarView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48), Gravity.BOTTOM));
+        emojiBody.addView(emojiBarView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(45), Gravity.BOTTOM));
         gifScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
         selectEmojiBarTab(false);
 
