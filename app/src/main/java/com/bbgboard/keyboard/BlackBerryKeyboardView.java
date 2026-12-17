@@ -310,7 +310,7 @@ public class BlackBerryKeyboardView extends View {
     private float lastTouchY = 0f;
     // Long-press on the space bar opens the keyboard picker: only after a long, still hold, so a
     // cursor drag or a language swipe never opens it.
-    private static final long SPACE_PICKER_HOLD_MS = 650L;
+    private static final long SPACE_PICKER_HOLD_MS = 850L;
     private boolean spaceCursorStepped = false;
     private final Runnable spacePickerRunnable = new Runnable() {
         @Override
