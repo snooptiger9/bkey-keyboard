@@ -2118,6 +2118,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp = new FrameLayout.LayoutParams(w, ViewGroup.LayoutParams.MATCH_PARENT);
             lp.gravity = (mode == 1) ? Gravity.LEFT : Gravity.RIGHT;
         }
+        keyboardView.setOneHandedLayout(mode != 0);
         keyboardView.setLayoutParams(lp);
         // The emoji and clipboard panels follow the keyboard sideways.
         matchDrawerHeightToKeyboard(clipboardDrawerView);
@@ -2198,6 +2199,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             oneHandedRestoreBtn.setTranslationY(-dp(48));
             oneHandedRestoreBtn.setVisibility(View.VISIBLE);
         }
+    }
+
+    /** The keyboard's width as set by one-handed mode (the panels follow it), even before layout. */
+    private int keyboardLayoutWidth() {
+        ViewGroup.LayoutParams lp = keyboardView != null ? keyboardView.getLayoutParams() : null;
+        if (lp != null && lp.width > 0) return lp.width;
+        if (rootContainer != null && rootContainer.getWidth() > 0) return rootContainer.getWidth();
+        return getResources().getDisplayMetrics().widthPixels;
     }
 
     private void matchDrawerHeightToKeyboard(View drawer) {
@@ -2394,7 +2403,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setBackgroundColor(sugBarC());
+        // No band of its own: like the main toolbar, it sits on the panel's background.
         panel.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, barH));
 
         int edge = keyboardView != null ? Math.round(keyboardView.getBottomRowEdgeInsetPx(getResources().getDisplayMetrics().widthPixels)) : 0;
@@ -2490,10 +2499,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         tiles.removeAll(bar);
         final int perPage = 6;
         final int pages = Math.max(1, (tiles.size() + perPage - 1) / perPage);
-        int pageW = toolsPanelView != null && toolsPanelView.getWidth() > 0 ? toolsPanelView.getWidth()
-                : keyboardView != null && keyboardView.getWidth() > 0 ? keyboardView.getWidth()
-                : getResources().getDisplayMetrics().widthPixels;
-        pageW -= toolsGrid.getPaddingLeft() + toolsGrid.getPaddingRight();
+        // The width the panel is about to get, not the one it had last time: one-handed mode
+        // narrows it, and leaving that mode widens it again before it is laid out.
+        int pageW = keyboardLayoutWidth() - toolsGrid.getPaddingLeft() - toolsGrid.getPaddingRight();
         // Rows are 52dp, or less on a short keyboard so three always fit above the edit button.
         final int colGap = dp(14), rowGap = dp(8), bottomRowH = dp(31);
         int rowH = dp(52);
