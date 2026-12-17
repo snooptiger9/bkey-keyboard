@@ -1446,6 +1446,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private static final long CURSOR_SESSION_MS = 600L;
     private int curSelStart = -1;
+    private boolean cursorMovedByApp = false;
     private int curSelEnd = -1;
     private long lastCursorStepTime = 0L;
     private boolean cursorRtl = false;
@@ -3264,7 +3265,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (newSession) {
 
             cursorRtl = isRtlAroundCursor(textBefore(ic, 2), ic.getTextAfterCursor(2, 0));
-            if (curSelStart < 0 || curSelEnd < 0) {
+            if (curSelStart < 0 || curSelEnd < 0 || cursorMovedByApp) {
+                cursorMovedByApp = false;
 
                 android.view.inputmethod.ExtractedTextRequest req = new android.view.inputmethod.ExtractedTextRequest();
                 android.view.inputmethod.ExtractedText et = ic.getExtractedText(req, 0);
@@ -3313,9 +3315,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (side != null && side.length() == 0) return;
         finishRomanComposing();
         sendDownUpKeyEvents(down ? KeyEvent.KEYCODE_DPAD_DOWN : KeyEvent.KEYCODE_DPAD_UP);
-        // The app placed the cursor itself, so the next sideways step reads where it is now.
-        curSelStart = -1;
-        curSelEnd = -1;
+        // The app placed the cursor itself, so the next sideways step asks the app where it is
+        // now; a late selection update from an earlier sideways step must not stand in for it.
+        cursorMovedByApp = true;
         lastCursorStepTime = 0L;
         invalidateTextCache();
     }
