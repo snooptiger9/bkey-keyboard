@@ -2581,13 +2581,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout tile = new LinearLayout(this);
         tile.setOrientation(LinearLayout.HORIZONTAL);
         tile.setGravity(Gravity.CENTER_VERTICAL);
-        tile.setLayoutDirection(android.text.BidiFormatter.getInstance().isRtl(text)
-                ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        final boolean rtl = android.text.BidiFormatter.getInstance().isRtl(text);
+        tile.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(keyBgC());
         bg.setCornerRadius(height / 2f);
         tile.setBackground(bg);
-        tile.setPaddingRelative(dp(13), 0, toolsEditMode ? dp(8) : dp(12), 0);
+        // Plain left/right paddings: relative ones set before the tile is attached could stay
+        // resolved left-to-right, which pulled Arabic labels up against their icons.
+        int padStart = dp(13), padEnd = toolsEditMode ? dp(8) : dp(12);
+        tile.setPadding(rtl ? padEnd : padStart, 0, rtl ? padStart : padEnd, 0);
         ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
         icon.setStyle(1f / 0.828f, 1.7f);
         tile.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
@@ -2598,7 +2601,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         label.setSingleLine(true);
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         label.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
-        label.setPaddingRelative(dp(13), 0, dp(2), 0);
+        label.setPadding(rtl ? dp(2) : dp(13), 0, rtl ? dp(13) : dp(2), 0);
         label.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         tile.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
         if (toolsEditMode) {
@@ -4749,7 +4752,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private ModernIconView clipHeaderBtn(int icon, int color, Runnable action) {
         ModernIconView b = new ModernIconView(this, icon, color, pillCLight());
-        b.setStyle(0.64f, 1.7f);
+        b.setStyle(0.72f, 1.7f);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(38), dp(38));
         lp.leftMargin = (int) (5.5f * getResources().getDisplayMetrics().density);
         lp.rightMargin = lp.leftMargin;
@@ -5730,6 +5733,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** Opens at the top; with nothing recent it starts at Smileys, the empty section sits just above. */
     private void scrollEmojiToStart() {
         if (emojiScroll == null) return;
+        // Opening the page isn't the user scrolling: the bar stays in view until they scroll.
+        emojiBarFollowsScroll = false;
         emojiScroll.scrollTo(0, 0);
         if (!keyboardPrefs.getRecentEmojis().isEmpty() || emojiSectionHeaders.size() < 2) return;
         final View faces = emojiSectionHeaders.get(1);
@@ -5972,7 +5977,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         bar.addView(tabs, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         ModernIconView emojiTab = new ModernIconView(this, ModernIconView.ICON_EMOJI_SMILE, labelC(), Color.TRANSPARENT);
-        emojiTab.setStyle(0.66f, 1.7f);
+        emojiTab.setStyle(0.74f, 1.7f);
         emojiTab.setContentDescription("Emoji");
         emojiTab.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -6018,7 +6023,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaoTab.setGravity(Gravity.CENTER);
         kaoTab.setIncludeFontPadding(false);
         kaoTab.setTextColor(labelC());
-        kaoTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        kaoTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
         kaoTab.setTypeface(Typeface.DEFAULT_BOLD);
         kaoTab.setContentDescription("Kaomoji");
         kaomojiTabView = kaoTab;
@@ -6159,7 +6164,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaomojiHeader = header;
 
         kaomojiBackBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
-        kaomojiBackBtn.setStyle(0.62f, 1.9f);
+        kaomojiBackBtn.setStyle(0.7f, 1.9f);
         kaomojiBackBtn.setContentDescription("Back");
         kaomojiBackBtn.setOnClickListener(v -> {
             soundController.playKeyClick();
