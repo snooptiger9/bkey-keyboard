@@ -181,6 +181,7 @@ public class ModernIconView extends View {
             case ICON_GLOBE_LANG: return R.drawable.ms_language_w400;
             case ICON_TEXT_CURSOR: return R.drawable.ms_text_select_start_w400;
             case ICON_GIF_BOX: return R.drawable.ms_gif_box_w400;
+            case ICON_SLIDERS_PREFS: return R.drawable.ms_tune_w400;
             case ICON_CLOSE: return R.drawable.ms_close_w400;
             case ICON_EDIT_PENCIL: return R.drawable.ms_edit_w400;
             case ICON_CHECK: return R.drawable.ms_enter_check;

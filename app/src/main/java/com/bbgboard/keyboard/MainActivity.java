@@ -310,10 +310,11 @@ public class MainActivity extends Activity {
         ));
 
         showHomeGboardSettingsMenu();
-        // The keyboard's tools panel can open a page straight away (Themes, Languages).
+        // The keyboard's tools panel can open a page straight away (Themes, Languages, Preferences).
         String openScreen = getIntent() != null ? getIntent().getStringExtra(EXTRA_OPEN_SCREEN) : null;
         if ("themes".equals(openScreen)) openThemeAndStyleScreen();
         else if ("languages".equals(openScreen)) openLanguagesScreen();
+        else if ("preferences".equals(openScreen)) openPreferencesScreen();
 
         FrameLayout rootContainer = new FrameLayout(this);
         rootContainer.setLayoutParams(new ViewGroup.LayoutParams(
