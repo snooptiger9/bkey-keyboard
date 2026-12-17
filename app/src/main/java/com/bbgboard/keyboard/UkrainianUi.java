@@ -47,6 +47,16 @@ final class UkrainianUi {
         TEXT.put("Settings", "Налаштування");
         TEXT.put("Emoji", "Емодзі");
         TEXT.put("Clipboard", "Буфер обміну");
+        TEXT.put("Classic", "Класика");
+        TEXT.put("Smiling", "Усмішки");
+        TEXT.put("Love", "Кохання");
+        TEXT.put("Hugging", "Обійми");
+        TEXT.put("Flexing", "Сила");
+        TEXT.put("Animals", "Тварини");
+        TEXT.put("Sad", "Сум");
+        TEXT.put("Angry", "Злість");
+        TEXT.put("Surprised", "Здивування");
+        TEXT.put("Shrug", "Знизування плечима");
         TEXT.put("One-handed", "Однією рукою");
         TEXT.put("Resize", "Змінити розмір");
         TEXT.put("Themes", "Теми");

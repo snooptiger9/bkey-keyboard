@@ -49,6 +49,16 @@ final class BanglaUi {
         TEXT.put("Settings", "সেটিংস");
         TEXT.put("Emoji", "ইমোজি");
         TEXT.put("Clipboard", "ক্লিপবোর্ড");
+        TEXT.put("Classic", "ক্লাসিক");
+        TEXT.put("Smiling", "হাসি");
+        TEXT.put("Love", "ভালোবাসা");
+        TEXT.put("Hugging", "জড়িয়ে ধরা");
+        TEXT.put("Flexing", "শক্তি");
+        TEXT.put("Animals", "প্রাণী");
+        TEXT.put("Sad", "দুঃখ");
+        TEXT.put("Angry", "রাগ");
+        TEXT.put("Surprised", "অবাক");
+        TEXT.put("Shrug", "কাঁধ ঝাঁকানো");
         TEXT.put("One-handed", "এক হাতে");
         TEXT.put("Resize", "আকার বদলান");
         TEXT.put("Themes", "থিম");

@@ -48,6 +48,16 @@ final class UrduUi {
         TEXT.put("Settings", "ترتیبات");
         TEXT.put("Emoji", "ایموجی");
         TEXT.put("Clipboard", "کلپ بورڈ");
+        TEXT.put("Classic", "کلاسک");
+        TEXT.put("Smiling", "مسکراہٹ");
+        TEXT.put("Love", "محبت");
+        TEXT.put("Hugging", "گلے ملنا");
+        TEXT.put("Flexing", "طاقت");
+        TEXT.put("Animals", "جانور");
+        TEXT.put("Sad", "اداس");
+        TEXT.put("Angry", "غصہ");
+        TEXT.put("Surprised", "حیران");
+        TEXT.put("Shrug", "کندھے اچکانا");
         TEXT.put("One-handed", "ایک ہاتھ");
         TEXT.put("Resize", "سائز بدلیں");
         TEXT.put("Themes", "تھیمز");

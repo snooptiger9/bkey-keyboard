@@ -47,6 +47,16 @@ final class RussianUi {
         TEXT.put("Settings", "Настройки");
         TEXT.put("Emoji", "Эмодзи");
         TEXT.put("Clipboard", "Буфер обмена");
+        TEXT.put("Classic", "Классика");
+        TEXT.put("Smiling", "Улыбки");
+        TEXT.put("Love", "Любовь");
+        TEXT.put("Hugging", "Объятия");
+        TEXT.put("Flexing", "Сила");
+        TEXT.put("Animals", "Животные");
+        TEXT.put("Sad", "Грусть");
+        TEXT.put("Angry", "Злость");
+        TEXT.put("Surprised", "Удивление");
+        TEXT.put("Shrug", "Пожимание плечами");
         TEXT.put("One-handed", "Одной рукой");
         TEXT.put("Resize", "Изменить размер");
         TEXT.put("Themes", "Темы");

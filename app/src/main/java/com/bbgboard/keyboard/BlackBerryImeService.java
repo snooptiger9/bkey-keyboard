@@ -1113,8 +1113,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifBarRow.addView(gifQueryDisplay, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         searchFieldIcon = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
-        searchFieldIcon.setStyle(0.8f, 1.7f);
-        LinearLayout.LayoutParams lpMag = new LinearLayout.LayoutParams(dp(22), dp(22));
+        searchFieldIcon.setStyle(0.9f, 1.7f);
+        LinearLayout.LayoutParams lpMag = new LinearLayout.LayoutParams(dp(25), dp(25));
         lpMag.rightMargin = dp(12);
         gifBarRow.addView(searchFieldIcon, lpMag);
 
@@ -1835,6 +1835,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         updateGifSearchBoxDisplay(null);
         suppressEmojiTabScrollSync = true;
         if (gifPanel != null) gifPanel.setVisibility(View.GONE);
+        kaomojiShown = false;
+        if (kaomojiPanel != null) kaomojiPanel.setVisibility(View.GONE);
+        if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.VISIBLE);
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.VISIBLE);
         selectEmojiBarTab(false);
         if (gifSearchBar != null) gifSearchBar.setVisibility(View.GONE);
@@ -1921,7 +1924,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private android.graphics.drawable.Drawable gifFloatingPillBg() {
         android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
         d.setColor(keyBgC());
-        d.setCornerRadius(dp(18));
+        d.setCornerRadius(dp(12));
         return d;
     }
 
@@ -2238,6 +2241,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             dismissClipMenu();
             if (gifSearchFocused) closeGifSearchKeyboard(false);
             if (gifPanelShown) hideGifPanel();
+            hideKaomojiPanel();
             boolean wasDrawer = drawerOrGifShowing();
             if (clipSelectMode) { clipSelectMode = false; clipSelected.clear(); setClipSelectModeLook(); }
             keyboardView.setVisibility(View.VISIBLE);
@@ -2272,7 +2276,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
-    /** The emoji (and GIF) panel opens 15% taller than the keyboard, as on Gboard. */
+    /** The emoji (and GIF) panel opens 18% taller than the keyboard, as on Gboard. */
     private void matchEmojiDrawerHeight() {
         matchDrawerHeightToKeyboard(emojiDrawerView);
         if (emojiDrawerView == null || keyboardView == null) return;
@@ -2280,7 +2284,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (h <= 0) h = keyboardView.getMeasuredHeight();
         if (h <= 0) return;
         ViewGroup.LayoutParams lp = emojiDrawerView.getLayoutParams();
-        int tall = Math.round(h * 1.15f);
+        int tall = Math.round(h * 1.18f);
         if (lp != null && lp.height != tall) {
             lp.height = tall;
             emojiDrawerView.setLayoutParams(lp);
@@ -2431,6 +2435,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             dismissClipMenu();
             if (gifSearchFocused) closeGifSearchKeyboard(false);
             if (gifPanelShown) hideGifPanel();
+            hideKaomojiPanel();
             toolsEditMode = false;
             refreshToolsPanel();
             matchDrawerHeightToKeyboard(toolsPanelView);
@@ -2454,7 +2459,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final List<String> bar = keyboardPrefs.getStripTools(gifToolAvailable());
         toolsHeaderTools.removeAllViews();
         // Same drawn size as the icons on the main bar (BlackBerryKeyboardView.drawStripTools).
-        int iconPx = Math.round(dp(25) * Math.min(1.15f, keyboardPrefs.getSuggestionBarScale()));
+        int iconPx = Math.round(dp(23) * Math.min(1.15f, keyboardPrefs.getSuggestionBarScale()));
         for (final String id : bar) {
             FrameLayout slot = new FrameLayout(this);
             ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
@@ -2584,14 +2589,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         tile.setBackground(bg);
         tile.setPaddingRelative(dp(13), 0, toolsEditMode ? dp(8) : dp(12), 0);
         ModernIconView icon = new ModernIconView(this, StripTools.iconType(id), labelC(), Color.TRANSPARENT);
-        icon.setBold(true);
         icon.setStyle(1f / 0.828f, 1.7f);
         tile.addView(icon, new LinearLayout.LayoutParams(dp(28), dp(28)));
         TextView label = new TextView(this);
         label.setText(text);
         label.setTextColor(labelC());
-        // Edit mode gives room to the + badge, so every name there is a little smaller alike.
-        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, toolsEditMode ? 15f : 18f);
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
         label.setSingleLine(true);
         label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         label.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
@@ -2787,6 +2790,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             dismissClipMenu();
             if (gifSearchFocused) closeGifSearchKeyboard(false);
             if (gifPanelShown) hideGifPanel();
+            hideKaomojiPanel();
 
             updateAbcBackLabels(keyboardView == null || keyboardView.isArabic());
             showTextEditPanel(false);
@@ -3061,7 +3065,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         scrollEmojiToStart();
         matchEmojiDrawerHeight();
         showEmojiBar();
-        selectEmojiBarTab(gifPanelShown);
+        selectEmojiBarTab(kaomojiShown ? BAR_TAB_KAOMOJI : gifPanelShown ? BAR_TAB_GIF : BAR_TAB_EMOJI);
         keyboardView.setVisibility(View.GONE);
         clipboardDrawerView.setVisibility(View.GONE);
         if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
@@ -5596,7 +5600,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         gifSearchIconView = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
         gifSearchIconView.setStyle(0.9f, 2.1f);
-        LinearLayout.LayoutParams lpIc = new LinearLayout.LayoutParams(dp(22), dp(22));
+        LinearLayout.LayoutParams lpIc = new LinearLayout.LayoutParams(dp(25), dp(25));
         lpIc.setMargins(dp(14), 0, dp(14), 0);
         gifSearchIconView.setLayoutParams(lpIc);
         gifKlipyPillLabel = new TextView(this);
@@ -5654,6 +5658,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // The KLIPY credit now lives inside the floating search pill (no bar over the GIFs).
         buildGifAttributionBar();
         emojiBody.addView(gifPanel);
+        emojiBody.addView(buildKaomojiPanel());
         emojiBarView = buildEmojiBottomBar();
         emojiBody.addView(emojiBarView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48), Gravity.BOTTOM));
         gifScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
@@ -5963,6 +5968,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiTab.setOnClickListener(v -> {
             soundController.playKeyClick();
             hideGifPanel();
+            hideKaomojiPanel();
         });
         emojiBarEmojiTab = emojiTab;
         LinearLayout.LayoutParams lpTab = new LinearLayout.LayoutParams(dp(64), dp(34));
@@ -5997,6 +6003,25 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (!keyboardPrefs.isGifTabEnabled()) gifTab.setVisibility(View.GONE);
         }
 
+        // Text faces work offline, so every build has this tab.
+        TextView kaoTab = new TextView(this);
+        kaoTab.setText(":-)");
+        kaoTab.setGravity(Gravity.CENTER);
+        kaoTab.setIncludeFontPadding(false);
+        kaoTab.setTextColor(labelC());
+        kaoTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        kaoTab.setTypeface(Typeface.DEFAULT_BOLD);
+        kaoTab.setContentDescription("Kaomoji");
+        kaomojiTabView = kaoTab;
+        kaoTab.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            showKaomojiPanel();
+        });
+        LinearLayout.LayoutParams lpKao = new LinearLayout.LayoutParams(dp(64), dp(34));
+        lpKao.leftMargin = dp(4);
+        lpKao.rightMargin = dp(4);
+        tabs.addView(kaoTab, lpKao);
+
         ModernIconView del = new ModernIconView(this, ModernIconView.ICON_BACKSPACE, labelC(), Color.TRANSPARENT);
         del.setStyle(0.8f, 1.7f);
         del.setContentDescription("Delete");
@@ -6008,15 +6033,25 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return bar;
     }
 
-    /** Marks the emoji or the GIF tab; GIF stays grey where the app takes no GIFs. */
+    private static final int BAR_TAB_EMOJI = 0, BAR_TAB_GIF = 1, BAR_TAB_KAOMOJI = 2;
+
     private void selectEmojiBarTab(boolean gif) {
+        selectEmojiBarTab(gif ? BAR_TAB_GIF : BAR_TAB_EMOJI);
+    }
+
+    /** Marks the emoji, GIF or :-) tab; GIF stays grey where the app takes no GIFs. */
+    private void selectEmojiBarTab(int which) {
         if (emojiBarEmojiTab != null) {
-            emojiBarEmojiTab.setBackground(gif ? null : roundedBg(pressedC(), 17));
-            emojiBarEmojiTab.setAlpha(gif ? 0.7f : 1f);
+            emojiBarEmojiTab.setBackground(which == BAR_TAB_EMOJI ? roundedBg(pressedC(), 17) : null);
+            emojiBarEmojiTab.setAlpha(which == BAR_TAB_EMOJI ? 1f : 0.7f);
         }
         if (gifTabView != null) {
-            gifTabView.setBackground(gif ? roundedBg(pressedC(), 17) : null);
-            gifTabView.setAlpha(gif ? 1f : (editorAcceptsGif() ? 0.7f : 0.3f));
+            gifTabView.setBackground(which == BAR_TAB_GIF ? roundedBg(pressedC(), 17) : null);
+            gifTabView.setAlpha(which == BAR_TAB_GIF ? 1f : (editorAcceptsGif() ? 0.7f : 0.3f));
+        }
+        if (kaomojiTabView != null) {
+            kaomojiTabView.setBackground(which == BAR_TAB_KAOMOJI ? roundedBg(pressedC(), 17) : null);
+            kaomojiTabView.setAlpha(which == BAR_TAB_KAOMOJI ? 1f : 0.7f);
         }
     }
 
@@ -6056,6 +6091,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private void showGifPanel() {
         if (gifPanel == null) return;
+        hideKaomojiPanel();
         gifPanelShown = true;
         showEmojiBar();
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.GONE);
@@ -6085,6 +6121,192 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.VISIBLE);
         selectEmojiBarTab(false);
     }
+
+    // ---- :-) tab: text faces by category, like the emoji page but with words for tabs. ----
+    private boolean kaomojiShown = false;
+    private TextView kaomojiTabView;
+    private LinearLayout kaomojiPanel;
+    private LinearLayout kaomojiHeader;
+    private ModernIconView kaomojiBackBtn;
+    private ModernIconView kaomojiRecentTab;
+    private final List<TextView> kaomojiCatTabs = new ArrayList<>();
+    private HorizontalScrollView kaomojiCatScroll;
+    private ScrollView kaomojiScroll;
+    private GridLayout kaomojiGrid;
+    /** -1 is the recent tab, otherwise an index into Kaomoji.CATEGORIES. */
+    private int kaomojiCategory = -1;
+
+    private View buildKaomojiPanel() {
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        panel.setVisibility(View.GONE);
+        kaomojiPanel = panel;
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(dp(8), dp(5), dp(8), dp(5));
+        kaomojiHeader = header;
+
+        kaomojiBackBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
+        kaomojiBackBtn.setStyle(0.62f, 1.9f);
+        kaomojiBackBtn.setContentDescription("Back");
+        kaomojiBackBtn.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            hideKaomojiPanel();
+        });
+        LinearLayout.LayoutParams lpBack = new LinearLayout.LayoutParams(dp(34), dp(34));
+        lpBack.rightMargin = dp(6);
+        header.addView(kaomojiBackBtn, lpBack);
+
+        kaomojiRecentTab = new ModernIconView(this, ModernIconView.ICON_CLOCK_RECENT, labelC(), Color.TRANSPARENT);
+        kaomojiRecentTab.setStyle(0.66f, 1.7f);
+        kaomojiRecentTab.setContentDescription("Recent");
+        kaomojiRecentTab.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            showKaomojiCategory(-1);
+        });
+        header.addView(kaomojiRecentTab, new LinearLayout.LayoutParams(dp(40), dp(34)));
+
+        kaomojiCatScroll = new HorizontalScrollView(this);
+        kaomojiCatScroll.setHorizontalScrollBarEnabled(false);
+        kaomojiCatScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        LinearLayout cats = new LinearLayout(this);
+        cats.setOrientation(LinearLayout.HORIZONTAL);
+        cats.setGravity(Gravity.CENTER_VERTICAL);
+        kaomojiCatTabs.clear();
+        for (int i = 0; i < Kaomoji.CATEGORIES.length; i++) {
+            final int idx = i;
+            TextView t = new TextView(this);
+            t.setGravity(Gravity.CENTER);
+            t.setMaxLines(1);
+            t.setIncludeFontPadding(false);
+            t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+            t.setPadding(dp(12), 0, dp(12), 0);
+            t.setOnClickListener(v -> {
+                soundController.playKeyClick();
+                showKaomojiCategory(idx);
+            });
+            kaomojiCatTabs.add(t);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+            lp.leftMargin = dp(1);
+            lp.rightMargin = dp(1);
+            cats.addView(t, lp);
+        }
+        kaomojiCatScroll.addView(cats);
+        header.addView(kaomojiCatScroll, new LinearLayout.LayoutParams(0, dp(34), 1f));
+        panel.addView(header);
+
+        kaomojiScroll = new ScrollView(this);
+        kaomojiScroll.setVerticalScrollBarEnabled(false);
+        kaomojiScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
+        kaomojiGrid = new GridLayout(this);
+        kaomojiGrid.setColumnCount(4);
+        kaomojiGrid.setPadding(dp(6), dp(2), dp(6), dp(56));
+        kaomojiScroll.addView(kaomojiGrid);
+        panel.addView(kaomojiScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        return panel;
+    }
+
+    private void showKaomojiPanel() {
+        if (kaomojiPanel == null) return;
+        if (gifPanelShown) hideGifPanel();
+        kaomojiShown = true;
+        showEmojiBar();
+        if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.GONE);
+        if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.GONE);
+        kaomojiPanel.setVisibility(View.VISIBLE);
+        selectEmojiBarTab(BAR_TAB_KAOMOJI);
+
+        kaomojiHeader.setBackgroundColor(sugBarC());
+        kaomojiBackBtn.setColors(labelC(), Color.TRANSPARENT);
+        kaomojiBackBtn.setBackground(roundedBg(keyBgC(), 17));
+        for (int i = 0; i < kaomojiCatTabs.size(); i++) {
+            String en = Kaomoji.CATEGORIES[i];
+            kaomojiCatTabs.get(i).setText(uiText(kaomojiArabicName(i), en, kaomojiSpanishName(i)));
+        }
+        boolean hasRecent = !keyboardPrefs.getRecentKaomoji().isEmpty();
+        showKaomojiCategory(hasRecent ? -1 : 0);
+    }
+
+    private void hideKaomojiPanel() {
+        if (!kaomojiShown) return;
+        kaomojiShown = false;
+        showEmojiBar();
+        if (kaomojiPanel != null) kaomojiPanel.setVisibility(View.GONE);
+        if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.VISIBLE);
+        if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.VISIBLE);
+        selectEmojiBarTab(BAR_TAB_EMOJI);
+    }
+
+    private void showKaomojiCategory(int idx) {
+        kaomojiCategory = idx;
+        kaomojiRecentTab.setColors(labelC(), Color.TRANSPARENT);
+        kaomojiRecentTab.setBackground(idx == -1 ? roundedBg(pressedC(), 17) : null);
+        kaomojiRecentTab.setAlpha(idx == -1 ? 1f : 0.7f);
+        for (int i = 0; i < kaomojiCatTabs.size(); i++) {
+            TextView t = kaomojiCatTabs.get(i);
+            boolean on = i == idx;
+            t.setTextColor(on ? labelC() : subC());
+            t.setBackground(on ? roundedBg(pressedC(), 17) : null);
+        }
+        if (idx >= 0 && idx < kaomojiCatTabs.size()) {
+            final View sel = kaomojiCatTabs.get(idx);
+            kaomojiCatScroll.post(() -> kaomojiCatScroll.smoothScrollTo(
+                    Math.max(0, sel.getLeft() - (kaomojiCatScroll.getWidth() - sel.getWidth()) / 2), 0));
+        }
+
+        List<String> faces = idx < 0 ? keyboardPrefs.getRecentKaomoji() : java.util.Arrays.asList(Kaomoji.FACES[idx]);
+        kaomojiGrid.removeAllViews();
+        int width = emojiDrawerView != null && emojiDrawerView.getWidth() > 0
+                ? emojiDrawerView.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        int cellW = (width - dp(12)) / 4;
+        float maxSp = 15f, minSp = 9f;
+        for (final String face : faces) {
+            TextView tv = new TextView(this);
+            tv.setText(face);
+            tv.setGravity(Gravity.CENTER);
+            tv.setMaxLines(1);
+            tv.setTextColor(labelC());
+            android.graphics.drawable.StateListDrawable press = new android.graphics.drawable.StateListDrawable();
+            press.addState(new int[]{android.R.attr.state_pressed}, roundedBg(pressedC(), 12));
+            tv.setBackground(press);
+            // Long faces shrink to fit their cell instead of being cut off.
+            float sp = maxSp;
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+            float avail = cellW - dp(8);
+            float w = tv.getPaint().measureText(face);
+            if (w > avail) sp = Math.max(minSp, sp * avail / w);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = cellW;
+            lp.height = dp(52);
+            tv.setLayoutParams(lp);
+            tv.setOnClickListener(v -> {
+                InputConnection ic = getCurrentInputConnection();
+                if (ic != null) {
+                    finishBanglaComposing();
+                    ic.commitText(face, 1);
+                }
+                soundController.playKeyClick();
+                keyboardPrefs.recordUsedKaomoji(face);
+            });
+            kaomojiGrid.addView(tv);
+        }
+        kaomojiScroll.scrollTo(0, 0);
+        showEmojiBar();
+    }
+
+    private static final String[] KAOMOJI_AR = {
+        "كلاسيكي", "ابتسامة", "حب", "عناق", "قوة", "حيوانات", "حزن", "غضب", "دهشة", "لا أدري"
+    };
+    private static final String[] KAOMOJI_ES = {
+        "Clásicos", "Sonrisas", "Amor", "Abrazos", "Fuerza", "Animales", "Tristes", "Enojo", "Sorpresa", "Ni idea"
+    };
+
+    private String kaomojiArabicName(int i) { return KAOMOJI_AR[i]; }
+    private String kaomojiSpanishName(int i) { return KAOMOJI_ES[i]; }
 
     // The search bar's colors used to be fixed once, when the keyboard view was first built, so
     // after any theme change the bar kept the old theme's background while its text followed the

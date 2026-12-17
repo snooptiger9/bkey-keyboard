@@ -47,6 +47,16 @@ final class PolishUi {
         TEXT.put("Settings", "Ustawienia");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Schowek");
+        TEXT.put("Classic", "Klasyczne");
+        TEXT.put("Smiling", "Uśmiechy");
+        TEXT.put("Love", "Miłość");
+        TEXT.put("Hugging", "Uściski");
+        TEXT.put("Flexing", "Siła");
+        TEXT.put("Animals", "Zwierzęta");
+        TEXT.put("Sad", "Smutne");
+        TEXT.put("Angry", "Złe");
+        TEXT.put("Surprised", "Zdziwione");
+        TEXT.put("Shrug", "Wzruszenie");
         TEXT.put("One-handed", "Jedna ręka");
         TEXT.put("Resize", "Zmień rozmiar");
         TEXT.put("Themes", "Motywy");

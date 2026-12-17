@@ -247,6 +247,39 @@ public class KeyboardPreferences {
         }
     }
 
+    /** Text faces from the :-) tab, newest first. */
+    public List<String> getRecentKaomoji() {
+        List<String> list = new ArrayList<>();
+        try {
+            String raw = prefs.getString("recent_kaomoji_v1", null);
+            if (raw != null && !raw.isEmpty()) {
+                JSONArray arr = new JSONArray(raw);
+                for (int i = 0; i < arr.length(); i++) {
+                    String k = arr.optString(i, "");
+                    if (!k.isEmpty()) list.add(k);
+                }
+            }
+        } catch (Exception e) {
+            AppLogger.log("KeyboardPreferences", "getRecentKaomoji()", e);
+        }
+        return list;
+    }
+
+    public void recordUsedKaomoji(String face) {
+        if (face == null || face.isEmpty()) return;
+        List<String> current = new ArrayList<>(getRecentKaomoji());
+        current.remove(face);
+        current.add(0, face);
+        while (current.size() > 24) current.remove(current.size() - 1);
+        try {
+            JSONArray arr = new JSONArray();
+            for (String k : current) arr.put(k);
+            prefs.edit().putString("recent_kaomoji_v1", arr.toString()).apply();
+        } catch (Exception e) {
+            AppLogger.log("KeyboardPreferences", "recordUsedKaomoji()", e);
+        }
+    }
+
     public List<String[]> getRecentGifs() {
         List<String[]> list = new ArrayList<>();
         try {

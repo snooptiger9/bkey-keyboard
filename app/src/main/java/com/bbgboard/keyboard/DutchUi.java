@@ -47,6 +47,16 @@ final class DutchUi {
         TEXT.put("Settings", "Instellingen");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Klembord");
+        TEXT.put("Classic", "Klassiek");
+        TEXT.put("Smiling", "Lachend");
+        TEXT.put("Love", "Liefde");
+        TEXT.put("Hugging", "Knuffels");
+        TEXT.put("Flexing", "Sterk");
+        TEXT.put("Animals", "Dieren");
+        TEXT.put("Sad", "Verdrietig");
+        TEXT.put("Angry", "Boos");
+        TEXT.put("Surprised", "Verrast");
+        TEXT.put("Shrug", "Schouders");
         TEXT.put("One-handed", "Eén hand");
         TEXT.put("Resize", "Formaat wijzigen");
         TEXT.put("Themes", "Thema's");

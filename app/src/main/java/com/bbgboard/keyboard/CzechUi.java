@@ -47,6 +47,16 @@ final class CzechUi {
         TEXT.put("Settings", "Nastavení");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Schránka");
+        TEXT.put("Classic", "Klasika");
+        TEXT.put("Smiling", "Úsměvy");
+        TEXT.put("Love", "Láska");
+        TEXT.put("Hugging", "Objetí");
+        TEXT.put("Flexing", "Síla");
+        TEXT.put("Animals", "Zvířata");
+        TEXT.put("Sad", "Smutek");
+        TEXT.put("Angry", "Vztek");
+        TEXT.put("Surprised", "Překvapení");
+        TEXT.put("Shrug", "Pokrčení");
         TEXT.put("One-handed", "Jedna ruka");
         TEXT.put("Resize", "Změnit velikost");
         TEXT.put("Themes", "Motivy");

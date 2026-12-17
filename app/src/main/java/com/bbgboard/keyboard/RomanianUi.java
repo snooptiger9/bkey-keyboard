@@ -47,6 +47,16 @@ final class RomanianUi {
         TEXT.put("Settings", "Setări");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Clipboard");
+        TEXT.put("Classic", "Clasice");
+        TEXT.put("Smiling", "Zâmbete");
+        TEXT.put("Love", "Dragoste");
+        TEXT.put("Hugging", "Îmbrățișări");
+        TEXT.put("Flexing", "Forță");
+        TEXT.put("Animals", "Animale");
+        TEXT.put("Sad", "Triste");
+        TEXT.put("Angry", "Furioase");
+        TEXT.put("Surprised", "Surprinse");
+        TEXT.put("Shrug", "Ridicat din umeri");
         TEXT.put("One-handed", "O mână");
         TEXT.put("Resize", "Redimensionează");
         TEXT.put("Themes", "Teme");

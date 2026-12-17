@@ -47,6 +47,16 @@ final class CatalanUi {
         TEXT.put("Settings", "Configuració");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Porta-retalls");
+        TEXT.put("Classic", "Clàssics");
+        TEXT.put("Smiling", "Somriures");
+        TEXT.put("Love", "Amor");
+        TEXT.put("Hugging", "Abraçades");
+        TEXT.put("Flexing", "Força");
+        TEXT.put("Animals", "Animals");
+        TEXT.put("Sad", "Tristesa");
+        TEXT.put("Angry", "Enuig");
+        TEXT.put("Surprised", "Sorpresa");
+        TEXT.put("Shrug", "Qui sap");
         TEXT.put("One-handed", "Una mà");
         TEXT.put("Resize", "Canvia la mida");
         TEXT.put("Themes", "Temes");

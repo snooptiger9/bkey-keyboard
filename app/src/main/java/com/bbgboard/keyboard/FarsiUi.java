@@ -48,6 +48,16 @@ final class FarsiUi {
         TEXT.put("Settings", "تنظیمات");
         TEXT.put("Emoji", "ایموجی");
         TEXT.put("Clipboard", "کلیپ‌بورد");
+        TEXT.put("Classic", "کلاسیک");
+        TEXT.put("Smiling", "لبخند");
+        TEXT.put("Love", "عشق");
+        TEXT.put("Hugging", "آغوش");
+        TEXT.put("Flexing", "قدرت");
+        TEXT.put("Animals", "حیوانات");
+        TEXT.put("Sad", "غمگین");
+        TEXT.put("Angry", "عصبانی");
+        TEXT.put("Surprised", "شگفت‌زده");
+        TEXT.put("Shrug", "شانه بالا");
         TEXT.put("One-handed", "یک‌دستی");
         TEXT.put("Resize", "تغییر اندازه");
         TEXT.put("Themes", "پوسته‌ها");

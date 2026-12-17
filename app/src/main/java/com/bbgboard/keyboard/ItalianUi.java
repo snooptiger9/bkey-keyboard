@@ -48,6 +48,16 @@ final class ItalianUi {
         TEXT.put("Settings", "Impostazioni");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Appunti");
+        TEXT.put("Classic", "Classici");
+        TEXT.put("Smiling", "Sorrisi");
+        TEXT.put("Love", "Amore");
+        TEXT.put("Hugging", "Abbracci");
+        TEXT.put("Flexing", "Forza");
+        TEXT.put("Animals", "Animali");
+        TEXT.put("Sad", "Tristi");
+        TEXT.put("Angry", "Arrabbiati");
+        TEXT.put("Surprised", "Sorpresi");
+        TEXT.put("Shrug", "Boh");
         TEXT.put("One-handed", "Una mano");
         TEXT.put("Resize", "Ridimensiona");
         TEXT.put("Themes", "Temi");

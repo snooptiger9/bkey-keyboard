@@ -49,6 +49,16 @@ final class HindiUi {
         TEXT.put("Settings", "सेटिंग्स");
         TEXT.put("Emoji", "इमोजी");
         TEXT.put("Clipboard", "क्लिपबोर्ड");
+        TEXT.put("Classic", "क्लासिक");
+        TEXT.put("Smiling", "मुस्कान");
+        TEXT.put("Love", "प्यार");
+        TEXT.put("Hugging", "गले मिलना");
+        TEXT.put("Flexing", "ताकत");
+        TEXT.put("Animals", "जानवर");
+        TEXT.put("Sad", "उदास");
+        TEXT.put("Angry", "गुस्सा");
+        TEXT.put("Surprised", "हैरान");
+        TEXT.put("Shrug", "कंधे उचकाना");
         TEXT.put("One-handed", "एक हाथ");
         TEXT.put("Resize", "आकार बदलें");
         TEXT.put("Themes", "थीम");

@@ -47,6 +47,16 @@ final class GermanUi {
         TEXT.put("Settings", "Einstellungen");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Zwischenablage");
+        TEXT.put("Classic", "Klassisch");
+        TEXT.put("Smiling", "Lächeln");
+        TEXT.put("Love", "Liebe");
+        TEXT.put("Hugging", "Umarmen");
+        TEXT.put("Flexing", "Stark");
+        TEXT.put("Animals", "Tiere");
+        TEXT.put("Sad", "Traurig");
+        TEXT.put("Angry", "Wütend");
+        TEXT.put("Surprised", "Überrascht");
+        TEXT.put("Shrug", "Achselzucken");
         TEXT.put("One-handed", "Einhandmodus");
         TEXT.put("Resize", "Größe ändern");
         TEXT.put("Themes", "Designs");

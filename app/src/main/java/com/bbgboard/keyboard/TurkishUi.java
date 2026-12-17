@@ -48,6 +48,16 @@ final class TurkishUi {
         TEXT.put("Settings", "Ayarlar");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Pano");
+        TEXT.put("Classic", "Klasik");
+        TEXT.put("Smiling", "Gülen");
+        TEXT.put("Love", "Aşk");
+        TEXT.put("Hugging", "Sarılma");
+        TEXT.put("Flexing", "Güç");
+        TEXT.put("Animals", "Hayvanlar");
+        TEXT.put("Sad", "Üzgün");
+        TEXT.put("Angry", "Kızgın");
+        TEXT.put("Surprised", "Şaşkın");
+        TEXT.put("Shrug", "Omuz silkme");
         TEXT.put("One-handed", "Tek el");
         TEXT.put("Resize", "Yeniden boyutlandır");
         TEXT.put("Themes", "Temalar");

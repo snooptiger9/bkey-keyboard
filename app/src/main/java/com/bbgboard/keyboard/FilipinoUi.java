@@ -47,6 +47,16 @@ final class FilipinoUi {
         TEXT.put("Settings", "Mga Setting");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Clipboard");
+        TEXT.put("Classic", "Klasiko");
+        TEXT.put("Smiling", "Nakangiti");
+        TEXT.put("Love", "Pag-ibig");
+        TEXT.put("Hugging", "Yakap");
+        TEXT.put("Flexing", "Lakas");
+        TEXT.put("Animals", "Hayop");
+        TEXT.put("Sad", "Malungkot");
+        TEXT.put("Angry", "Galit");
+        TEXT.put("Surprised", "Gulat");
+        TEXT.put("Shrug", "Ewan");
         TEXT.put("One-handed", "Isang kamay");
         TEXT.put("Resize", "Baguhin ang laki");
         TEXT.put("Themes", "Mga tema");

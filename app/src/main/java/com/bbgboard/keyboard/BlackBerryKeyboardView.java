@@ -1516,7 +1516,7 @@ public class BlackBerryKeyboardView extends View {
         RectF first = suggestionRects[0];
         float slot = (suggestionRects[2].right - first.left) / Math.max(1, stripTools.size());
         float left = first.left;
-        float iconSize = 25f * density * Math.min(1.15f, suggestionBarScale);
+        float iconSize = 23f * density * Math.min(1.15f, suggestionBarScale);
         int color = iconStrokePaint.getColor();
         for (int i = 0; i < stripTools.size(); i++) {
             RectF r = stripToolRects.get(i);
@@ -3081,19 +3081,22 @@ public class BlackBerryKeyboardView extends View {
         }
 
         drawToolbarIcon(canvas, menuButtonRect);
-        canvas.drawLine(menuButtonRect.right, sugTop + 5f * density, menuButtonRect.right, sugBottom - 5f * density, keyDividerPaint);
+        // Like Gboard, the toolbar has no dividers; they only separate the suggestions.
+        if (!toolbarIdleMode) {
+            canvas.drawLine(menuButtonRect.right, sugTop + 5f * density, menuButtonRect.right, sugBottom - 5f * density, keyDividerPaint);
+        }
         if (voiceEnabled) {
             long vNow = SystemClock.uptimeMillis();
             boolean voiceFading = !voiceListening && vNow - voiceStopTime < VOICE_FADE_MS;
-            if (micButtonPressed && !voiceListening && !voiceFading) {
-                canvas.drawRect(micButtonRect, sugFlashPaint);
-            }
+            // Gboard's mic sits in a round key-colored button.
+            float micR = Math.min(16.5f * density, micButtonRect.height() / 2f - 2f * density);
+            canvas.drawCircle(micButtonRect.centerX(), micButtonRect.centerY(), micR,
+                    micButtonPressed && !voiceListening && !voiceFading ? keyPressedPaint : keyBgPaint);
             if (voiceListening || voiceFading) {
                 drawVoiceBars(canvas, micButtonRect, vNow);
                 postInvalidateOnAnimation();
             }
             drawMicIcon(canvas, micButtonRect);
-            canvas.drawLine(micButtonRect.left, sugTop + 5f * density, micButtonRect.left, sugBottom - 5f * density, keyDividerPaint);
         }
 
         long now = SystemClock.uptimeMillis();
@@ -4694,7 +4697,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawMicIcon(Canvas canvas, RectF rect) {
-        msMic.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, iconStrokePaint.getColor(), false);
+        msMic.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, iconStrokePaint.getColor(), false);
     }
 
     private void drawImageIcon(Canvas canvas, RectF rect) {
@@ -4784,7 +4787,8 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawToolbarIcon(Canvas canvas, RectF rect) {
-        msMenu.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, iconStrokePaint.getColor(), false);
+        // Gboard's four-square tools button.
+        msMenu.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, iconStrokePaint.getColor(), false);
     }
 
     // Reused by the icon drawing below instead of a new Path/Paint on every frame.
@@ -4801,7 +4805,7 @@ public class BlackBerryKeyboardView extends View {
     private final KeyIcon msCheck = new KeyIcon(getContext(), R.drawable.ms_enter_check);
     private final KeyIcon msArrowForward = new KeyIcon(getContext(), R.drawable.ms_enter_arrow_forward);
     private final KeyIcon msSend = new KeyIcon(getContext(), R.drawable.ms_enter_send);
-    private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_menu_w400);
+    private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_grid_view_fill1);
     private final KeyIcon msMic = new KeyIcon(getContext(), R.drawable.ms_mic_w400);
 
     /** One vector icon, drawn centred and square at a given size, tinted only when its color changes. */

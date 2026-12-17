@@ -50,6 +50,16 @@ final class PortugueseUi {
         TEXT.put("Settings", "Configurações");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Área de transferência");
+        TEXT.put("Classic", "Clássicos");
+        TEXT.put("Smiling", "Sorrisos");
+        TEXT.put("Love", "Amor");
+        TEXT.put("Hugging", "Abraços");
+        TEXT.put("Flexing", "Força");
+        TEXT.put("Animals", "Animais");
+        TEXT.put("Sad", "Tristes");
+        TEXT.put("Angry", "Zangados");
+        TEXT.put("Surprised", "Surpresos");
+        TEXT.put("Shrug", "Sei lá");
         TEXT.put("One-handed", "Uma mão");
         TEXT.put("Resize", "Redimensionar");
         TEXT.put("Themes", "Temas");

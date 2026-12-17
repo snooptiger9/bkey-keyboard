@@ -47,6 +47,16 @@ final class IndonesianUi {
         TEXT.put("Settings", "Setelan");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Papan klip");
+        TEXT.put("Classic", "Klasik");
+        TEXT.put("Smiling", "Senyum");
+        TEXT.put("Love", "Cinta");
+        TEXT.put("Hugging", "Pelukan");
+        TEXT.put("Flexing", "Kuat");
+        TEXT.put("Animals", "Hewan");
+        TEXT.put("Sad", "Sedih");
+        TEXT.put("Angry", "Marah");
+        TEXT.put("Surprised", "Terkejut");
+        TEXT.put("Shrug", "Entahlah");
         TEXT.put("One-handed", "Satu tangan");
         TEXT.put("Resize", "Ubah ukuran");
         TEXT.put("Themes", "Tema");

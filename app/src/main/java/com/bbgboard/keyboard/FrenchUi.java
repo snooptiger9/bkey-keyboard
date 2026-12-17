@@ -48,6 +48,16 @@ final class FrenchUi {
         TEXT.put("Settings", "Paramètres");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Presse-papiers");
+        TEXT.put("Classic", "Classiques");
+        TEXT.put("Smiling", "Sourires");
+        TEXT.put("Love", "Amour");
+        TEXT.put("Hugging", "Câlins");
+        TEXT.put("Flexing", "Muscles");
+        TEXT.put("Animals", "Animaux");
+        TEXT.put("Sad", "Tristesse");
+        TEXT.put("Angry", "Colère");
+        TEXT.put("Surprised", "Surprise");
+        TEXT.put("Shrug", "Bof");
         TEXT.put("One-handed", "Une main");
         TEXT.put("Resize", "Redimensionner");
         TEXT.put("Themes", "Thèmes");

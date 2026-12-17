@@ -47,6 +47,16 @@ final class SwedishUi {
         TEXT.put("Settings", "Inställningar");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Urklipp");
+        TEXT.put("Classic", "Klassiska");
+        TEXT.put("Smiling", "Leenden");
+        TEXT.put("Love", "Kärlek");
+        TEXT.put("Hugging", "Kramar");
+        TEXT.put("Flexing", "Styrka");
+        TEXT.put("Animals", "Djur");
+        TEXT.put("Sad", "Ledsna");
+        TEXT.put("Angry", "Arga");
+        TEXT.put("Surprised", "Förvånade");
+        TEXT.put("Shrug", "Axelryck");
         TEXT.put("One-handed", "En hand");
         TEXT.put("Resize", "Ändra storlek");
         TEXT.put("Themes", "Teman");
