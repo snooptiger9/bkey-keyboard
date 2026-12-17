@@ -275,7 +275,7 @@ public class BkeySpellCheckerService extends SpellCheckerService {
                 Map<String, Integer> rank = (Map<String, Integer>) d[0];
                 if (rank.isEmpty()) continue;
                 String t = spellFold(typed, lang);
-                if (rank.containsKey(t)) return null;   // a real word of a language that is on
+                if (rank.containsKey(t) || knownWithClitic(t, rank)) return null;   // a real word of a language that is on
                 if (!FULL_DICTS.contains(lang)) continue;
                 String near = SpellNear.nearWord(t, null, rank, (String) d[1]);
                 Integer r = near == null ? null : rank.get(near);
@@ -285,6 +285,22 @@ public class BkeySpellCheckerService extends SpellCheckerService {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    /**
+     * app's (a possessive) or l'homme, qu'il (an elision): known when the word inside is, since
+     * dictionaries list the word and not each form with an apostrophe.
+     */
+    static boolean knownWithClitic(String w, Map<String, Integer> rank) {
+        int a = w.indexOf('\'');
+        if (a <= 0 || a != w.lastIndexOf('\'')) return false;
+        if (a == w.length() - 2 && w.charAt(a + 1) == 's') return rank.containsKey(w.substring(0, a));
+        return a <= 2 && rank.containsKey(w.substring(a + 1));
+    }
+
+    /** As LatinIME does: the typographic apostrophe (’) is checked as the plain one ('). */
+    static String plainApostrophes(String w) {
+        return w == null ? null : w.replace('\u2019', '\'');
     }
 
     private static boolean arabicScript(String lang) {
@@ -356,17 +372,18 @@ public class BkeySpellCheckerService extends SpellCheckerService {
         @Override
         public SuggestionsInfo onGetSuggestions(TextInfo textInfo, int suggestionsLimit) {
             SureMisspellings s = lists;
+            String text = textInfo == null ? null : plainApostrophes(textInfo.getText());
             String fix = null;
             try {
-                if (s != null && textInfo != null) fix = s.check(textInfo.getText(), enabled);
-                if (fix != null && userWords.contains(textInfo.getText().trim().toLowerCase(java.util.Locale.ROOT))) fix = null;
+                if (s != null && text != null) fix = s.check(text, enabled);
+                if (fix != null && userWords.contains(text.trim().toLowerCase(java.util.Locale.ROOT))) fix = null;
             } catch (Exception e) {
                 fix = null;
             }
             if (fix == null) {
                 // As LatinIME does: a word in none of the dictionaries, one letter away from a
                 // common word, is marked with that word.
-                String near = s == null || textInfo == null ? null : nearNonWord(textInfo.getText().trim(), enabled);
+                String near = s == null || text == null ? null : nearNonWord(text.trim(), enabled);
                 if (near != null) {
                     return new SuggestionsInfo(SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_TYPO
                             | SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS, new String[]{near});
@@ -375,7 +392,7 @@ public class BkeySpellCheckerService extends SpellCheckerService {
             }
             // The certain fix first, then one close word of the same language, if there is one.
             String near = suggestionsLimit > 1 && s != null
-                    ? closeWord(textInfo.getText().trim(), fix, s.langFor(textInfo.getText(), enabled)) : null;
+                    ? closeWord(text.trim(), fix, s.langFor(text, enabled)) : null;
             String[] out = near == null || near.equalsIgnoreCase(fix) ? new String[]{fix} : new String[]{fix, near};
             return new SuggestionsInfo(SuggestionsInfo.RESULT_ATTR_LOOKS_LIKE_TYPO
                     | SuggestionsInfo.RESULT_ATTR_HAS_RECOMMENDED_SUGGESTIONS, out);
