@@ -1944,9 +1944,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (keyboardView == null) return;
         try {
             int color = keyboardView.getNavBarColor();
-            // While the floating GIF search field is open, nothing is painted around the pill.
-            int bg = gifSearchFocused ? Color.TRANSPARENT : color;
-            if (rootContainer != null) rootContainer.setBackgroundColor(bg);
+            // Painted with the search bar open too: the bar is solid now, and in one-handed mode
+            // the strip beside the keys would otherwise show the app behind (white).
+            if (rootContainer != null) rootContainer.setBackgroundColor(color);
             android.view.Window w = getWindow() != null ? getWindow().getWindow() : null;
             if (w == null) return;
             w.setNavigationBarColor(color);
@@ -2126,7 +2126,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp.gravity = (mode == 1) ? Gravity.LEFT : Gravity.RIGHT;
         }
         keyboardView.setOneHandedLayout(mode != 0);
+        if (gifSearchFocused) lp.topMargin = searchBarHeightPx();
         keyboardView.setLayoutParams(lp);
+        matchSearchBarToKeyboard();
         // The emoji and clipboard panels follow the keyboard sideways.
         matchDrawerHeightToKeyboard(clipboardDrawerView);
         matchEmojiDrawerHeight();
@@ -5698,13 +5700,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchRowView = gifSearchRow;
         gifSearchRow.setOrientation(LinearLayout.HORIZONTAL);
         gifSearchRow.setGravity(Gravity.CENTER_VERTICAL);
-        gifSearchRow.setBackground(roundedBg(gifSearchFieldC(), 16));
-        // Small oval magnifier button floating in the top-right corner of the GIF grid, so GIFs
-        // scroll under it. Tapping it opens the real search field above the keyboard.
-        FrameLayout.LayoutParams lpSearchRow = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(32), Gravity.TOP | Gravity.RIGHT);
-        lpSearchRow.setMargins(dp(8), dp(6), dp(8), dp(6));
-        gifSearchRow.setLayoutParams(lpSearchRow);
-        gifSearchRow.setMinimumWidth(dp(52));
+        gifSearchRow.setBackground(roundedBg(keyBgC(), 17));
+        // The GIF tab's own top bar, as tall as the emoji tab row: the search button fixed on the
+        // left, the KLIPY credit alone on the right. Tapping search opens the field above the keys.
+        LinearLayout gifTopBar = new LinearLayout(this);
+        gifTopBarView = gifTopBar;
+        gifTopBar.setOrientation(LinearLayout.HORIZONTAL);
+        gifTopBar.setGravity(Gravity.CENTER_VERTICAL);
+        gifTopBar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        gifTopBar.setBackgroundColor(sugBarC());
+        gifTopBar.setPadding(dp(8), dp(5), dp(12), dp(5));
+        gifSearchRow.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
+        gifSearchRow.setMinimumWidth(dp(56));
         gifSearchRow.setGravity(Gravity.CENTER);
 
         // Kept only as the holder of the current query text (not shown).
@@ -5712,7 +5719,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         gifSearchIconView = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
         gifSearchIconView.setStyle(0.9f, 2.1f);
-        LinearLayout.LayoutParams lpIc = new LinearLayout.LayoutParams(dp(25), dp(25));
+        LinearLayout.LayoutParams lpIc = new LinearLayout.LayoutParams(dp(28), dp(28));
         lpIc.setMargins(dp(14), 0, dp(14), 0);
         gifSearchIconView.setLayoutParams(lpIc);
         gifKlipyPillLabel = new TextView(this);
@@ -5721,9 +5728,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifKlipyPillLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
         gifKlipyPillLabel.setSingleLine(true);
         LinearLayout.LayoutParams lpKl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lpKl.setMargins(dp(12), 0, 0, 0);
         gifKlipyPillLabel.setLayoutParams(lpKl);
-        gifSearchRow.addView(gifKlipyPillLabel);
         gifSearchRow.addView(gifSearchIconView);
         gifSearchRow.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -5746,13 +5751,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             loadGifResults(true, "");
         });
         gifSearchRow.addView(gifSearchClearBtn);
-
+        gifTopBar.addView(gifSearchRow);
+        gifTopBar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        gifTopBar.addView(gifKlipyPillLabel);
+        gifCol.addView(gifTopBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
 
         gifStatusText = new TextView(this);
         gifStatusText.setGravity(Gravity.CENTER);
         gifStatusText.setTextColor(subC());
         gifStatusText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        gifStatusText.setPadding(dp(16), dp(24 + 44), dp(16), dp(16));
+        gifStatusText.setPadding(dp(16), dp(24), dp(16), dp(16));
         gifStatusText.setVisibility(View.GONE);
         gifCol.addView(gifStatusText);
 
@@ -5761,13 +5769,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifScroll.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         gifGrid = new LinearLayout(this);
         gifGrid.setOrientation(LinearLayout.VERTICAL);
-        gifGrid.setPadding(dp(4), dp(44), dp(4), dp(56));
+        gifGrid.setPadding(dp(4), dp(4), dp(4), dp(56));
         gifScroll.addView(gifGrid);
         gifCol.addView(gifScroll);
 
         gifPanel.addView(gifCol);
-        gifPanel.addView(gifSearchRow);
-        // The KLIPY credit now lives inside the floating search pill (no bar over the GIFs).
+        // The KLIPY credit sits on the right of the GIF tab's top bar.
         buildGifAttributionBar();
         emojiBody.addView(gifPanel);
         emojiBody.addView(buildKaomojiPanel());
@@ -6426,6 +6433,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     // current theme (dark text on a dark bar with the white theme, a leftover tint after
     // switching back to black). Re-applying them every time the bar opens keeps it in sync.
     private LinearLayout gifSearchRowView;
+    private LinearLayout gifTopBarView;
     private ModernIconView gifSearchIconView;
 
     /** The (non-typing) GIF search field: the suggestion-bar color at 85% opacity. */
@@ -6434,7 +6442,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private void refreshGifSearchBarColors() {
-        if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(gifSearchFieldC(), 16));
+        if (gifTopBarView != null) gifTopBarView.setBackgroundColor(sugBarC());
+        if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(keyBgC(), 17));
         if (gifSearchIconView != null) gifSearchIconView.setColors(labelC(), Color.TRANSPARENT);
         if (gifKlipyPillLabel != null) gifKlipyPillLabel.setTextColor((labelC() & 0x00FFFFFF) | 0xE6000000);
         if (gifSearchClearBtn != null) gifSearchClearBtn.setTextColor(labelC());
@@ -6463,15 +6472,25 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             ((FrameLayout.LayoutParams) lp).topMargin = searchBarHeightPx();
             keyboardView.setLayoutParams(lp);
         }
-        ViewGroup.LayoutParams barLp = gifSearchBar.getLayoutParams();
-        if (barLp != null && barLp.height != searchBarHeightPx()) {
-            barLp.height = searchBarHeightPx();
-            gifSearchBar.setLayoutParams(barLp);
-        }
+        matchSearchBarToKeyboard();
         gifSearchBar.setVisibility(View.VISIBLE);
         applyNavigationBarColor();
         updateOneHandedSwitchButton();
         forceWindowRepaintAfterResize();
+    }
+
+    /** The search bar sits over the keys at their width and side, one-handed mode included. */
+    private void matchSearchBarToKeyboard() {
+        if (gifSearchBar == null || keyboardView == null) return;
+        if (!(gifSearchBar.getLayoutParams() instanceof FrameLayout.LayoutParams)) return;
+        FrameLayout.LayoutParams bar = (FrameLayout.LayoutParams) gifSearchBar.getLayoutParams();
+        ViewGroup.LayoutParams kb = keyboardView.getLayoutParams();
+        bar.height = searchBarHeightPx();
+        bar.width = kb != null ? kb.width : ViewGroup.LayoutParams.MATCH_PARENT;
+        int side = kb instanceof FrameLayout.LayoutParams
+                ? ((FrameLayout.LayoutParams) kb).gravity & Gravity.HORIZONTAL_GRAVITY_MASK : 0;
+        bar.gravity = Gravity.TOP | side;
+        gifSearchBar.setLayoutParams(bar);
     }
 
     private void closeGifSearchKeyboard(boolean runSearch) {
