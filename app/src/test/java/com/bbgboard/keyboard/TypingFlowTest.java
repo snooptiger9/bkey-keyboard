@@ -497,4 +497,17 @@ public class TypingFlowTest {
         settle();
         assertEquals(Integer.valueOf(1), learnedCount("xqzjvk"));
     }
+
+    @Test
+    public void theWordBeforeDecidesBetweenNearCorrections() throws Exception {
+        Field pe = BlackBerryImeService.class.getDeclaredField("predictionEngine");
+        pe.setAccessible(true);
+        PredictionEngine engine = (PredictionEngine) pe.get(ime);
+        for (int i = 0; i < 4; i++) {
+            engine.learnWordAndTransition("qzvorn", "red", false);
+            engine.learnWordAndTransition("qzvorm", "blue", false);
+        }
+        assertEquals("qzvorn", engine.findAutoCorrection("qzvorb", false, false, null, "red"));
+        assertEquals("qzvorm", engine.findAutoCorrection("qzvorb", false, false, null, "blue"));
+    }
 }

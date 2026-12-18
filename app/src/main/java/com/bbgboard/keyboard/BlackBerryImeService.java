@@ -3752,7 +3752,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 // usual capitals, and the correction for the word being typed (as LatinIME does).
                 final List<String> storedCase = latinCase ? storedCase(suggestions) : suggestions;
                 final List<String> storedCaseExtras = latinCase ? storedCase(extras) : extras;
-                final String correction = c0.isEmpty() ? null : predictionEngine.findAutoCorrection(c0, arabic, strongCorrect, touches);
+                final String correction = c0.isEmpty() ? null : predictionEngine.findAutoCorrection(c0, arabic, strongCorrect, touches, c1);
                 uiHandler.post(() -> {
                     if (gen != predictionGen || keyboardView == null) return;
                     shownFor = shownContext;
@@ -3994,7 +3994,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 boolean strong = keyboardPrefs.isAutoCorrectStrong();
                 String correction = shownMatches(currentPrefix, prevWord) && shownCorrectionStrong == strong
                         ? shownCorrection
-                        : predictionEngine.findAutoCorrection(currentPrefix, keyboardView.isArabic(), strong, tapsFor(currentPrefix));
+                        : predictionEngine.findAutoCorrection(currentPrefix, keyboardView.isArabic(), strong, tapsFor(currentPrefix), prevWord);
                 if (correction != null) {
                     // Keep punctuation typed around the word ("¿qué", "hello,"): the correction
                     // only covers the letters.
@@ -4652,7 +4652,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (!ctx[0].isEmpty() && !typedBeforeLanguageSwitch(ctx[0])) {
             // The last word gets the same auto-correction as with space, so a typo isn't sent
             // or saved as a learned word.
-            String corrected = autoCorrectBeforeEnter(ic, ctx[0]);
+            String corrected = autoCorrectBeforeEnter(ic, ctx[0], ctx[1]);
             learnInBackground(corrected != null ? corrected : ctx[0], ctx[1], ctx[2], keyboardView.isArabic());
             if (ctx[0].indexOf('@') > 0) lastLearnedEmail = ctx[0];
         }
@@ -4690,13 +4690,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** Auto-corrects the word before the cursor as space would, without adding a space.
      *  Returns the correction, or null when the word stays as typed. */
-    private String autoCorrectBeforeEnter(InputConnection ic, String word) {
+    private String autoCorrectBeforeEnter(InputConnection ic, String word, String prevWord) {
         try {
             if (keyboardView == null || !keyboardPrefs.isAutoCorrectEnabled() || noSuggestionsField || autoCorrectBlocked || numericFieldActive
                     || word.indexOf('@') >= 0
                     || word.equalsIgnoreCase(rejectedAutoCorrectWord)
                     || keyboardPrefs.isAutoCorrectException(word)) return null;
-            String correction = predictionEngine.findAutoCorrection(word, keyboardView.isArabic(), keyboardPrefs.isAutoCorrectStrong(), tapsFor(word));
+            String correction = predictionEngine.findAutoCorrection(word, keyboardView.isArabic(), keyboardPrefs.isAutoCorrectStrong(), tapsFor(word), prevWord);
             if (correction == null) return null;
             correction = keepEdgePunctuation(word, correction);
             replaceAroundCursor(ic, word.length(), 0, correction);

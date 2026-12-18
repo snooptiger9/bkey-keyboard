@@ -2421,6 +2421,27 @@ public class PredictionEngine {
      * it landed the higher it ranks.
      */
     public synchronized String findAutoCorrection(String wordRaw, boolean isArabic, boolean strong, TapProximity touches) {
+        return findAutoCorrection(wordRaw, isArabic, strong, touches, null);
+    }
+
+    /** The word before the one being corrected, for the call in progress (null when unknown). */
+    private String correctionPrev;
+
+    /**
+     * As above, also weighing the word before it (LatinIME's PrevWordsInfo): among near
+     * candidates, one the user often types after that word ranks higher ("letter form" ->
+     * "from" when "letter from" is something they write).
+     */
+    public synchronized String findAutoCorrection(String wordRaw, boolean isArabic, boolean strong, TapProximity touches, String prevWordRaw) {
+        correctionPrev = prevWordRaw == null || prevWordRaw.isEmpty() || personalOff() ? null : normalize(prevWordRaw);
+        try {
+            return findAutoCorrectionWithTaps(wordRaw, isArabic, strong, touches);
+        } finally {
+            correctionPrev = null;
+        }
+    }
+
+    private String findAutoCorrectionWithTaps(String wordRaw, boolean isArabic, boolean strong, TapProximity touches) {
         taps = null;
         tapsWord = null;
         if (touches != null) {
@@ -2532,6 +2553,7 @@ public class PredictionEngine {
             baseScore = 1;
         }
         if (candidates.isEmpty()) return null;
+        weighByPreviousWord(candidates, baseScore);
         List<String> ranked = sortKeysByScoreDesc(candidates);
         String top = ranked.get(0);
         // 3-letter words are too ambiguous for silent correction: only fix a letter swap or a
@@ -2554,6 +2576,28 @@ public class PredictionEngine {
         int offset = topClose ? DIST1 + baseScore : baseScore;
         int topCnt = Math.max(topScore - offset, 1), secondCnt = Math.max(secondScore - offset, 1);
         return topCnt >= 2 * secondCnt ? top : null;
+    }
+
+    /**
+     * A candidate the user has typed after the previous word gets its frequency multiplied by
+     * how often (x2 once, up to x5), so context picks between near candidates. The distance
+     * band of each score is kept, so a closer candidate still beats a farther one.
+     */
+    private void weighByPreviousWord(Map<String, Integer> candidates, int baseScore) {
+        if (correctionPrev == null) return;
+        Map<String, Integer> next = learnedBigrams.get(fold(correctionPrev));
+        if (next == null) next = learnedBigrams.get(correctionPrev);
+        if (next == null || next.isEmpty()) return;
+        final int DIST1 = 100000;
+        for (Map.Entry<String, Integer> e : candidates.entrySet()) {
+            Integer seen = next.get(e.getKey());
+            if (seen == null) seen = next.get(normalize(e.getKey()));
+            if (seen == null || seen <= 0) continue;
+            int score = e.getValue();
+            int offset = score >= DIST1 ? DIST1 + baseScore : baseScore;
+            int cnt = Math.max(score - offset, 1);
+            e.setValue(offset + (int) Math.min(99999L, (long) cnt * (1 + Math.min(seen, 4))));
+        }
     }
 
     private static final String[] QWERTY_ROWS = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
