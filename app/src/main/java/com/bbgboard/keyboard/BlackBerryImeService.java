@@ -3661,8 +3661,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             return;
         }
         if (numericFieldActive || noSuggestionsField) {
-            // A password field keeps the toolbar, as it has no suggestions to show.
-            keyboardView.setToolbarIdleMode(passwordFieldActive && !numericFieldActive);
+            // Password and no-suggestion fields keep the toolbar, as they have no words to show.
+            keyboardView.setToolbarIdleMode(!numericFieldActive);
             keyboardView.setSuggestions(java.util.Collections.<String>emptyList());
             keyboardView.setEmojiKeySuggestion(null);
             keyboardView.clearKeyWords();
