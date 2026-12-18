@@ -3165,6 +3165,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
         if (gifTabView != null) gifTabView.setVisibility(keyboardPrefs.isGifTabEnabled() ? View.VISIBLE : View.GONE);
         emojiDrawerView.setVisibility(View.VISIBLE);
+        for (ModernIconView b : panelBackBtns) {
+            b.setColors(labelC(), Color.TRANSPARENT);
+            b.setBackground(roundedBg(keyBgC(), 12));
+        }
         fadeIn(emojiDrawerView, 10, 260);
         rollSmileyTab();
         updateInlineStripVisibility();
@@ -5640,6 +5644,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private LinearLayout buildCategorizedEmojiDrawer() {
+        panelBackBtns.clear();   // the emoji and GIF pages are built again here
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
         setShellBackground(container);
@@ -5652,6 +5657,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         header.setBackgroundColor(sugBarC());
         header.setPadding(dp(8), dp(5), dp(8), dp(5));
         emojiHeaderRow = header;
+        // Back to the keys, in the top-left corner as on the kaomoji page.
+        LinearLayout.LayoutParams lpEmojiBack = new LinearLayout.LayoutParams(dp(34), dp(34));
+        lpEmojiBack.rightMargin = dp(6);
+        header.addView(panelBackButton(), lpEmojiBack);
 
         LinearLayout tabsRow = new LinearLayout(this);
         tabsRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -5792,6 +5801,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             loadGifResults(true, "");
         });
         gifSearchRow.addView(gifSearchClearBtn);
+        LinearLayout.LayoutParams lpGifBack = new LinearLayout.LayoutParams(dp(34), dp(34));
+        lpGifBack.rightMargin = dp(6);
+        gifTopBar.addView(panelBackButton(), lpGifBack);
         gifTopBar.addView(gifSearchRow);
         gifTopBar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
         gifTopBar.addView(gifKlipyPillLabel);
@@ -6320,6 +6332,23 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private GridLayout kaomojiGrid;
     /** -1 is the recent tab, otherwise an index into Kaomoji.CATEGORIES. */
     private int kaomojiCategory = -1;
+
+    /** The emoji and GIF pages' back-to-keys buttons, coloured with the theme when the window opens. */
+    private final List<ModernIconView> panelBackBtns = new ArrayList<>();
+
+    /** A back-to-keys button like the kaomoji page's, for the top-left corner of a page. */
+    private ModernIconView panelBackButton() {
+        ModernIconView b = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
+        b.setStyle(0.7f, 1.9f);
+        b.setContentDescription("Back");
+        b.setBackground(roundedBg(keyBgC(), 12));
+        b.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            showKeyboardMain();
+        });
+        panelBackBtns.add(b);
+        return b;
+    }
 
     private View buildKaomojiPanel() {
         LinearLayout panel = new LinearLayout(this);
