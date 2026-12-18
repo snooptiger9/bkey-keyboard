@@ -4758,6 +4758,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int clipIconC = (labelC() & 0x00FFFFFF) | 0xCC000000;
         ModernIconView clipTitleIcon = new ModernIconView(this, ModernIconView.ICON_CLIPBOARD_PAD,
                 clipIconC, Color.TRANSPARENT);
+        clipTitleIconView = clipTitleIcon;
         clipTitleIcon.setStyle(1f, 1.6f);
         LinearLayout.LayoutParams lpClipIcon = new LinearLayout.LayoutParams(dp(32), dp(32));
         lpClipIcon.rightMargin = dp(6);
@@ -4913,6 +4914,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         setClipSelectMode(false);
     }
 
+    private ModernIconView clipTitleIconView;
+
     private void showTextEditPanel(boolean show) {
         if (show && clipSelectMode) setClipSelectMode(false);
         textEditShowing = show;
@@ -4920,6 +4923,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         updateTextEditSelectLook();
         if (clipListFrame != null) clipListFrame.setVisibility(show ? View.GONE : View.VISIBLE);
         if (textEditPanel != null) textEditPanel.setVisibility(show ? View.VISIBLE : View.GONE);
+        // As on Gboard: the text editing panel has its own title and keeps none of the clipboard's
+        // buttons (the pencil selects clips; the pin and delete buttons already hide with it).
+        if (clipTitleIconView != null) {
+            clipTitleIconView.setIconType(show ? ModernIconView.ICON_TEXT_CURSOR : ModernIconView.ICON_CLIPBOARD_PAD);
+        }
+        if (clipSelectBtn != null) clipSelectBtn.setVisibility(show ? View.GONE : View.VISIBLE);
         if (show) {
             for (Object[] l : textEditLabels) {
                 ((TextView) l[0]).setText(uiText((String) l[1], (String) l[2], (String) l[3]));
@@ -6274,7 +6283,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaomojiBackBtn.setContentDescription("Back");
         kaomojiBackBtn.setOnClickListener(v -> {
             soundController.playKeyClick();
-            hideKaomojiPanel();
+            showKeyboardMain();
         });
         LinearLayout.LayoutParams lpBack = new LinearLayout.LayoutParams(dp(34), dp(34));
         lpBack.rightMargin = dp(6);
