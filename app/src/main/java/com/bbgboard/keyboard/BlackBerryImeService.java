@@ -6765,7 +6765,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private static final int GIF_GRID_COLUMNS = 4;
-    private static final float GIF_TILE_HEIGHT_DP = 73.5f;
+    private static final float GIF_TILE_HEIGHT_DP = 86f;
 
     private void fillGifSections(List<KlipyClient.GifResult> recents, List<KlipyClient.GifResult> main, boolean isSearch) {
         gifGrid.removeAllViews();
@@ -6814,7 +6814,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp.width = 0;
             lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
             lp.height = tileH;
-            lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+            lp.setMargins(dp(2), dp(2), dp(2), dp(2));
             iv.setLayoutParams(lp);
             iv.setBackgroundColor(sugBarC());
             try {
@@ -6847,7 +6847,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 flp.width = 0;
                 flp.height = tileH;
                 flp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-                flp.setMargins(dp(3), dp(3), dp(3), dp(3));
+                flp.setMargins(dp(2), dp(2), dp(2), dp(2));
                 filler.setLayoutParams(flp);
                 filler.setVisibility(View.INVISIBLE);
                 grid.addView(filler);
