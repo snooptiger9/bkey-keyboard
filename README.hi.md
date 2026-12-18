@@ -1,10 +1,7 @@
 <p align="center"><a href="README.md">English</a> | <a href="README.ar.md">العربية</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <b>हिन्दी</b></p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=5">
-    <img src="docs/images/banner.png?v=5" alt="bkey — BlackBerry शैली का Android कीबोर्ड: सुझाव स्वीकारने के लिए ऊपर स्वाइप करें और मिटाने के लिए बग़ल में स्वाइप करें" width="100%">
-  </picture>
+  <img src="docs/images/banner-main.jpg?v=6" alt="bkey — BlackBerry शैली का Android कीबोर्ड: सुझाव स्वीकारने के लिए ऊपर स्वाइप करें और मिटाने के लिए बग़ल में स्वाइप करें" width="100%">
 </p>
 
 # <img src="docs/icons/keyboard.svg" width="36" height="36" align="absmiddle" alt=""> bkey
