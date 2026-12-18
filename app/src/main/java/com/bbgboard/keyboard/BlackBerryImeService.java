@@ -2264,6 +2264,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (gifPanelShown) hideGifPanel();
             hideKaomojiPanel();
             boolean wasDrawer = drawerOrGifShowing();
+            // Leaving the emoji window shows the keys at once, with no animation.
+            boolean fromEmoji = emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE;
             // The toolbar never moves when the tools panel closes, so the keys come back without a fade.
             boolean fromTools = toolsPanelView != null && toolsPanelView.getVisibility() == View.VISIBLE;
             if (clipSelectMode) { clipSelectMode = false; clipSelected.clear(); setClipSelectModeLook(); }
@@ -2271,7 +2273,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             clipboardDrawerView.setVisibility(View.GONE);
             emojiDrawerView.setVisibility(View.GONE);
             if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
-            if (wasDrawer && !fromTools) fadeIn(keyboardView, 0);
+            if (fromEmoji) {
+                keyboardView.animate().cancel();
+                keyboardView.setAlpha(1f);
+                keyboardView.setTranslationY(0f);
+            } else if (wasDrawer && !fromTools) {
+                fadeIn(keyboardView, 0);
+            }
             updateInlineStripVisibility();
             updateOneHandedSwitchButton();
             if (wasDrawer) forceWindowRepaintAfterResize();
