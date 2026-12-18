@@ -2633,7 +2633,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         FrameLayout edit = new FrameLayout(this);
         GradientDrawable editBg = new GradientDrawable();
-        editBg.setCornerRadius(bottomRowH / 2f);
+        // Same 12dp corners as the mic and close buttons.
+        editBg.setCornerRadius(dp(12));
         if (toolsEditMode) editBg.setColor(pressedC());
         else editBg.setStroke(Math.max(1, dp(1)), (labelC() & 0x00FFFFFF) | (110 << 24));
         edit.setBackground(editBg);
