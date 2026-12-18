@@ -2338,9 +2338,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
-    /** A tool that can't do anything in this field is shown grey (GIF where the app takes none). */
+    /** A tool that can't do anything in this field is shown grey (GIF where the app takes none,
+     *  emoji in a password). */
     private boolean toolUsable(String id) {
         if (StripTools.ONE_HAND.equals(id)) return oneHandedAvailable();
+        if (StripTools.EMOJI.equals(id)) return !passwordFieldActive;
         return !StripTools.GIF.equals(id) || editorAcceptsGif();
     }
 
@@ -2540,7 +2542,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 slot.addView(badge, blp);
             }
             slot.setAlpha(toolUsable(id) ? 1f : 0.4f);
-            if (!toolsEditMode && StripTools.ONE_HAND.equals(id) && !toolUsable(id)) slot.setEnabled(false);
+            if (!toolsEditMode && !StripTools.GIF.equals(id) && !toolUsable(id)) slot.setEnabled(false);
             slot.setContentDescription(toolLabel(id));
             slot.setOnClickListener(v -> {
                 soundController.playKeyClick();
@@ -2678,8 +2680,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         boolean usable = toolUsable(id);
         if (!usable && !toolsEditMode) {
             tile.setAlpha(0.4f);
-            // Greyed out and not pressable (one-handed on a big screen); GIF keeps its tap to explain.
-            if (StripTools.ONE_HAND.equals(id)) tile.setEnabled(false);
+            // Greyed out and not pressable (one-handed on a big screen, emoji in a password);
+            // GIF keeps its tap to explain.
+            if (!StripTools.GIF.equals(id)) tile.setEnabled(false);
         }
         tile.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -4325,6 +4328,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             return false;
         }
 
+        // Copy only a selection: with nothing selected the app would copy empty text over the clipboard.
+        CharSequence selected = ic.getSelectedText(0);
+        if (selected == null || selected.length() == 0) return false;
         try {
             if (ic.performContextMenuAction(android.R.id.copy)) {
                 lastCopyTime = now;
