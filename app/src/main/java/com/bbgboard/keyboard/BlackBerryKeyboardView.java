@@ -945,8 +945,8 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(0x4DFFFFFF);
             fretLinePaint.setColor(0x26FFFFFF);
             keyDividerPaint.setColor(0x24FFFFFF);
-            // Dark themes: a soft off-white for the letters (as Gboard does), not pure white.
-            mainTextPaint.setColor(Color.parseColor("#E2DFEB"));
+            // Dark themes: a soft off-white for the letters and icons (as Gboard does), not pure white.
+            mainTextPaint.setColor(Color.parseColor("#D7D4E0"));
             subTextPaint.setColor(Color.parseColor("#D8CFF2"));
             sugTextPaint.setColor(mainTextPaint.getColor());
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -958,8 +958,8 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#5B4E9A"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
-            // A step softer than the letters, so the toolbar stays quieter than the keys.
-            toolbarIconColor = Color.parseColor("#D7D4E0");
+            // Letters, key icons and toolbar icons share one white.
+            toolbarIconColor = mainTextPaint.getColor();
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
             bgShellPaint.setColor(Color.parseColor("#EAEEF3"));
@@ -997,7 +997,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#334155"));
             fretLinePaint.setColor(Color.parseColor("#26334D"));
             keyDividerPaint.setColor(Color.parseColor("#172236"));
-            mainTextPaint.setColor(Color.parseColor("#D8DEE5"));
+            mainTextPaint.setColor(Color.parseColor("#CED4DB"));
             subTextPaint.setColor(Color.parseColor("#94A3B8"));
             sugTextPaint.setColor(mainTextPaint.getColor());
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1009,8 +1009,8 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#334155"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
-            // A step softer than the letters, so the toolbar stays quieter than the keys.
-            toolbarIconColor = Color.parseColor("#CED4DB");
+            // Letters, key icons and toolbar icons share one white.
+            toolbarIconColor = mainTextPaint.getColor();
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_FOREST_GREEN) {
             bgShellPaint.setColor(Color.parseColor("#0A1511"));
@@ -1023,7 +1023,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#2A4A39"));
             fretLinePaint.setColor(Color.parseColor("#264034"));
             keyDividerPaint.setColor(Color.parseColor("#16281F"));
-            mainTextPaint.setColor(Color.parseColor("#D2E1D8"));
+            mainTextPaint.setColor(Color.parseColor("#C9D6CE"));
             subTextPaint.setColor(Color.parseColor("#86A896"));
             sugTextPaint.setColor(mainTextPaint.getColor());
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1035,8 +1035,8 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#2A4A39"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
-            // A step softer than the letters, so the toolbar stays quieter than the keys.
-            toolbarIconColor = Color.parseColor("#C9D6CE");
+            // Letters, key icons and toolbar icons share one white.
+            toolbarIconColor = mainTextPaint.getColor();
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else {
             bgShellPaint.setColor(Color.parseColor("#111111"));
@@ -1049,7 +1049,7 @@ public class BlackBerryKeyboardView extends View {
             keyPressedPaint.setColor(Color.parseColor("#3A3A3A"));
             fretLinePaint.setColor(Color.parseColor("#3B3B3B"));
             keyDividerPaint.setColor(Color.parseColor("#363636"));
-            mainTextPaint.setColor(Color.parseColor("#D9D9D9"));
+            mainTextPaint.setColor(Color.parseColor("#CFCFCF"));
             subTextPaint.setColor(Color.parseColor("#9CA3AF"));
             sugTextPaint.setColor(mainTextPaint.getColor());
             sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
@@ -1061,8 +1061,8 @@ public class BlackBerryKeyboardView extends View {
             popupTextPaint.setColor(mainTextPaint.getColor());
             popupEdgePaint.setColor(Color.parseColor("#3A3A3A"));
             iconStrokePaint.setColor(mainTextPaint.getColor());
-            // A step softer than the letters, so the toolbar stays quieter than the keys.
-            toolbarIconColor = Color.parseColor("#CFCFCF");
+            // Letters, key icons and toolbar icons share one white.
+            toolbarIconColor = mainTextPaint.getColor();
             enterArrowPaint.setColor(mainTextPaint.getColor());
         }
     }
