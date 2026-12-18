@@ -469,6 +469,7 @@ public class BlackBerryKeyboardView extends View {
     private boolean spaceCursorModeActive = false;
     private float spaceCursorStepBaseX = 0f;
     private float spaceCursorStepBaseY = 0f;
+    private boolean spaceCursorVertical = false;
     private final Runnable spaceCursorHoldRunnable = new Runnable() {
         @Override
         public void run() {
@@ -478,6 +479,7 @@ public class BlackBerryKeyboardView extends View {
                 spaceCursorModeActive = true;
                 spaceCursorStepBaseX = startX;
                 spaceCursorStepBaseY = lastTouchY;
+                spaceCursorVertical = false;
                 vibrateTap(true);
             }
         }
@@ -5485,31 +5487,50 @@ public class BlackBerryKeyboardView extends View {
 
                 if (spaceCursorModeActive && listener != null) {
                     float cursorStepPx = 10f * density;
-                    while (x - spaceCursorStepBaseX >= cursorStepPx) {
+                    // Up and down a line take a longer move, so a sideways slide never changes line.
+                    float lineStepPx = 28f * density;
+                    // Direction lock, as on a touchpad: a mostly up-or-down move ignores the finger's
+                    // sideways drift (at a line's edge a stray letter step would wrap the cursor to the
+                    // next line), and only a clear sideways slide goes back to letter steps.
+                    float dxLock = x - spaceCursorStepBaseX;
+                    float dyLock = y - spaceCursorStepBaseY;
+                    if (spaceCursorVertical) {
+                        if (Math.abs(dxLock) >= 3f * cursorStepPx && Math.abs(dxLock) > 2f * Math.abs(dyLock)) {
+                            spaceCursorVertical = false;
+                            spaceCursorStepBaseX = x - Math.signum(dxLock) * cursorStepPx;
+                            spaceCursorStepBaseY = y;
+                        }
+                    } else if (Math.abs(dyLock) >= 0.5f * lineStepPx && Math.abs(dyLock) > 2f * Math.abs(dxLock)) {
+                        spaceCursorVertical = true;
+                        spaceCursorStepBaseX = x;
+                    }
+                    while (!spaceCursorVertical && x - spaceCursorStepBaseX >= cursorStepPx) {
                         spaceCursorStepped = true;
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorStep(true);
                         spaceCursorStepBaseX += cursorStepPx;
+                        spaceCursorStepBaseY = y;
                     }
-                    while (x - spaceCursorStepBaseX <= -cursorStepPx) {
+                    while (!spaceCursorVertical && x - spaceCursorStepBaseX <= -cursorStepPx) {
                         spaceCursorStepped = true;
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorStep(false);
                         spaceCursorStepBaseX -= cursorStepPx;
+                        spaceCursorStepBaseY = y;
                     }
-                    // Up and down a line take a longer move, so a sideways slide never changes line.
-                    float lineStepPx = 28f * density;
-                    while (y - spaceCursorStepBaseY >= lineStepPx) {
+                    while (spaceCursorVertical && y - spaceCursorStepBaseY >= lineStepPx) {
                         spaceCursorStepped = true;
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorLine(true);
                         spaceCursorStepBaseY += lineStepPx;
+                        spaceCursorStepBaseX = x;
                     }
-                    while (y - spaceCursorStepBaseY <= -lineStepPx) {
+                    while (spaceCursorVertical && y - spaceCursorStepBaseY <= -lineStepPx) {
                         spaceCursorStepped = true;
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorLine(false);
                         spaceCursorStepBaseY -= lineStepPx;
+                        spaceCursorStepBaseX = x;
                     }
                     return true;
                 }
