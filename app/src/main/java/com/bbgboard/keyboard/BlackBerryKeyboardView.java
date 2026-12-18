@@ -290,18 +290,7 @@ public class BlackBerryKeyboardView extends View {
     private final Paint stylePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private boolean enterCustom = false;
     private final Paint shiftActiveAccentPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint resizeRingPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint resizeIconPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint resizeBarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint resizeBarPressedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint resizePillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint resizeResetBarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint resizeResetBarPressedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    // The dim "wash" drawn over the whole frozen keyboard while resize-drag mode is on,
-    // and the blue frame marking where the keyboard will actually end up once "Done" is
-    // pressed -- the same two-layer look as the system resize overlay in the reference
-    // video (dimmed/frozen content behind a live preview boundary).
-    private final Paint resizeScrimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint resizeFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint resizeFrameBorderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private float startX = 0f;
@@ -568,141 +557,52 @@ public class BlackBerryKeyboardView extends View {
 
             resizeHandleBarRect.set(0f, boundaryTopY, w, boundaryTopY + barH);
 
-            float btnH = barH - 8f * density;
-            // Reset and Done are deliberately the exact same width -- not sized to fit
-            // their own label -- so the two pills always read as a matched pair however
-            // long either language's word for "Reset" turns out to be (Arabic
-            // "استعادة" is much longer than "تم").
-            float btnW = 78f * density;
-            float btnTop = boundaryTopY + (barH - btnH) / 2f;
-
-            resizeResetButtonRect.set(8f * density, btnTop, 8f * density + btnW, btnTop + btnH);
-            resizeDoneButtonRect.set(w - 8f * density - btnW, btnTop, w - 8f * density, btnTop + btnH);
-
-            float pillSize = 34f * density;
-            float pillTop = boundaryTopY + (barH - pillSize) / 2f;
-            resizeDragHandlePillRect.set((w - pillSize) / 2f, pillTop, (w + pillSize) / 2f, pillTop + pillSize);
+            // Each control gets a full-height 48dp touch target; the visible round button
+            // is drawn centred inside it.
+            float hit = 48f * density;
+            float edge = 4f * density;
+            resizeResetButtonRect.set(edge, boundaryTopY, edge + hit, boundaryTopY + barH);
+            resizeDoneButtonRect.set(w - edge - hit, boundaryTopY, w - edge, boundaryTopY + barH);
+            resizeDragHandlePillRect.set((w - hit) / 2f, boundaryTopY, (w + hit) / 2f, boundaryTopY + barH);
         }
 
-        // One modern pill: rounded fill, hairline ring and a bold label centred in it. Text
-        // shrinks if a language's word is long.
-        private void drawResizePill(Canvas canvas, RectF r, Paint fill, String label) {
-            float rad = r.height() / 2f;
-            canvas.drawRoundRect(r, rad, rad, fill);
-            resizeRingPaint.setStrokeWidth(1f * density);
-            canvas.drawRoundRect(r, rad, rad, resizeRingPaint);
-
-            float maxText = r.width() - 18f * density;
-            float size = 11.5f * scaledDensity;
-            sugPrimaryTextPaint.setTextSize(size);
-            float tw = sugPrimaryTextPaint.measureText(label);
-            if (tw > maxText) {
-                size = size * maxText / tw;
-                sugPrimaryTextPaint.setTextSize(size);
-                tw = sugPrimaryTextPaint.measureText(label);
+        // Round button in the toolbar's own style; a pressed button gets a light wash of
+        // the icon colour on top of its fill.
+        private void drawResizeButton(Canvas canvas, RectF r, int fill, boolean pressed, KeyIcon icon, int iconColor) {
+            float rad = 15f * density;
+            resizeFillPaint.setColor(fill);
+            canvas.drawCircle(r.centerX(), r.centerY(), rad, resizeFillPaint);
+            if (pressed) {
+                resizeFillPaint.setColor((iconColor & 0x00FFFFFF) | 0x2E000000);
+                canvas.drawCircle(r.centerX(), r.centerY(), rad, resizeFillPaint);
             }
-            float ty = r.centerY() - (sugPrimaryTextPaint.descent() + sugPrimaryTextPaint.ascent()) / 2f;
-            canvas.drawText(label, r.centerX() - tw / 2f, ty, sugPrimaryTextPaint);
+            icon.draw(canvas, r.centerX(), r.centerY(), 19f * density, iconColor, false);
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
-            float boundaryTop = resizeHandleBarRect.top;
+            RectF bar = resizeHandleBarRect;
             float w = getWidth();
             float h = totalPreviewHeightPx;
+            int iconColor = toolbarIconColor;
+            int barColor = getSuggestionBarColor();
 
-            // Dim everything ABOVE the preview boundary only -- never below it. Below
-            // the line is the real keyboard showing through this popup's transparent
-            // background, which must stay at full brightness; above the line is either
-            // bare space the keyboard hasn't grown into yet (growing) or the part about
-            // to be cut off (shrinking) -- dimming it either way is the "frozen/inactive"
-            // look the reference video has.
-            canvas.drawRect(0f, 0f, w, boundaryTop, resizeScrimPaint);
+            // Thin outline of where the keyboard will end up, in the theme's icon colour.
+            resizeFrameBorderPaint.setColor((iconColor & 0x00FFFFFF) | 0x6E000000);
+            float half = resizeFrameBorderPaint.getStrokeWidth() / 2f;
+            canvas.drawLine(half, bar.top, half, h, resizeFrameBorderPaint);
+            canvas.drawLine(w - half, bar.top, w - half, h, resizeFrameBorderPaint);
 
-            canvas.drawLine(0f, boundaryTop, w, boundaryTop, resizeFrameBorderPaint);
-            canvas.drawLine(0f, boundaryTop, 0f, h, resizeFrameBorderPaint);
-            canvas.drawLine(w, boundaryTop, w, h, resizeFrameBorderPaint);
+            // Solid handle bar in the suggestion-bar colour so nothing shows through it.
+            resizeFillPaint.setColor(barColor);
+            canvas.drawRect(bar, resizeFillPaint);
+            canvas.drawLine(0f, bar.top + half, w, bar.top + half, resizeFrameBorderPaint);
 
-            int prevHandleColor = sugPrimaryTextPaint.getColor();
-            Paint.Align prevHandleAlign = sugPrimaryTextPaint.getTextAlign();
-            float prevHandleSize = sugPrimaryTextPaint.getTextSize();
-            Typeface prevHandleFace = sugPrimaryTextPaint.getTypeface();
-            sugPrimaryTextPaint.setTextAlign(Paint.Align.LEFT);
-            sugPrimaryTextPaint.setColor(Color.WHITE);
-            sugPrimaryTextPaint.setTypeface(Typeface.DEFAULT_BOLD);
-
-            String resetLabel = isArabic ? "استعادة"
-                    : KeyboardPreferences.LANG_ES.equals(currentLangCode) ? "Restablecer"
-                    : KeyboardPreferences.LANG_FR.equals(currentLangCode) ? "Réinitialiser"
-                    : KeyboardPreferences.LANG_HI.equals(currentLangCode) ? "रीसेट"
-                    : KeyboardPreferences.LANG_UR.equals(currentLangCode) ? "ری سیٹ"
-                    : KeyboardPreferences.LANG_FA.equals(currentLangCode) ? "بازنشانی"
-                    : KeyboardPreferences.LANG_ID.equals(currentLangCode) ? "Atur ulang"
-                    : KeyboardPreferences.LANG_PT.equals(currentLangCode) ? "Repor"
-                    : KeyboardPreferences.LANG_PT_BR.equals(currentLangCode) ? "Redefinir"
-                    : KeyboardPreferences.LANG_RU.equals(currentLangCode) ? "Сбросить"
-                    : KeyboardPreferences.LANG_DE.equals(currentLangCode) ? "Zurücksetzen"
-                    : KeyboardPreferences.LANG_TR.equals(currentLangCode) ? "Sıfırla"
-                    : KeyboardPreferences.LANG_FIL.equals(currentLangCode) ? "I-reset"
-                    : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Ripristina"
-                    : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Tetap semula"
-                    : KeyboardPreferences.LANG_PL.equals(currentLangCode) ? "Resetuj"
-                    : KeyboardPreferences.LANG_NL.equals(currentLangCode) ? "Resetten"
-                    : KeyboardPreferences.LANG_RO.equals(currentLangCode) ? "Resetează"
-                    : KeyboardPreferences.LANG_CS.equals(currentLangCode) ? "Obnovit"
-                    : KeyboardPreferences.LANG_CA.equals(currentLangCode) ? "Restableix"
-                    : KeyboardPreferences.LANG_SV.equals(currentLangCode) ? "Återställ"
-                    : KeyboardPreferences.LANG_UK.equals(currentLangCode) ? "Скинути"
-                    : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "রিসেট"
-                    : "Reset";
-            drawResizePill(canvas, resizeResetButtonRect, resizeResetButtonPressed ? resizeResetBarPressedPaint : resizeResetBarPaint,
-                    resetLabel);
-
-            String doneLabel = isArabic ? "تم"
-                    : KeyboardPreferences.LANG_ES.equals(currentLangCode) ? "Listo"
-                    : KeyboardPreferences.LANG_FR.equals(currentLangCode) ? "Terminé"
-                    : KeyboardPreferences.LANG_HI.equals(currentLangCode) ? "हो गया"
-                    : KeyboardPreferences.LANG_UR.equals(currentLangCode) ? "ہو گیا"
-                    : KeyboardPreferences.LANG_FA.equals(currentLangCode) ? "تمام"
-                    : KeyboardPreferences.LANG_ID.equals(currentLangCode) ? "Selesai"
-                    : KeyboardPreferences.LANG_PT.equals(currentLangCode) ? "Concluído"
-                    : KeyboardPreferences.LANG_PT_BR.equals(currentLangCode) ? "Concluído"
-                    : KeyboardPreferences.LANG_RU.equals(currentLangCode) ? "Готово"
-                    : KeyboardPreferences.LANG_DE.equals(currentLangCode) ? "Fertig"
-                    : KeyboardPreferences.LANG_TR.equals(currentLangCode) ? "Bitti"
-                    : KeyboardPreferences.LANG_FIL.equals(currentLangCode) ? "Tapos na"
-                    : KeyboardPreferences.LANG_IT.equals(currentLangCode) ? "Fine"
-                    : KeyboardPreferences.LANG_MS.equals(currentLangCode) ? "Selesai"
-                    : KeyboardPreferences.LANG_PL.equals(currentLangCode) ? "Gotowe"
-                    : KeyboardPreferences.LANG_NL.equals(currentLangCode) ? "Klaar"
-                    : KeyboardPreferences.LANG_RO.equals(currentLangCode) ? "Gata"
-                    : KeyboardPreferences.LANG_CS.equals(currentLangCode) ? "Hotovo"
-                    : KeyboardPreferences.LANG_CA.equals(currentLangCode) ? "Fet"
-                    : KeyboardPreferences.LANG_SV.equals(currentLangCode) ? "Klar"
-                    : KeyboardPreferences.LANG_UK.equals(currentLangCode) ? "Готово"
-                    : KeyboardPreferences.LANG_BN.equals(currentLangCode) ? "হয়ে গেছে"
-                    : "Done";
-            drawResizePill(canvas, resizeDoneButtonRect, resizeDoneButtonPressed ? resizeBarPressedPaint : resizeBarPaint,
-                    doneLabel);
-
-            // Centre grip: glass pill with an up/down chevron pair (drawn, not a text glyph).
-            float gr = resizeDragHandlePillRect.height() / 2f;
-            canvas.drawRoundRect(resizeDragHandlePillRect, gr, gr, resizePillPaint);
-            resizeRingPaint.setStrokeWidth(1f * density);
-            canvas.drawRoundRect(resizeDragHandlePillRect, gr, gr, resizeRingPaint);
-            float gx = resizeDragHandlePillRect.centerX(), gy = resizeDragHandlePillRect.centerY();
-            float cw = 5f * density, ch = 3f * density, gap = 2.2f * density;
-            resizeIconPaint.setStrokeWidth(1.8f * density);
-            canvas.drawLine(gx - cw, gy - gap, gx, gy - gap - ch, resizeIconPaint);
-            canvas.drawLine(gx, gy - gap - ch, gx + cw, gy - gap, resizeIconPaint);
-            canvas.drawLine(gx - cw, gy + gap, gx, gy + gap + ch, resizeIconPaint);
-            canvas.drawLine(gx, gy + gap + ch, gx + cw, gy + gap, resizeIconPaint);
-
-            sugPrimaryTextPaint.setTypeface(prevHandleFace);
-            sugPrimaryTextPaint.setColor(prevHandleColor);
-            sugPrimaryTextPaint.setTextAlign(prevHandleAlign);
-            sugPrimaryTextPaint.setTextSize(prevHandleSize);
+            int keyBg = keyBgPaint.getColor();
+            drawResizeButton(canvas, resizeResetButtonRect, keyBg, resizeResetButtonPressed, msResizeReset, iconColor);
+            drawResizeButton(canvas, resizeDragHandlePillRect, keyBg, isResizingDrag, msResizeGrip, iconColor);
+            drawResizeButton(canvas, resizeDoneButtonRect, iconColor, resizeDoneButtonPressed, msResizeDone, barColor);
         }
 
         @Override
@@ -892,22 +792,8 @@ public class BlackBerryKeyboardView extends View {
         shiftActiveAccentPaint.setStrokeWidth(2.6f * density);
         shiftActiveAccentPaint.setStrokeCap(Paint.Cap.ROUND);
 
-        resizeRingPaint.setStyle(Paint.Style.STROKE);
-        resizeRingPaint.setColor(Color.argb(90, 255, 255, 255));
-        resizeIconPaint.setStyle(Paint.Style.STROKE);
-        resizeIconPaint.setColor(Color.WHITE);
-        resizeIconPaint.setStrokeCap(Paint.Cap.ROUND);
-        resizeIconPaint.setStrokeJoin(Paint.Join.ROUND);
-        resizeBarPaint.setColor(Color.parseColor("#059669"));
-        resizeBarPressedPaint.setColor(Color.parseColor("#047857"));
-        resizePillPaint.setColor(Color.parseColor("#B34B5563"));
-        resizeResetBarPaint.setColor(Color.parseColor("#4B5563"));
-        resizeResetBarPressedPaint.setColor(Color.parseColor("#374151"));
-        // The area above the keyboard stays fully clear while resizing.
-        resizeScrimPaint.setColor(Color.TRANSPARENT);
         resizeFrameBorderPaint.setStyle(Paint.Style.STROKE);
-        resizeFrameBorderPaint.setStrokeWidth(2.4f * density);
-        resizeFrameBorderPaint.setColor(Color.parseColor("#3B82F6"));
+        resizeFrameBorderPaint.setStrokeWidth(1.5f * density);
         fretLinePaint.setStrokeWidth(2.4f * density);
         keyDividerPaint.setStrokeWidth(0.8f * density);
 
@@ -4894,6 +4780,9 @@ public class BlackBerryKeyboardView extends View {
     // Key icons from Google's Material Symbols (Rounded, Apache 2.0), kept as vector drawables
     // and tinted with the theme's colors when drawn. Weight 300, except Enter's icons (400).
     private final KeyIcon msShift = new KeyIcon(getContext(), R.drawable.ms_shift);
+    private final KeyIcon msResizeReset = new KeyIcon(getContext(), R.drawable.ms_refresh_w400);
+    private final KeyIcon msResizeGrip = new KeyIcon(getContext(), R.drawable.ms_height_w400);
+    private final KeyIcon msResizeDone = new KeyIcon(getContext(), R.drawable.ms_check_w400);
     private final KeyIcon msBackspace = new KeyIcon(getContext(), R.drawable.ms_backspace);
     private final KeyIcon msEmoji = new KeyIcon(getContext(), R.drawable.ms_sentiment_satisfied);
     private final KeyIcon msLanguage = new KeyIcon(getContext(), R.drawable.ms_language);
