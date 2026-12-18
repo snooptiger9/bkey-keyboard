@@ -3166,6 +3166,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifTabView != null) gifTabView.setVisibility(keyboardPrefs.isGifTabEnabled() ? View.VISIBLE : View.GONE);
         emojiDrawerView.setVisibility(View.VISIBLE);
         fadeIn(emojiDrawerView, 10, 260);
+        rollSmileyTab();
         updateInlineStripVisibility();
         updateOneHandedSwitchButton();
         forceWindowRepaintAfterResize();
@@ -5899,6 +5900,21 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 return true;
             }
         });
+    }
+
+    /** The smiley tab rolls into place like a ball when the emoji window opens. */
+    private void rollSmileyTab() {
+        if (emojiTabViews.size() < 2) return;
+        View smile = emojiTabViews.get(1);
+        float distance = dp(48);
+        boolean rtl = smile.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        // Turns as far as a ball of the icon's size would roll over that distance.
+        float turn = (float) (distance / (2 * Math.PI * dp(10)) * 360.0);
+        smile.animate().cancel();
+        smile.setTranslationX(rtl ? distance : -distance);
+        smile.setRotation(rtl ? turn : -turn);
+        smile.animate().translationX(0f).rotation(0f).setDuration(520)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
     }
 
     private int firstEmojiTab() {
