@@ -2,8 +2,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=6">
-    <img src="docs/images/banner.png?v=6" alt="bkey — BlackBerry शैली का Android कीबोर्ड: सुझाव स्वीकारने के लिए ऊपर स्वाइप करें और मिटाने के लिए बग़ल में स्वाइप करें" width="100%">
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=7">
+    <img src="docs/images/banner.png?v=7" alt="bkey — BlackBerry शैली का Android कीबोर्ड: सुझाव स्वीकारने के लिए ऊपर स्वाइप करें और मिटाने के लिए बग़ल में स्वाइप करें" width="100%">
   </picture>
 </p>
 
