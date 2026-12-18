@@ -3684,7 +3684,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             return;
         }
         // Words above the letters: the bar keeps its tools the whole time (no blink per key).
-        keyboardView.setToolbarIdleMode(keyboardPrefs.isWordsOnKeysEnabled() && !hindiTranslitActive() && !banglaPhoneticActive());
+        // Otherwise the bar keeps what it shows until the words arrive, and shows the tools
+        // when there are none (as Gboard does, e.g. on a number or after a quote).
+        if (keyboardPrefs.isWordsOnKeysEnabled() && !hindiTranslitActive() && !banglaPhoneticActive()) {
+            keyboardView.setToolbarIdleMode(true);
+        }
 
         // After the word is finished, the emoji suggestion lives for one space only: a second
         // space (or anything else) before the next word hides it.
@@ -3759,7 +3763,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     } else {
                         barWordsHidden = false;
                         keyboardView.clearKeyWords();
-                        keyboardView.setSuggestions(cased);
+                        boolean anyWord = false;
+                        for (String w : cased) if (w != null && !w.isEmpty()) { anyWord = true; break; }
+                        keyboardView.setToolbarIdleMode(!anyWord);
+                        keyboardView.setSuggestions(anyWord ? cased : java.util.Collections.<String>emptyList());
                     }
                     if (!arabic) {
                         keyboardView.updateAutoCapitalization(shouldAutoCapitalizeEnglish());
