@@ -6723,6 +6723,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private static final int GIF_GRID_COLUMNS = 4;
+    private static final float GIF_TILE_HEIGHT_DP = 73.5f;
 
     private void fillGifSections(List<KlipyClient.GifResult> recents, List<KlipyClient.GifResult> main, boolean isSearch) {
         gifGrid.removeAllViews();
@@ -6761,6 +6762,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 : (rootContainer != null && rootContainer.getWidth() > 0 ? rootContainer.getWidth() : getResources().getDisplayMetrics().widthPixels);
         // grid padding is dp(4) on each side, so subtract exactly that: equal gutters left and right
         int cellW = Math.max(dp(64), (panelW - dp(8)) / GIF_GRID_COLUMNS);
+        int tileH = Math.round(GIF_TILE_HEIGHT_DP * getResources().getDisplayMetrics().density);
         for (final KlipyClient.GifResult gif : results) {
             ImageView iv = new ImageView(this);
             iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -6769,7 +6771,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             // regardless of rounding or the window width.
             lp.width = 0;
             lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-            lp.height = dp(70);
+            lp.height = tileH;
             lp.setMargins(dp(3), dp(3), dp(3), dp(3));
             iv.setLayoutParams(lp);
             iv.setBackgroundColor(sugBarC());
@@ -6801,7 +6803,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 View filler = new View(this);
                 GridLayout.LayoutParams flp = new GridLayout.LayoutParams();
                 flp.width = 0;
-                flp.height = dp(70);
+                flp.height = tileH;
                 flp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
                 flp.setMargins(dp(3), dp(3), dp(3), dp(3));
                 filler.setLayoutParams(flp);
