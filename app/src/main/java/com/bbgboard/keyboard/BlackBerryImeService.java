@@ -2110,6 +2110,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         passwordFieldActive = passwordField;
         if (keyboardView != null) {
             keyboardView.setPasswordFieldMode(passwordField);
+            // No emoji in a password: the tool stays on the toolbar, greyed out.
+            keyboardView.setStripToolDimmed(StripTools.EMOJI, passwordField);
             keyboardView.setNumericFieldMode(numericOnly);
         }
     }
@@ -3656,7 +3658,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             return;
         }
         if (numericFieldActive || noSuggestionsField) {
-            keyboardView.setToolbarIdleMode(false);
+            // A password field keeps the toolbar, as it has no suggestions to show.
+            keyboardView.setToolbarIdleMode(passwordFieldActive && !numericFieldActive);
             keyboardView.setSuggestions(java.util.Collections.<String>emptyList());
             keyboardView.setEmojiKeySuggestion(null);
             keyboardView.clearKeyWords();

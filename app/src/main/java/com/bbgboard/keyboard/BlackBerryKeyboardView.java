@@ -1095,13 +1095,13 @@ public class BlackBerryKeyboardView extends View {
      * screen's height (landscape, small screens), as LatinIME and the BlackBerry keyboard do.
      */
     private float fittedScale() {
-        float keysAtOne = keyRowHeightForScale(1f) * keyRowCount() + bottomRowHeightForScale(1f);
+        float keysAtOne = keyRowsHeightForScale(1f) + bottomRowHeightForScale(1f);
         float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
         float scale = keysAtOne <= 0f || maxKeys <= 0f ? keyboardScale
                 : Math.min(keyboardScale, Math.max(0.5f, maxKeys / keysAtOne));
         if (!oneHandedLayout) return scale;
         // Only the key rows give up the room, so the whole keyboard ends up 3% shorter.
-        float keys = keyRowHeightForScale(scale) * keyRowCount() + bottomRowHeightForScale(scale);
+        float keys = keyRowsHeightForScale(scale) + bottomRowHeightForScale(scale);
         float total = contentHeightForScale(scale) + bottomSafeDp * density;
         return keys <= 0f ? scale : scale * (1f - (1f - ONE_HANDED_HEIGHT) * total / keys);
     }
@@ -1137,11 +1137,21 @@ public class BlackBerryKeyboardView extends View {
         return Math.max(3, rows.size() - 1);
     }
 
+    /** The number row's keys are a little shorter than the letter rows. */
+    private static final float NUMBER_ROW_HEIGHT = 0.96f;
+    private boolean numberRowShown;
+
+    /** All the rows above the bottom row, the number row's share included. */
+    private float keyRowsHeightForScale(float scale) {
+        float rowsCount = keyRowCount() - (numberRowShown ? 1f - NUMBER_ROW_HEIGHT : 0f);
+        return keyRowHeightForScale(scale) * rowsCount;
+    }
+
     // Total height the real (committed) keyboard content needs at the given scale --
     // same formula onMeasure() uses, just parameterized so the resize-preview overlay
     // can ask "where would the boundary be at scale X" without touching onMeasure.
     private float contentHeightForScale(float scale) {
-        return getSuggestionBarHeight() + barKeyGapPx() + keyRowHeightForScale(scale) * keyRowCount() + bottomRowHeightForScale(scale) + extraBottomRowGapPx();
+        return getSuggestionBarHeight() + barKeyGapPx() + keyRowsHeightForScale(scale) + bottomRowHeightForScale(scale) + extraBottomRowGapPx();
     }
 
     /** The vibrator and what it can do, looked up once (as LatinIME's AudioAndHapticFeedbackManager does). */
@@ -1707,7 +1717,6 @@ public class BlackBerryKeyboardView extends View {
     public void setPasswordFieldMode(boolean enabled) {
         if (this.passwordFieldMode == enabled) return;
         this.passwordFieldMode = enabled;
-        // The mic is hidden in password fields, so the suggestion slots are laid out again.
         computeKeyBounds(getWidth());
         invalidate();
     }
@@ -1777,6 +1786,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void rebuildKeys() {
+        boolean numberRowAdded = false;
         keyGeometry = null;
         keyWords.clear();   // the keys are made again; the service puts the words back on them
         rows.clear();
@@ -1818,13 +1828,15 @@ public class BlackBerryKeyboardView extends View {
                 // Hindi ("abc → हिन्दी") are typed in Latin and the service turns them into their script.
                 rows.addAll(buildEnglishQwertyRows());
             }
-            if (isNumberRowActive() && !isSymbols) {
+            numberRowAdded = isNumberRowActive() && !isSymbols;
+            if (numberRowAdded) {
                 rows.add(0, buildNumberRow());
             }
             rows.add(buildBottomRow());
         }
-        if (rows.size() != lastRowCount) {
+        if (rows.size() != lastRowCount || numberRowAdded != numberRowShown) {
             lastRowCount = rows.size();
+            numberRowShown = numberRowAdded;
             requestLayout();
         }
         computeKeyBounds(getWidth());
@@ -2872,8 +2884,9 @@ public class BlackBerryKeyboardView extends View {
         float sugEdge = getBottomRowEdgeInsetPx(w);
         float menuW = 42f * density;
         menuButtonRect.set(sugEdge, contentTopOffset, sugEdge + menuW, contentTopOffset + sugH);
-        // No voice typing in password fields: what is said would go to the speech service.
-        voiceEnabled = prefs.isVoiceButtonEnabled() && !passwordFieldMode;
+        // The mic stays in password fields, greyed out and not tappable: what is said would go
+        // to the speech service.
+        voiceEnabled = prefs.isVoiceButtonEnabled();
         if (voiceEnabled) {
             micButtonRect.set(w - sugEdge - menuW, contentTopOffset, w - sugEdge, contentTopOffset + sugH);
         } else {
@@ -2907,7 +2920,8 @@ public class BlackBerryKeyboardView extends View {
         float topY = contentTopOffset + sugH + barKeyGapPx();
         for (int rIdx = 0; rIdx < rows.size(); rIdx++) {
             List<KeyDef> row = rows.get(rIdx);
-            float rowH = (rIdx == rows.size() - 1) ? botH : keyH;
+            float rowH = (rIdx == rows.size() - 1) ? botH
+                    : (rIdx == 0 && numberRowShown) ? keyH * NUMBER_ROW_HEIGHT : keyH;
             if (rIdx == rows.size() - 1) topY += extraBottomRowGapPx();
 
             if (splitActive && rIdx != rows.size() - 1) {
@@ -4393,7 +4407,9 @@ public class BlackBerryKeyboardView extends View {
     /** A simple outlined smiley for the emoji key: ring, two dot eyes and a smile. */
     /** The emoji key's smiley. */
     private void drawEmojiLineIcon(Canvas canvas, RectF rect) {
-        msEmoji.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, iconStrokePaint.getColor(), false);
+        int color = iconStrokePaint.getColor();
+        if (passwordFieldMode) color = (color & 0x00FFFFFF) | 0x66000000;
+        msEmoji.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, color, false);
     }
 
     /** Centre of a corner mark of the given radius, following each key style's own corner curve. */
@@ -4680,7 +4696,8 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawMicIcon(Canvas canvas, RectF rect) {
-        msMic.draw(canvas, rect.centerX(), rect.centerY(), getStripIconSizePx(), toolbarIconColor, false);
+        int color = passwordFieldMode ? (toolbarIconColor & 0x00FFFFFF) | 0x66000000 : toolbarIconColor;
+        msMic.draw(canvas, rect.centerX(), rect.centerY(), getStripIconSizePx(), color, false);
     }
 
     private void drawImageIcon(Canvas canvas, RectF rect) {
@@ -5155,6 +5172,7 @@ public class BlackBerryKeyboardView extends View {
                 }
 
                 if (voiceEnabled && micButtonRect.contains(x, y)) {
+                    if (passwordFieldMode) return true;
                     micButtonPressed = true;
                     vibrateTap(false);
                     soundController.playKeyClick();
@@ -5195,6 +5213,10 @@ public class BlackBerryKeyboardView extends View {
                     // Inside the system's gesture zone a held press never reaches us (the system
                     // delivers press and release together), so for keys with a long-press action
                     // ignore the touch instead of running a wrong plain tap.
+                    touchDownKey = null;
+                }
+                // No emoji in a password: the emoji key is greyed out and does nothing.
+                if (touchDownKey != null && touchDownKey.type == KeyType.EMOJI && passwordFieldMode) {
                     touchDownKey = null;
                 }
                 if (touchDownKey != null) {
