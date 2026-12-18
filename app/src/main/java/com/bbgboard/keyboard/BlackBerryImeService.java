@@ -2438,7 +2438,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         int edge = keyboardView != null ? Math.round(keyboardView.getBottomRowEdgeInsetPx(getResources().getDisplayMetrics().widthPixels)) : 0;
         ModernIconView close = new ModernIconView(this, ModernIconView.ICON_CLOSE, labelC(), pressedC());
-        close.setPillBackground(true);
+        // Same 12dp corners as the emoji and GIF search fields, like the toolbar's mic.
+        close.setBackgroundCornerRadius(dp(12));
         close.setBold(true);
         close.setStyle(0.76f, 1.7f);
         FrameLayout.LayoutParams lpClose = new FrameLayout.LayoutParams(dp(38), Math.min(barH, dp(38)),
@@ -2458,7 +2459,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // The mic stays where it is on the toolbar, as on Gboard; a tap goes back to the keys and listens.
         toolsHeaderMic = new ModernIconView(this, ModernIconView.ICON_MIC, labelC(), keyBgC());
         toolsHeaderMic.setBold(true);
-        toolsHeaderMic.setPillBackground(true);
+        toolsHeaderMic.setBackgroundCornerRadius(dp(12));
         toolsHeaderMic.setContentDescription("Voice typing");
         toolsHeaderMic.setOnClickListener(v -> {
             showKeyboardMain();

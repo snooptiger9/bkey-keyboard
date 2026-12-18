@@ -3088,9 +3088,11 @@ public class BlackBerryKeyboardView extends View {
         if (voiceEnabled) {
             long vNow = SystemClock.uptimeMillis();
             boolean voiceFading = !voiceListening && vNow - voiceStopTime < VOICE_FADE_MS;
-            // Gboard's mic sits in a round key-colored button.
+            // The mic sits in a key-colored square with the search fields' 12dp corners.
             float micR = Math.min(16.5f * density, micButtonRect.height() / 2f - 2f * density);
-            canvas.drawCircle(micButtonRect.centerX(), micButtonRect.centerY(), micR,
+            float micCorner = Math.min(12f * density, micR);
+            canvas.drawRoundRect(micButtonRect.centerX() - micR, micButtonRect.centerY() - micR,
+                    micButtonRect.centerX() + micR, micButtonRect.centerY() + micR, micCorner, micCorner,
                     micButtonPressed && !voiceListening && !voiceFading ? keyPressedPaint : keyBgPaint);
             if (voiceListening || voiceFading) {
                 drawVoiceBars(canvas, micButtonRect, vNow);

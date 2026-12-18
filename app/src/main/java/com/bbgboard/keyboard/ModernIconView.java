@@ -68,6 +68,13 @@ public class ModernIconView extends View {
     private boolean bold = false;
     private float iconScale = 1f;
     private boolean pillBackground = false;
+    /** Corner radius of the background in px; negative keeps the pill or default corners. */
+    private float bgCornerRadiusPx = -1f;
+
+    public void setBackgroundCornerRadius(float radiusPx) {
+        this.bgCornerRadiusPx = radiusPx;
+        invalidate();
+    }
 
     public void setPillBackground(boolean pill) {
         this.pillBackground = pill;
@@ -135,7 +142,8 @@ public class ModernIconView extends View {
 
         if (bgCircleColor != Color.TRANSPARENT) {
             RectF bgRect = new RectF(2f * density, 2f * density, w - 2f * density, h - 2f * density);
-            float radius = pillBackground ? bgRect.height() / 2f : 10f * density;
+            float radius = bgCornerRadiusPx >= 0f ? bgCornerRadiusPx
+                    : pillBackground ? bgRect.height() / 2f : 10f * density;
             canvas.drawRoundRect(bgRect, radius, radius, bgPaint);
         }
 
