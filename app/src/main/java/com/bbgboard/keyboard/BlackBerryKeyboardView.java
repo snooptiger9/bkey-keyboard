@@ -4808,7 +4808,7 @@ public class BlackBerryKeyboardView extends View {
     private final KeyIcon msCheck = new KeyIcon(getContext(), R.drawable.ms_enter_check);
     private final KeyIcon msArrowForward = new KeyIcon(getContext(), R.drawable.ms_enter_arrow_forward);
     private final KeyIcon msSend = new KeyIcon(getContext(), R.drawable.ms_enter_send);
-    private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_grid_view_fill1);
+    private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_widgets_fill1);
     private final KeyIcon msMic = new KeyIcon(getContext(), R.drawable.ms_mic_w400);
 
     /** One vector icon, drawn centred and square at a given size, tinted only when its color changes. */
