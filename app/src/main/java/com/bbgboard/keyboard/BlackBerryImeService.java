@@ -5732,7 +5732,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchRowView = gifSearchRow;
         gifSearchRow.setOrientation(LinearLayout.HORIZONTAL);
         gifSearchRow.setGravity(Gravity.CENTER_VERTICAL);
-        gifSearchRow.setBackground(roundedBg(keyBgC(), 17));
+        gifSearchRow.setBackground(roundedBg(keyBgC(), 12));
         // The GIF tab's own top bar, as tall as the emoji tab row: the search button fixed on the
         // left, the KLIPY credit alone on the right. Tapping search opens the field above the keys.
         LinearLayout gifTopBar = new LinearLayout(this);
@@ -5811,7 +5811,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiBody.addView(gifPanel);
         emojiBody.addView(buildKaomojiPanel());
         emojiBarView = buildEmojiBottomBar();
-        emojiBody.addView(emojiBarView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(45), Gravity.BOTTOM));
+        emojiBody.addView(emojiBarView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                Math.round(43.5f * getResources().getDisplayMetrics().density), Gravity.BOTTOM));
         gifScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
         selectEmojiBarTab(false);
 
@@ -6195,15 +6196,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** Marks the emoji, GIF or :-) tab; GIF stays grey where the app takes no GIFs. */
     private void selectEmojiBarTab(int which) {
         if (emojiBarEmojiTab != null) {
-            emojiBarEmojiTab.setBackground(which == BAR_TAB_EMOJI ? roundedBg(pressedC(), 17) : null);
+            emojiBarEmojiTab.setBackground(which == BAR_TAB_EMOJI ? roundedBg(pressedC(), 12) : null);
             emojiBarEmojiTab.setAlpha(which == BAR_TAB_EMOJI ? 1f : 0.7f);
         }
         if (gifTabView != null) {
-            gifTabView.setBackground(which == BAR_TAB_GIF ? roundedBg(pressedC(), 17) : null);
+            gifTabView.setBackground(which == BAR_TAB_GIF ? roundedBg(pressedC(), 12) : null);
             gifTabView.setAlpha(which == BAR_TAB_GIF ? 1f : (editorAcceptsGif() ? 0.7f : 0.3f));
         }
         if (kaomojiTabView != null) {
-            kaomojiTabView.setBackground(which == BAR_TAB_KAOMOJI ? roundedBg(pressedC(), 17) : null);
+            kaomojiTabView.setBackground(which == BAR_TAB_KAOMOJI ? roundedBg(pressedC(), 12) : null);
             kaomojiTabView.setAlpha(which == BAR_TAB_KAOMOJI ? 1f : 0.7f);
         }
     }
@@ -6373,7 +6374,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         kaomojiHeader.setBackgroundColor(sugBarC());
         kaomojiBackBtn.setColors(labelC(), Color.TRANSPARENT);
-        kaomojiBackBtn.setBackground(roundedBg(keyBgC(), 17));
+        kaomojiBackBtn.setBackground(roundedBg(keyBgC(), 12));
         for (int i = 0; i < kaomojiCatTabs.size(); i++) {
             String en = Kaomoji.CATEGORIES[i];
             kaomojiCatTabs.get(i).setText(uiText(kaomojiArabicName(i), en, kaomojiSpanishName(i)));
@@ -6395,13 +6396,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void showKaomojiCategory(int idx) {
         kaomojiCategory = idx;
         kaomojiRecentTab.setColors(labelC(), Color.TRANSPARENT);
-        kaomojiRecentTab.setBackground(idx == -1 ? roundedBg(pressedC(), 17) : null);
+        kaomojiRecentTab.setBackground(idx == -1 ? roundedBg(pressedC(), 12) : null);
         kaomojiRecentTab.setAlpha(idx == -1 ? 1f : 0.7f);
         for (int i = 0; i < kaomojiCatTabs.size(); i++) {
             TextView t = kaomojiCatTabs.get(i);
             boolean on = i == idx;
             t.setTextColor(on ? labelC() : subC());
-            t.setBackground(on ? roundedBg(pressedC(), 17) : null);
+            t.setBackground(on ? roundedBg(pressedC(), 12) : null);
         }
         if (idx >= 0 && idx < kaomojiCatTabs.size()) {
             final View sel = kaomojiCatTabs.get(idx);
@@ -6475,7 +6476,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private void refreshGifSearchBarColors() {
         if (gifTopBarView != null) gifTopBarView.setBackgroundColor(sugBarC());
-        if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(keyBgC(), 17));
+        if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(keyBgC(), 12));
         if (gifSearchIconView != null) gifSearchIconView.setColors(labelC(), Color.TRANSPARENT);
         if (gifKlipyPillLabel != null) gifKlipyPillLabel.setTextColor((labelC() & 0x00FFFFFF) | 0xE6000000);
         if (gifSearchClearBtn != null) gifSearchClearBtn.setTextColor(labelC());
@@ -6879,7 +6880,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private android.graphics.drawable.Drawable fittedTabBg() {
         GradientDrawable pill = new GradientDrawable();
         pill.setColor(pressedC());
-        pill.setCornerRadius(dp(15));
+        pill.setCornerRadius(dp(12));
         pill.setSize(dp(36), dp(30));
         android.graphics.drawable.LayerDrawable ld = new android.graphics.drawable.LayerDrawable(
                 new android.graphics.drawable.Drawable[]{pill});
