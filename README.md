@@ -59,20 +59,20 @@ tailored experience for each.
 <img src="docs/icons/gesture.svg" width="22" height="22" align="absmiddle" alt=""> **Gestures**
 - Swipe up on any suggestion: accept it instantly.
 
-  <img src="docs/gifs/swipe_up_suggestion.gif?v=3" alt="Swipe up to accept a suggestion" width="320">
+  <img src="docs/gifs/swipe_up_suggestion.gif?v=4" alt="Swipe up to accept a suggestion" width="320">
 - **Words above the letters** (optional): a predicted word shows above its next letter, flick up from that letter to type it.
 
-  <img src="docs/gifs/words_above_letters.gif?v=3" alt="Words above the letters" width="320">
+  <img src="docs/gifs/words_above_letters.gif?v=4" alt="Words above the letters" width="320">
 - Swipe sideways over the keys: delete the last whole word at once (pick the swipe direction in settings).
 
-  <img src="docs/gifs/swipe_delete_word.gif?v=3" alt="Swipe sideways to delete the last word" width="320">
+  <img src="docs/gifs/swipe_delete_word.gif?v=4" alt="Swipe sideways to delete the last word" width="320">
 - Swipe in the exact opposite direction: select all typed text at once.
 
-  <img src="docs/gifs/swipe_select_all.gif?v=3" alt="Swipe the opposite direction to select all" width="320">
+  <img src="docs/gifs/swipe_select_all.gif?v=4" alt="Swipe the opposite direction to select all" width="320">
 - Swipe down over the keys: copy/paste or the symbols layout (your choice in Settings → Swipe Gestures).
 - Press-and-hold + drag the space bar: move the cursor character by character.
 
-  <img src="docs/gifs/cursor_move.gif?v=3" alt="Press-and-hold + drag the space bar to move the cursor" width="320">
+  <img src="docs/gifs/cursor_move.gif?v=4" alt="Press-and-hold + drag the space bar to move the cursor" width="320">
 - Swipe the space bar left/right: cycle through your enabled languages without a separate language button.
 - Long-press any key: popup with alternate characters (capitals, accents and symbols that fit the active language).
 
@@ -85,7 +85,7 @@ tailored experience for each.
 - **Learning:** keeps up to 10,000 learned words, with a typing-stats page (counts only), a screen to search and delete learned words, and backup/restore to a JSON file.
 - **Automatic emoji suggestions** based on the word or sentence context you're typing.
 
-  <img src="docs/gifs/emoji_suggest.gif?v=3" alt="Automatic emoji suggestion" width="320">
+  <img src="docs/gifs/emoji_suggest.gif?v=4" alt="Automatic emoji suggestion" width="320">
 - Text shortcuts: type a shortcut (e.g. "omw") and it expands to the full phrase on space.
 - Double-tap space for period + space, and auto-capitalize sentences (English/Spanish/French/Portuguese/Russian/German).
 - Automatic verification-code (OTP) suggestions from WhatsApp and messages-app notifications — all processed on-device. *(bkey Plus only)*
@@ -97,7 +97,7 @@ tailored experience for each.
 - Automatically saves the last screenshot (a single thumbnail that replaces the previous one). *(bkey Plus only)*
 - The last copied text shows right in the middle suggestion slot for a quick re-paste.
 
-  <img src="docs/gifs/copied_text.gif?v=3" alt="Paste the last copied text from the suggestion bar" width="320">
+  <img src="docs/gifs/copied_text.gif?v=4" alt="Paste the last copied text from the suggestion bar" width="320">
 - Copied phone numbers and email addresses get a one-tap call / new-mail button (it never calls or sends for you).
 
 <br>

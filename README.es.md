@@ -52,20 +52,20 @@ totalmente compatible con árabe, inglés, español, hindi, francés, urdu, indo
 <img src="docs/icons/gesture.svg" width="22" height="22" align="absmiddle" alt=""> **Gestos**
 - Desliza hacia arriba sobre cualquier sugerencia: la aceptas al instante.
 
-  <img src="docs/gifs/swipe_up_suggestion.gif?v=3" alt="Desliza hacia arriba para aceptar una sugerencia" width="320">
+  <img src="docs/gifs/swipe_up_suggestion.gif?v=4" alt="Desliza hacia arriba para aceptar una sugerencia" width="320">
 - **Palabras sobre las letras** (opcional): una palabra prevista aparece sobre su siguiente letra; desliza hacia arriba desde esa letra para escribirla.
 
-  <img src="docs/gifs/words_above_letters.gif?v=3" alt="Palabras sobre las letras" width="320">
+  <img src="docs/gifs/words_above_letters.gif?v=4" alt="Palabras sobre las letras" width="320">
 - Desliza hacia los lados sobre las teclas: borra la última palabra completa de una vez (la dirección se elige en los ajustes).
 
-  <img src="docs/gifs/swipe_delete_word.gif?v=3" alt="Desliza hacia los lados para borrar la última palabra" width="320">
+  <img src="docs/gifs/swipe_delete_word.gif?v=4" alt="Desliza hacia los lados para borrar la última palabra" width="320">
 - Desliza en la dirección exactamente opuesta: selecciona todo el texto escrito de una vez.
 
-  <img src="docs/gifs/swipe_select_all.gif?v=3" alt="Desliza en la dirección opuesta para seleccionar todo" width="320">
+  <img src="docs/gifs/swipe_select_all.gif?v=4" alt="Desliza en la dirección opuesta para seleccionar todo" width="320">
 - Desliza hacia abajo sobre las teclas: copiar/pegar o el diseño de símbolos (lo eliges en Ajustes → Gestos de deslizamiento).
 - Mantén pulsada la barra espaciadora y arrastra: mueve el cursor carácter a carácter.
 
-  <img src="docs/gifs/cursor_move.gif?v=3" alt="Mantén pulsada y arrastra la barra espaciadora para mover el cursor" width="320">
+  <img src="docs/gifs/cursor_move.gif?v=4" alt="Mantén pulsada y arrastra la barra espaciadora para mover el cursor" width="320">
 - Desliza la barra espaciadora a izquierda/derecha: cambia entre tus idiomas activados (árabe/inglés/español/hindi/francés/urdu/indonesio/bengalí/portugués/ruso/alemán/persa/turco/filipino/italiano/malayo/polaco/neerlandés) sin un botón de idioma aparte.
 - El francés usa la distribución AZERTY por defecto; QWERTY se elige en Ajustes → Idiomas.
 - El neerlandés usa QWERTY por defecto (AZERTY si el teléfono está en neerlandés de Bélgica); la otra distribución se elige en Ajustes → Idiomas.
@@ -81,7 +81,7 @@ totalmente compatible con árabe, inglés, español, hindi, francés, urdu, indo
 - **Aprendizaje:** guarda hasta 10.000 palabras aprendidas, con una página de estadísticas (solo recuentos), una pantalla para buscar y eliminar palabras aprendidas, y copia de seguridad/restauración en un archivo JSON.
 - **Sugerencias automáticas de emojis** según el contexto de la palabra o la frase que escribes.
 
-  <img src="docs/gifs/emoji_suggest.gif?v=3" alt="Sugerencia automática de emojis" width="320">
+  <img src="docs/gifs/emoji_suggest.gif?v=4" alt="Sugerencia automática de emojis" width="320">
 - Atajos de texto: escribe un atajo (p. ej. "omw") y se expande a la frase completa al pulsar espacio.
 - Doble toque en espacio para punto + espacio, y mayúscula automática al inicio de frase (inglés/español/francés/portugués/ruso/alemán).
 - Sugerencias automáticas de códigos de verificación (OTP) desde las notificaciones de WhatsApp y de la app de mensajes — todo se procesa en el dispositivo. *(solo bkey Plus)*
@@ -93,7 +93,7 @@ totalmente compatible con árabe, inglés, español, hindi, francés, urdu, indo
 - Guarda automáticamente la última captura de pantalla (una sola miniatura que reemplaza a la anterior). *(solo bkey Plus)*
 - El último texto copiado aparece en la ranura central de sugerencias para volver a pegarlo rápido.
 
-  <img src="docs/gifs/copied_text.gif?v=3" alt="Pega el último texto copiado desde la barra de sugerencias" width="320">
+  <img src="docs/gifs/copied_text.gif?v=4" alt="Pega el último texto copiado desde la barra de sugerencias" width="320">
 - Los teléfonos y correos copiados muestran un botón de un toque para llamar / redactar un correo (nunca llama ni envía por ti).
 
 <br>
