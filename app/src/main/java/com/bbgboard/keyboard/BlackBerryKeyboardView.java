@@ -1138,7 +1138,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     /** The number row's keys are a little shorter than the letter rows. */
-    private static final float NUMBER_ROW_HEIGHT = 0.96f;
+    private static final float NUMBER_ROW_HEIGHT = 0.94f;
     private boolean numberRowShown;
 
     /** All the rows above the bottom row, the number row's share included. */
