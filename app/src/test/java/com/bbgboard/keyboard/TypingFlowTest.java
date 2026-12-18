@@ -467,4 +467,34 @@ public class TypingFlowTest {
         android.graphics.drawable.Drawable bg = w.getDecorView().getBackground();
         assertTrue("window background " + bg, bg == null || bg.getOpacity() != android.graphics.PixelFormat.OPAQUE);
     }
+
+    @SuppressWarnings("unchecked")
+    private Integer learnedCount(String w) throws Exception {
+        Field pe = BlackBerryImeService.class.getDeclaredField("predictionEngine");
+        pe.setAccessible(true);
+        Object eng = pe.get(ime);
+        Field lw = PredictionEngine.class.getDeclaredField("learnedWords");
+        lw.setAccessible(true);
+        synchronized (eng) {
+            return ((java.util.Map<String, Integer>) lw.get(eng)).get(w);
+        }
+    }
+
+    @Test
+    public void aWordDeletedRightAfterItIsTypedIsUnlearned() throws Exception {
+        type("xqzjvk ", true);
+        type("xqzjvk ", true);
+        for (int i = 0; i < 50 && learnedCount("xqzjvk") == null; i++) { Thread.sleep(20); settle(); }
+        Field pe = BlackBerryImeService.class.getDeclaredField("predictionEngine");
+        pe.setAccessible(true);
+        Field lw = PredictionEngine.class.getDeclaredField("learnedWords");
+        lw.setAccessible(true);
+        assertEquals("learned " + lw.get(pe.get(ime)) + " text=" + text(), Integer.valueOf(2), learnedCount("xqzjvk"));
+        ime.onBackspaceSingle();   // the space
+        report();
+        ime.onBackspaceSingle();   // into the word: it was not wanted
+        report();
+        settle();
+        assertEquals(Integer.valueOf(1), learnedCount("xqzjvk"));
+    }
 }

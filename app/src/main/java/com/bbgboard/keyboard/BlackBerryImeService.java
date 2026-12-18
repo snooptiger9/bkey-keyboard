@@ -1183,6 +1183,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onStartInputView(EditorInfo info, boolean restarting) {
+        justLearnedWord = null;
         super.onStartInputView(info, restarting);
         if (!subtypeSelected && keyboardView != null) {
             subtypeSelected = true;
@@ -1406,6 +1407,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // The word-training box in settings always saves: the user is adding words on purpose,
         // even with "Save new words automatically" turned off.
         final boolean manual = noPasteField;
+        justLearnedWord = word;
+        justLearnedPrev = prev;
         try {
             predictionExecutor.execute(() -> predictionEngine.learnWordAndTransition(word, prev, prev2, arabic, start, manual));
         } catch (java.util.concurrent.RejectedExecutionException e) {
@@ -3893,6 +3896,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     @Override
     public void onCharacterTyped(String text) {
         tapTrace.add(text, keyboardView != null ? keyboardView.tapPoint() : null);
+        justLearnedWord = null;   // typing on: the word learned last was kept
         if (gifSearchFocused) {
             gifQueryBuilder.append(text);
             updateGifQueryDisplay();
@@ -4047,12 +4051,47 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     @Override
     public boolean onBackspaceSingle() {
         tapTrace.removeLast();
+        unlearnIfDeletingJustLearned();
         return backspaceOnce(false);
+    }
+
+    /** The word learned last, while the user has typed nothing after it but its space. */
+    private String justLearnedWord, justLearnedPrev;
+
+    /**
+     * As LatinIME unlearns a word being deleted: Backspace reaching the end of the word just
+     * learned (only its space or punctuation deleted since) means it was not wanted.
+     */
+    private void unlearnIfDeletingJustLearned() {
+        final String word = justLearnedWord;
+        if (word == null || predictionEngine == null) return;
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) { justLearnedWord = null; return; }
+        CharSequence cs = textBefore(ic, word.length() + 3);
+        String before = cs == null ? "" : cs.toString();
+        if (before.endsWith(word)) {
+            // This Backspace starts deleting the word itself.
+            final String prev = justLearnedPrev;
+            justLearnedWord = null;
+            try {
+                predictionExecutor.execute(() -> predictionEngine.unlearnWord(word, prev));
+            } catch (java.util.concurrent.RejectedExecutionException e) {
+                predictionEngine.unlearnWord(word, prev);
+            }
+            return;
+        }
+        // Only the space or punctuation after it goes: keep watching; anything else ends it.
+        String trimmed = before;
+        while (!trimmed.isEmpty() && !Character.isLetterOrDigit(trimmed.charAt(trimmed.length() - 1))) {
+            trimmed = trimmed.substring(0, trimmed.length() - 1);
+        }
+        if (!trimmed.endsWith(word)) justLearnedWord = null;
     }
 
     @Override
     public boolean onBackspaceRepeat() {
         tapTrace.removeLast();
+        unlearnIfDeletingJustLearned();
         return backspaceOnce(true);
     }
 

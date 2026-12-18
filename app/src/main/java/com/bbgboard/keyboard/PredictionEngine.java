@@ -285,6 +285,14 @@ public class PredictionEngine {
     private final Map<String, String> learnedWordLatinTag = new HashMap<>();
     // How each saved word's first letter is typed mid-sentence: {lower, upper} (see LearnedCase).
     private final Map<String, int[]> learnedWordCase = new HashMap<>();
+    /** The day (since 1970) each learned word was last typed, so old one-off words fade away. */
+    private final Map<String, Integer> learnedWordDay = new HashMap<>();
+    /** As LatinIME's user history: a word typed only once or twice and not again for this many days is forgotten. */
+    private static final int FORGET_AFTER_DAYS = 60;
+
+    private static int today() {
+        return (int) (System.currentTimeMillis() / 86400000L);
+    }
 
     // A word can be learned in more than one language (e.g. "hotel" in English and Spanish, or a
     // word shared by Arabic and Urdu), so the tag is a comma-separated list of language codes
@@ -818,7 +826,78 @@ public class PredictionEngine {
         if (latinIsUkrainian && knownFoldedUk.contains(fold(w))) return true;
         if (isPhoneWord(w)) return true;
         Integer c = learnedWords.get(w);
-        return c != null && c >= 2;
+        if (c == null || c < 2) return false;
+        // A new word one letter away from a very common word is usually a slip: it needs a
+        // third typing before it is trusted.
+        return c >= 3 || !looksLikeSlipOfCommon(w);
+    }
+
+    /** Learned words found to be one letter from a very common word, by language (cached). */
+    private final Map<String, Boolean> slipOfCommon = new HashMap<>();
+    /** The weight of about the 1,500 most common words of a list (weights run 60 down to 20). */
+    private static final int COMMON_WORD_WEIGHT = 33;
+
+    private boolean looksLikeSlipOfCommon(String w) {
+        boolean arabic = !w.isEmpty() && w.charAt(0) >= 0x0600 && w.charAt(0) <= 0x06FF;
+        Map<String, Integer> base = arabic ? baseArWords : currentLatinWords();
+        String cacheKey = System.identityHashCode(base) + ":" + w;
+        Boolean known = slipOfCommon.get(cacheKey);
+        if (known != null) return known;
+        boolean slip = false;
+        String lw = w.toLowerCase(Locale.ROOT);
+        java.util.Set<Character> letters = new java.util.HashSet<>();
+        for (int i = 0; i < lw.length(); i++) letters.add(lw.charAt(i));
+        // Swapped neighbours and a dropped letter.
+        for (int i = 0; i < lw.length() && !slip; i++) {
+            if (i + 1 < lw.length()) {
+                char[] t = lw.toCharArray();
+                char x = t[i]; t[i] = t[i + 1]; t[i + 1] = x;
+                slip = isCommonWord(base, new String(t), lw);
+            }
+            if (!slip) slip = isCommonWord(base, lw.substring(0, i) + lw.substring(i + 1), lw);
+        }
+        // One letter changed or added, with the letters of the word's script.
+        String alphabet = arabic ? "ابتثجحخدذرزسشصضطظعغفقكلمنهويىةءأإآؤئ" : alphabetOf(base);
+        for (int i = 0; i <= lw.length() && !slip; i++) {
+            for (int a = 0; a < alphabet.length() && !slip; a++) {
+                char ch = alphabet.charAt(a);
+                if (i < lw.length() && ch != lw.charAt(i)) {
+                    slip = isCommonWord(base, lw.substring(0, i) + ch + lw.substring(i + 1), lw);
+                }
+                if (!slip) slip = isCommonWord(base, lw.substring(0, i) + ch + lw.substring(i), lw);
+            }
+        }
+        if (slipOfCommon.size() > 4000) slipOfCommon.clear();
+        slipOfCommon.put(cacheKey, slip);
+        return slip;
+    }
+
+    private static boolean isCommonWord(Map<String, Integer> base, String candidate, String word) {
+        if (candidate.length() < 2 || candidate.equals(word)) return false;
+        Integer weight = base.get(candidate);
+        return weight != null && weight >= COMMON_WORD_WEIGHT;
+    }
+
+    /** The lower-case letters used by a word list (cached per list). */
+    private final Map<Map<String, Integer>, String> listAlphabet = new java.util.IdentityHashMap<>();
+
+    private String alphabetOf(Map<String, Integer> base) {
+        String a = listAlphabet.get(base);
+        if (a != null) return a;
+        java.util.TreeSet<Character> set = new java.util.TreeSet<>();
+        int n = 0;
+        for (String k : base.keySet()) {
+            for (int i = 0; i < k.length(); i++) {
+                char c = Character.toLowerCase(k.charAt(i));
+                if (Character.isLetter(c)) set.add(c);
+            }
+            if (++n > 3000) break;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (char c : set) sb.append(c);
+        a = sb.toString();
+        if (!base.isEmpty()) listAlphabet.put(base, a);
+        return a;
     }
 
     public void setLearningAllowed(boolean allowed) {
@@ -1690,6 +1769,7 @@ public class PredictionEngine {
         boolean wasKnown = learnedWords.containsKey(key);
         int oldCount = wasKnown ? learnedWords.get(key) : 0;
         learnedWords.put(key, oldCount + 1);
+        learnedWordDay.put(key, today());
         tagLatinWord(key, isArabic, wasKnown);
         if (!sentenceStart && !isArabic) {
             int[] c = LearnedCase.count(learnedWordCase.get(key), curr);
@@ -1801,6 +1881,7 @@ public class PredictionEngine {
         learnedWords.putAll(keep);
         learnedWordLatinTag.keySet().retainAll(keep.keySet());
         learnedWordCase.keySet().retainAll(keep.keySet());
+        learnedWordDay.keySet().retainAll(keep.keySet());
         rebuildLearnedIndex();
     }
 
@@ -3147,11 +3228,72 @@ public class PredictionEngine {
         return latinIsTurkish ? TurkishCase.fixFirstLetter(word, cased) : cased;
     }
 
+    /**
+     * As LatinIME's user history decays: a word typed only once or twice and not used for
+     * FORGET_AFTER_DAYS days is dropped (often a slip). Words without a day yet start from today.
+     */
+    private void forgetOldOneOffWords() {
+        int now = today();
+        boolean removed = false;
+        Iterator<Map.Entry<String, Integer>> it = learnedWords.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<String, Integer> e = it.next();
+            Integer day = learnedWordDay.get(e.getKey());
+            if (day == null) {
+                learnedWordDay.put(e.getKey(), now);
+            } else if (e.getValue() <= 2 && now - day > FORGET_AFTER_DAYS) {
+                learnedWordLatinTag.remove(e.getKey());
+                learnedWordCase.remove(e.getKey());
+                learnedWordDay.remove(e.getKey());
+                it.remove();
+                removed = true;
+            }
+        }
+        if (removed) scheduleSave();
+    }
+
+    /**
+     * As LatinIME unlearns a word being deleted: the word just learned was deleted right away,
+     * so it counts once less (and goes when it reaches zero), with its link to the word before.
+     */
+    public synchronized void unlearnWord(String wordRaw, String previousWordRaw) {
+        if (!ready) return;
+        String key = findExistingKey(normalize(wordRaw));
+        if (key == null) return;
+        Integer c = learnedWords.get(key);
+        if (c == null) return;
+        if (c <= 1) {
+            learnedWords.remove(key);
+            learnedWordLatinTag.remove(key);
+            learnedWordCase.remove(key);
+            learnedWordDay.remove(key);
+            rebuildLearnedIndex();
+        } else {
+            learnedWords.put(key, c - 1);
+        }
+        String prev = normalize(previousWordRaw);
+        if (isLearnable(prev)) {
+            Map<String, Integer> transitions = learnedBigrams.get(fold(prev));
+            if (transitions != null) {
+                String kf = fold(key);
+                for (String k : new ArrayList<>(transitions.keySet())) {
+                    if (!fold(k).equals(kf)) continue;
+                    int t = transitions.get(k) - 1;
+                    if (t <= 0) transitions.remove(k); else transitions.put(k, t);
+                }
+                if (transitions.isEmpty()) learnedBigrams.remove(fold(prev));
+            }
+        }
+        slipOfCommon.clear();
+        scheduleSave();
+    }
+
     public synchronized void removeLearnedWord(String word) {
         String f = fold(word);
         learnedWords.remove(word);
         learnedWordLatinTag.remove(word);
         learnedWordCase.remove(word);
+        learnedWordDay.remove(word);
         learnedBigrams.remove(f);
         learnedBigrams.remove(word);
         for (Map<String, Integer> t : learnedBigrams.values()) {
@@ -3264,6 +3406,7 @@ public class PredictionEngine {
         learnedBigrams.clear();
         learnedTrigrams.clear();
         learnedByFold.clear();
+        learnedWordDay.clear();
         saveHandler.removeCallbacks(saveRunnable);
         saveScheduled = false;
         prefs.edit().clear().apply();
@@ -3271,7 +3414,7 @@ public class PredictionEngine {
 
     private void saveToPrefs() {
         writeSnapshotToPrefs(new HashMap<>(learnedWords), deepCopyBigrams(learnedBigrams), deepCopyBigrams(learnedTrigrams),
-                new HashMap<>(learnedWordLatinTag), caseSnapshot());
+                new HashMap<>(learnedWordLatinTag), caseSnapshot(), new HashMap<>(learnedWordDay));
     }
 
     private Map<String, Map<String, Integer>> deepCopyBigrams(Map<String, Map<String, Integer>> source) {
@@ -3327,14 +3470,16 @@ public class PredictionEngine {
             final Map<String, Map<String, Integer>> trigramsSnapshot;
             final Map<String, String> tagsSnapshot;
             final Map<String, int[]> caseSnap;
+            final Map<String, Integer> daySnap;
             synchronized (PredictionEngine.this) {
                 wordsSnapshot = new HashMap<>(learnedWords);
                 bigramsSnapshot = deepCopyBigrams(learnedBigrams);
                 trigramsSnapshot = deepCopyBigrams(learnedTrigrams);
                 tagsSnapshot = new HashMap<>(learnedWordLatinTag);
                 caseSnap = caseSnapshot();
+                daySnap = new HashMap<>(learnedWordDay);
             }
-            writeSnapshotToPrefs(wordsSnapshot, bigramsSnapshot, trigramsSnapshot, tagsSnapshot, caseSnap);
+            writeSnapshotToPrefs(wordsSnapshot, bigramsSnapshot, trigramsSnapshot, tagsSnapshot, caseSnap, daySnap);
         });
     }
 
@@ -3352,7 +3497,7 @@ public class PredictionEngine {
 
     private void writeSnapshotToPrefs(Map<String, Integer> words, Map<String, Map<String, Integer>> bigrams,
                                        Map<String, Map<String, Integer>> trigrams, Map<String, String> wordLangTags,
-                                       Map<String, int[]> wordCase) {
+                                       Map<String, int[]> wordCase, Map<String, Integer> wordDays) {
         synchronized (SAVE_LOCK) {
         try {
             JSONObject wordsJson = new JSONObject();
@@ -3381,6 +3526,7 @@ public class PredictionEngine {
                     .putString("trigrams_v1", ts)
                     .putString("word_lang_v1", tgs)
                     .putString("word_case_v1", caseJson.toString())
+                    .putString("word_day_v1", new JSONObject(wordDays).toString())
                     .apply();
         } catch (Exception e) {
             AppLogger.log("PredictionEngine", "writeSnapshotToPrefs()", e);
@@ -3409,6 +3555,7 @@ public class PredictionEngine {
             learnedTrigrams.clear();
             learnedWordLatinTag.clear();
             learnedWordCase.clear();
+            learnedWordDay.clear();
             String wordsStr = prefs.getString("words_v1", null);
             if (wordsStr != null && !wordsStr.isEmpty()) {
                 JSONObject obj = new JSONObject(wordsStr);
@@ -3478,6 +3625,16 @@ public class PredictionEngine {
                     }
                 }
             }
+            String dayStr = prefs.getString("word_day_v1", null);
+            if (dayStr != null && !dayStr.isEmpty()) {
+                JSONObject obj = new JSONObject(dayStr);
+                Iterator<String> keys = obj.keys();
+                while (keys.hasNext()) {
+                    String k = keys.next();
+                    if (learnedWords.containsKey(k)) learnedWordDay.put(k, obj.optInt(k, today()));
+                }
+            }
+            forgetOldOneOffWords();
         } catch (Exception e) {
             AppLogger.log("PredictionEngine", "loadFromPrefs()", e);
         }
