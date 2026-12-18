@@ -154,7 +154,24 @@ public class ModernIconView extends View {
         int half = Math.round(r * 1.15f);
         int x = Math.round(cx), y = Math.round(cy);
         icon.setBounds(x - half, y - half, x + half, y + half);
-        icon.draw(canvas);
+        if (iconOffsetX != 0f || iconRotation != 0f) {
+            canvas.save();
+            canvas.translate(iconOffsetX, 0f);
+            canvas.rotate(iconRotation, cx, cy);
+            icon.draw(canvas);
+            canvas.restore();
+        } else {
+            icon.draw(canvas);
+        }
+    }
+
+    private float iconOffsetX = 0f, iconRotation = 0f;
+
+    /** Moves and turns only the icon (not the background), e.g. to roll it into place. */
+    public void setIconRoll(float offsetX, float degrees) {
+        iconOffsetX = offsetX;
+        iconRotation = degrees;
+        invalidate();
     }
 
     /** The icon's vector drawable, loaded again only when the type, fill or color changed. */

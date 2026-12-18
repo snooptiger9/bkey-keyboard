@@ -5902,19 +5902,26 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         });
     }
 
-    /** The smiley tab rolls into place like a ball when the emoji window opens. */
+    private android.animation.ValueAnimator smileyRoll;
+
+    /** The smiley in the bottom bar rolls into place like a ball when the emoji window opens. */
     private void rollSmileyTab() {
-        if (emojiTabViews.size() < 2) return;
-        View smile = emojiTabViews.get(1);
-        float distance = dp(48);
-        boolean rtl = smile.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        if (!(emojiBarEmojiTab instanceof ModernIconView)) return;
+        final ModernIconView smile = (ModernIconView) emojiBarEmojiTab;
+        final float distance = dp(48);
+        final float dir = smile.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? 1f : -1f;
         // Turns as far as a ball of the icon's size would roll over that distance.
-        float turn = (float) (distance / (2 * Math.PI * dp(10)) * 360.0);
-        smile.animate().cancel();
-        smile.setTranslationX(rtl ? distance : -distance);
-        smile.setRotation(rtl ? turn : -turn);
-        smile.animate().translationX(0f).rotation(0f).setDuration(520)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f)).start();
+        final float turn = (float) (distance / (2 * Math.PI * dp(10)) * 360.0);
+        if (smileyRoll != null) smileyRoll.cancel();
+        smileyRoll = android.animation.ValueAnimator.ofFloat(1f, 0f);
+        smileyRoll.setDuration(520);
+        smileyRoll.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
+        smileyRoll.addUpdateListener(a -> {
+            float left = (Float) a.getAnimatedValue();
+            smile.setIconRoll(dir * distance * left, dir * turn * left);
+        });
+        smile.setIconRoll(dir * distance, dir * turn);
+        smileyRoll.start();
     }
 
     private int firstEmojiTab() {
@@ -6138,6 +6145,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout tabs = new LinearLayout(this);
         tabs.setOrientation(LinearLayout.HORIZONTAL);
         tabs.setGravity(Gravity.CENTER);
+        tabs.setClipChildren(false);   // the smiley rolls in from beside its tab
         bar.addView(tabs, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         ModernIconView emojiTab = new ModernIconView(this, ModernIconView.ICON_EMOJI_SMILE, labelC(), Color.TRANSPARENT);
