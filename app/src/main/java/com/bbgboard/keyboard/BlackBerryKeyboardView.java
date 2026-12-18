@@ -1721,6 +1721,15 @@ public class BlackBerryKeyboardView extends View {
         invalidate();
     }
 
+    /** Password fields and number pads: the mic and the emoji key stay in place, greyed out. */
+    private boolean voiceEmojiDisabled = false;
+
+    public void setVoiceAndEmojiDisabled(boolean disabled) {
+        if (this.voiceEmojiDisabled == disabled) return;
+        this.voiceEmojiDisabled = disabled;
+        invalidate();
+    }
+
     public void setNumericFieldMode(boolean enabled) {
         if (this.isNumericFieldMode == enabled) return;
         this.isNumericFieldMode = enabled;
@@ -4408,7 +4417,7 @@ public class BlackBerryKeyboardView extends View {
     /** The emoji key's smiley. */
     private void drawEmojiLineIcon(Canvas canvas, RectF rect) {
         int color = iconStrokePaint.getColor();
-        if (passwordFieldMode) color = (color & 0x00FFFFFF) | 0x66000000;
+        if (voiceEmojiDisabled) color = (color & 0x00FFFFFF) | 0x66000000;
         msEmoji.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, color, false);
     }
 
@@ -4696,7 +4705,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private void drawMicIcon(Canvas canvas, RectF rect) {
-        int color = passwordFieldMode ? (toolbarIconColor & 0x00FFFFFF) | 0x66000000 : toolbarIconColor;
+        int color = voiceEmojiDisabled ? (toolbarIconColor & 0x00FFFFFF) | 0x66000000 : toolbarIconColor;
         msMic.draw(canvas, rect.centerX(), rect.centerY(), getStripIconSizePx(), color, false);
     }
 
@@ -5172,7 +5181,7 @@ public class BlackBerryKeyboardView extends View {
                 }
 
                 if (voiceEnabled && micButtonRect.contains(x, y)) {
-                    if (passwordFieldMode) return true;
+                    if (voiceEmojiDisabled) return true;
                     micButtonPressed = true;
                     vibrateTap(false);
                     soundController.playKeyClick();
@@ -5215,8 +5224,8 @@ public class BlackBerryKeyboardView extends View {
                     // ignore the touch instead of running a wrong plain tap.
                     touchDownKey = null;
                 }
-                // No emoji in a password: the emoji key is greyed out and does nothing.
-                if (touchDownKey != null && touchDownKey.type == KeyType.EMOJI && passwordFieldMode) {
+                // No emoji in a password or a number pad: the emoji key is greyed out and does nothing.
+                if (touchDownKey != null && touchDownKey.type == KeyType.EMOJI && voiceEmojiDisabled) {
                     touchDownKey = null;
                 }
                 if (touchDownKey != null) {

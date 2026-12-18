@@ -1340,7 +1340,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onVoiceInputRequested() {
-        if (passwordFieldActive) return;
+        if (passwordFieldActive || numericFieldActive) return;
         if (!VoiceInputController.hasPermission(this)) {
 
             Intent i = new Intent(this, MicPermissionActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -2110,8 +2110,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         passwordFieldActive = passwordField;
         if (keyboardView != null) {
             keyboardView.setPasswordFieldMode(passwordField);
-            // No emoji in a password: the tool stays on the toolbar, greyed out.
-            keyboardView.setStripToolDimmed(StripTools.EMOJI, passwordField);
+            // No voice or emoji in a password or a number pad: they stay on the toolbar, greyed out.
+            keyboardView.setVoiceAndEmojiDisabled(passwordField || numericOnly);
+            keyboardView.setStripToolDimmed(StripTools.EMOJI, passwordField || numericOnly);
             keyboardView.setNumericFieldMode(numericOnly);
         }
     }
@@ -2339,10 +2340,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     /** A tool that can't do anything in this field is shown grey (GIF where the app takes none,
-     *  emoji in a password). */
+     *  emoji in a password or a number pad). */
     private boolean toolUsable(String id) {
         if (StripTools.ONE_HAND.equals(id)) return oneHandedAvailable();
-        if (StripTools.EMOJI.equals(id)) return !passwordFieldActive;
+        if (StripTools.EMOJI.equals(id)) return !passwordFieldActive && !numericFieldActive;
         return !StripTools.GIF.equals(id) || editorAcceptsGif();
     }
 
@@ -2523,7 +2524,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 FrameLayout.LayoutParams mlp = (FrameLayout.LayoutParams) toolsHeaderMic.getLayoutParams();
                 mlp.rightMargin = Math.round(keyboardView.getBottomRowEdgeInsetPx(kbW) + dp(21) - mlp.width / 2f);
                 toolsHeaderMic.setLayoutParams(mlp);
-                toolsHeaderMic.setColors(keyboardView.getToolbarIconColor(), keyBgC());
+                // Greyed out and not tappable in a password or a number pad, as on the toolbar.
+                boolean micOff = passwordFieldActive || numericFieldActive;
+                int micC = keyboardView.getToolbarIconColor();
+                toolsHeaderMic.setColors(micOff ? (micC & 0x00FFFFFF) | 0x66000000 : micC, keyBgC());
+                toolsHeaderMic.setEnabled(!micOff);
                 toolsHeaderMic.setStyle(keyboardView.getStripIconSizePx() / (mlp.width * 0.36f * 2.3f), 1.7f);
             }
         }
@@ -3661,8 +3666,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             return;
         }
         if (numericFieldActive || noSuggestionsField) {
-            // Password and no-suggestion fields keep the toolbar, as they have no words to show.
-            keyboardView.setToolbarIdleMode(!numericFieldActive);
+            // Number pads, password and no-suggestion fields keep the toolbar, as they have no words to show.
+            keyboardView.setToolbarIdleMode(true);
             keyboardView.setSuggestions(java.util.Collections.<String>emptyList());
             keyboardView.setEmojiKeySuggestion(null);
             keyboardView.clearKeyWords();
