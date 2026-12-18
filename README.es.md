@@ -1,7 +1,10 @@
 <p align="center"><a href="README.md">English</a> | <a href="README.ar.md">العربية</a> | <b>Español</b> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a></p>
 
 <p align="center">
-  <img src="docs/images/banner-main.jpg?v=6" alt="bkey — un teclado Android al estilo BlackBerry: desliza hacia arriba para aceptar una sugerencia y hacia los lados para borrar" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=6">
+    <img src="docs/images/banner.png?v=6" alt="bkey — un teclado Android al estilo BlackBerry: desliza hacia arriba para aceptar una sugerencia y hacia los lados para borrar" width="100%">
+  </picture>
 </p>
 
 # <img src="docs/icons/keyboard.svg" width="36" height="36" align="absmiddle" alt=""> bkey
