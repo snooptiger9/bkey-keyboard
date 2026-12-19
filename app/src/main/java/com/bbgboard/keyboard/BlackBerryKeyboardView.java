@@ -1243,6 +1243,22 @@ public class BlackBerryKeyboardView extends View {
         return 0f;
     }
 
+    // The number row (always-on or for passwords) sits closer to the letters below it: the
+    // room under its keys shrinks from 5.5dp to 4dp on the default shape, and by the same share
+    // (4/5.5) on every other shape. The bkey style has no gap there, so it stays as it is.
+    private float numberRowGapPx() {
+        if (!numberRowShown || keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
+        float under;
+        if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
+            under = materialBottomInsetDp(KeyType.CHAR, keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) * density;
+        } else if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
+            under = 3f * density;
+        } else {
+            under = keyVisibleInsetTopRight(KeyType.CHAR)[1] - tabletKeyGapY;
+        }
+        return -under * (1f - 4f / 5.5f);
+    }
+
     // A little room between the line under the suggestion bar and the first row of keys.
     private float barKeyGapPx() {
         return 4f * density;
@@ -1266,7 +1282,8 @@ public class BlackBerryKeyboardView extends View {
     // same formula onMeasure() uses, just parameterized so the resize-preview overlay
     // can ask "where would the boundary be at scale X" without touching onMeasure.
     private float contentHeightForScale(float scale) {
-        return getSuggestionBarHeight() + barKeyGapPx() + keyRowsHeightForScale(scale) + bottomRowHeightForScale(scale) + extraBottomRowGapPx();
+        return getSuggestionBarHeight() + barKeyGapPx() + keyRowsHeightForScale(scale) + numberRowGapPx()
+                + bottomRowHeightForScale(scale) + extraBottomRowGapPx();
     }
 
     /** The vibrator and what it can do, looked up once (as LatinIME's AudioAndHapticFeedbackManager does). */
@@ -3047,6 +3064,7 @@ public class BlackBerryKeyboardView extends View {
             float rowH = (rIdx == rows.size() - 1) ? botH
                     : (rIdx == 0 && numberRowShown) ? keyH * NUMBER_ROW_HEIGHT : keyH;
             if (rIdx == rows.size() - 1) topY += extraBottomRowGapPx();
+            if (rIdx == 1 && numberRowShown) topY += numberRowGapPx();
 
             if (splitActive && rIdx != rows.size() - 1) {
 
@@ -5211,6 +5229,19 @@ public class BlackBerryKeyboardView extends View {
     private KeyDef findKeyAt(float x, float y) {
         for (KeyDef dup : splitDuplicateKeys) {
             if (dup.rect.contains(x, y)) return dup;
+        }
+        // The number row's touch area overlaps the letter row under it by the room taken away
+        // there: a touch in that strip goes to the nearer row (split halfway).
+        if (numberRowShown && rows.size() > 1 && !rows.get(0).isEmpty() && !rows.get(1).isEmpty()) {
+            float overlapTop = rows.get(1).get(0).rect.top, overlapBottom = rows.get(0).get(0).rect.bottom;
+            if (y >= overlapTop && y <= overlapBottom) {
+                boolean upper = y < (overlapTop + overlapBottom) / 2f;
+                List<KeyDef> near = upper ? rows.get(0) : rows.get(1);
+                float probeY = upper ? overlapTop - 1f : overlapBottom + 1f;
+                for (KeyDef k : near) {
+                    if (k.rect.contains(x, probeY)) return k;
+                }
+            }
         }
         for (List<KeyDef> row : rows) {
             for (KeyDef k : row) {
