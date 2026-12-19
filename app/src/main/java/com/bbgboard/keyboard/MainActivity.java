@@ -341,14 +341,12 @@ public class MainActivity extends Activity {
     /** bkey and Plus share one applicationId, so sideloading one over the other replaces the
      *  same installed app rather than adding a second one -- settings/learned words/clipboard
      *  are kept across that replace, but a user doing it might not realize that happened on
-     *  purpose. If the build just changed since last launch, say so once. */
+     *  purpose. Moving to Plus says so once; moving to bkey shows nothing. */
     private void checkFlavorSwitch() {
         String currentFlavor = BuildConfig.OTP_FEATURES_ENABLED ? "full" : "lite";
         String lastFlavor = prefs.getLastKnownFlavor();
-        if (lastFlavor != null && !lastFlavor.equals(currentFlavor)) {
-            String switchedToName = BuildConfig.OTP_FEATURES_ENABLED
-                    ? "bkey Plus"
-                    : "bkey";
+        if (lastFlavor != null && !lastFlavor.equals(currentFlavor) && BuildConfig.OTP_FEATURES_ENABLED) {
+            String switchedToName = "bkey Plus";
             // Kept short on purpose so it fits on one line on the toast instead of
             // wrapping to two.
             showCoolToast(trf("تحوّلت إلى %s — إعداداتك وكلماتك محفوظة",
@@ -518,6 +516,7 @@ public class MainActivity extends Activity {
 
         if (prefs.isPendingReturnToOtpScreen()) {
             prefs.setPendingReturnToOtpScreen(false);
+            if (!BuildConfig.OTP_FEATURES_ENABLED) return;
             openOtpSettingsScreen();
             if (isNotificationAccessGranted()) {
                 showCoolToast(tr("تم تفعيل اقتراح رمز التحقق", "Verification code suggestions are on"), false);
@@ -528,7 +527,7 @@ public class MainActivity extends Activity {
         }
 
         String accessOff = prefs.takePendingAccessOffCheck();
-        if ("otp".equals(accessOff)) {
+        if ("otp".equals(accessOff) && BuildConfig.OTP_FEATURES_ENABLED) {
             openOtpSettingsScreen();
             showCoolToast(isNotificationAccessGranted()
                     ? tr("الوصول للإشعارات ما زال مفعّلاً، لكن الميزة مطفأة ولا تُقرأ أي إشعارات", "Notification access is still on, but the feature is off and no notifications are read")
@@ -4395,6 +4394,8 @@ public class MainActivity extends Activity {
     }
 
     private void openOtpSettingsScreen() {
+        // Verification codes are a bkey Plus feature: the bkey build has no such page.
+        if (!BuildConfig.OTP_FEATURES_ENABLED) return;
         LinearLayout root = createSubScreenTemplate(tr("اقتراح رمز التحقق (OTP)", "Verification code (OTP) suggestions"), this::openCorrectionsAndMemoryScreen);
 
         TextView introTv = new TextView(this);
@@ -4409,107 +4410,35 @@ public class MainActivity extends Activity {
         introTv.setLayoutParams(lpIntro);
         root.addView(introTv);
 
-        if (BuildConfig.OTP_FEATURES_ENABLED) {
-            prefs.setOtpFullBuildEverInstalled(true);
-
-            root.addView(createSwitchTile(
-                    tr("اقتراح رمز التحقق", "Verification code suggestions"),
-                    tr("رموز واتساب والرسائل، على جهازك. يحتاج «الوصول للإشعارات»", "Codes from WhatsApp and SMS, on-device. Needs \"Notification access\""),
-                    prefs.isWhatsAppOtpSuggestEnabled() && isNotificationAccessGranted(),
-                    checked -> {
-                        prefs.setWhatsAppOtpSuggestEnabled(checked);
-                        if (!checked && isNotificationAccessGranted()) {
-                            // An app can't take this access away itself: open Android's screen so
-                            // the user can, and say what happened when they come back.
-                            try {
-                                prefs.setPendingAccessOffCheck("otp");
-                                startActivity(new android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
-                            } catch (Exception e) {
-                                prefs.takePendingAccessOffCheck();
-                                AppLogger.log("MainActivity", "openOtpSettingsScreen() off", e);
-                            }
-                        }
-                        if (checked && !isNotificationAccessGranted()) {
-                            // No message here: the Android screen opens at once and would hide it.
-                            // The result is shown when the user comes back (onResume).
-                            try {
-                                prefs.setPendingReturnToOtpScreen(true);
-                                startActivity(new android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
-                            } catch (Exception e) {
-                                AppLogger.log("MainActivity", "openOtpSettingsScreen()", e);
-                            }
-                        }
-                    }
-            ));
-        } else {
-            boolean reverted = prefs.wasOtpFullBuildEverInstalled();
-
-            LinearLayout warnCard = createGroupedWhiteCard();
-            warnCard.setPadding(dp(16), dp(16), dp(16), dp(16));
-
-            TextView warnTitle = new TextView(this);
-            warnTitle.setText(reverted
-                    ? tr("⚠️ رجعت للنسخة الأساسية بدون هذي الميزة", "⚠️ You're back on the basic build without this feature")
-                    : tr("⚠️ هذي الميزة تحتاج تحديث التطبيق", "⚠️ This feature needs an app update"));
-            warnTitle.setTextColor(Color.parseColor(dm("#B45309")));
-            warnTitle.setTypeface(Typeface.DEFAULT_BOLD);
-            warnTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-            warnCard.addView(warnTitle);
-
-            TextView warnBody = new TextView(this);
-            warnBody.setText(reverted
-                    ? tr(
-                        "كنت مفعّل هذي الميزة من قبل، وانطفت لأنك ثبّتّ تحديثاً من رابط صفحة المشروع على GitHub بدل زر «تحديث التطبيق» في الإعدادات الرئيسية. رابط الصفحة ينزّل النسخة الأساسية بدون OTP، فيستبدل تطبيقك ويسحب الصلاحية.\n\nحدّث التطبيق فقط من زر «تحديث التطبيق» في الإعدادات الرئيسية، فهو يبقي هذي الميزة شغّالة. فعّلها من جديد من هنا:",
-                        "You had this on before. It turned off because you installed an update from the project's GitHub page link instead of the \"Update the app\" button in the main Settings menu. The page link gives the basic build without OTP, which replaces your app and removes the permission.\n\nUpdate the app only with the \"Update the app\" button in the main Settings menu; it keeps this feature on. Turn it back on from here:")
-                    : tr(
-                        "النسخة المثبّتة عندك لا تطلب صلاحية الوصول للإشعارات. هذي الميزة تحتاج تحديثاً يضيفها، وقد يوقف Google Play Protect التحديث برسالة تحذيرية. هذا سلوك قياسي من قوقل لأي تطبيق خارج المتجر يطلب هذي الصلاحية، وليس عيباً ولا فيروساً.\n\nلاستخدام الميزة، عطّل فحص الحماية مؤقتاً بهذي الخطوات ثم حمّل التحديث:",
-                        "Your installed version doesn't request notification access. This feature needs an update that adds it, and Google Play Protect may block that update with a warning screen. This is standard Google behavior for apps outside the Play Store that request this access; it is not a bug or a malware flag.\n\nTo use the feature, turn off Play Protect scanning with these steps, then download the update:"));
-            warnBody.setTextColor(Color.parseColor(dm("#78350F")));
-            warnBody.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-            LinearLayout.LayoutParams lpWarnBody = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lpWarnBody.topMargin = dp(8);
-            warnBody.setLayoutParams(lpWarnBody);
-            warnCard.addView(warnBody);
-
-            TextView steps = new TextView(this);
-            steps.setText(tr(
-                    "1. افتح تطبيق متجر Google Play.\n2. اضغط صورة حسابك بأعلى يمين الشاشة.\n3. اختر Play Protect.\n4. اضغط أيقونة الإعدادات ⚙️ بأعلى يمين الشاشة.\n5. أوقف خيار «Scan apps with Play Protect».\n6. حمّل وثبّت التحديث من الزر تحت.\n7. رجّع تشغيل الخيار بعدها.",
-                    "1. Open the Google Play Store app.\n2. Tap your profile picture, top right.\n3. Tap Play Protect.\n4. Tap the ⚙️ settings icon, top right.\n5. Turn off \"Scan apps with Play Protect\".\n6. Download and install the update from the button below.\n7. Turn the setting back on afterward."));
-            steps.setTextColor(Color.parseColor(dm("#78350F")));
-            steps.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-            LinearLayout.LayoutParams lpSteps = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lpSteps.topMargin = dp(10);
-            steps.setLayoutParams(lpSteps);
-            warnCard.addView(steps);
-
-            root.addView(warnCard);
-
-            Button downloadBtn = new Button(this);
-            downloadBtn.setText(tr("⬇️ تنزيل التحديث (النسخة الكاملة)", "⬇️ Download the update (full build)"));
-            styleModernButton(downloadBtn, dm("#2563EB"));
-            LinearLayout.LayoutParams lpDl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46));
-            lpDl.topMargin = dp(14);
-            downloadBtn.setLayoutParams(lpDl);
-            downloadBtn.setOnClickListener(v -> {
-                startPersistentDownloadToast();
-                AppUpdater.downloadAndInstall(getApplicationContext(), true, success -> {
-                    stopPersistentDownloadToast();
-                    if (!success) {
-                        showCoolToast(tr("تعذّر التنزيل التلقائي، سيفتح الرابط بالمتصفح بدلاً منه",
-                                        "Automatic download failed, opening the link in your browser instead"), true);
+        root.addView(createSwitchTile(
+                tr("اقتراح رمز التحقق", "Verification code suggestions"),
+                tr("رموز واتساب والرسائل، على جهازك. يحتاج «الوصول للإشعارات»", "Codes from WhatsApp and SMS, on-device. Needs \"Notification access\""),
+                prefs.isWhatsAppOtpSuggestEnabled() && isNotificationAccessGranted(),
+                checked -> {
+                    prefs.setWhatsAppOtpSuggestEnabled(checked);
+                    if (!checked && isNotificationAccessGranted()) {
+                        // An app can't take this access away itself: open Android's screen so
+                        // the user can, and say what happened when they come back.
                         try {
-                            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(
-                                    "https://github.com/snooptiger9/bkey-keyboard/releases/latest")));
+                            prefs.setPendingAccessOffCheck("otp");
+                            startActivity(new android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
                         } catch (Exception e) {
-                            AppLogger.log("MainActivity", "openOtpSettingsScreen() download fallback", e);
+                            prefs.takePendingAccessOffCheck();
+                            AppLogger.log("MainActivity", "openOtpSettingsScreen() off", e);
                         }
                     }
-                });
-            });
-            root.addView(downloadBtn);
-        }
+                    if (checked && !isNotificationAccessGranted()) {
+                        // No message here: the Android screen opens at once and would hide it.
+                        // The result is shown when the user comes back (onResume).
+                        try {
+                            prefs.setPendingReturnToOtpScreen(true);
+                            startActivity(new android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+                        } catch (Exception e) {
+                            AppLogger.log("MainActivity", "openOtpSettingsScreen()", e);
+                        }
+                    }
+                }
+        ));
     }
 
     private void openLearnedWordsScreen() {
