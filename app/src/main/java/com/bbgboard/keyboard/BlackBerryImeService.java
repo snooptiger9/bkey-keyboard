@@ -4860,13 +4860,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // secondary actions next to the clipboard title, not the main focus.
         int dimIconC = (labelC() & 0x00FFFFFF) | 0x80000000;
 
-        ModernIconView backIconBtn = new ModernIconView(this, ModernIconView.ICON_FORWARD_ARROW,
+        ModernIconView backIconBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW,
                 labelC(), pillC());
         backIconBtn.setPillBackground(true);
         backIconBtn.setStyle(0.85f, 2.3f);
         LinearLayout.LayoutParams lpBackClip = new LinearLayout.LayoutParams(dp(58), dp(42));
 
-        lpBackClip.leftMargin = dp(10);
+        lpBackClip.rightMargin = dp(10);
         backIconBtn.setLayoutParams(lpBackClip);
         backIconBtn.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -4874,6 +4874,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         });
 
 
+        // Back to the keys on the left, as on the emoji, GIF and kaomoji pages.
+        header.addView(backIconBtn);
         header.addView(titleBox);
         clipSelectBtn = clipHeaderBtn(ModernIconView.ICON_EDIT_PENCIL, dimIconC, () -> setClipSelectMode(!clipSelectMode));
         clipSelectPinBtn = clipHeaderBtn(ModernIconView.ICON_PUSHPIN, labelC(), this::pinSelectedClips);
@@ -4883,7 +4885,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         header.addView(clipSelectPinBtn);
         header.addView(clipSelectDeleteBtn);
         header.addView(clipSelectBtn);
-        header.addView(backIconBtn);
         container.addView(header);
 
         FrameLayout clipContentFrame = new FrameLayout(this);
@@ -6392,7 +6393,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** A back-to-keys button like the kaomoji page's, for the top-left corner of a page. */
     private ModernIconView panelBackButton() {
         ModernIconView b = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
-        b.setStyle(0.85f, 1.9f);
+        b.setStyle(0.95f, 1.9f);
         b.setContentDescription("Back");
         b.setBackground(roundedBg(keyBgC(), 12));
         b.setOnClickListener(v -> {
@@ -6417,7 +6418,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaomojiHeader = header;
 
         kaomojiBackBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
-        kaomojiBackBtn.setStyle(0.85f, 1.9f);
+        kaomojiBackBtn.setStyle(0.95f, 1.9f);
         kaomojiBackBtn.setContentDescription("Back");
         kaomojiBackBtn.setOnClickListener(v -> {
             soundController.playKeyClick();
