@@ -3787,11 +3787,11 @@ public class BlackBerryKeyboardView extends View {
             }
             subTextPaint.setTextAlign(Paint.Align.RIGHT);
         } else if (k.type == KeyType.BACKSPACE) {
-            drawBackspaceIcon(canvas, k.rect);
+            drawBackspaceIcon(canvas, k.rect, iconSizeFor(k));
         } else if (k.type == KeyType.ENTER) {
             drawLargeEnterIcon(canvas, k.rect, keyBodyCenterY(k));
         } else if (k.type == KeyType.SHIFT) {
-            drawShiftKeyIcon(canvas, k.rect);
+            drawShiftKeyIcon(canvas, k.rect, iconSizeFor(k));
         } else if (k.type == KeyType.LANGUAGE) {
             drawGlobeIcon(canvas, k.rect);
         } else if (k.type == KeyType.EMOJI && emojiKeySuggestion == null) {
@@ -4656,8 +4656,13 @@ public class BlackBerryKeyboardView extends View {
      * fallback font's glyph looked different on every phone). Its size does not follow the
      * "letter size" slider, like Shift and Enter.
      */
-    private void drawBackspaceIcon(Canvas canvas, RectF rect) {
-        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), 30f * density, mainTextPaint.getColor(), false);
+    /** Shift and Backspace icons: 32dp on their wide keys, 30dp where the key is one letter wide. */
+    private float iconSizeFor(KeyDef k) {
+        return (k.weight <= 1f ? 30f : 32f) * density;
+    }
+
+    private void drawBackspaceIcon(Canvas canvas, RectF rect, float size) {
+        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), size, mainTextPaint.getColor(), false);
     }
 
     private void drawEmojiIcon(Canvas canvas, RectF rect) {
@@ -5010,10 +5015,10 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    private void drawShiftKeyIcon(Canvas canvas, RectF rect) {
+    private void drawShiftKeyIcon(Canvas canvas, RectF rect, float size) {
         int prevColor = mainTextPaint.getColor();
         int color = (isCapsLock || isShift) ? 0xFF3B82F6 : prevColor;
-        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, 30f * density, color, false);
+        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, size, color, false);
 
         if (isCapsLock) {
             float lineHalfW = 9f * density;
