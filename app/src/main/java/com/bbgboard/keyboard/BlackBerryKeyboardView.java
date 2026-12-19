@@ -459,6 +459,16 @@ public class BlackBerryKeyboardView extends View {
     private float spaceCursorStepBaseX = 0f;
     private float spaceCursorStepBaseY = 0f;
     private boolean spaceCursorVertical = false;
+    // Cursor acceleration, as on BlackBerry's touch keyboard: a slow slide moves one step per
+    // step distance, a faster one up to 10 steps, rising with the finger's speed and reaching
+    // the top at 10000dp/s.
+    private static final float CURSOR_MAX_SPEED_MULTIPLIER = 10f;
+    private static final float CURSOR_VELOCITY_FOR_MAX_DP = 10000f;
+    private float spaceCursorLastX = 0f;
+    private float spaceCursorLastY = 0f;
+    private long spaceCursorLastTime = 0L;
+    private float spaceCursorAccX = 0f;
+    private float spaceCursorAccY = 0f;
     private final Runnable spaceCursorHoldRunnable = new Runnable() {
         @Override
         public void run() {
@@ -469,10 +479,23 @@ public class BlackBerryKeyboardView extends View {
                 spaceCursorStepBaseX = startX;
                 spaceCursorStepBaseY = lastTouchY;
                 spaceCursorVertical = false;
+                spaceCursorLastX = startX;
+                spaceCursorLastY = lastTouchY;
+                spaceCursorLastTime = 0L;
+                spaceCursorAccX = 0f;
+                spaceCursorAccY = 0f;
                 vibrateTap(true);
             }
         }
     };
+
+    /** BlackBerry's cursor speed: x1 for a slow slide, rising with speed up to x10. */
+    private float cursorSpeedMultiplier(float distancePx, long dtMs) {
+        if (dtMs <= 0) return 1f;
+        float speed = Math.abs(distancePx * 1000f / dtMs);
+        float m = CURSOR_MAX_SPEED_MULTIPLIER * speed / (CURSOR_VELOCITY_FOR_MAX_DP * density);
+        return Math.min(CURSOR_MAX_SPEED_MULTIPLIER, Math.max(1f, m));
+    }
 
     private class TopOverlayCanvasView extends View {
         public TopOverlayCanvasView(Context ctx) {
@@ -5416,42 +5439,60 @@ public class BlackBerryKeyboardView extends View {
                     // next line), and only a clear sideways slide goes back to letter steps.
                     float dxLock = x - spaceCursorStepBaseX;
                     float dyLock = y - spaceCursorStepBaseY;
+                    long moveTime = event.getEventTime();
+                    long dt = moveTime - spaceCursorLastTime;
+                    float ddx = x - spaceCursorLastX, ddy = y - spaceCursorLastY;
+                    spaceCursorLastX = x;
+                    spaceCursorLastY = y;
+                    spaceCursorLastTime = moveTime;
                     if (spaceCursorVertical) {
                         if (Math.abs(dxLock) >= 3f * cursorStepPx && Math.abs(dxLock) > 2f * Math.abs(dyLock)) {
                             spaceCursorVertical = false;
-                            spaceCursorStepBaseX = x - Math.signum(dxLock) * cursorStepPx;
+                            spaceCursorAccX = Math.signum(dxLock) * cursorStepPx;
+                            spaceCursorAccY = 0f;
+                            ddx = 0f;
+                            spaceCursorStepBaseX = x;
                             spaceCursorStepBaseY = y;
                         }
                     } else if (Math.abs(dyLock) >= 0.5f * lineStepPx && Math.abs(dyLock) > 2f * Math.abs(dxLock)) {
                         spaceCursorVertical = true;
+                        spaceCursorAccY = dyLock;
+                        spaceCursorAccX = 0f;
+                        ddy = 0f;
                         spaceCursorStepBaseX = x;
                     }
-                    while (!spaceCursorVertical && x - spaceCursorStepBaseX >= cursorStepPx) {
+                    if (!spaceCursorVertical) spaceCursorAccX += ddx * cursorSpeedMultiplier(ddx, dt);
+                    else spaceCursorAccY += ddy * cursorSpeedMultiplier(ddy, dt);
+                    while (!spaceCursorVertical && spaceCursorAccX >= cursorStepPx) {
                         spaceCursorStepped = true;
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorStep(true);
-                        spaceCursorStepBaseX += cursorStepPx;
+                        spaceCursorAccX -= cursorStepPx;
+                        spaceCursorStepBaseX = x;
                         spaceCursorStepBaseY = y;
                     }
-                    while (!spaceCursorVertical && x - spaceCursorStepBaseX <= -cursorStepPx) {
+                    while (!spaceCursorVertical && spaceCursorAccX <= -cursorStepPx) {
                         spaceCursorStepped = true;
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorStep(false);
-                        spaceCursorStepBaseX -= cursorStepPx;
+                        spaceCursorAccX += cursorStepPx;
+                        spaceCursorStepBaseX = x;
                         spaceCursorStepBaseY = y;
                     }
-                    while (spaceCursorVertical && y - spaceCursorStepBaseY >= lineStepPx) {
+                    while (spaceCursorVertical && spaceCursorAccY >= lineStepPx) {
                         spaceCursorStepped = true;
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorLine(true);
-                        spaceCursorStepBaseY += lineStepPx;
+                        spaceCursorAccY -= lineStepPx;
+                        spaceCursorStepBaseY = y;
                         spaceCursorStepBaseX = x;
                     }
-                    while (spaceCursorVertical && y - spaceCursorStepBaseY <= -lineStepPx) {
+                    while (spaceCursorVertical && spaceCursorAccY <= -lineStepPx) {
                         spaceCursorStepped = true;
                         handler.removeCallbacks(spacePickerRunnable);
                         listener.onCursorLine(false);
-                        spaceCursorStepBaseY -= lineStepPx;
+                        spaceCursorAccY += lineStepPx;
+                        spaceCursorStepBaseY = y;
                         spaceCursorStepBaseX = x;
                     }
                     return true;

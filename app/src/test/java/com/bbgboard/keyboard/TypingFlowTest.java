@@ -1,6 +1,7 @@
 package com.bbgboard.keyboard;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
@@ -509,5 +510,44 @@ public class TypingFlowTest {
         }
         assertEquals("qzvorn", engine.findAutoCorrection("qzvorb", false, false, null, "red"));
         assertEquals("qzvorm", engine.findAutoCorrection("qzvorb", false, false, null, "blue"));
+    }
+
+    /** Holds on space, then slides right by dist in moveMs: returns how far the cursor went left-to-right. */
+    @SuppressWarnings("unchecked")
+    private int cursorSlide(float distDp, long moveMs) throws Exception {
+        BlackBerryKeyboardView view = laidOutView();
+        type("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", true);
+        field.setSelection(0);
+        report();
+        Field f = BlackBerryKeyboardView.class.getDeclaredField("rows");
+        f.setAccessible(true);
+        BlackBerryKeyboardView.KeyDef space = null;
+        for (List<BlackBerryKeyboardView.KeyDef> row : (List<List<BlackBerryKeyboardView.KeyDef>>) f.get(view))
+            for (BlackBerryKeyboardView.KeyDef k : row)
+                if (k.type == BlackBerryKeyboardView.KeyType.SPACE) space = k;
+        assertNotNull(space);
+        float d = view.getResources().getDisplayMetrics().density;
+        float x0 = space.rect.left + 10 * d, y = space.rect.centerY();
+        long down = android.os.SystemClock.uptimeMillis();
+        view.onTouchEvent(android.view.MotionEvent.obtain(down, down, android.view.MotionEvent.ACTION_DOWN, x0, y, 0));
+        shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(250));
+        long t0 = android.os.SystemClock.uptimeMillis();
+        for (int i = 1; i <= 10; i++) {
+            view.onTouchEvent(android.view.MotionEvent.obtain(down, t0 + moveMs * i / 10, android.view.MotionEvent.ACTION_MOVE,
+                    x0 + distDp * d * i / 10, y, 0));
+        }
+        settle();
+        return field.getSelectionStart();
+    }
+
+    @Test
+    public void aSlowCursorSlideMovesOneLetterPerStep() throws Exception {
+        assertEquals(6, cursorSlide(60, 600));        // 100dp/s
+    }
+
+    @Test
+    public void aFastCursorSlideMovesFurther() throws Exception {
+        int moved = cursorSlide(60, 20);              // 3000dp/s: about x3
+        assertTrue("moved " + moved, moved >= 14);
     }
 }
