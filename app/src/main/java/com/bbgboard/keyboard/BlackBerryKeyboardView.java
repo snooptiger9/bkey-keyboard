@@ -1418,7 +1418,7 @@ public class BlackBerryKeyboardView extends View {
 
     private static final float SIDE_MARGIN_DP = 1.6f;
 
-    private static final float ENGLISH_ROW2_INDENT_KEYS = 0.35f;
+    private static final float ENGLISH_ROW2_INDENT_KEYS = 0.5f;
 
     public float getSymbolsKeyWidthPx(int widthPx) {
         List<KeyDef> bottomRow = buildBottomRow();
@@ -5252,6 +5252,15 @@ public class BlackBerryKeyboardView extends View {
             for (KeyDef k : row) {
                 if (k.rect.contains(x, y)) return k;
             }
+        }
+        // As in LatinIME, the first and last key of a row reach out to the keyboard's edges, so a
+        // touch in the side margin (or beside the indented asdf row) still types A or L.
+        for (List<KeyDef> row : rows) {
+            if (row.isEmpty()) continue;
+            KeyDef first = row.get(0), last = row.get(row.size() - 1);
+            if (y < first.rect.top || y >= first.rect.bottom) continue;
+            if (x < first.rect.left) return first;
+            if (x >= last.rect.right) return last;
         }
         // A touch in the small gap under the suggestion bar belongs to the top row of keys.
         float sugB = getSuggestionBarHeight();
