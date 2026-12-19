@@ -44,6 +44,7 @@ final class IndonesianUi {
         TEXT.put("Voice typing isn't available on this device", "Pengetikan suara tidak tersedia di perangkat ini");
         TEXT.put("GIF copied — paste it here", "GIF disalin — tempel di sini");
         TEXT.put("Text editing", "Edit teks");
+        TEXT.put("Shortcuts", "Pintasan");
         TEXT.put("Settings", "Setelan");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Papan klip");

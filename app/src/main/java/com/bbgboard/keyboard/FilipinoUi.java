@@ -44,6 +44,7 @@ final class FilipinoUi {
         TEXT.put("Voice typing isn't available on this device", "Hindi available ang voice typing sa device na ito");
         TEXT.put("GIF copied — paste it here", "Nakopya ang GIF — i-paste dito");
         TEXT.put("Text editing", "Pag-edit ng teksto");
+        TEXT.put("Shortcuts", "Mga shortcut");
         TEXT.put("Settings", "Mga Setting");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Clipboard");

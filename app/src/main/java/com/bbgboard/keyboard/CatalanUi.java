@@ -44,6 +44,7 @@ final class CatalanUi {
         TEXT.put("Voice typing isn't available on this device", "L'escriptura per veu no està disponible en aquest dispositiu");
         TEXT.put("GIF copied — paste it here", "GIF copiat — enganxa'l aquí");
         TEXT.put("Text editing", "Edició de text");
+        TEXT.put("Shortcuts", "Dreceres");
         TEXT.put("Settings", "Configuració");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Porta-retalls");

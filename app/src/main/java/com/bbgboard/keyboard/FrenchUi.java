@@ -45,6 +45,7 @@ final class FrenchUi {
         TEXT.put("Voice typing isn't available on this device", "La saisie vocale n'est pas disponible sur cet appareil");
         TEXT.put("GIF copied — paste it here", "GIF copié — collez-le ici");
         TEXT.put("Text editing", "Modification du texte");
+        TEXT.put("Shortcuts", "Raccourcis");
         TEXT.put("Settings", "Paramètres");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Presse-papiers");

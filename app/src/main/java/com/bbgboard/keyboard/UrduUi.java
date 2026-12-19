@@ -45,6 +45,7 @@ final class UrduUi {
         TEXT.put("Voice typing isn't available on this device", "اس ڈیوائس پر وائس ٹائپنگ دستیاب نہیں ہے");
         TEXT.put("GIF copied — paste it here", "GIF کاپی ہو گیا — یہاں پیسٹ کریں");
         TEXT.put("Text editing", "متن میں ترمیم");
+        TEXT.put("Shortcuts", "شارٹ کٹس");
         TEXT.put("Settings", "ترتیبات");
         TEXT.put("Emoji", "ایموجی");
         TEXT.put("Clipboard", "کلپ بورڈ");

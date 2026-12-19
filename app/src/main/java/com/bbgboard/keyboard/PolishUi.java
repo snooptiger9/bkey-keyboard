@@ -44,6 +44,7 @@ final class PolishUi {
         TEXT.put("Voice typing isn't available on this device", "Pisanie głosowe nie jest dostępne na tym urządzeniu");
         TEXT.put("GIF copied — paste it here", "GIF skopiowany — wklej go tutaj");
         TEXT.put("Text editing", "Edycja tekstu");
+        TEXT.put("Shortcuts", "Skróty");
         TEXT.put("Settings", "Ustawienia");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Schowek");

@@ -44,6 +44,7 @@ final class RussianUi {
         TEXT.put("Voice typing isn't available on this device", "Голосовой ввод недоступен на этом устройстве");
         TEXT.put("GIF copied — paste it here", "GIF скопирован — вставьте его сюда");
         TEXT.put("Text editing", "Редактирование текста");
+        TEXT.put("Shortcuts", "Сокращения");
         TEXT.put("Settings", "Настройки");
         TEXT.put("Emoji", "Эмодзи");
         TEXT.put("Clipboard", "Буфер обмена");

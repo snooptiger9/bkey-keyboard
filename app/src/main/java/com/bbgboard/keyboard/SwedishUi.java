@@ -44,6 +44,7 @@ final class SwedishUi {
         TEXT.put("Voice typing isn't available on this device", "Röstinmatning är inte tillgänglig på den här enheten");
         TEXT.put("GIF copied — paste it here", "GIF kopierad — klistra in den här");
         TEXT.put("Text editing", "Textredigering");
+        TEXT.put("Shortcuts", "Genvägar");
         TEXT.put("Settings", "Inställningar");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Urklipp");

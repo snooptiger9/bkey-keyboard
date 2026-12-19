@@ -45,6 +45,7 @@ final class FarsiUi {
         TEXT.put("Voice typing isn't available on this device", "تایپ صوتی در این دستگاه در دسترس نیست");
         TEXT.put("GIF copied — paste it here", "GIF کپی شد — اینجا جای‌گذاری کنید");
         TEXT.put("Text editing", "ویرایش متن");
+        TEXT.put("Shortcuts", "میان‌برها");
         TEXT.put("Settings", "تنظیمات");
         TEXT.put("Emoji", "ایموجی");
         TEXT.put("Clipboard", "کلیپ‌بورد");

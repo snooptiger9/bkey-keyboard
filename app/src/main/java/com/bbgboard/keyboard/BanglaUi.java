@@ -46,6 +46,7 @@ final class BanglaUi {
         TEXT.put("Voice typing isn't available on this device", "এই ডিভাইসে ভয়েস টাইপিং উপলব্ধ নয়");
         TEXT.put("GIF copied — paste it here", "GIF কপি হয়েছে — এখানে পেস্ট করুন");
         TEXT.put("Text editing", "টেক্সট সম্পাদনা");
+        TEXT.put("Shortcuts", "শর্টকাট");
         TEXT.put("Settings", "সেটিংস");
         TEXT.put("Emoji", "ইমোজি");
         TEXT.put("Clipboard", "ক্লিপবোর্ড");

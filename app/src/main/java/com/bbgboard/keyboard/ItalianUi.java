@@ -45,6 +45,7 @@ final class ItalianUi {
         TEXT.put("Voice typing isn't available on this device", "La digitazione vocale non è disponibile su questo dispositivo");
         TEXT.put("GIF copied — paste it here", "GIF copiata — incollala qui");
         TEXT.put("Text editing", "Modifica del testo");
+        TEXT.put("Shortcuts", "Scorciatoie");
         TEXT.put("Settings", "Impostazioni");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Appunti");

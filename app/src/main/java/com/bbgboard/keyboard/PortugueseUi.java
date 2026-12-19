@@ -47,6 +47,7 @@ final class PortugueseUi {
         TEXT.put("Voice typing isn't available on this device", "A escrita por voz não está disponível neste dispositivo");
         TEXT.put("GIF copied — paste it here", "GIF copiado — cole-o aqui");
         TEXT.put("Text editing", "Edição de texto");
+        TEXT.put("Shortcuts", "Atalhos");
         TEXT.put("Settings", "Configurações");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Área de transferência");

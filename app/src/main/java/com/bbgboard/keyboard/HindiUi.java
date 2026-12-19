@@ -46,6 +46,7 @@ final class HindiUi {
         TEXT.put("Voice typing isn't available on this device", "इस डिवाइस पर वॉइस टाइपिंग उपलब्ध नहीं है");
         TEXT.put("GIF copied — paste it here", "GIF कॉपी हो गया — यहाँ पेस्ट करें");
         TEXT.put("Text editing", "टेक्स्ट संपादन");
+        TEXT.put("Shortcuts", "शॉर्टकट");
         TEXT.put("Settings", "सेटिंग्स");
         TEXT.put("Emoji", "इमोजी");
         TEXT.put("Clipboard", "क्लिपबोर्ड");

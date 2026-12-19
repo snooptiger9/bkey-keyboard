@@ -44,6 +44,7 @@ final class GermanUi {
         TEXT.put("Voice typing isn't available on this device", "Spracheingabe ist auf diesem Gerät nicht verfügbar");
         TEXT.put("GIF copied — paste it here", "GIF kopiert – hier einfügen");
         TEXT.put("Text editing", "Textbearbeitung");
+        TEXT.put("Shortcuts", "Kürzel");
         TEXT.put("Settings", "Einstellungen");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Zwischenablage");

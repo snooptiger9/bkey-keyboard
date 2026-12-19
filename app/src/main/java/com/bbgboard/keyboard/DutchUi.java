@@ -44,6 +44,7 @@ final class DutchUi {
         TEXT.put("Voice typing isn't available on this device", "Spraakinvoer is niet beschikbaar op dit apparaat");
         TEXT.put("GIF copied — paste it here", "GIF gekopieerd — plak hem hier");
         TEXT.put("Text editing", "Tekst bewerken");
+        TEXT.put("Shortcuts", "Snelkoppelingen");
         TEXT.put("Settings", "Instellingen");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Klembord");

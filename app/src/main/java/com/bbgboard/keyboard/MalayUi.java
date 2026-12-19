@@ -44,6 +44,7 @@ final class MalayUi {
         TEXT.put("Voice typing isn't available on this device", "Taipan suara tidak tersedia pada peranti ini");
         TEXT.put("GIF copied — paste it here", "GIF disalin — tampalkannya di sini");
         TEXT.put("Text editing", "Pengeditan teks");
+        TEXT.put("Shortcuts", "Pintasan");
         TEXT.put("Settings", "Tetapan");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Papan keratan");

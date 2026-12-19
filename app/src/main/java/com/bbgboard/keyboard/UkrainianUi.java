@@ -44,6 +44,7 @@ final class UkrainianUi {
         TEXT.put("Voice typing isn't available on this device", "Голосове введення недоступне на цьому пристрої");
         TEXT.put("GIF copied — paste it here", "GIF скопійовано — вставте його сюди");
         TEXT.put("Text editing", "Редагування тексту");
+        TEXT.put("Shortcuts", "Скорочення");
         TEXT.put("Settings", "Налаштування");
         TEXT.put("Emoji", "Емодзі");
         TEXT.put("Clipboard", "Буфер обміну");

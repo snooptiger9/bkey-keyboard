@@ -45,6 +45,7 @@ final class TurkishUi {
         TEXT.put("Voice typing isn't available on this device", "Sesle yazma bu cihazda kullanılamıyor");
         TEXT.put("GIF copied — paste it here", "GIF kopyalandı — buraya yapıştırın");
         TEXT.put("Text editing", "Metin düzenleme");
+        TEXT.put("Shortcuts", "Kısayollar");
         TEXT.put("Settings", "Ayarlar");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Pano");
