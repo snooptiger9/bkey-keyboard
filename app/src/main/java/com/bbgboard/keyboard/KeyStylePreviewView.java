@@ -13,6 +13,7 @@ final class KeyStylePreviewView extends View {
     private final int enterColor;
     private final boolean light;
     private final boolean gradient;
+    private final boolean neo;
     private final float d;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF r = new RectF();
@@ -22,6 +23,7 @@ final class KeyStylePreviewView extends View {
         super(c);
         this.style = style;
         this.gradient = themeMode == KeyboardPreferences.THEME_GRADIENT;
+        this.neo = themeMode == KeyboardPreferences.THEME_NEO;
         this.enterColor = enterColor == 0 && gradient ? BlackBerryKeyboardView.GRADIENT_ENTER
                 : enterColor == 0 && themeMode == KeyboardPreferences.THEME_NEO ? BlackBerryKeyboardView.NEO_COLOR : enterColor;
         this.d = c.getResources().getDisplayMetrics().density;
@@ -151,6 +153,13 @@ final class KeyStylePreviewView extends View {
                 p.setColor(divider); p.setStrokeWidth(Math.max(1f, d)); c.drawLine(r.right, r.top, r.right, r.bottom, p); break;
             }
         }
+        // Neon theme: the blue rim around every key shape, as on the keyboard.
+        if (neo && style != KeyboardPreferences.STYLE_BLACKBERRY_FRETS) {
+            float rr = neoRimRadius(isSpecial, s);
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(Math.max(1f, 1.2f * d * s));
+            p.setColor(BlackBerryKeyboardView.NEO_COLOR); p.setAlpha(170);
+            c.drawRoundRect(r, rr, rr, p); p.setAlpha(255);
+        }
 
         p.setStyle(Paint.Style.FILL); p.setColor(isSpecial && enterColor != 0 ? (isLightColor(enterColor) ? Color.parseColor("#0B1B3A") : Color.WHITE) : label);
         p.setTextAlign(Paint.Align.CENTER); p.setTextSize((isSpecial ? 13f : 15f) * d);
@@ -158,7 +167,25 @@ final class KeyStylePreviewView extends View {
         p.setAlpha(255);
     }
 
-    static boolean isLightColor(int c) {
+    /** The corner radius of this style's key in the tile, as cell() draws it. */
+    private float neoRimRadius(boolean isSpecial, float s) {
+        switch (style) {
+            case KeyboardPreferences.STYLE_CIRCLES: return r.height() / 2f;
+            case KeyboardPreferences.STYLE_GBOARD_MATERIAL:
+            case KeyboardPreferences.STYLE_GBOARD_BORDERLESS:
+                if (isSpecial) return r.height() / 2f;
+                return (style == KeyboardPreferences.STYLE_GBOARD_MATERIAL ? 9.5f : 13f) * d * s;
+            case KeyboardPreferences.STYLE_MODERN_PILL: return 14f * d * s;
+            case KeyboardPreferences.STYLE_OUTLINED: return 11f * d * s;
+            case KeyboardPreferences.STYLE_KEYCAP_3D: return 7.5f * d * s;
+            case KeyboardPreferences.STYLE_SOFT_RAISED: return 12f * d * s;
+            case KeyboardPreferences.STYLE_GLASS: return 10f * d * s;
+            case KeyboardPreferences.STYLE_GBOARD_ROUNDED: return 6.5f * d * s;
+            default: return 10f * d * s;
+        }
+    }
+
+        static boolean isLightColor(int c) {
         return (0.299f * Color.red(c) + 0.587f * Color.green(c) + 0.114f * Color.blue(c)) / 255f > 0.62f;
     }
 
