@@ -2545,12 +2545,12 @@ public class BlackBerryKeyboardView extends View {
         // The Ukrainian apostrophe (ʼ, U+02BC) is part of many words (мʼясо, пʼять, імʼя).
         row2.add(new KeyDef("\u02BC", "", Collections.singletonList("'")));
         List<KeyDef> row3 = new ArrayList<>();
-        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1f));
+        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.3f));
         for (char c : "ячсмитьбюґ".toCharArray()) {
             String l = String.valueOf(c);
             row3.add(new KeyDef(getTypedEnglishChar(l), "", Collections.<String>emptyList()));
         }
-        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1f));
+        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.3f));
         return Arrays.asList(row1, row2, row3);
     }
 
@@ -2571,14 +2571,14 @@ public class BlackBerryKeyboardView extends View {
             row2.add(new KeyDef(getTypedEnglishChar(String.valueOf(c)), "", Collections.<String>emptyList()));
         }
         List<KeyDef> row3 = new ArrayList<>();
-        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1f));
+        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.3f));
         for (char c : "ячсмитьбю".toCharArray()) {
             String l = String.valueOf(c);
             List<String> alts = "ь".equals(l)
                     ? Collections.singletonList(up ? "Ъ" : "ъ") : Collections.<String>emptyList();
             row3.add(new KeyDef(getTypedEnglishChar(l), "", alts));
         }
-        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1f));
+        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.3f));
         return Arrays.asList(row1, row2, row3);
     }
 
