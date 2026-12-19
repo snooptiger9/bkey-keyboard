@@ -385,10 +385,10 @@ public class MainActivity extends Activity {
         fab.setAlpha(0.74f);
         ModernIconView fabIcon = new ModernIconView(this, ModernIconView.ICON_BACK_KEYBOARD, Color.WHITE, Color.parseColor(dm("#33FFFFFF")));
         fabIcon.setStyle(0.9f, 1.7f);
-        FrameLayout.LayoutParams lpFabIcon = new FrameLayout.LayoutParams(dp(26), dp(26));
+        FrameLayout.LayoutParams lpFabIcon = new FrameLayout.LayoutParams(Math.round(dp(26) * 0.98f), Math.round(dp(26) * 0.98f));
         lpFabIcon.gravity = Gravity.CENTER;
         fab.addView(fabIcon, lpFabIcon);
-        FrameLayout.LayoutParams lpFab = new FrameLayout.LayoutParams((int) (dp(56) * 0.95f), (int) (dp(56) * 0.95f));
+        FrameLayout.LayoutParams lpFab = new FrameLayout.LayoutParams((int) (dp(56) * 0.93f), (int) (dp(56) * 0.93f));
         lpFab.gravity = Gravity.BOTTOM | (isRtlUi() ? Gravity.START : Gravity.END);
         lpFab.setMargins(dp(16), 0, dp(16), dp(10));
         fab.setLayoutParams(lpFab);
@@ -3118,15 +3118,15 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** "Comma icon": a comma key in place of the emoji key; emoji then opens on a long-press. */
+    /** "Comma key": a comma key in place of the emoji key; emoji then opens on a long-press. */
     private View createCommaIconTile() {
         boolean swipeLangOn = prefs.isSpaceSwipeLangEnabled();
         View tile = createSwitchTile(
-                tr("أيقونة الفاصلة", "Comma icon"),
-                tr("يحط مفتاح فاصلة مكان مفتاح الإيموجي، والإيموجي تفتح بالضغط المطوّل على الفاصلة",
-                        "Puts a comma key in place of the emoji key; long-press the comma to open emoji")
-                        + (swipeLangOn ? "" : "\n" + tr("إذا كانت البطاقة رمادية فمعناه أن مفتاح اللغة ظاهر بدل الإيموجي",
-                                "If this card is grey, the language key is shown in place of the emoji key")),
+                tr("مفتاح الفاصلة", "Comma key"),
+                tr("يحل مكان الإيموجي، والإيموجي بالضغط المطوّل",
+                        "Replaces the emoji key; long-press for emoji")
+                        + (swipeLangOn ? "" : "\n" + tr("رمادي: مفتاح اللغة مكان الإيموجي",
+                                "Grey: the language key replaces emoji")),
                 // With the swipe switch off the emoji key is already hidden (the language key hosts
                 // emoji), so show it as on, greyed, and let a tap explain why it doesn't change.
                 swipeLangOn ? prefs.isHideEmojiKey() : true,
@@ -3153,21 +3153,21 @@ public class MainActivity extends Activity {
         prefTiles.add(createSwitchTile(
                 tr("أحرف كبيرة تلقائياً بداية كل جملة", "Auto-capitalize sentences"),
                 tr("يكبّر أول حرف في كل جملة",
-                        "Capitalizes the first letter of each sentence"),
+                        "Capitalizes each new sentence"),
                 prefs.isAutoCapitalizeSentences(),
                 checked -> prefs.setAutoCapitalizeSentences(checked)
         ));
 
         prefTiles.add(createSwitchTile(
-                tr("عرض الحروف الإنجليزية كابيتال دائماً", "Always show uppercase English keycaps"),
-                tr("يعرض حروف الكيبورد الإنجليزي (Q W E R T Y) كابيتال عريضة وواضحة", "Shows the English keys (Q W E R T Y) in bold capitals"),
+                tr("حروف إنجليزية كابيتال", "Uppercase English keys"),
+                tr("يعرض حروف QWERTY كابيتال", "Shows QWERTY keys in capitals"),
                 prefs.isAlwaysShowUppercaseKeycapsEn(),
                 checked -> prefs.setAlwaysShowUppercaseKeycapsEn(checked)
         ));
 
         prefTiles.add(createSwitchTile(
-                tr("نقطة ومسافة تلقائياً عند ضغط المسافة مرتين", "Double-tap space for period"),
-                tr("ضغطتان سريعتان على المسافة تضع نقطة وتتبعها بمسافة", "Two quick taps on space insert a period followed by a space"),
+                tr("نقطة بضغط المسافة مرتين", "Double-tap space for period"),
+                tr("ضغطتان على المسافة تكتب «. »", "Inserts \". \" on double-tap"),
                 prefs.isDoubleSpacePeriod(),
                 checked -> prefs.setDoubleSpacePeriod(checked)
         ));
@@ -3181,44 +3181,44 @@ public class MainActivity extends Activity {
 
         prefTiles.add(createSwitchTile(
                 tr("مسافة تلقائية بعد ؟ و !", "Auto-space after ? and !"),
-                tr("يضيف مسافة عند كتابة حرف أو رقم مباشرة بعد ؟ أو !",
-                        "Adds a space when you type a letter or number right after ? or !"),
+                tr("يضيف مسافة بعد ؟ أو !",
+                        "Adds a space after ? or !"),
                 prefs.isAutoSpaceAfterPunctuation(),
                 checked -> prefs.setAutoSpaceAfterPunctuation(checked)
         ));
 
         prefTiles.add(createSwitchTile(
-                tr("حذف المسافة قبل النقطة والفاصلة والاستفهام", "Remove the space before . , and ?"),
-                tr("بعد اختيار اقتراح، تلتصق النقطة والفاصلة وعلامة الاستفهام بالكلمة",
-                        "After a suggestion, . , and ? stick to the word"),
+                tr("حذف المسافة قبل . ، ؟", "Auto-remove space before . , ?"),
+                tr("تلتصق علامات الترقيم بالكلمة",
+                        "Snaps punctuation to the word"),
                 prefs.isRemoveSpaceBeforePunct(),
                 checked -> prefs.setRemoveSpaceBeforePunct(checked)
         ));
 
         prefTiles.add(createSwitchTile(
                 tr("زر التراجع بعد المسح", "Undo after deleting"),
-                tr("تظهر بطاقة «تراجع» ترجع النص المحذوف", "An Undo card brings back the deleted text"),
+                tr("يرجّع النص المحذوف", "Brings back deleted text"),
                 prefs.isUndoAfterDeleteEnabled(),
                 checked -> prefs.setUndoAfterDeleteEnabled(checked)
         ));
 
         prefTiles.add(createSwitchTile(
                 tr("صف الأرقام أعلى الحروف", "Number row"),
-                tr("يضيف صفاً دائماً من الأرقام 1-0 أعلى الكيبورد", "Adds a permanent 1-0 row above the keyboard"),
+                tr("صف 1-0 دائم فوق الحروف", "Adds a 1-0 row above the letters"),
                 prefs.isNumberRowEnabled(),
                 checked -> prefs.setNumberRowEnabled(checked)
         ));
 
         prefTiles.add(createSwitchTile(
                 tr("صف الأرقام لكلمات المرور", "Number row for passwords"),
-                tr("يظهر صف الأرقام دائماً عند إدخال كلمة مرور، حتى لو كان صف الأرقام العام معطلاً", "Always shows the number row in password fields, even if it's off elsewhere"),
+                tr("يظهر صف الأرقام في حقول كلمات المرور", "Shows the number row in password fields"),
                 prefs.isNumberRowForPasswords(),
                 checked -> prefs.setNumberRowForPasswords(checked)
         ));
 
         prefTiles.add(createSwitchTile(
-                tr("أرقام عربية هندية (١٢٣) في صف الأرقام", "Arabic-Indic digits (١٢٣)"),
-                tr("يكتب ١٢٣ بدل 123 عند استخدام الكيبورد العربي (يعمل مع صف الأرقام)", "Types ١٢٣ instead of 123 on the Arabic keyboard (works with the number row)"),
+                tr("أرقام عربية هندية (١٢٣)", "Arabic-Indic digits (١٢٣)"),
+                tr("يكتب ١٢٣ بدل 123 في العربي", "Types ١٢٣ instead of 123 in Arabic"),
                 prefs.isArabicIndicDigits(),
                 checked -> prefs.setArabicIndicDigits(checked)
         ));
@@ -3234,14 +3234,14 @@ public class MainActivity extends Activity {
         addFoldSection(root, tr("وضع التخفي", "Incognito mode"),
                 createSwitchTile(
                         tr("وضع التخفي", "Incognito mode"),
-                        tr("لا يتعلم كلمات جديدة ولا يحفظ شيئاً في الحافظة",
-                        "Learns no new words and saves nothing to the clipboard"),
+                        tr("بدون تعلّم وبدون حفظ في الحافظة",
+                        "No learning, no clipboard history"),
                         prefs.isIncognitoMode(),
                         checked -> prefs.setIncognitoMode(checked)),
                 createSwitchTile(
-                        tr("إخفاء كلماتي المتعلَّمة أثناء التخفي", "Hide my learned words while incognito"),
-                        tr("الاقتراحات تأتي من القاموس الأساسي فقط",
-                        "Suggestions come only from the base dictionary"),
+                        tr("إخفاء كلماتي المتعلَّمة في التخفي", "Hide learned words in incognito"),
+                        tr("اقتراحات من القاموس الأساسي فقط",
+                        "Base dictionary suggestions only"),
                         prefs.isHideLearnedInIncognito(),
                         checked -> prefs.setHideLearnedInIncognito(checked)));
 
@@ -3257,8 +3257,8 @@ public class MainActivity extends Activity {
         LinearLayout splitCard = createGroupedWhiteCard();
         splitCard.setPadding(dp(16), dp(16), dp(16), dp(16));
         splitCard.addView(createExclusiveRadioList(
-                tr(new String[]{"تلقائي حسب الشاشة", "مفعّل دائماً", "معطّل دائماً (قطعة واحدة)"},
-                        new String[]{"Automatic (wide screens)", "Always on", "Always off (single piece)"}),
+                tr(new String[]{"تلقائي حسب الشاشة", "مفعّل دائماً", "معطّل دائماً"},
+                        new String[]{"Automatic (wide screens)", "Always on", "Always off"}),
                 prefs.getSplitKeyboardMode(),
                 idx -> prefs.setSplitKeyboardMode(idx)));
         addFoldSection(root, tr("تقسيم الكيبورد على الشاشات الكبيرة", "Split keyboard on large screens"), splitCard);

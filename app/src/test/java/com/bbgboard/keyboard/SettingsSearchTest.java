@@ -58,8 +58,8 @@ public class SettingsSearchTest {
     @Test
     public void matchesTitlesOnlyNotDescriptions() {
         assertTrue(titles("number row", EN, false, false).contains("Number row"));
-        // "bold capitals" is only in the grey line under "Always show uppercase English keycaps".
-        assertTrue(titles("bold capitals", EN, false, false).isEmpty());
+        // "in capitals" is only in the grey line under "Uppercase English keys".
+        assertTrue(titles("in capitals", EN, false, false).isEmpty());
     }
 
     @Test
@@ -72,8 +72,8 @@ public class SettingsSearchTest {
 
     @Test
     public void arabicIgnoresHamzaAndMarks() {
-        assertTrue(titles("ايقونة", AR, false, false).contains("أيقونة الفاصلة"));
-        assertTrue(titles("المتعلمة", AR, false, false).contains("إخفاء كلماتي المتعلَّمة أثناء التخفي"));
+        assertTrue(titles("اخفاء", AR, false, false).contains("إخفاء كلماتي المتعلَّمة في التخفي"));
+        assertTrue(titles("المتعلمة", AR, false, false).contains("إخفاء كلماتي المتعلَّمة في التخفي"));
         assertTrue(titles("الكلمة التالية", AR, false, false).contains("توقع الكلمة التالية تلقائياً"));
     }
 

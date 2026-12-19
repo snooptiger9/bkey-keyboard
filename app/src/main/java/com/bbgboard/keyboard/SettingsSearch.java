@@ -89,19 +89,19 @@ final class SettingsSearch {
         opt(THEME, "حجم خط الاقتراحات", "Suggestion text size");
 
         opt(PREFERENCES, "أحرف كبيرة تلقائياً بداية كل جملة", "Auto-capitalize sentences");
-        opt(PREFERENCES, "نقطة ومسافة تلقائياً عند ضغط المسافة مرتين", "Double-tap space for period");
+        opt(PREFERENCES, "نقطة بضغط المسافة مرتين", "Double-tap space for period");
         opt(PREFERENCES, "مسافة تلقائية بعد ؟ و !", "Auto-space after ? and !");
-        opt(PREFERENCES, "حذف المسافة قبل النقطة والفاصلة والاستفهام", "Remove the space before . , and ?");
-        opt(PREFERENCES, "أيقونة الفاصلة", "Comma icon");
+        opt(PREFERENCES, "حذف المسافة قبل . ، ؟", "Auto-remove space before . , ?");
+        opt(PREFERENCES, "مفتاح الفاصلة", "Comma key");
         opt(PREFERENCES, "زر التراجع بعد المسح", "Undo after deleting");
         opt(PREFERENCES, "الرجوع للحروف بعد الفاصلة العليا", "Auto-switch after apostrophe");
-        opt(PREFERENCES, "عرض الحروف الإنجليزية كابيتال دائماً", "Always show uppercase English keycaps");
+        opt(PREFERENCES, "حروف إنجليزية كابيتال", "Uppercase English keys");
         opt(PREFERENCES, "صف الأرقام أعلى الحروف", "Number row");
         opt(PREFERENCES, "صف الأرقام لكلمات المرور", "Number row for passwords");
-        opt(PREFERENCES, "أرقام عربية هندية (١٢٣) في صف الأرقام", "Arabic-Indic digits (١٢٣)");
+        opt(PREFERENCES, "أرقام عربية هندية (١٢٣)", "Arabic-Indic digits (١٢٣)");
         folded(PREFERENCES, "وضع التخفي", "Incognito mode", "وضع التخفي", "Incognito mode");
         folded(PREFERENCES, "وضع التخفي", "Incognito mode",
-                "إخفاء كلماتي المتعلَّمة أثناء التخفي", "Hide my learned words while incognito");
+                "إخفاء كلماتي المتعلَّمة في التخفي", "Hide learned words in incognito");
         opt(PREFERENCES, "وضع اليد الواحدة", "One-handed mode");
         opt(PREFERENCES, "تقسيم الكيبورد على الشاشات الكبيرة", "Split keyboard on large screens");
 
