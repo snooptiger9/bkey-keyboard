@@ -95,3 +95,9 @@ The `app/src/main/res/drawable/ms_*.xml` icons are Google's Material Symbols (Ro
 https://github.com/google/material-design-icons, licensed Apache-2.0
 (https://www.apache.org/licenses/LICENSE-2.0). Used unchanged apart from removing the default
 tint, so bkey can color them for each theme.
+
+## Clicky switch key sound (CC0-1.0)
+
+`app/src/main/res/raw/tap_clicky.wav` is one key press cut from "Typing on a keyboard" by
+samsterbirdies (https://freesound.org/people/samsterbirdies/sounds/489424/), released under
+CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Trimmed, filtered and leveled.

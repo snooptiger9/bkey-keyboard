@@ -21,7 +21,7 @@ public class SoundController {
     private final AudioManager audioManager;
     private SoundPool soundPool;
 
-    private final int[] tapSoundIds = new int[11];
+    private final int[] tapSoundIds = new int[12];
     private final int[] swipeSoundIds = new int[11];
     private int backspaceSoundId = 0;
 
@@ -93,6 +93,8 @@ public class SoundController {
 
     private void loadOrBuildSounds() {
         try {
+            // A recorded clicky switch press (CC0, see THIRD_PARTY_NOTICES.md), shipped as is.
+            tapSoundIds[KeyboardPreferences.SOUND_PROFILE_CLICKY] = soundPool.load(context, R.raw.tap_clicky, 1);
             File cacheDir = new File(context.getCacheDir(), "bb_sounds_v14_" + SAMPLE_RATE);
             if (!cacheDir.exists()) {
                 cacheDir.mkdirs();
@@ -602,6 +604,8 @@ public class SoundController {
                 return "كريستال ناعم (Soft Glass)";
             case 10:
                 return "الطرقة الأصلية (Original Recorded Tap)";
+            case KeyboardPreferences.SOUND_PROFILE_CLICKY:
+                return "ميكانيكي كليكي (Clicky Switch)";
             case KeyboardPreferences.SOUND_PROFILE_SYSTEM:
                 return "صوت نظام أندرويد (System Default)";
             default:
