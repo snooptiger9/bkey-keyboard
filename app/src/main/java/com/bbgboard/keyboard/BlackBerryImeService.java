@@ -1570,6 +1570,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         fbBg = Color.parseColor("#1B3126"); fbText = Color.parseColor("#F0FDF4"); break;
                     case KeyboardPreferences.THEME_GRADIENT:
                         fbBg = Color.parseColor("#3B3C7E"); fbText = Color.WHITE; break;
+                    case KeyboardPreferences.THEME_NEO:
+                        fbBg = BlackBerryKeyboardView.NEO_KEY_BG; fbText = Color.parseColor("#F8FAFC"); break;
                     default:
                         fbBg = Color.parseColor("#303030"); fbText = Color.WHITE;
                 }

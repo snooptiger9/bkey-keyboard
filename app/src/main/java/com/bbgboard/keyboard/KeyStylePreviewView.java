@@ -22,10 +22,15 @@ final class KeyStylePreviewView extends View {
         super(c);
         this.style = style;
         this.gradient = themeMode == KeyboardPreferences.THEME_GRADIENT;
-        this.enterColor = enterColor == 0 && gradient ? BlackBerryKeyboardView.GRADIENT_ENTER : enterColor;
+        this.enterColor = enterColor == 0 && gradient ? BlackBerryKeyboardView.GRADIENT_ENTER
+                : enterColor == 0 && themeMode == KeyboardPreferences.THEME_NEO ? BlackBerryKeyboardView.NEO_COLOR : enterColor;
         this.d = c.getResources().getDisplayMetrics().density;
         light = themeMode == KeyboardPreferences.THEME_GBOARD_WHITE;
-        if (gradient) {
+        if (themeMode == KeyboardPreferences.THEME_NEO) {
+            // Dark navy keys with the neon blue rim as their outline.
+            shell = BlackBerryKeyboardView.NEO_SHELL; keyBg = BlackBerryKeyboardView.NEO_KEY_BG; special = col("#0E111D");
+            shadow = col("#040508"); divider = col("#181D2E"); outline = BlackBerryKeyboardView.NEO_COLOR; label = Color.WHITE;
+        } else if (gradient) {
             // See-through keys over the navy-to-plum background, a little stronger for this small tile.
             shell = BlackBerryKeyboardView.GRADIENT_MID; keyBg = 0x33FFFFFF; special = 0x1FFFFFFF;
             shadow = 0x00000000; divider = 0x2EFFFFFF; outline = 0x80FFFFFF; label = Color.WHITE;

@@ -904,6 +904,7 @@ public class BlackBerryKeyboardView extends View {
         int c = prefs.getEnterColor();
         // The gradient theme's own Enter is pink when no color is picked.
         if (c == 0 && themeMode == KeyboardPreferences.THEME_GRADIENT) c = GRADIENT_ENTER;
+        if (c == 0 && themeMode == KeyboardPreferences.THEME_NEO) c = NEO_COLOR;
         enterCustom = c != 0;
         if (enterCustom) {
             enterFillPaint.setColor(c);
@@ -921,6 +922,72 @@ public class BlackBerryKeyboardView extends View {
 
     public boolean isGradientTheme() {
         return themeMode == KeyboardPreferences.THEME_GRADIENT;
+    }
+
+    // Neo theme: dark navy keys with a static blue neon rim, glowing at 35%.
+    static final int NEO_SHELL = 0xFF07080D;
+    static final int NEO_KEY_BG = 0xFF131624;
+    static final int NEO_COLOR = 0xFF2979FF;
+    private static final float NEO_GLOW = 0.35f;
+    private final Paint neoRimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint neoGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF neoRimRect = new RectF();
+    private int neoShaderWidth = -1;
+
+    public boolean isNeoTheme() {
+        return themeMode == KeyboardPreferences.THEME_NEO;
+    }
+
+    /** The neon light across the keyboard: darker at the edges, brightest in the middle. */
+    static int[] neoBand(int c) {
+        int r = Color.red(c), g = Color.green(c), b = Color.blue(c);
+        int dark = Color.rgb(Math.round(r * 0.42f), Math.round(g * 0.42f), Math.round(b * 0.42f));
+        int light = Color.rgb(Math.round(r + (255 - r) * 0.52f), Math.round(g + (255 - g) * 0.52f),
+                Math.round(b + (255 - b) * 0.52f));
+        return new int[]{dark, c, light, c, dark};
+    }
+
+    /** A neon rim around the key's visible shape: a soft wide glow under a thin bright line. */
+    private void drawNeoKeyRim(Canvas canvas, KeyDef key, boolean pressed) {
+        if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return;
+        int w = Math.max(1, getWidth());
+        if (neoShaderWidth != w) {
+            neoShaderWidth = w;
+            LinearGradient band = new LinearGradient(0f, 0f, w, 0f, neoBand(NEO_COLOR), null, Shader.TileMode.CLAMP);
+            neoRimPaint.setShader(band);
+            neoGlowPaint.setShader(band);
+            neoRimPaint.setStyle(Paint.Style.STROKE);
+            neoGlowPaint.setStyle(Paint.Style.STROKE);
+        }
+        float radius = neoKeyShape(key, neoRimRect);
+        neoGlowPaint.setStrokeWidth((pressed ? 5.6f : 3.2f) * density);
+        neoGlowPaint.setAlpha(Math.round((pressed ? 120 : 56) * NEO_GLOW));
+        canvas.drawRoundRect(neoRimRect, radius, radius, neoGlowPaint);
+        neoRimPaint.setStrokeWidth((pressed ? 1.8f : 1.35f) * density);
+        neoRimPaint.setAlpha(Math.round((pressed ? 255 : 225) * NEO_GLOW));
+        canvas.drawRoundRect(neoRimRect, radius, radius, neoRimPaint);
+    }
+
+    /** The key's visible shape in the current key style, as drawStyledKeyCell() draws it; returns its corner radius. */
+    private float neoKeyShape(KeyDef key, RectF out) {
+        RectF raw = key.rect;
+        boolean pillKey = key.type == KeyType.SYMBOLS || key.type == KeyType.ENTER;
+        if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
+            float[] v = visibleKeyBox(raw);
+            out.set(v[0], v[1], v[2], v[3]);
+            return v[4];
+        }
+        float[] in = keyVisibleInsetTopRight(key.type);
+        float bottom = in[1];
+        if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
+            boolean soft = keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND;
+            bottom = materialBottomInsetDp(key.type, soft) * density + tabletKeyGapY + (isNumericFieldMode ? -1.9f * density : 0f);
+        }
+        out.set(raw.left + in[0], raw.top + in[1], raw.right - in[0], raw.bottom - bottom);
+        boolean roundSpecial = pillKey && (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL
+                || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND
+                || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_BORDERLESS);
+        return roundSpecial ? out.height() / 2f : in[2];
     }
 
     /** The gradient theme's background for panels (clipboard, emoji) that cover the keyboard. */
@@ -957,7 +1024,32 @@ public class BlackBerryKeyboardView extends View {
 
     private void applyThemeColors() {
         bgShellPaint.setShader(null);
-        if (themeMode == KeyboardPreferences.THEME_GRADIENT) {
+        if (themeMode == KeyboardPreferences.THEME_NEO) {
+            bgShellPaint.setColor(NEO_SHELL);
+            sugBarPaint.setColor(Color.parseColor("#0C0E17"));
+            sugCenterHighlightPaint.setColor(Color.parseColor("#161A2B"));
+            sugFlashPaint.setColor(Color.parseColor("#1E293B"));
+            keyBgPaint.setColor(NEO_KEY_BG);
+            keyShadowPaint.setColor(Color.parseColor("#040508"));
+            keySpecialBgPaint.setColor(Color.parseColor("#0E111D"));
+            keyPressedPaint.setColor(Color.parseColor("#1D2238"));
+            fretLinePaint.setColor(Color.parseColor("#20263B"));
+            keyDividerPaint.setColor(Color.parseColor("#181D2E"));
+            mainTextPaint.setColor(Color.parseColor("#F8FAFC"));
+            subTextPaint.setColor(Color.parseColor("#94A3B8"));
+            sugTextPaint.setColor(Color.parseColor("#E2E8F0"));
+            sugPrimaryTextPaint.setColor(Color.WHITE);
+            flyingWordPaint.setColor(Color.WHITE);
+            flyingBadgeBgPaint.setColor(NEO_KEY_BG);
+            flyingBadgeBorderPaint.setColor(NEO_COLOR);
+            popupCardBgPaint.setColor(NEO_KEY_BG);
+            popupCardBorderPaint.setColor(Color.parseColor("#2E3754"));
+            popupTextPaint.setColor(mainTextPaint.getColor());
+            popupEdgePaint.setColor(Color.parseColor("#23293F"));
+            iconStrokePaint.setColor(Color.parseColor("#E2E8F0"));
+            toolbarIconColor = iconStrokePaint.getColor();
+            enterArrowPaint.setColor(mainTextPaint.getColor());
+        } else if (themeMode == KeyboardPreferences.THEME_GRADIENT) {
             bgShellPaint.setColor(GRADIENT_MID);
             sugBarPaint.setColor(0xFF243C74);
             sugCenterHighlightPaint.setColor(0x1FFFFFFF);
@@ -3210,6 +3302,7 @@ public class BlackBerryKeyboardView extends View {
         for (KeyDef dup : splitDuplicateKeys) {
             Paint dupBg = (dup == visualPressedKey && !isDragging) ? keyPressedPaint : keyBgPaint;
             drawStyledKeyCell(canvas, dup, dupBg);
+            if (isNeoTheme()) drawNeoKeyRim(canvas, dup, dupBg == keyPressedPaint);
             float prevSize = mainTextPaint.getTextSize();
             String displayLabel = hindiDisplay(dup.main);
             if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isSymbols && prefs.isAlwaysShowUppercaseKeycapsEn()) {
@@ -3363,7 +3456,7 @@ public class BlackBerryKeyboardView extends View {
     private long keyLayerSignature() {
         long h = 0xcbf29ce484222325L;
         h = mix(h, (long) getWidth()); h = mix(h, (long) getHeight());
-        h = mix(h, (long) keyboardStyle); h = mix(h, keyFontScale);
+        h = mix(h, (long) keyboardStyle); h = mix(h, keyFontScale); h = mix(h, (long) themeMode);
         h = mix(h, (long) (isShift ? 1 : 0)); h = mix(h, (long) (isCapsLock ? 1 : 0));
         h = mix(h, (long) (isSymbols ? 1 : 0)); h = mix(h, (long) (isNumericFieldMode ? 1 : 0));
         h = mix(h, (long) (enterCustom ? 1 : 0)); h = mix(h, (long) enterActionId);
@@ -3526,6 +3619,7 @@ public class BlackBerryKeyboardView extends View {
         }
 
         drawStyledKeyCell(canvas, k, bg);
+        if (isNeoTheme()) drawNeoKeyRim(canvas, k, bg == keyPressedPaint);
 
         final String subStr = k.sub;
         // On the round keys the riyal hint collides with the $, so it stays on long-press only.

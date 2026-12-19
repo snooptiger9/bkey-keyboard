@@ -1267,6 +1267,7 @@ public class MainActivity extends Activity {
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_MIDNIGHT_SLATE ? tr("السمة الكحلية", "Midnight theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_FOREST_GREEN ? tr("السمة الخضراء", "Forest theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_GRADIENT ? tr("السمة المتدرجة", "Gradient theme")
+                : prefs.getThemeMode() == KeyboardPreferences.THEME_NEO ? tr("سمة النيون", "Neon theme")
                 : tr("سمة bkey السوداء", "bkey black theme");
         String[] styleSummariesAr = {"شكل bkey الكلاسيكي", "شكل bkey الحديث", "شكل كبسولات عصرية",
                 "الشكل الافتراضي", "شكل bkey بدون إطار", "شكل كبسولات عصرية", "شكل بإطار خفيف", "شكل أزرار ثلاثية الأبعاد",
@@ -3455,14 +3456,15 @@ public class MainActivity extends Activity {
         themeCard.addView(sectionHeader(tr("لون السمة", "Theme color")));
 
         String[] themeNames = tr(
-                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج"},
-                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient"});
+                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج", "نيون"},
+                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient", "Neon"});
         // Each tile is a tiny keyboard (like Gboard's): the theme's background, its space bar and
         // the chosen Enter color. Colors match the keyboard's own theme colors.
         final int curEnter = prefs.getEnterColor();
         List<View> themeTiles = new ArrayList<>();
         // Auto first (leftmost), then Default (white) before Matte black, then the rest.
-        int[] themeOrder = {KeyboardPreferences.THEME_AUTO, 1, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT};
+        int[] themeOrder = {KeyboardPreferences.THEME_AUTO, 1, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT,
+                KeyboardPreferences.THEME_NEO};
         for (int oi = 0; oi < themeOrder.length; oi++) {
             final int i = themeOrder[oi];
             final int idx = i;
@@ -3837,6 +3839,7 @@ public class MainActivity extends Activity {
     /** The default Enter key (the theme's special-key color), nudged a little so it shows in a small tile. */
     private static int swatchDefaultEnter(int theme) {
         if (theme == KeyboardPreferences.THEME_GRADIENT) return BlackBerryKeyboardView.GRADIENT_ENTER;
+        if (theme == KeyboardPreferences.THEME_NEO) return BlackBerryKeyboardView.NEO_COLOR;
         int t = swatchTheme(theme);
         int c = Color.parseColor(SWATCH_SPECIAL[t]);
         int toward = t == KeyboardPreferences.THEME_GBOARD_WHITE ? Color.BLACK : Color.WHITE;
@@ -3865,6 +3868,7 @@ public class MainActivity extends Activity {
         holder.setBackground(roundedCard(selected ? dm("#EFF6FF") : dm("#F3F4F6"), 13));
         holder.setElevation(selected ? dp(3) : dp(1));
         final boolean gradient = theme == KeyboardPreferences.THEME_GRADIENT;
+        final boolean neo = theme == KeyboardPreferences.THEME_NEO;
 
         // A tiny keyboard: background, a space bar and the Enter key at the bottom.
         // "Auto" is split down the middle: light theme on the left, dark on the right.
@@ -3902,14 +3906,24 @@ public class MainActivity extends Activity {
                     p.setColor(0x14FFFFFF);
                     c.drawCircle(w * 0.86f, h * 0.55f, Math.max(w, h) * 0.62f, p);
                 } else {
-                    p.setColor(bgColor);
+                    p.setColor(neo ? BlackBerryKeyboardView.NEO_SHELL : bgColor);
                     c.drawRect(0, 0, w, h, p);
                 }
                 c.restore();
                 // Space bar
-                p.setColor(gradient ? 0x33FFFFFF : spaceColor);
+                p.setColor(gradient ? 0x33FFFFFF : neo ? BlackBerryKeyboardView.NEO_KEY_BG : spaceColor);
                 rf.set(dp(10) * k, h - dp(18) * k, dp(40) * k, h - dp(10) * k);
                 c.drawRoundRect(rf, dp(4) * k, dp(4) * k, p);
+                if (neo) {
+                    // The neon rim, stronger than on the keyboard so it shows in this small tile.
+                    p.setStyle(android.graphics.Paint.Style.STROKE);
+                    p.setStrokeWidth(dp(1) * k);
+                    p.setColor(BlackBerryKeyboardView.NEO_COLOR);
+                    p.setAlpha(170);
+                    c.drawRoundRect(rf, dp(4) * k, dp(4) * k, p);
+                    p.setAlpha(255);
+                    p.setStyle(android.graphics.Paint.Style.FILL);
+                }
                 // Enter key
                 p.setColor(enterColor);
                 rf.set(w - dp(25) * k, h - dp(19) * k, w - dp(9) * k, h - dp(9) * k);
