@@ -4779,7 +4779,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             emojiHeaderRow.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
         }
         if (clipHeaderRow != null) {
-            clipHeaderRow.setPadding(tablet ? edgeGap + dp(6) : dp(14), dp(6),
+            clipHeaderRow.setPadding(tablet ? edgeGap : dp(8), dp(6),
                     tablet ? edgeGap + dp(6) : dp(12), dp(6));
         }
 
@@ -4816,7 +4816,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setBackgroundColor(sugBarC());
-        header.setPadding(dp(14), dp(6), dp(12), dp(6));
+        header.setPadding(dp(8), dp(6), dp(12), dp(6));
         clipHeaderRow = header;
 
         LinearLayout titleBox = new LinearLayout(this);
@@ -4866,7 +4866,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         backIconBtn.setStyle(0.85f, 2.3f);
         LinearLayout.LayoutParams lpBackClip = new LinearLayout.LayoutParams(dp(58), dp(42));
 
-        lpBackClip.rightMargin = dp(10);
+        lpBackClip.rightMargin = dp(16);
         backIconBtn.setLayoutParams(lpBackClip);
         backIconBtn.setOnClickListener(v -> {
             soundController.playKeyClick();
