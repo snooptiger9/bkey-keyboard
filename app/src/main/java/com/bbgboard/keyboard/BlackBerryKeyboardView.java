@@ -3863,10 +3863,10 @@ public class BlackBerryKeyboardView extends View {
         float cellTop = cellCy - cellH / 2f + topBand;
         cellH -= topBand;
         String cacheKey = label + '|' + Math.round(size * 10f) + '|' + Math.round(cellW) + '|' + Math.round(cellH);
-        // Bangla letters keep one size across the keyboard, as LatinIME draws key labels: a
-        // letter too wide for its key (আ, ◌ো, ◌ৌ) is narrowed with the paint's text scale X
-        // instead of being drawn smaller than its neighbours.
-        boolean squeezeWidth = isBangla && k.type == KeyType.CHAR;
+        // Letters keep one size across the keyboard, as LatinIME draws key labels: a letter too
+        // wide for its key (Bangla আ, ◌ো, ◌ৌ on Probhat's narrow keys) is narrowed with the
+        // paint's text scale X instead of being drawn smaller than its neighbours.
+        boolean squeezeWidth = k.type == KeyType.CHAR;
         if (squeezeWidth) cacheKey += "|x";
         float[] fit = keyLabelFitCache.get(cacheKey);
         if (fit == null) {
