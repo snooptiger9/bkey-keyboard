@@ -3,7 +3,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=7">
-    <img src="docs/images/banner.png?v=7" alt="bkey — a BlackBerry-style Android keyboard, swipe up to accept a suggestion and swipe sideways to delete" width="100%">
+    <img src="docs/images/banner.png?v=7" alt="bkey — a classic-style Android keyboard, swipe up to accept a suggestion and swipe sideways to delete" width="100%">
   </picture>
 </p>
 
@@ -42,8 +42,8 @@ If you find this useful, a <img src="docs/icons/star.svg" width="22" height="22"
 
 ### Overview <img src="docs/icons/sparkles.svg" width="24" height="24" align="absmiddle" alt="">
 
-**bkey** is an Android keyboard (IME) built on the swipe gestures of the **BlackBerry Keyboard -
-Classic** app, with more customization and extra features: swipe up on any suggestion to accept it
+**bkey** is an Android keyboard (IME) built on the swipe gestures of the
+**classic keyboard**, with more customization and extra features: swipe up on any suggestion to accept it
 instantly, and swipe sideways across the letter row (direction configurable) for quick deletion
 instead of repeated backspace taps. Fully supports Arabic, English, Spanish, Hindi, French, Urdu, Indonesian, Bangla, Portuguese (Portugal and Brazil), Russian, German, Persian, Turkish, Filipino, Italian, Malay, Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Swedish and Swahili with a carefully
 tailored experience for each.

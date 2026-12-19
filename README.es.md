@@ -3,13 +3,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=7">
-    <img src="docs/images/banner.png?v=7" alt="bkey — un teclado Android al estilo BlackBerry: desliza hacia arriba para aceptar una sugerencia y hacia los lados para borrar" width="100%">
+    <img src="docs/images/banner.png?v=7" alt="bkey — un teclado Android de estilo clásico: desliza hacia arriba para aceptar una sugerencia y hacia los lados para borrar" width="100%">
   </picture>
 </p>
 
 # <img src="docs/icons/keyboard.svg" width="36" height="36" align="absmiddle" alt=""> bkey
 
-**Un teclado Android basado en los gestos de BlackBerry Keyboard - Classic: desliza hacia arriba para elegir una sugerencia y hacia los lados para borrar (la dirección es configurable).**
+**Un teclado Android basado en los gestos del teclado clásico: desliza hacia arriba para elegir una sugerencia y hacia los lados para borrar (la dirección es configurable).**
 
 ![Build](https://github.com/snooptiger9/bkey-keyboard/actions/workflows/build.yml/badge.svg)
 ![Release](https://img.shields.io/github/v/release/snooptiger9/bkey-keyboard)
@@ -38,8 +38,8 @@ Si te resulta útil, una <img src="docs/icons/star.svg" width="22" height="22" a
 
 ### Descripción <img src="docs/icons/sparkles.svg" width="24" height="24" align="absmiddle" alt="">
 
-**bkey** es un teclado Android (IME) basado en los gestos de deslizamiento de la app **BlackBerry
-Keyboard - Classic**, con más personalización y funciones extra: desliza hacia arriba sobre cualquier
+**bkey** es un teclado Android (IME) basado en los gestos de deslizamiento del
+**teclado clásico**, con más personalización y funciones extra: desliza hacia arriba sobre cualquier
 sugerencia para aceptarla al instante, y desliza hacia los lados sobre la fila de letras (dirección
 configurable) para borrar rápido en lugar de pulsar la tecla de retroceso una y otra vez. Es
 totalmente compatible con árabe, inglés, español, hindi, francés, urdu, indonesio, bengalí, portugués (Portugal y Brasil), ruso, alemán, persa, turco, filipino, italiano, malayo, polaco, neerlandés, ucraniano, rumano, checo, catalán, sueco y suajili, con una experiencia cuidada para cada idioma.

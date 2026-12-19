@@ -3,13 +3,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=7">
-    <img src="docs/images/banner.png?v=7" alt="bkey — un clavier Android façon BlackBerry : glissez vers le haut pour accepter une suggestion, sur le côté pour effacer" width="100%">
+    <img src="docs/images/banner.png?v=7" alt="bkey — un clavier Android de style classique : glissez vers le haut pour accepter une suggestion, sur le côté pour effacer" width="100%">
   </picture>
 </p>
 
 # <img src="docs/icons/keyboard.svg" width="36" height="36" align="absmiddle" alt=""> bkey
 
-**Un clavier Android basé sur les gestes de BlackBerry Keyboard - Classic : glissez vers le haut pour choisir une suggestion, sur le côté pour effacer (direction configurable).**
+**Un clavier Android basé sur les gestes du clavier classique : glissez vers le haut pour choisir une suggestion, sur le côté pour effacer (direction configurable).**
 
 ![Build](https://github.com/snooptiger9/bkey-keyboard/actions/workflows/build.yml/badge.svg)
 ![Release](https://img.shields.io/github/v/release/snooptiger9/bkey-keyboard)
@@ -38,8 +38,8 @@ Si ce projet vous est utile, une <img src="docs/icons/star.svg" width="22" heigh
 
 ### Présentation <img src="docs/icons/sparkles.svg" width="24" height="24" align="absmiddle" alt="">
 
-**bkey** est un clavier Android (IME) basé sur les gestes de l'application **BlackBerry Keyboard -
-Classic**, avec plus de personnalisation et des fonctions en plus : glissez vers le haut sur une
+**bkey** est un clavier Android (IME) basé sur les gestes du
+**clavier classique**, avec plus de personnalisation et des fonctions en plus : glissez vers le haut sur une
 suggestion pour l'accepter aussitôt, et glissez sur le côté le long des lettres (direction
 configurable) pour effacer vite, au lieu de taper plusieurs fois sur retour arrière. Il prend en
 charge l'arabe, l'anglais, l'espagnol, l'hindi, le français, l'ourdou, l'indonésien, le bengali, le portugais (Portugal et Brésil), le russe, l'allemand, le persan, le turc, le filipino, l'italien, le malais, le polonais, le néerlandais, l'ukrainien, le roumain, le tchèque, le catalan, le suédois et le swahili, avec une expérience soignée pour chaque langue.

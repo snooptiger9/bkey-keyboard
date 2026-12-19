@@ -3,13 +3,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=7">
-    <img src="docs/images/banner.png?v=7" alt="bkey — BlackBerry शैली का Android कीबोर्ड: सुझाव स्वीकारने के लिए ऊपर स्वाइप करें और मिटाने के लिए बग़ल में स्वाइप करें" width="100%">
+    <img src="docs/images/banner.png?v=7" alt="bkey — क्लासिक शैली का Android कीबोर्ड: सुझाव स्वीकारने के लिए ऊपर स्वाइप करें और मिटाने के लिए बग़ल में स्वाइप करें" width="100%">
   </picture>
 </p>
 
 # <img src="docs/icons/keyboard.svg" width="36" height="36" align="absmiddle" alt=""> bkey
 
-**BlackBerry Keyboard - Classic के जेस्चर पर आधारित एक Android कीबोर्ड: सुझाव चुनने के लिए ऊपर स्वाइप करें और मिटाने के लिए बग़ल में स्वाइप करें (दिशा बदली जा सकती है)।**
+**क्लासिक कीबोर्ड के जेस्चर पर आधारित एक Android कीबोर्ड: सुझाव चुनने के लिए ऊपर स्वाइप करें और मिटाने के लिए बग़ल में स्वाइप करें (दिशा बदली जा सकती है)।**
 
 ![Build](https://github.com/snooptiger9/bkey-keyboard/actions/workflows/build.yml/badge.svg)
 ![Release](https://img.shields.io/github/v/release/snooptiger9/bkey-keyboard)
@@ -38,7 +38,7 @@
 
 ### परिचय <img src="docs/icons/sparkles.svg" width="24" height="24" align="absmiddle" alt="">
 
-**bkey** एक Android कीबोर्ड (IME) है जो **BlackBerry Keyboard - Classic** ऐप के स्वाइप जेस्चर पर आधारित है, और
+**bkey** एक Android कीबोर्ड (IME) है जो **क्लासिक कीबोर्ड** के स्वाइप जेस्चर पर आधारित है, और
 इसमें ज़्यादा कस्टमाइज़ेशन और अतिरिक्त सुविधाएँ हैं: किसी भी सुझाव पर ऊपर स्वाइप करके उसे तुरंत स्वीकार करें,
 और अक्षरों की पंक्ति पर बग़ल में स्वाइप करके (दिशा आप चुनते हैं) बार-बार बैकस्पेस दबाने के बजाय तेज़ी से मिटाएँ।
 यह अरबी, अंग्रेज़ी, स्पेनिश, हिंदी, फ़्रेंच, उर्दू, इंडोनेशियाई, बांग्ला, पुर्तगाली (पुर्तगाल और ब्राज़ील), रूसी, जर्मन, फ़ारसी, तुर्की, फ़िलिपीनो, इतालवी, मलय, पोलिश, डच, यूक्रेनी, रोमानियाई, चेक, कातालान, स्वीडिश और स्वाहिली को पूरी तरह सपोर्ट करता है, और हर भाषा के लिए अलग से सोच-समझकर बनाया गया अनुभव देता है।

@@ -3,13 +3,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png?v=7">
-    <img src="docs/images/banner.png?v=7" alt="bkey — a BlackBerry-style Android keyboard, swipe up to accept a suggestion and swipe sideways to delete" width="100%">
+    <img src="docs/images/banner.png?v=7" alt="bkey — a classic-style Android keyboard, swipe up to accept a suggestion and swipe sideways to delete" width="100%">
   </picture>
 </p>
 
 # <img src="docs/icons/keyboard.svg" width="36" height="36" align="absmiddle" alt=""> bkey
 
-**كيبورد أندرويد مبني على إيماءات السحب في BlackBerry Keyboard - Classic — اسحب للأعلى لاختيار اقتراح، واسحب جانبياً للحذف (الاتجاه قابل للتخصيص).**
+**كيبورد أندرويد مبني على إيماءات السحب في الكيبورد الكلاسيكي — اسحب للأعلى لاختيار اقتراح، واسحب جانبياً للحذف (الاتجاه قابل للتخصيص).**
 
 ![Build](https://github.com/snooptiger9/bkey-keyboard/actions/workflows/build.yml/badge.svg)
 ![Release](https://img.shields.io/github/v/release/snooptiger9/bkey-keyboard)
@@ -38,7 +38,7 @@
 
 ### الوصف <img src="docs/icons/sparkles.svg" width="24" height="24" align="absmiddle" alt="">
 
-**bkey** كيبورد أندرويد (IME) مبني على إيماءات السحب في تطبيق **BlackBerry Keyboard - Classic**،
+**bkey** كيبورد أندرويد (IME) مبني على إيماءات السحب في **الكيبورد الكلاسيكي**،
 بتخصيص ومميزات أكثر: اسحب للأعلى من أي اقتراح لاختياره فوراً، واسحب جانبياً على صف الحروف (الاتجاه
 قابل للتخصيص) للحذف بدل الضغط المتكرر على الباكسبيس. يدعم العربية والإنجليزية والإسبانية والهندية والفرنسية والأردية والإندونيسية والبنغالية والبرتغالية (البرتغال والبرازيل) والروسية والألمانية والفارسية والتركية والفلبينية والإيطالية والماليزية والبولندية والهولندية والأوكرانية والرومانية والتشيكية والكتالونية والسويدية والسواحيلية بالكامل مع تجربة مخصصة بعناية لكل لغة.
 
