@@ -3059,6 +3059,8 @@ public class BlackBerryKeyboardView extends View {
         float rightStartX = edgeW + halfW + gapW;
 
         float topY = contentTopOffset + sugH + barKeyGapPx();
+        // The asdf row: second letter row, one further down when the number row is on top.
+        final int asdfRow = numberRowShown ? 2 : 1;
         for (int rIdx = 0; rIdx < rows.size(); rIdx++) {
             List<KeyDef> row = rows.get(rIdx);
             float rowH = (rIdx == rows.size() - 1) ? botH
@@ -3068,7 +3070,7 @@ public class BlackBerryKeyboardView extends View {
 
             if (splitActive && rIdx != rows.size() - 1) {
 
-                float indent = (rIdx == 1 && !isArabic && !isSymbols && row.size() == 9)
+                float indent = (rIdx == asdfRow && !isArabic && !isSymbols && row.size() == 9)
                         ? ENGLISH_ROW2_INDENT_KEYS * halfW / 5.5f : 0f;
                 layoutSplitRow(row, topY, rowH, leftStartX + indent, halfW - indent, rightStartX, halfW - indent);
             } else {
@@ -3087,7 +3089,7 @@ public class BlackBerryKeyboardView extends View {
                 for (KeyDef k : row) totalWeight += bottomRowWeight(k, bottomRowTablet);
                 float leftX = rowEdge;
                 // The bkey style fills this row to both edges, as the classic keyboard does.
-                if (!splitActive && rIdx == 1 && !isArabic && !isSymbols && row.size() == 9
+                if (!splitActive && rIdx == asdfRow && !isArabic && !isSymbols && row.size() == 9
                         && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS) {
 
                     float pad = availRowW * ENGLISH_ROW2_INDENT_KEYS / (totalWeight + 2f * ENGLISH_ROW2_INDENT_KEYS);
