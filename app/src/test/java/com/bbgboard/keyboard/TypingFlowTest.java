@@ -564,4 +564,13 @@ public class TypingFlowTest {
             assertEquals(expected, text());
         }
     }
+
+    @Test
+    public void swahiliFixesACommonMisspellingAndKeepsRealWords() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_SW);
+        type("ambyo ", true);
+        assertEquals("ambayo ", text());
+        type("habari ", true);
+        assertEquals("ambayo habari ", text());
+    }
 }

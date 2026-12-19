@@ -131,6 +131,7 @@ public class BkeySpellCheckerService extends SpellCheckerService {
         s.add(KeyboardPreferences.LANG_CS, CzechTypos.all());
         s.add(KeyboardPreferences.LANG_CA, CatalanTypos.all());
         s.add(KeyboardPreferences.LANG_SV, SwedishTypos.all());
+        s.add(KeyboardPreferences.LANG_SW, SwahiliTypos.all());
         s.add(KeyboardPreferences.LANG_TR, TurkishTypos.all());
         s.add(KeyboardPreferences.LANG_ID, IndonesianTypos.all());
         s.add(KeyboardPreferences.LANG_MS, MalayTypos.all());
@@ -416,11 +417,12 @@ public class BkeySpellCheckerService extends SpellCheckerService {
         }
 
         // Languages that repeat words on purpose (Indonesian "anak-anak" typed "anak anak",
-        // Malay, Filipino, Turkish "yavaş yavaş"): with one of them on, repeats are left alone.
+        // Malay, Filipino, Turkish "yavaş yavaş", Swahili "pole pole"): with one of them on,
+        // repeats are left alone.
         private boolean repeatsOk() {
             if (enabled == null) return false;
             for (String l : new String[]{KeyboardPreferences.LANG_ID, KeyboardPreferences.LANG_MS,
-                    KeyboardPreferences.LANG_FIL, KeyboardPreferences.LANG_TR}) {
+                    KeyboardPreferences.LANG_FIL, KeyboardPreferences.LANG_TR, KeyboardPreferences.LANG_SW}) {
                 if (enabled.contains(l)) return false;
             }
             return true;

@@ -41,6 +41,8 @@ final class EmojiSuggester {
     private static final Map<String, String> CA_MAP = new HashMap<>();
     // Swedish, used only on the Swedish keyboard (some look like words of other languages: "bil", "kram").
     private static final Map<String, String> SV_MAP = new HashMap<>();
+    // Swahili, used only while it is active.
+    private static final Map<String, String> SW_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -410,6 +412,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(SW_MAP,
+            "upendo|❤️ nakupenda|❤️ ninakupenda|❤️ mpenzi|❤️ moyo|❤️ busu|😘 furaha|😊 tabasamu|😊 kicheko|😂 haha|😂 huzuni|😢 kulia|😭 hasira|😠 uchovu|😴 usingizi|😴 mgonjwa|🤒 safi|👌 vizuri|👍 nzuri|👍 ",
+            "asante|🙏 ahsante|🙏 samahani|🙏 hujambo|👋 habari|👋 kwaheri|👋 hongera|🎉 sherehe|🎉 zawadi|🎁 keki|🎂 rafiki|🤝 marafiki|🤝 familia|👨‍👩‍👧 mama|👩 baba|👨 mtoto|👶 harusi|💒 ",
+            "chakula|🍽️ njaa|🍽️ kifungua|🍳 chai|☕ kahawa|☕ maji|💧 mkate|🍞 maziwa|🥛 wali|🍚 ugali|🍽️ nyama|🍖 samaki|🐟 ndizi|🍌 embe|🥭 nanasi|🍍 chungwa|🍊 ",
+            "nyumbani|🏠 shule|🏫 kazi|💼 hospitali|🏥 daktari|👨‍⚕️ pesa|💰 fedha|💰 gari|🚗 basi|🚌 treni|🚆 ndege|✈️ bahari|🌊 ufukwe|🏖️ mlima|⛰️ jua|☀️ mvua|🌧️ joto|🥵 baridi|🥶 nyota|⭐ maua|💐 moto|🔥 mbwa|🐶 paka|🐱 simba|🦁 tembo|🐘 twiga|🦒 muziki|🎵 wimbo|🎶 filamu|🎬 kitabu|📚 picha|📸 mpira|⚽ ushindi|🏆 krismasi|🎄 safari|🧳 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -475,6 +486,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_SV.equals(langCode)) {
             // Swedish words only: some look like words of other languages ("bil", "kram").
             return SV_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_SW.equals(langCode)) {
+            // Swahili words only: some look like English words with another meaning ("mama", "pole").
+            return SW_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_UK.equals(langCode)) {
             // Ukrainian words only, never the Russian list.

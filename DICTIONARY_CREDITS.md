@@ -338,13 +338,32 @@ words that dict_sv.txt lacks, taken from the 25,000 most common words of the Swe
 wordfreq (data CC-BY-SA-4.0) and kept only when the Swedish Hunspell dictionary accepts them, with
 the same safety rules; they are only used as known words, ranked below every word of the main list.
 The Swedish next-word pairs in PredictionEngine.java are everyday phrases.
+dict_sw.txt (Swahili) comes from the word list of the Swahili web corpus swa_community_2017 of the
+Leipzig Corpora Collection (https://corpora.uni-leipzig.de, downloads under CC BY 4.0). It was cleaned
+with three rules and any word the rules were unsure about was dropped, so the list keeps about 15,200
+words:
+1. Form: plain Latin letters only (no q or x), 2 to 20 letters, seen at least 5 times, and written in
+   lower case more often than with a capital (names are dropped).
+2. Validity: accepted by the Swahili Hunspell dictionary of LibreOffice (sw_TZ, Jason M Githeko,
+   LGPL-2.1) and also found in the Swahili Wikipedia corpus of the Leipzig Corpora Collection
+   (swa_wikipedia_2021). Words much more common in English were dropped, and so were misspellings of a
+   far more common word (one letter added, dropped or swapped) unless checked by hand to be a real
+   word.
+3. Safety: vulgar, sexual and offensive words and slurs were dropped.
+These lists were used only as filters and are not included. About 30 everyday conversation words that
+news text rarely holds (asante, samahani, hujambo, ninakupenda...) were added by hand.
+SwahiliTypos.java fixes 218 misspellings of everyday words found in the same web corpus ("ambyo" ->
+"ambayo", "srikali" -> "serikali"); each one is rejected by the Swahili Hunspell dictionary, is not a
+word in any of the keyboard's dictionaries nor seen in English, comes from one word only, and was
+checked by hand so that other forms of a verb are never listed. The Swahili next-word pairs in
+PredictionEngine.java are everyday phrases.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
-Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Swedish, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Swedish, Swahili, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
 (5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
 is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
 language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for Dutch; Ukrainian slips are also rejected by the
 Russian one) even with a capital letter, is
-never seen as a word in wordfreq (in the language or in English), is not one letter away from any
+never seen as a word in wordfreq (in the language or in English; for Swahili, in its two Leipzig corpora), is not one letter away from any
 other word of the language, and comes from one word only. The first letter is never changed.
 
 ## Extra common words (CC-BY-4.0)

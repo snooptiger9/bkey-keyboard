@@ -53,7 +53,9 @@ final class OtpDetector {
             // Catalan (specific forms, so no other language gains a hint; "verificació" is inside the Spanish "verificación")
             "codi de", "codi:", "teu codi", "vostre codi", "verificació", "contrasenya", "d'un sol ús",
             // Swedish ("kod", "koden", "engångskod" already match "kod" in the Malay line)
-            "lösenord", "engångs", "verifiering"
+            "lösenord", "engångs", "verifiering",
+            // Swahili
+            "msimbo", "nambari ya siri", "neno la siri", "uthibitisho", "thibitisha"
     };
 
     private static final String[] NOT_CODE_HINTS = {
@@ -102,7 +104,9 @@ final class OtpDetector {
             // Catalan ("compte", "saldo", "€" are covered above; "import" alone would also match English "important")
             "targeta", "import de", "pagament", "telèfon", "segons",
             // Swedish ("konto", "saldo", "telefon", "minuter" are covered above)
-            "kortet", "belopp", "betalning", "sekunder"
+            "kortet", "belopp", "betalning", "sekunder",
+            // Swahili (money messages: "Umepokea Tsh 5,000", "Salio lako ni")
+            "salio lako", "akaunti", "malipo", "umepokea", "umetuma"
     };
 
     private static final Pattern DIGIT_RUN = Pattern.compile("\\d+(?:[ \\-]\\d+)*");

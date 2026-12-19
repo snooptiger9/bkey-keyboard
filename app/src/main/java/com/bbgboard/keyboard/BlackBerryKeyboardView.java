@@ -4487,6 +4487,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_CS.equals(code)) return "Čeština";
         if (KeyboardPreferences.LANG_CA.equals(code)) return "Català";
         if (KeyboardPreferences.LANG_SV.equals(code)) return "Svenska";
+        if (KeyboardPreferences.LANG_SW.equals(code)) return "Kiswahili";
         if (KeyboardPreferences.LANG_UK.equals(code)) return "Українська";
         return "English";
     }
