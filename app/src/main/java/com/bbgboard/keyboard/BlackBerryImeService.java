@@ -2320,7 +2320,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (h <= 0) h = keyboardView.getMeasuredHeight();
         if (h <= 0) return;
         ViewGroup.LayoutParams lp = emojiDrawerView.getLayoutParams();
-        int tall = Math.round(h * 1.18f);
+        int tall = Math.round(h * 1.20f);
         if (lp != null && lp.height != tall) {
             lp.height = tall;
             emojiDrawerView.setLayoutParams(lp);

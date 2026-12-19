@@ -745,7 +745,7 @@ public class KeyboardPreferences {
     }
 
     /** Emoji size level 1..10 (shown to the user). Level 5 is the default (30 sp). */
-    public static final int EMOJI_LEVEL_DEFAULT = 5;
+    public static final int EMOJI_LEVEL_DEFAULT = 6;
 
     public static float emojiSpForLevel(int level) {
         int l = Math.max(1, Math.min(10, level));

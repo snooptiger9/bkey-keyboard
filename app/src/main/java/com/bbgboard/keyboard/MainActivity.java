@@ -4649,14 +4649,6 @@ public class MainActivity extends Activity {
         sizeLabel.setTypeface(Typeface.DEFAULT_BOLD);
         sizeCard.addView(sizeLabel);
 
-        final TextView sizeNum = new TextView(this);
-        sizeNum.setText(String.valueOf(prefs.getEmojiSizeLevel()));
-        sizeNum.setTextColor(Color.WHITE);
-        sizeNum.setTextSize(TypedValue.COMPLEX_UNIT_SP, 38f);
-        sizeNum.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
-        sizeNum.setIncludeFontPadding(false);
-        sizeNum.setPadding(0, dp(2), 0, dp(6));
-        sizeCard.addView(sizeNum);
 
         final TextView preview = new TextView(this);
         preview.setText("😀 😍 👍 🔥 🌙");
@@ -4667,7 +4659,10 @@ public class MainActivity extends Activity {
         previewBg.setColor(Color.argb(46, 255, 255, 255));
         previewBg.setCornerRadius(dp(16));
         preview.setBackground(previewBg);
-        sizeCard.addView(preview);
+        LinearLayout.LayoutParams lpPreview = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpPreview.topMargin = dp(10);
+        sizeCard.addView(preview, lpPreview);
 
         SeekBar sizeSeek = new SeekBar(this);
         sizeSeek.setMax(9);
@@ -4685,14 +4680,13 @@ public class MainActivity extends Activity {
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 int level = progress + 1;
                 emojiSave.set(level);
-                sizeNum.setText(String.valueOf(level));
                 preview.setTextSize(TypedValue.COMPLEX_UNIT_SP, KeyboardPreferences.emojiSpForLevel(level));
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
             @Override public void onStopTrackingTouch(SeekBar seekBar) { emojiSave.flush(); }
         });
 
-        // A small notch on the slider marks the default size (level 5).
+        // A small notch on the slider marks the default size (level 6).
         final FrameLayout seekHost = new FrameLayout(this);
         seekHost.setClipChildren(false);
         seekHost.setClipToPadding(false);
