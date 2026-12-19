@@ -4800,6 +4800,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private LinearLayout buildClipboardAndResizeDrawer() {
         LinearLayout container = new LinearLayout(this);
+        // Its buttons work by touch only: an arrow key the app passes back must not move focus
+        // here and paint the focus highlight on a button.
+        container.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         container.setOrientation(LinearLayout.VERTICAL);
         setShellBackground(container);
         container.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(304)));
@@ -5068,6 +5071,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void sendEditKey(int keyCode) {
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
+        // As for the space-bar line moves: at the very start or end an editor passes the arrow
+        // on and focus leaves the field, so up and down stop there.
+        if (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+            boolean down = keyCode == KeyEvent.KEYCODE_DPAD_DOWN;
+            CharSequence side = down ? ic.getTextAfterCursor(1, 0) : ic.getTextBeforeCursor(1, 0);
+            if (side != null && side.length() == 0) return;
+        }
         finishRomanComposing();
         long t = SystemClock.uptimeMillis();
         int meta = textEditSelecting ? (KeyEvent.META_SHIFT_ON | KeyEvent.META_SHIFT_LEFT_ON) : 0;
