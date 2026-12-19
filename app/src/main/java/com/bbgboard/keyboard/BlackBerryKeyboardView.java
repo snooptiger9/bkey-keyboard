@@ -4006,12 +4006,13 @@ public class BlackBerryKeyboardView extends View {
 
     private void drawKeyPreviewBubble(Canvas canvas, KeyDef key) {
         // The key as drawn in the chosen key shape, with the same corners (a circle on the round keys).
-        float bubbleW, bubbleH, bubbleR;
+        float bubbleW, bubbleH, bubbleR, keyVisibleTop;
         if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
             float d = Math.max(1f, Math.min(key.rect.width(), key.rect.height()) - 6f * density);
             bubbleW = d;
             bubbleH = d;
             bubbleR = d / 2f;
+            keyVisibleTop = key.rect.centerY() - d / 2f;
         } else {
             float[] inset = keyVisibleInsetTopRight(key.type);
             boolean flat = inset[0] == 0f && inset[1] == 0f;
@@ -4021,6 +4022,7 @@ public class BlackBerryKeyboardView extends View {
             bubbleW = Math.max(1f, key.rect.width() - 2f * ix);
             bubbleH = Math.max(1f, key.rect.height() - 2f * iy);
             bubbleR = Math.min(inset[2], Math.min(bubbleW, bubbleH) / 2f);
+            keyVisibleTop = key.rect.top + iy;
         }
         // A little bigger than the key (15%), in the same shape, so it reads clearly above the finger.
         bubbleW *= PREVIEW_BUBBLE_SCALE;
@@ -4030,7 +4032,8 @@ public class BlackBerryKeyboardView extends View {
         float left = cx - bubbleW / 2f;
         if (left < 4f * density) left = 4f * density;
         if (left + bubbleW > getWidth() - 4f * density) left = getWidth() - 4f * density - bubbleW;
-        float top = key.rect.top - bubbleH - 2f * density;
+        // Close above the key as drawn (5dp, as Gboard places it), not above its touch area.
+        float top = keyVisibleTop - bubbleH - 5f * density;
         if (top < 2f * density) top = 2f * density;
         RectF bubbleRect = drawRectA;
         bubbleRect.set(left, top, left + bubbleW, top + bubbleH);
@@ -4038,12 +4041,13 @@ public class BlackBerryKeyboardView extends View {
         canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupCardBgPaint);
         canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupEdgePaint);
 
-        // The letter is two steps (2%) bigger than the same letter on the keys, and never
-        // bigger than the bubble, so no letter of any language sticks out at the largest sizes.
+        // The letter is 15% bigger than the same letter on the keys (it follows the letter-size
+        // setting), and never bigger than the bubble, so no letter of any language sticks out
+        // at the largest sizes.
         String label = hindiDisplay(key.main);
         float prevSize = popupTextPaint.getTextSize();
         float keySize = mainTextPaint.getTextSize();
-        float size = keyFontScale > 0f ? keySize * (keyFontScale + 0.02f) / keyFontScale : keySize;
+        float size = keySize * 1.15f;
         popupTextPaint.setTextSize(size);
         popupTextPaint.getTextBounds(label, 0, label.length(), previewTextBounds);
         float maxW = bubbleW * 0.86f, maxH = bubbleH * 0.86f;
