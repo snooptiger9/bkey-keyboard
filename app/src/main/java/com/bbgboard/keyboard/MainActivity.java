@@ -2368,8 +2368,8 @@ public class MainActivity extends Activity {
         root.addView(createSwitchTile(
                 tr("التبديل بسحب زر المسافة", "Switch by swiping the space bar"),
                 multiLangOn
-                        ? tr("عند التشغيل: اسحب زر المسافة يميناً أو يساراً للتبديل بين اللغات.\nعند الإيقاف: يظهر زر 🌐 بدلاً من ذلك",
-                                "When on, swipe the space bar left or right to switch languages.\nWhen off, a 🌐 button is shown instead")
+                        ? tr("اسحب المسافة لتبديل اللغة، وعند الإيقاف يظهر زر 🌐",
+                                "Swipe space to switch languages; off shows a 🌐 key")
                         : tr("يحتاج تفعيل لغتين أو أكثر حتى يشتغل", "Needs two or more languages enabled to work"),
                 prefs.isSpaceSwipeLangEnabled(),
                 multiLangOn,
@@ -2484,8 +2484,8 @@ public class MainActivity extends Activity {
                 canTurnOn
                         ? tr("يعرض اقتراحات الكلمات تلقائياً وأنت تكتب باللغة:",
                                 "Automatically display word suggestions while you type with:")
-                        : tr("فعّل لغة ثانية بالحروف اللاتينية أولاً (مثل English أو Español)",
-                                "Turn on a second language written in Latin letters first (like English or Español)"),
+                        : tr("فعّل أولاً لغة ثانية بالحروف اللاتينية",
+                                "First turn on a second Latin-letter language"),
                 on,
                 canTurnOn,
                 checked -> {
@@ -4111,22 +4111,22 @@ public class MainActivity extends Activity {
 
         corrTiles.add(createSwitchTile(
                 tr("حفظ الكلمات الجديدة تلقائياً", "Save new words automatically"),
-                tr("يتعلم الكيبورد أي كلمة جديدة تكتبها ويحفظها في ذاكرته", "The keyboard learns any new word you type and remembers it"),
+                tr("يتعلم الكلمات الجديدة ويحفظها", "Learns and remembers your new words"),
                 prefs.isAutoLearnEnabled(),
                 checked -> prefs.setAutoLearnEnabled(checked)
         ));
 
         corrTiles.add(createSwitchTile(
                 tr("توقع الكلمة التالية تلقائياً", "Predict the next word automatically"),
-                tr("يعرض أكثر 3 كلمات متوقعة بناءً على سياق جملتك السابقة", "Shows the top 3 predicted words based on your previous sentence"),
+                tr("يتوقع كلماتك التالية", "Predicts your next words"),
                 prefs.isNextWordPredictionEnabled(),
                 checked -> prefs.setNextWordPredictionEnabled(checked)
         ));
 
         corrTiles.add(createSwitchTile(
                 tr("الكلمات فوق الحروف", "Words above the letters"),
-                tr("اسحب من الحرف للأعلى لكتابة الكلمة التي فوقه، بدل كلمات الشريط. لا يعمل مع الهندي والبنغالي بالحروف اللاتينية",
-                        "Flick up from a letter to type the word above it, instead of the bar words. Not for Hindi or Bangla in Latin letters"),
+                tr("اسحب من الحرف للأعلى لكتابة كلمته",
+                        "Flick up from a letter to type its word"),
                 prefs.isWordsOnKeysEnabled(),
                 checked -> prefs.setWordsOnKeysEnabled(checked)
         ));
@@ -4134,8 +4134,8 @@ public class MainActivity extends Activity {
         final View[] autoCorrectStrongTile = new View[1];
         corrTiles.add(createSwitchTile(
                 tr("تصحيح تلقائي صامت عند المسافة", "Silent auto-correct on space"),
-                tr("يصحح الكلمة الخاطئة عند المسافة، والمسح يتراجع",
-                        "Fixes a misspelled word on space. Backspace to undo"),
+                tr("يصحح عند المسافة، والمسح يتراجع",
+                        "Fixes typos on space; Backspace undoes"),
                 prefs.isAutoCorrectEnabled(),
                 checked -> {
                     prefs.setAutoCorrectEnabled(checked);
@@ -4146,8 +4146,8 @@ public class MainActivity extends Activity {
         // Sub-option of the silent auto-correct switch above: only usable while it is on.
         View strongTile = createSwitchTile(
                 tr("تصحيح أقوى", "Stronger correction"),
-                tr("يصحح كلمات أكثر حتى لو الخطأ غير واضح",
-                        "Corrects more words, even unclear mistakes"),
+                tr("يصحح أكثر، حتى الأخطاء غير الواضحة",
+                        "Corrects more, even unclear typos"),
                 prefs.isAutoCorrectStrong(),
                 prefs.isAutoCorrectEnabled(),
                 checked -> prefs.setAutoCorrectStrong(checked)
@@ -4172,13 +4172,13 @@ public class MainActivity extends Activity {
         addGroup(root, tr("التصحيح التلقائي", "Auto-correct"), corrTiles.get(3), corrTiles.get(4));
         addGroup(root, tr("المدقق الإملائي", "Spell checker"), createNavTile(
                 tr("المدقق الإملائي من bkey", "bkey spell checker"),
-                tr("يضع خطاً أحمر تحت الأخطاء المؤكدة فقط، ولا يلمس أي كلمة صحيحة. اختر bkey كمدقق إملائي في الصفحة اللي تفتح",
-                        "Underlines only certain misspellings in red and never marks a real word. Choose bkey as the spell checker on the page that opens"),
+                tr("خط أحمر تحت الأخطاء المؤكدة فقط",
+                        "Underlines sure misspellings in red"),
                 this::openSpellCheckerSettings));
         addGroup(root, tr("الكتابة بالصوت", "Voice typing"), createSwitchTile(
                 tr("زر الكتابة بالصوت (المايك)", "Voice typing button (mic)"),
-                tr("مايك في شريط الاقتراحات، وإذا أطفأته ينتقل للحافظة",
-                        "Mic on the suggestion row. When off, it moves to the clipboard"),
+                tr("المايك في الشريط، وعند الإيقاف ينتقل للحافظة",
+                        "Mic on the bar; off moves it to the clipboard"),
                 prefs.isVoiceButtonEnabled(),
                 checked -> prefs.setVoiceButtonEnabled(checked)
         ));
@@ -4399,8 +4399,8 @@ public class MainActivity extends Activity {
 
         TextView introTv = new TextView(this);
         introTv.setText(tr(
-                "يفحص الكيبورد رسالة واتساب أو رسالة تطبيق الرسائل الافتراضي الجديدة فقط عند وصولها، ويعرض رمز التحقق في منتصف الاقتراحات لمدة 60 ثانية. كل المعالجة محلية على جهازك فقط ولا تُرسل لأي سيرفر",
-                "The keyboard checks only a newly arrived WhatsApp or default messages-app notification and shows the verification code in the middle suggestion slot for 60 seconds. Everything is processed on your device only — nothing is sent to any server"));
+                "يعرض رموز واتساب والرسائل، على جهازك فقط",
+                "Shows codes from WhatsApp and SMS, on your device only"));
         introTv.setTextColor(Color.parseColor(dm("#4B5563")));
         introTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         LinearLayout.LayoutParams lpIntro = new LinearLayout.LayoutParams(
@@ -4413,8 +4413,8 @@ public class MainActivity extends Activity {
             prefs.setOtpFullBuildEverInstalled(true);
 
             root.addView(createSwitchTile(
-                    tr("اقتراح رمز التحقق تلقائياً من واتساب والرسائل", "Auto-suggest verification code from WhatsApp & messages"),
-                    tr("يقرأ إشعارات واتساب وتطبيق الرسائل الافتراضي فقط (بدون أي تطبيق آخر) بحثاً عن رمز تحقق، ويعرضه في منتصف الاقتراحات لمدة 60 ثانية. كل المعالجة محلية بالجهاز ولا تُرسل لأي سيرفر. يحتاج صلاحية «الوصول للإشعارات» تفعّلها بنفسك من شاشة أندرويد اللي تفتح", "Reads only WhatsApp and default messages-app notifications (no other app) looking for a verification code, and shows it in the middle suggestion slot for 60 seconds. Fully on-device, nothing sent to any server. Needs \"Notification access\", which you enable yourself on the Android screen that opens"),
+                    tr("اقتراح رمز التحقق", "Verification code suggestions"),
+                    tr("رموز واتساب والرسائل، على جهازك. يحتاج «الوصول للإشعارات»", "Codes from WhatsApp and SMS, on-device. Needs \"Notification access\""),
                     prefs.isWhatsAppOtpSuggestEnabled() && isNotificationAccessGranted(),
                     checked -> {
                         prefs.setWhatsAppOtpSuggestEnabled(checked);
@@ -4519,7 +4519,7 @@ public class MainActivity extends Activity {
         try { learned = predictionEngine.getLearnedWordCount(); } catch (Exception ignored) {}
         root.addView(createStatCard(
                 tr("كلمات تعلّمها الكيبورد", "Words learned"),
-                tr("اضغط × بجانب أي كلمة لحذفها من القاموس", "Tap × next to any word to remove it from the dictionary"),
+                tr("اضغط × لحذف الكلمة", "Tap × to remove a word"),
                 learned, Color.parseColor("#0EA5E9"), Color.parseColor("#2563EB"), 0L));
 
         // Moved here from the training card, same look.
@@ -4805,7 +4805,7 @@ public class MainActivity extends Activity {
         if (BuildConfig.OTP_FEATURES_ENABLED) {
             root.addView(createSwitchTile(
                     tr("إظهار تبويب GIF في نافذة الإيموجي", "Show the GIF tab in the emoji panel"),
-                    tr("أطفئه لإخفاء تبويب GIF من النافذة", "Turn off to hide the GIF tab from the panel"),
+                    tr("يخفي تبويب GIF عند الإيقاف", "Hides the GIF tab when off"),
                     prefs.isGifTabEnabled(),
                     checked -> prefs.setGifTabEnabled(checked)
             ));
@@ -4825,7 +4825,7 @@ public class MainActivity extends Activity {
 
         gestTiles.add(createSwitchTile(
                 tr("أنميشن طيران الكلمة", "Flying-word animation"),
-                tr("الكلمة التي تسحبها للأعلى، من الشريط أو فوق الحروف، تطير وتتلاشى", "A word you swipe up, from the bar or above the letters, flies up and fades"),
+                tr("الكلمة المسحوبة للأعلى تطير وتتلاشى", "A swiped-up word flies up and fades"),
                 prefs.isSwipeUpAnimationEnabled(),
                 checked -> prefs.setSwipeUpAnimationEnabled(checked)
         ));
@@ -4840,15 +4840,15 @@ public class MainActivity extends Activity {
 
         gestTiles.add(createSwitchTile(
                 tr("بوب أب معاينة الحرف عند اللمس", "Popup on key press"),
-                tr("يظهر الحرف مكبّراً فوق الزر عند الضغط عليه", "Shows the letter enlarged above the key when you press it"),
+                tr("يظهر الحرف فوق الزر عند الضغط", "Shows the letter above the key on press"),
                 prefs.isKeyPreviewPopupEnabled(),
                 checked -> prefs.setKeyPreviewPopupEnabled(checked)
         ));
 
         gestTiles.add(createSwitchTile(
                 tr("السحب الأفقي لمسح كلمة كاملة", "Horizontal swipe to delete a whole word"),
-                tr("اسحب أفقياً فوق الحروف لحذف آخر كلمة دفعة واحدة",
-                        "Swipe sideways over the keys to delete the last word at once"),
+                tr("اسحب أفقياً لحذف كلمة",
+                        "Swipe sideways to delete a word"),
                 prefs.isSwipeDeleteWordEnabled(),
                 checked -> prefs.setSwipeDeleteWordEnabled(checked)
         ));
@@ -4869,8 +4869,8 @@ public class MainActivity extends Activity {
         final View[] selectTileRef = new View[1];
         View selectTile = createSwitchTile(
                 tr("السحب الأفقي للتحديد", "Horizontal swipe to select"),
-                tr("اسحب عكس اتجاه سحبة المسح لتحديد النص",
-                        "Swipe the opposite way of swipe-to-delete to select text"),
+                tr("اسحب بالاتجاه المعاكس لتحديد النص",
+                        "Swipe the other way to select text"),
                 prefs.isSwipeSelectAllEnabled(),
                 checked -> {
                     prefs.setSwipeSelectAllEnabled(checked);
@@ -4894,8 +4894,8 @@ public class MainActivity extends Activity {
         );
         View symbolsTile = createSwitchTile(
                 tr("السحب للأسفل لقائمة الرموز", "Swipe down for the symbols layout"),
-                tr("اسحب للأسفل للرموز، ومرة ثانية لباقي الرموز، ومرة ثالثة للرجوع",
-                        "Swipe down for symbols, again for more symbols, and once more to go back"),
+                tr("اسحب للأسفل للرموز، ومرة ثانية للمزيد",
+                        "Swipe down for symbols, again for more"),
                 prefs.isSwipeDownSymbolsEnabled(),
                 checked -> {
                     prefs.setSwipeDownSymbolsEnabled(checked);
@@ -4925,8 +4925,8 @@ public class MainActivity extends Activity {
             dirValue.setText(dirNames[idx]);
         }));
         TextView dirNote = new TextView(this);
-        dirNote.setText(tr("سحبة تحديد الكل تاخذ تلقائياً الاتجاه المعاكس لهذا الاختيار",
-                "The select-all swipe automatically takes the opposite direction of this choice"));
+        dirNote.setText(tr("سحبة التحديد تاخذ الاتجاه المعاكس",
+                "Select swipe uses the other direction"));
         dirNote.setTextColor(Color.parseColor(dm("#6B7280")));
         dirNote.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         dirNote.setPadding(0, dp(8), 0, 0);
@@ -4936,8 +4936,8 @@ public class MainActivity extends Activity {
         addGroup(root, tr("الأنميشن", "Animation"), gestTiles.get(0), gestTiles.get(1), gestTiles.get(2));
         View fastDeleteTile = createSwitchTile(
                 tr("تسريع السحب للمسح", "Faster swipe-delete"),
-                tr("السحب السريع المتكرر يمسح كلمتين ثم ثلاث",
-                        "Quick repeated swipes delete two, then three words"),
+                tr("السحب المتكرر يمسح كلمات أكثر",
+                        "Repeated swipes delete more words"),
                 prefs.isFastSwipeDelete(),
                 checked -> prefs.setFastSwipeDelete(checked));
         addGroup(root, tr("السحب للمسح", "Swipe to delete"), gestTiles.get(3), fastDeleteTile,
@@ -5230,7 +5230,7 @@ public class MainActivity extends Activity {
             // "Include pre-releases" sits with the updater it controls, in the same card.
             View pre = createSwitchTile(
                     tr("تضمين النسخ التجريبية", "Include pre-releases"),
-                    tr("يحدّث إلى النسخ التجريبية قبل نزولها للكل، وقد تحتوي أخطاء", "Updates to test versions before everyone gets them. They may have bugs"),
+                    tr("جرّب النسخ الجديدة قبل الكل، وقد فيها أخطاء", "Try new versions early; may have bugs"),
                     prefs.isIncludePrereleases(),
                     checked -> prefs.setIncludePrereleases(checked)
             );
@@ -5309,7 +5309,7 @@ public class MainActivity extends Activity {
                 }));
         root.addView(createActionCard(ModernIconView.ICON_REFRESH_UPDATE,
                 tr("استعادة من ملف", "Restore from a file"),
-                tr("يدمج الكلمات دون حذف ما عندك الآن", "Merges the words without deleting what you have now"),
+                tr("يدمج بدون حذف كلماتك", "Merges without deleting your words"),
                 Color.parseColor("#10B981"), Color.parseColor("#047857"), 400L, v -> {
                     try {
                         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
@@ -5846,7 +5846,7 @@ public class MainActivity extends Activity {
 
         root.addView(createStatHeroCard(ModernIconView.ICON_DICTIONARY_BOOK,
                 tr("كلمات تعلّمها الكيبورد", "Words learned"),
-                tr("تتزايد مع كتابتك، وتبقى على جهازك فقط", "Grows as you type, and stays on your device only"),
+                tr("تزيد مع كتابتك، وتبقى على جهازك", "Grows as you type; stays on your device"),
                 learned, 0L));
 
         root.addView(statPairRow(
@@ -6159,7 +6159,7 @@ public class MainActivity extends Activity {
 
         root.addView(createSwitchTile(
                 tr("توسيع الاختصار تلقائياً فور ضغط المسافة", "Auto-expand shortcut on space"),
-                tr("اكتب الاختصار (مثل: سع) ثم المسافة ليتحول للعبارة الكاملة", "Type a shortcut, then space replaces it with its phrase"),
+                tr("المسافة تحوّل الاختصار لعبارته", "Space expands a shortcut to its phrase"),
                 prefs.isAutoExpandShortcuts(),
                 checked -> prefs.setAutoExpandShortcuts(checked)
         ));
@@ -6215,8 +6215,8 @@ public class MainActivity extends Activity {
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
             readyCard.addView(title);
             TextView note = new TextView(this);
-            note.setText(tr("غير مفعّلة حتى تضيفها. ولا واحد منها كلمة حقيقية، فما تتعارض مع الكتابة العادية.",
-                    "Off until you add them. None of them is a real word, so they never get in the way of normal typing."));
+            note.setText(tr("غير مفعّلة حتى تضيفها، وما تعارض الكتابة العادية.",
+                    "Off until added; they never block normal typing."));
             note.setTextColor(Color.parseColor(dm("#6B7280")));
             note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
             note.setPadding(0, dp(4), 0, dp(8));

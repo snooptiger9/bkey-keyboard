@@ -114,8 +114,8 @@ final class SettingsSearch {
         opt(CORRECTIONS, "المدقق الإملائي من bkey", "bkey spell checker");
         opt(CORRECTIONS, "زر الكتابة بالصوت (المايك)", "Voice typing button (mic)");
         opt(CORRECTIONS, "الكلمات المتعلمة", "Learned words");
-        opt(OTP, "اقتراح رمز التحقق تلقائياً من واتساب والرسائل",
-                "Auto-suggest verification code from WhatsApp & messages", PLUS);
+        opt(OTP, "اقتراح رمز التحقق",
+                "Verification code suggestions", PLUS);
 
         opt(GESTURES, "أنميشن طيران الكلمة", "Flying-word animation");
         opt(GESTURES, "أنميشن ارتداد الزر عند الضغط", "Key bounce animation on press");
