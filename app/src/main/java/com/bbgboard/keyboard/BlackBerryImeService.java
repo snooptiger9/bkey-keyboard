@@ -5876,7 +5876,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifScroll.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         gifGrid = new LinearLayout(this);
         gifGrid.setOrientation(LinearLayout.VERTICAL);
-        gifGrid.setPadding(dp(4), dp(4), dp(4), dp(56));
+        gifGrid.setPadding(dp(2), dp(4), dp(2), dp(56));
         gifScroll.addView(gifGrid);
         gifCol.addView(gifScroll);
 
@@ -6848,7 +6848,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private static final int GIF_GRID_COLUMNS = 4;
-    private static final float GIF_TILE_HEIGHT_DP = 86f;
+    private static final float GIF_TILE_HEIGHT_DP = 91f;
 
     private void fillGifSections(List<KlipyClient.GifResult> recents, List<KlipyClient.GifResult> main, boolean isSearch) {
         gifGrid.removeAllViews();
@@ -6885,8 +6885,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         grid.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         int panelW = (gifPanel != null && gifPanel.getWidth() > 0) ? gifPanel.getWidth()
                 : (rootContainer != null && rootContainer.getWidth() > 0 ? rootContainer.getWidth() : getResources().getDisplayMetrics().widthPixels);
-        // grid padding is dp(4) on each side, so subtract exactly that: equal gutters left and right
-        int cellW = Math.max(dp(64), (panelW - dp(8)) / GIF_GRID_COLUMNS);
+        // grid padding is dp(2) on each side, so subtract exactly that: equal gutters left and right
+        int cellW = Math.max(dp(64), (panelW - dp(4)) / GIF_GRID_COLUMNS);
         int tileH = Math.round(GIF_TILE_HEIGHT_DP * getResources().getDisplayMetrics().density);
         for (final KlipyClient.GifResult gif : results) {
             ImageView iv = new ImageView(this);
@@ -6897,7 +6897,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp.width = 0;
             lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
             lp.height = tileH;
-            lp.setMargins(dp(2), dp(2), dp(2), dp(2));
+            lp.setMargins(dp(1), dp(2), dp(1), dp(2));
             iv.setLayoutParams(lp);
             iv.setBackgroundColor(sugBarC());
             try {
@@ -6930,7 +6930,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 flp.width = 0;
                 flp.height = tileH;
                 flp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-                flp.setMargins(dp(2), dp(2), dp(2), dp(2));
+                flp.setMargins(dp(1), dp(2), dp(1), dp(2));
                 filler.setLayoutParams(flp);
                 filler.setVisibility(View.INVISIBLE);
                 grid.addView(filler);
