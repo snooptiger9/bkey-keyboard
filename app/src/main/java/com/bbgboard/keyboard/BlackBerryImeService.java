@@ -6376,7 +6376,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** A back-to-keys button like the kaomoji page's, for the top-left corner of a page. */
     private ModernIconView panelBackButton() {
         ModernIconView b = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
-        b.setStyle(0.7f, 1.9f);
+        b.setStyle(0.85f, 1.9f);
         b.setContentDescription("Back");
         b.setBackground(roundedBg(keyBgC(), 12));
         b.setOnClickListener(v -> {
@@ -6401,7 +6401,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaomojiHeader = header;
 
         kaomojiBackBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
-        kaomojiBackBtn.setStyle(0.7f, 1.9f);
+        kaomojiBackBtn.setStyle(0.85f, 1.9f);
         kaomojiBackBtn.setContentDescription("Back");
         kaomojiBackBtn.setOnClickListener(v -> {
             soundController.playKeyClick();
