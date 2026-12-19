@@ -4657,7 +4657,7 @@ public class BlackBerryKeyboardView extends View {
      * "letter size" slider, like Shift and Enter.
      */
     private void drawBackspaceIcon(Canvas canvas, RectF rect) {
-        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), 32f * density, mainTextPaint.getColor(), false);
+        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), 30f * density, mainTextPaint.getColor(), false);
     }
 
     private void drawEmojiIcon(Canvas canvas, RectF rect) {
@@ -5013,7 +5013,7 @@ public class BlackBerryKeyboardView extends View {
     private void drawShiftKeyIcon(Canvas canvas, RectF rect) {
         int prevColor = mainTextPaint.getColor();
         int color = (isCapsLock || isShift) ? 0xFF3B82F6 : prevColor;
-        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, 32f * density, color, false);
+        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, 30f * density, color, false);
 
         if (isCapsLock) {
             float lineHalfW = 9f * density;
