@@ -2776,7 +2776,6 @@ kuhesabu
 kurudia
 mabilioni
 maili
-meza
 nataka
 swala
 tosha
@@ -5640,7 +5639,6 @@ anachotaka
 anakumbuka
 anashangaa
 dili
-fiti
 fukwe
 hakupata
 hakupenda
@@ -5675,7 +5673,6 @@ matone
 mbingu
 mchache
 mhanga
-milio
 mkanganyiko
 mshitakiwa
 ngamia
@@ -10272,7 +10269,6 @@ kuniomba
 kuniona
 kunusa
 kupandia
-kupe
 kupepesuka
 kusakata
 kusalimiana
