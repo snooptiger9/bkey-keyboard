@@ -3471,7 +3471,17 @@ public class MainActivity extends Activity {
             int t = i == KeyboardPreferences.THEME_AUTO ? KeyboardPreferences.THEME_GBOARD_WHITE : i;
             themeTiles.add(createPreviewTile(themeNames[i], t, curEnter != 0 ? curEnter : swatchDefaultEnter(t),
                     prefs.getRawThemeMode() == i,
-                    v -> { prefs.setThemeMode(idx); refreshThemeScreen(root); }, i == KeyboardPreferences.THEME_AUTO, true));
+                    v -> {
+                        prefs.setThemeMode(idx);
+                        // Gradient and Neon come with their own Enter color; the other themes use
+                        // the usual blue unless another color was picked.
+                        if (idx == KeyboardPreferences.THEME_GRADIENT || idx == KeyboardPreferences.THEME_NEO) {
+                            prefs.setEnterColor(0);
+                        } else if (prefs.getEnterColor() == 0) {
+                            prefs.setEnterColor(0xFF8AB4F8);
+                        }
+                        refreshThemeScreen(root);
+                    }, i == KeyboardPreferences.THEME_AUTO, true));
         }
         // Three per row, the same size as the key shape tiles.
         addTileGrid(themeCard, themeTiles, 3);
