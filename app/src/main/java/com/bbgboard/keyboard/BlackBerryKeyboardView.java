@@ -3086,7 +3086,9 @@ public class BlackBerryKeyboardView extends View {
                 float totalWeight = 0f;
                 for (KeyDef k : row) totalWeight += bottomRowWeight(k, bottomRowTablet);
                 float leftX = rowEdge;
-                if (!splitActive && rIdx == 1 && !isArabic && !isSymbols && row.size() == 9) {
+                // The bkey style fills this row to both edges, as the classic keyboard does.
+                if (!splitActive && rIdx == 1 && !isArabic && !isSymbols && row.size() == 9
+                        && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS) {
 
                     float pad = availRowW * ENGLISH_ROW2_INDENT_KEYS / (totalWeight + 2f * ENGLISH_ROW2_INDENT_KEYS);
                     leftX += pad;

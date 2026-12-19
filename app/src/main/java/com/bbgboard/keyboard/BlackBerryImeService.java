@@ -1207,7 +1207,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             pendingInlineResponse = null;
             uiHandler.post(() -> onInlineSuggestionsResponse((android.view.inputmethod.InlineSuggestionsResponse) pending));
         }
-        if (keyboardPrefs != null) keyboardPrefs.syncSoundWithSystem();   // sounds load further down
         noPasteField = info != null && "bkey.trainfield".equals(info.privateImeOptions);
         langSwitchWord = null;
         lastLearnedEmail = "";

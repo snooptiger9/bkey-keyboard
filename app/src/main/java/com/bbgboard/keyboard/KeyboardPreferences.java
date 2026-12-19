@@ -102,7 +102,7 @@ public class KeyboardPreferences {
     private void turnSoundsOffOnce() {
         if (prefs.contains("sounds_off_once_v1")) return;
         prefs.edit().putBoolean("sound_enabled", false).putBoolean("swipe_sound_enabled", false)
-                .putBoolean("sound_off_until_user_on", true).putBoolean("sounds_off_once_v1", true).apply();
+                .putBoolean("sounds_off_once_v1", true).apply();
     }
 
     private void removeDefaultShortcutsOnce() {
@@ -573,36 +573,9 @@ public class KeyboardPreferences {
     }
 
     public void setSoundEnabled(boolean enabled) {
-        SharedPreferences.Editor e = prefs.edit().putBoolean("sound_enabled", enabled);
-        // The person turned sounds on themselves, so from now on they follow the System volume.
-        if (enabled) e.remove("sound_off_until_user_on");
-        e.apply();
+        prefs.edit().putBoolean("sound_enabled", enabled).apply();
     }
 
-    /**
-     * Typing sound follows the phone's System volume (the "System" slider; key sounds play on it):
-     * when that volume goes to zero the typing-sound switch turns off, and when it is raised again
-     * the switch turns on. It only changes when the System volume crosses zero (or is seen for the
-     * first time), so between changes the person can still turn the switch on or off themselves.
-     */
-    public void syncSoundWithSystem() {
-        try {
-            android.media.AudioManager am = (android.media.AudioManager) appCtx.getSystemService(Context.AUDIO_SERVICE);
-            if (am == null) return;
-            int sys = am.getStreamVolume(android.media.AudioManager.STREAM_SYSTEM) > 0 ? 1 : 0;
-            if (prefs.getInt("system_volume_on_seen", -1) == sys) return;
-            // New installs keep sounds off until the person turns them on; the System volume never turns them on first.
-            if (sys == 1 && prefs.getBoolean("sound_off_until_user_on", false)) {
-                prefs.edit().putInt("system_volume_on_seen", sys).apply();
-                return;
-            }
-            // Typing and swipe sounds both follow the system sound switch together.
-            prefs.edit().putInt("system_volume_on_seen", sys).putBoolean("sound_enabled", sys == 1)
-                    .putBoolean("swipe_sound_enabled", sys == 1).apply();
-        } catch (Exception e) {
-            AppLogger.log("KeyboardPreferences", "syncSoundWithSystem()", e);
-        }
-    }
 
     public static final int SOUND_PROFILE_ORIGINAL_RECORDED = 10;
 
@@ -921,8 +894,7 @@ public class KeyboardPreferences {
             // Fresh install: key taps use the phone's own system click (upgrades keep their sound).
             if (!prefs.contains("sound_profile")) prefs.edit().putInt("sound_profile", SOUND_PROFILE_SYSTEM).apply();
             // Fresh install: every keyboard sound starts off until the person turns it on (upgrades keep theirs).
-            prefs.edit().putBoolean("sound_enabled", false).putBoolean("swipe_sound_enabled", false)
-                    .putBoolean("sound_off_until_user_on", true).apply();
+            prefs.edit().putBoolean("sound_enabled", false).putBoolean("swipe_sound_enabled", false).apply();
             android.os.LocaleList locales = android.content.res.Resources.getSystem().getConfiguration().getLocales();
             List<String> supported = Arrays.asList(ALL_LANGUAGES);
             List<String> out = new ArrayList<>();
