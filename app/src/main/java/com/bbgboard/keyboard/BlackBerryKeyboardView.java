@@ -2281,12 +2281,12 @@ public class BlackBerryKeyboardView extends View {
             row2.add(new KeyDef(k, "", more != null ? more : Collections.<String>emptyList()));
         }
         List<KeyDef> row3 = new ArrayList<>();
-        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.35f));
+        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.5f));
         for (String k : r3) {
             List<String> more = extra.get(k);
             row3.add(new KeyDef(k, "", more != null ? more : Collections.<String>emptyList()));
         }
-        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.35f));
+        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.5f));
         return Arrays.asList(row1, row2, row3);
     }
 
@@ -2398,12 +2398,12 @@ public class BlackBerryKeyboardView extends View {
             row2.add(new KeyDef(k, "", more != null ? more : Collections.<String>emptyList()));
         }
         List<KeyDef> row3 = new ArrayList<>();
-        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.35f));
+        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.5f));
         for (String k : r3) {
             List<String> more = extra.get(k);
             row3.add(new KeyDef(k, "", more != null ? more : Collections.<String>emptyList()));
         }
-        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.35f));
+        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.5f));
         return Arrays.asList(row1, row2, row3);
     }
 
@@ -2445,7 +2445,7 @@ public class BlackBerryKeyboardView extends View {
             row2.add(new KeyDef(getTypedEnglishChar("Ç"), "", latinAlts("Ç", Collections.<String>emptyList())));
         }
         List<KeyDef> row3 = Arrays.asList(
-            new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.35f),
+            new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.5f),
             new KeyDef(getTypedEnglishChar("Z"), "", latinAlts("Z", Collections.singletonList("*"))),
             new KeyDef(getTypedEnglishChar("X"), "", latinAlts("X", Collections.singletonList("\""))),
             new KeyDef(getTypedEnglishChar("C"), "", latinAlts("C", Arrays.asList("'", "ç"))),
@@ -2453,7 +2453,7 @@ public class BlackBerryKeyboardView extends View {
             new KeyDef(getTypedEnglishChar("B"), "", latinAlts("B", Collections.singletonList(";"))),
             new KeyDef(getTypedEnglishChar("N"), "", latinAlts("N", Arrays.asList("!", "ñ"))),
             new KeyDef(getTypedEnglishChar("M"), "", latinAlts("M", Collections.singletonList("?"))),
-            new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.35f)
+            new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.5f)
         );
         if (KeyboardPreferences.LANG_CS.equals(currentLangCode) && prefs.getCzechLayout() == 0) {
             // Czech QWERTZ (the default on Gboard): Z on the top row, Y on the bottom row.
@@ -2505,9 +2505,9 @@ public class BlackBerryKeyboardView extends View {
         List<KeyDef> row2 = new ArrayList<>();
         for (char c : "asdfghjkl".toCharArray()) row2.add(turkishKey(String.valueOf(c), TURKISH_QWERTY_ALTS));
         List<KeyDef> row3 = new ArrayList<>();
-        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.35f));
+        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.5f));
         for (char c : "zxcvbnm".toCharArray()) row3.add(turkishKey(String.valueOf(c), TURKISH_QWERTY_ALTS));
-        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.35f));
+        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.5f));
         return Arrays.asList(row1, row2, row3);
     }
 
@@ -2688,13 +2688,13 @@ public class BlackBerryKeyboardView extends View {
             row2.add(new KeyDef(getTypedEnglishChar(l), "", latinAlts(l, Collections.<String>emptyList())));
         }
         List<KeyDef> row3 = new ArrayList<>();
-        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.2f));
+        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.5f));
         for (char c : "WXCVBN".toCharArray()) {
             String l = String.valueOf(c);
             row3.add(new KeyDef(getTypedEnglishChar(l), "", latinAlts(l, Collections.<String>emptyList())));
         }
         row3.add(new KeyDef("'", "", Arrays.asList("’", "\"")));
-        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.2f));
+        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.5f));
         return Arrays.asList(row1, row2, row3);
     }
 
@@ -4657,7 +4657,7 @@ public class BlackBerryKeyboardView extends View {
      * "letter size" slider, like Shift and Enter.
      */
     private void drawBackspaceIcon(Canvas canvas, RectF rect) {
-        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), 29f * density, mainTextPaint.getColor(), false);
+        msBackspace.draw(canvas, rect.centerX(), rect.centerY(), 32f * density, mainTextPaint.getColor(), false);
     }
 
     private void drawEmojiIcon(Canvas canvas, RectF rect) {
@@ -5013,7 +5013,7 @@ public class BlackBerryKeyboardView extends View {
     private void drawShiftKeyIcon(Canvas canvas, RectF rect) {
         int prevColor = mainTextPaint.getColor();
         int color = (isCapsLock || isShift) ? 0xFF3B82F6 : prevColor;
-        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, 29f * density, color, false);
+        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, 32f * density, color, false);
 
         if (isCapsLock) {
             float lineHalfW = 9f * density;
