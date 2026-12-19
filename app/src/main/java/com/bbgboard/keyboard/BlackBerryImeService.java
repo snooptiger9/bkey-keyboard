@@ -4152,18 +4152,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 sendDownUpKeyEvents(android.view.KeyEvent.KEYCODE_DEL);
                 deleted = false;
             } else {
-                // In Bangla mode delete a whole Bengali visual cluster, so a conjunct is never
-                // shattered into a base letter plus a dangling hasanta. Non-Bengali characters
-                // (emoji, flags, etc.) keep grapheme deletion.
+                // Bengali text goes one character at a time, the last typed first (a vowel sign
+                // before its letter), as LatinIME and Gboard delete it. Emoji, flags and other
+                // characters built from several code points keep going as one.
                 CharSequence prev = textBefore(ic, 2);
                 boolean bengaliBefore = prev != null && prev.length() > 0;
                 if (bengaliBefore) {
                     int cp = Character.codePointBefore(prev, prev.length());
                     bengaliBefore = cp >= 0x0980 && cp <= 0x09FF;
                 }
-                int len = (keyboardView != null && keyboardView.isBangla() && bengaliBefore)
-                        ? Math.max(1, BanglaClusterBackspace.deleteLength(textBefore(ic, 32)))
-                        : lastGraphemeLength(ic);
+                int len = keyboardView != null && keyboardView.isBangla() && bengaliBefore ? 1 : lastGraphemeLength(ic);
                 if (held && undoAllowed()) {
                     CharSequence gone = textBefore(ic, len);
                     int c = undoPending ? undoCursor : cursorNow(ic);

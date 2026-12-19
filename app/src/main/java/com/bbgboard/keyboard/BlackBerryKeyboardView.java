@@ -3219,6 +3219,7 @@ public class BlackBerryKeyboardView extends View {
             if (dup.type == KeyType.CHAR) textY = fitLabelInKey(dup, displayLabel, textY);
             canvas.drawText(displayLabel, dup.rect.centerX(), textY, mainTextPaint);
             mainTextPaint.setTextSize(prevSize);
+            mainTextPaint.setTextScaleX(1f);
         }
 
         if (activePreviewKey != null) {
@@ -3706,6 +3707,7 @@ public class BlackBerryKeyboardView extends View {
             textY = fitLabelInKey(k, displayLabel, textY);
             canvas.drawText(displayLabel, k.rect.centerX(), textY, mainTextPaint);
             mainTextPaint.setTextSize(prevSize);
+            mainTextPaint.setTextScaleX(1f);
         }
         if (bounceActive) {
             canvas.restoreToCount(savedCount);
@@ -3861,11 +3863,20 @@ public class BlackBerryKeyboardView extends View {
         float cellTop = cellCy - cellH / 2f + topBand;
         cellH -= topBand;
         String cacheKey = label + '|' + Math.round(size * 10f) + '|' + Math.round(cellW) + '|' + Math.round(cellH);
+        // Bangla letters keep one size across the keyboard, as LatinIME draws key labels: a
+        // letter too wide for its key (আ, ◌ো, ◌ৌ) is narrowed with the paint's text scale X
+        // instead of being drawn smaller than its neighbours.
+        boolean squeezeWidth = isBangla && k.type == KeyType.CHAR;
+        if (squeezeWidth) cacheKey += "|x";
         float[] fit = keyLabelFitCache.get(cacheKey);
         if (fit == null) {
             mainTextPaint.getTextBounds(label, 0, label.length(), keyLabelBounds);
             float scale = 1f;
-            if (keyLabelBounds.width() > cellW) scale = cellW * 0.98f / keyLabelBounds.width();
+            float scaleX = 1f;
+            if (keyLabelBounds.width() > cellW) {
+                if (squeezeWidth) scaleX = cellW * 0.98f / keyLabelBounds.width();
+                else scale = cellW * 0.98f / keyLabelBounds.width();
+            }
             if (keyLabelBounds.height() > cellH) scale = Math.min(scale, cellH * 0.98f / keyLabelBounds.height());
             float inkTop, inkBottom, inkCenter;
             if (scale < 1f) {
@@ -3876,11 +3887,12 @@ public class BlackBerryKeyboardView extends View {
             inkTop = keyLabelBounds.top;
             inkBottom = keyLabelBounds.bottom;
             inkCenter = keyLabelBounds.exactCenterY();
-            fit = new float[]{scale, inkTop, inkBottom, inkCenter};
+            fit = new float[]{scale, inkTop, inkBottom, inkCenter, scaleX};
             if (keyLabelFitCache.size() > 600) keyLabelFitCache.clear();
             keyLabelFitCache.put(cacheKey, fit);
         }
         float y = textY;
+        if (fit[4] < 1f) mainTextPaint.setTextScaleX(fit[4]);
         if (fit[0] < 1f) {
             mainTextPaint.setTextSize(size * fit[0]);
             y = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;

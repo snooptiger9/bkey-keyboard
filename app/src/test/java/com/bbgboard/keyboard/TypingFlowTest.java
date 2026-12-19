@@ -550,4 +550,18 @@ public class TypingFlowTest {
         int moved = cursorSlide(60, 20);              // 3000dp/s: about x3
         assertTrue("moved " + moved, moved >= 14);
     }
+
+    @Test
+    public void banglaBackspaceDeletesTheLastTypedCharacterFirst() throws Exception {
+        new KeyboardPreferences(RuntimeEnvironment.getApplication()).setBanglaLayout(2);
+        useLanguage(KeyboardPreferences.LANG_BN);
+        type("\u0986\u09AE\u09BF \u0995\u09CD\u09B0\u09BF", true);   // আমি ক্রি
+        String[] after = {"\u0986\u09AE\u09BF \u0995\u09CD\u09B0", "\u0986\u09AE\u09BF \u0995\u09CD",
+                "\u0986\u09AE\u09BF \u0995", "\u0986\u09AE\u09BF ", "\u0986\u09AE\u09BF", "\u0986\u09AE"};
+        for (String expected : after) {
+            ime.onBackspaceSingle();
+            report();
+            assertEquals(expected, text());
+        }
+    }
 }
