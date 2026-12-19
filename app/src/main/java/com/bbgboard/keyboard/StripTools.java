@@ -21,6 +21,7 @@ final class StripTools {
     static final String LANGUAGES = "languages";
     static final String GIF = "gif";
     static final String PREFERENCES = "preferences";
+    static final String SHORTCUTS = "shortcuts";
 
     /** How many tools the bar holds at most. */
     static final int MAX_IN_BAR = 5;
@@ -29,7 +30,7 @@ final class StripTools {
     /** Every tool, in the order of the panel's tiles. GIF exists only in bkey Plus. */
     static List<String> all(boolean gifAvailable) {
         List<String> out = new ArrayList<>(Arrays.asList(
-                ONE_HAND, RESIZE, SETTINGS, PREFERENCES, EMOJI, CLIPBOARD, THEMES, LANGUAGES, TEXT_EDIT));
+                ONE_HAND, RESIZE, SETTINGS, PREFERENCES, EMOJI, CLIPBOARD, THEMES, LANGUAGES, TEXT_EDIT, SHORTCUTS));
         if (gifAvailable) out.add(GIF);
         return out;
     }
@@ -55,6 +56,7 @@ final class StripTools {
             case LANGUAGES: return ModernIconView.ICON_GLOBE_LANG;
             case GIF: return ModernIconView.ICON_GIF_BOX;
             case PREFERENCES: return ModernIconView.ICON_SLIDERS_PREFS; // same sliders as the Preferences row in settings
+            case SHORTCUTS: return ModernIconView.ICON_BOLT; // same bolt as the Word shortcuts row in settings
             default: return ModernIconView.ICON_TEXT_CURSOR;
         }
     }

@@ -315,6 +315,7 @@ public class MainActivity extends Activity {
         if ("themes".equals(openScreen)) openThemeAndStyleScreen();
         else if ("languages".equals(openScreen)) openLanguagesScreen();
         else if ("preferences".equals(openScreen)) openPreferencesScreen();
+        else if ("shortcuts".equals(openScreen)) openShortcutsScreen();
 
         FrameLayout rootContainer = new FrameLayout(this);
         rootContainer.setLayoutParams(new ViewGroup.LayoutParams(

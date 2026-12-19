@@ -2345,6 +2345,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             case StripTools.THEMES: return uiText("الثيمات", "Themes", "Temas");
             case StripTools.LANGUAGES: return uiText("اللغات", "Languages", "Idiomas");
             case StripTools.PREFERENCES: return uiText("التفضيلات", "Preferences", "Preferencias");
+            case StripTools.SHORTCUTS: return uiText("الاختصارات", "Shortcuts", "Atajos");
             case StripTools.GIF: return "GIF";
             default: return uiText("تحرير النص", "Text editing", "Edición de texto");
         }
@@ -2398,6 +2399,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 case StripTools.THEMES: openSettingsScreen("themes"); break;
                 case StripTools.LANGUAGES: openSettingsScreen("languages"); break;
                 case StripTools.PREFERENCES: openSettingsScreen("preferences"); break;
+                case StripTools.SHORTCUTS: openSettingsScreen("shortcuts"); break;
                 case StripTools.GIF:
                     if (!editorAcceptsGif()) {
                         showKbToast(uiText("هذا التطبيق لا يتيح إرسال GIF هنا",
