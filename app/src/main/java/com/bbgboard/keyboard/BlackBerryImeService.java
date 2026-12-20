@@ -1473,14 +1473,47 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private String textBefore90(InputConnection ic) {
         long now = SystemClock.uptimeMillis();
         String c = textCache.get(now);
-        if (c != null) return c;
+        if (c != null) {
+            scheduleTextCacheCheck();
+            return c;
+        }
+        String s = readTextBefore90(ic);
+        textCache.put(s, now);
+        return s;
+    }
+
+    private static String readTextBefore90(InputConnection ic) {
         CharSequence cs = ic.getTextBeforeCursor(90, 0);
         String s = cs == null ? "" : cs.toString();
         // Apps like Samsung Notes keep a placeholder char (U+FFFC "OBJ") in the text for each
         // inserted image/GIF; treat it as a plain space (same length) so it is never read as a word.
         if (s.indexOf('\uFFFC') >= 0) s = s.replace('\uFFFC', ' ');
-        textCache.put(s, now);
         return s;
+    }
+
+    // Once typing pauses, the kept text is compared with the field's real text: if they differ,
+    // it is dropped (and noted in the error log), so a wrong copy never outlives the pause.
+    private static final long TEXT_CACHE_CHECK_MS = 400L;
+    private final Runnable textCacheCheck = () -> {
+        try {
+            String kept = textCache.get(SystemClock.uptimeMillis());
+            InputConnection ic = getCurrentInputConnection();
+            if (kept == null || ic == null) return;
+            String real = readTextBefore90(ic);
+            if (!real.endsWith(kept) && !kept.endsWith(real)) {
+                AppLogger.log("BlackBerryImeService", "typing cache differed from the field ("
+                        + kept.length() + " vs " + real.length() + " chars)", null);
+                invalidateTextCache();
+                refreshPredictions();
+            }
+        } catch (Exception e) {
+            AppLogger.log("BlackBerryImeService", "textCacheCheck", e);
+        }
+    };
+
+    private void scheduleTextCacheCheck() {
+        uiHandler.removeCallbacks(textCacheCheck);
+        uiHandler.postDelayed(textCacheCheck, TEXT_CACHE_CHECK_MS);
     }
 
     private CharSequence textBefore(InputConnection ic, int n) {
