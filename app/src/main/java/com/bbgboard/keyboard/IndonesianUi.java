@@ -45,6 +45,7 @@ final class IndonesianUi {
         TEXT.put("GIF copied — paste it here", "GIF disalin — tempel di sini");
         TEXT.put("Text editing", "Edit teks");
         TEXT.put("Shortcuts", "Pintasan");
+        TEXT.put("Preferences", "Preferensi");
         TEXT.put("Settings", "Setelan");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Papan klip");

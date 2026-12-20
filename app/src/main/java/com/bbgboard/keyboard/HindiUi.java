@@ -47,6 +47,7 @@ final class HindiUi {
         TEXT.put("GIF copied — paste it here", "GIF कॉपी हो गया — यहाँ पेस्ट करें");
         TEXT.put("Text editing", "टेक्स्ट संपादन");
         TEXT.put("Shortcuts", "शॉर्टकट");
+        TEXT.put("Preferences", "प्राथमिकताएँ");
         TEXT.put("Settings", "सेटिंग्स");
         TEXT.put("Emoji", "इमोजी");
         TEXT.put("Clipboard", "क्लिपबोर्ड");

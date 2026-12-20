@@ -45,6 +45,7 @@ final class GermanUi {
         TEXT.put("GIF copied — paste it here", "GIF kopiert – hier einfügen");
         TEXT.put("Text editing", "Textbearbeitung");
         TEXT.put("Shortcuts", "Kürzel");
+        TEXT.put("Preferences", "Präferenzen");
         TEXT.put("Settings", "Einstellungen");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Zwischenablage");

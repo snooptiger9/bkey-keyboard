@@ -46,6 +46,7 @@ final class ItalianUi {
         TEXT.put("GIF copied — paste it here", "GIF copiata — incollala qui");
         TEXT.put("Text editing", "Modifica del testo");
         TEXT.put("Shortcuts", "Scorciatoie");
+        TEXT.put("Preferences", "Preferenze");
         TEXT.put("Settings", "Impostazioni");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Appunti");

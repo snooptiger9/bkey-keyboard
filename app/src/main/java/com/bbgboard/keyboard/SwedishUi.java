@@ -45,6 +45,7 @@ final class SwedishUi {
         TEXT.put("GIF copied — paste it here", "GIF kopierad — klistra in den här");
         TEXT.put("Text editing", "Textredigering");
         TEXT.put("Shortcuts", "Genvägar");
+        TEXT.put("Preferences", "Preferenser");
         TEXT.put("Settings", "Inställningar");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Urklipp");

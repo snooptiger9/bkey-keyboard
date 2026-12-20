@@ -46,6 +46,7 @@ final class TurkishUi {
         TEXT.put("GIF copied — paste it here", "GIF kopyalandı — buraya yapıştırın");
         TEXT.put("Text editing", "Metin düzenleme");
         TEXT.put("Shortcuts", "Kısayollar");
+        TEXT.put("Preferences", "Tercihler");
         TEXT.put("Settings", "Ayarlar");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Pano");

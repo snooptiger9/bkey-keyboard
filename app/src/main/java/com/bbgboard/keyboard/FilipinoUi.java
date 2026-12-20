@@ -45,6 +45,7 @@ final class FilipinoUi {
         TEXT.put("GIF copied — paste it here", "Nakopya ang GIF — i-paste dito");
         TEXT.put("Text editing", "Pag-edit ng teksto");
         TEXT.put("Shortcuts", "Mga shortcut");
+        TEXT.put("Preferences", "Mga kagustuhan");
         TEXT.put("Settings", "Mga Setting");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Clipboard");

@@ -45,6 +45,7 @@ final class CatalanUi {
         TEXT.put("GIF copied — paste it here", "GIF copiat — enganxa'l aquí");
         TEXT.put("Text editing", "Edició de text");
         TEXT.put("Shortcuts", "Dreceres");
+        TEXT.put("Preferences", "Preferències");
         TEXT.put("Settings", "Configuració");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Porta-retalls");

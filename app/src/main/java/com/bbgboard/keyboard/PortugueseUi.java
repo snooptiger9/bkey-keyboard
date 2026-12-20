@@ -48,6 +48,7 @@ final class PortugueseUi {
         TEXT.put("GIF copied — paste it here", "GIF copiado — cole-o aqui");
         TEXT.put("Text editing", "Edição de texto");
         TEXT.put("Shortcuts", "Atalhos");
+        TEXT.put("Preferences", "Preferências");
         TEXT.put("Settings", "Configurações");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Área de transferência");

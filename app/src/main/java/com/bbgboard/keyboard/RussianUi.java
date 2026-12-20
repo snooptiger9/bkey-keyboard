@@ -45,6 +45,7 @@ final class RussianUi {
         TEXT.put("GIF copied — paste it here", "GIF скопирован — вставьте его сюда");
         TEXT.put("Text editing", "Редактирование текста");
         TEXT.put("Shortcuts", "Сокращения");
+        TEXT.put("Preferences", "Предпочтения");
         TEXT.put("Settings", "Настройки");
         TEXT.put("Emoji", "Эмодзи");
         TEXT.put("Clipboard", "Буфер обмена");

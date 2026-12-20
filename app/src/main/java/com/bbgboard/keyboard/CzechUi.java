@@ -45,6 +45,7 @@ final class CzechUi {
         TEXT.put("GIF copied — paste it here", "GIF zkopírován — vložte ho sem");
         TEXT.put("Text editing", "Úprava textu");
         TEXT.put("Shortcuts", "Zkratky");
+        TEXT.put("Preferences", "Předvolby");
         TEXT.put("Settings", "Nastavení");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Schránka");

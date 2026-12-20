@@ -45,6 +45,7 @@ final class MalayUi {
         TEXT.put("GIF copied — paste it here", "GIF disalin — tampalkannya di sini");
         TEXT.put("Text editing", "Pengeditan teks");
         TEXT.put("Shortcuts", "Pintasan");
+        TEXT.put("Preferences", "Keutamaan");
         TEXT.put("Settings", "Tetapan");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Papan keratan");

@@ -45,6 +45,7 @@ final class UkrainianUi {
         TEXT.put("GIF copied — paste it here", "GIF скопійовано — вставте його сюди");
         TEXT.put("Text editing", "Редагування тексту");
         TEXT.put("Shortcuts", "Скорочення");
+        TEXT.put("Preferences", "Уподобання");
         TEXT.put("Settings", "Налаштування");
         TEXT.put("Emoji", "Емодзі");
         TEXT.put("Clipboard", "Буфер обміну");

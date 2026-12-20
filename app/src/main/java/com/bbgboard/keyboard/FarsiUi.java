@@ -46,6 +46,7 @@ final class FarsiUi {
         TEXT.put("GIF copied — paste it here", "GIF کپی شد — اینجا جای‌گذاری کنید");
         TEXT.put("Text editing", "ویرایش متن");
         TEXT.put("Shortcuts", "میان‌برها");
+        TEXT.put("Preferences", "ترجیحات");
         TEXT.put("Settings", "تنظیمات");
         TEXT.put("Emoji", "ایموجی");
         TEXT.put("Clipboard", "کلیپ‌بورد");

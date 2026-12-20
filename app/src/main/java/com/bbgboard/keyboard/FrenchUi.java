@@ -46,6 +46,7 @@ final class FrenchUi {
         TEXT.put("GIF copied — paste it here", "GIF copié — collez-le ici");
         TEXT.put("Text editing", "Modification du texte");
         TEXT.put("Shortcuts", "Raccourcis");
+        TEXT.put("Preferences", "Préférences");
         TEXT.put("Settings", "Paramètres");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Presse-papiers");

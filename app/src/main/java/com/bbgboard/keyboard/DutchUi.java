@@ -45,6 +45,7 @@ final class DutchUi {
         TEXT.put("GIF copied — paste it here", "GIF gekopieerd — plak hem hier");
         TEXT.put("Text editing", "Tekst bewerken");
         TEXT.put("Shortcuts", "Snelkoppelingen");
+        TEXT.put("Preferences", "Voorkeuren");
         TEXT.put("Settings", "Instellingen");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Klembord");

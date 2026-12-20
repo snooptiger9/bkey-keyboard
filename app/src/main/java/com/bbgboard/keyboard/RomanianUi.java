@@ -45,6 +45,7 @@ final class RomanianUi {
         TEXT.put("GIF copied — paste it here", "GIF copiat — lipește-l aici");
         TEXT.put("Text editing", "Editare text");
         TEXT.put("Shortcuts", "Comenzi rapide");
+        TEXT.put("Preferences", "Preferințe");
         TEXT.put("Settings", "Setări");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Clipboard");

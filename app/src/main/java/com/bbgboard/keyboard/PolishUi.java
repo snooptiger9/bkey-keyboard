@@ -45,6 +45,7 @@ final class PolishUi {
         TEXT.put("GIF copied — paste it here", "GIF skopiowany — wklej go tutaj");
         TEXT.put("Text editing", "Edycja tekstu");
         TEXT.put("Shortcuts", "Skróty");
+        TEXT.put("Preferences", "Preferencje");
         TEXT.put("Settings", "Ustawienia");
         TEXT.put("Emoji", "Emoji");
         TEXT.put("Clipboard", "Schowek");

@@ -46,6 +46,7 @@ final class UrduUi {
         TEXT.put("GIF copied — paste it here", "GIF کاپی ہو گیا — یہاں پیسٹ کریں");
         TEXT.put("Text editing", "متن میں ترمیم");
         TEXT.put("Shortcuts", "شارٹ کٹس");
+        TEXT.put("Preferences", "ترجیحات");
         TEXT.put("Settings", "ترتیبات");
         TEXT.put("Emoji", "ایموجی");
         TEXT.put("Clipboard", "کلپ بورڈ");
