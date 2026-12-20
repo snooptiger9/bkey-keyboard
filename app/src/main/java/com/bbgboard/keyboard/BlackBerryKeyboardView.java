@@ -1452,6 +1452,12 @@ public class BlackBerryKeyboardView extends View {
         return getBottomRowHeight();
     }
 
+    /** The space between the bottom row of keys and the bottom of this view. */
+    public float getBelowBottomRowPx() {
+        int h = getHeight() > 0 ? getHeight() : getMeasuredHeight();
+        return Math.max(0f, h - contentHeightForScale(fittedScale()) + extraBottomRowGapPx());
+    }
+
     public float getBottomRowEdgeInsetPx(int widthPx) {
         return isSplitKeyboardActive(widthPx) ? widthPx * 0.03f : SIDE_MARGIN_DP * density;
     }

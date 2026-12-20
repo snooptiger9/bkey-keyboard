@@ -1986,6 +1986,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (keyboardView == null) return;
         try {
             int color = keyboardView.getNavBarColor();
+            // Under the emoji window the navigation area takes the bottom bar's color.
+            if (emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE) color = sugBarC();
             // Painted with the search bar open too: the bar is solid now, and in one-handed mode
             // the strip beside the keys would otherwise show the app behind (white).
             if (rootContainer != null) rootContainer.setBackgroundColor(color);
@@ -2315,6 +2317,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             clipboardDrawerView.setVisibility(View.GONE);
             emojiDrawerView.setVisibility(View.GONE);
             if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
+            if (fromEmoji) applyNavigationBarColor();
             if (fromEmoji) {
                 keyboardView.animate().cancel();
                 keyboardView.setAlpha(1f);
@@ -2361,6 +2364,26 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (lp != null && lp.height != tall) {
             lp.height = tall;
             emojiDrawerView.setLayoutParams(lp);
+        }
+        // The bottom bar sits exactly where the keys' bottom row is: same height, same gap below.
+        if (emojiBarView != null && emojiBarView.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+            FrameLayout.LayoutParams bar = (FrameLayout.LayoutParams) emojiBarView.getLayoutParams();
+            int barH = Math.round(keyboardView.getBottomRowHeightPx());
+            int below = Math.round(keyboardView.getBelowBottomRowPx());
+            // The bar's color fills the gap under it too (and the navigation area below), so the
+            // bottom of the window is one piece, as on Gboard.
+            if (barH > 0 && (bar.height != barH + below || emojiBarView.getPaddingBottom() != below)) {
+                bar.height = barH + below;
+                emojiBarView.setPadding(emojiBarView.getPaddingLeft(), 0, emojiBarView.getPaddingRight(), below);
+                emojiBarView.setLayoutParams(bar);
+                int pad = barH + below + dp(4);
+                if (emojiSectionsHost != null) emojiSectionsHost.setPadding(emojiSectionsHost.getPaddingLeft(),
+                        emojiSectionsHost.getPaddingTop(), emojiSectionsHost.getPaddingRight(), pad);
+                if (gifGrid != null) gifGrid.setPadding(gifGrid.getPaddingLeft(), gifGrid.getPaddingTop(),
+                        gifGrid.getPaddingRight(), pad);
+                if (kaomojiGrid != null) kaomojiGrid.setPadding(kaomojiGrid.getPaddingLeft(),
+                        kaomojiGrid.getPaddingTop(), kaomojiGrid.getPaddingRight(), pad);
+            }
         }
     }
 
@@ -2540,6 +2563,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             clipboardDrawerView.setVisibility(View.GONE);
             emojiDrawerView.setVisibility(View.GONE);
             toolsPanelView.setVisibility(View.VISIBLE);
+            applyNavigationBarColor();
             fadeIn(toolsGrid, 8, 200);
             updateInlineStripVisibility();
             updateOneHandedSwitchButton();
@@ -2940,6 +2964,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             emojiDrawerView.setVisibility(View.GONE);
             if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
             clipboardDrawerView.setVisibility(View.VISIBLE);
+            applyNavigationBarColor();
             fadeIn(clipboardDrawerView, 10, 260);
             updateInlineStripVisibility();
             updateOneHandedSwitchButton();
@@ -3214,6 +3239,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             b.setBackground(roundedBg(keyBgC(), 12));
         }
         fadeIn(emojiDrawerView, 10, 260);
+        applyNavigationBarColor();
         rollSmileyTab();
         updateInlineStripVisibility();
         updateOneHandedSwitchButton();
@@ -6703,6 +6729,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.setVisibility(View.GONE);
         }
         if (emojiDrawerView != null) emojiDrawerView.setVisibility(View.VISIBLE);
+        applyNavigationBarColor();
         if (wasEmojiSearch) {
             gifQueryBuilder.setLength(0);
             // Emoji picked from the search show up in "Recently used" right away.
