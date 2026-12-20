@@ -68,12 +68,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private static final class NavBarSpace {
         static void reserve(View root) {
             root.setOnApplyWindowInsetsListener((v, insets) -> {
-                // The IME's own bar (back / hide-keyboard buttons) is reported as a caption bar,
-                // so it counts too: the keyboard rises while those buttons show, and drops when they don't.
-                android.graphics.Insets nav = insets.getInsets(
-                        android.view.WindowInsets.Type.navigationBars() | android.view.WindowInsets.Type.captionBar());
-                // The whole bar's height, so no key sits under it (as on Android 14).
-                int bottom = nav.bottom;
+                android.graphics.Insets nav = insets.getInsets(android.view.WindowInsets.Type.navigationBars());
+                // The IME's own bar (back / hide-keyboard buttons) is reported as a caption bar:
+                // the keyboard clears it fully while those buttons show, and drops when they don't.
+                int caption = insets.getInsets(android.view.WindowInsets.Type.captionBar()).bottom;
+                // Otherwise 75% of the bar's height, which matches where it sits on Android 14.
+                int bottom = Math.max(Math.round(nav.bottom * 0.75f), caption);
                 if (v.getPaddingLeft() != nav.left || v.getPaddingRight() != nav.right || v.getPaddingBottom() != bottom) {
                     v.setPadding(nav.left, v.getPaddingTop(), nav.right, bottom);
                 }
