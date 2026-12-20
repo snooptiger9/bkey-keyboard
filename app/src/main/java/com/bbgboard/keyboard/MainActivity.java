@@ -5208,73 +5208,9 @@ public class MainActivity extends Activity {
                 false,
                 this::openErrorLogScreen
         ));
-        dataCard.addView(createMenuRow(
-                ModernIconView.ICON_GLOBE_LANG,
-                tr("فحص دعم الترجمة", "Translation support check"),
-                null,
-                false,
-                this::checkTranslationSupport
-        ));
         root.addView(dataCard);
     }
 
-    /** Shows whether this phone has Android's on-device translation service, and its languages. */
-    private void checkTranslationSupport() {
-        if (android.os.Build.VERSION.SDK_INT < 31) {
-            showTranslationCheck(tr("تحتاج أندرويد 12 أو أحدث.", "Needs Android 12 or newer."));
-            return;
-        }
-        new Thread(() -> {
-            String msg;
-            try {
-                msg = translationSupportText();
-            } catch (Exception e) {
-                AppLogger.log("MainActivity", "checkTranslationSupport()", e);
-                msg = e.getClass().getSimpleName() + ": " + e.getMessage();
-            }
-            final String text = msg;
-            runOnUiThread(() -> showTranslationCheck(text));
-        }, "translation-check").start();
-    }
-
-    @android.annotation.TargetApi(31)
-    private String translationSupportText() {
-        android.view.translation.TranslationManager tm =
-                getSystemService(android.view.translation.TranslationManager.class);
-        if (tm == null) return tr("لا توجد خدمة ترجمة في هذا الجوال.", "This phone has no translation service.");
-        java.util.Set<android.view.translation.TranslationCapability> caps = tm.getOnDeviceTranslationCapabilities(
-                android.view.translation.TranslationSpec.DATA_FORMAT_TEXT,
-                android.view.translation.TranslationSpec.DATA_FORMAT_TEXT);
-        if (caps == null || caps.isEmpty()) {
-            return tr("الخدمة موجودة، لكن بدون أي لغات.", "The service is there, but with no languages.");
-        }
-        int onDevice = 0, toDownload = 0;
-        java.util.TreeSet<String> arabic = new java.util.TreeSet<>();
-        for (android.view.translation.TranslationCapability c : caps) {
-            int st = c.getState();
-            if (st == android.view.translation.TranslationCapability.STATE_ON_DEVICE) onDevice++;
-            else if (st == android.view.translation.TranslationCapability.STATE_AVAILABLE_TO_DOWNLOAD) toDownload++;
-            String from = c.getSourceSpec().getLocale().getLanguage();
-            String to = c.getTargetSpec().getLocale().getLanguage();
-            if ("ar".equals(from) || "ar".equals(to)) {
-                arabic.add(from + " → " + to + (st == android.view.translation.TranslationCapability.STATE_ON_DEVICE ? " ✓" : ""));
-            }
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(tr("أزواج اللغات: ", "Language pairs: ")).append(caps.size())
-                .append(tr("\nعلى الجهاز: ", "\nOn device: ")).append(onDevice)
-                .append(tr("\nللتنزيل: ", "\nTo download: ")).append(toDownload);
-        if (!arabic.isEmpty()) sb.append(tr("\n\nالعربية:\n", "\n\nArabic:\n")).append(String.join("\n", arabic));
-        return sb.toString();
-    }
-
-    private void showTranslationCheck(String text) {
-        new android.app.AlertDialog.Builder(this)
-                .setTitle(tr("فحص دعم الترجمة", "Translation support check"))
-                .setMessage(text)
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
-    }
 
     private void openBackupScreen() {
         LinearLayout root = createSubScreenTemplate(tr("النسخ الاحتياطي والاستعادة", "Backup & restore"), this::openAboutScreen);
