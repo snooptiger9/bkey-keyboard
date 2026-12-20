@@ -2519,9 +2519,9 @@ public class BlackBerryKeyboardView extends View {
         List<KeyDef> row2 = new ArrayList<>();
         for (char c : "asdfghjklşi".toCharArray()) row2.add(turkishKey(String.valueOf(c), TURKISH_Q_ALTS));
         List<KeyDef> row3 = new ArrayList<>();
-        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.5f));
+        row3.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.3f));
         for (char c : "zxcvbnmöç".toCharArray()) row3.add(turkishKey(String.valueOf(c), TURKISH_Q_ALTS));
-        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.5f));
+        row3.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.3f));
         return Arrays.asList(row1, row2, row3);
     }
 
@@ -3059,7 +3059,8 @@ public class BlackBerryKeyboardView extends View {
         float rightStartX = edgeW + halfW + gapW;
 
         float topY = contentTopOffset + sugH + barKeyGapPx();
-        // The asdf row: second letter row, one further down when the number row is on top.
+        // The asdf row: second letter row, one further down when the number row is on top. As on
+        // Gboard, it sits half a key in from each side when it has one key fewer than the row above.
         final int asdfRow = numberRowShown ? 2 : 1;
         for (int rIdx = 0; rIdx < rows.size(); rIdx++) {
             List<KeyDef> row = rows.get(rIdx);
@@ -3070,7 +3071,7 @@ public class BlackBerryKeyboardView extends View {
 
             if (splitActive && rIdx != rows.size() - 1) {
 
-                float indent = (rIdx == asdfRow && !isArabic && !isSymbols && row.size() == 9)
+                float indent = (rIdx == asdfRow && !isArabic && !isSymbols && row.size() == rows.get(rIdx - 1).size() - 1)
                         ? ENGLISH_ROW2_INDENT_KEYS * halfW / 5.5f : 0f;
                 layoutSplitRow(row, topY, rowH, leftStartX + indent, halfW - indent, rightStartX, halfW - indent);
             } else {
@@ -3089,7 +3090,7 @@ public class BlackBerryKeyboardView extends View {
                 for (KeyDef k : row) totalWeight += bottomRowWeight(k, bottomRowTablet);
                 float leftX = rowEdge;
                 // The bkey style fills this row to both edges, as the classic keyboard does.
-                if (!splitActive && rIdx == asdfRow && !isArabic && !isSymbols && row.size() == 9
+                if (!splitActive && rIdx == asdfRow && !isArabic && !isSymbols && row.size() == rows.get(rIdx - 1).size() - 1
                         && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS) {
 
                     float pad = availRowW * ENGLISH_ROW2_INDENT_KEYS / (totalWeight + 2f * ENGLISH_ROW2_INDENT_KEYS);
