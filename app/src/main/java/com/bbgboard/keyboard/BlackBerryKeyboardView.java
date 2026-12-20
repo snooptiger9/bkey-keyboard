@@ -2998,9 +2998,13 @@ public class BlackBerryKeyboardView extends View {
         // when commitResizePreview() applies the final chosen scale.
         // A little free space under the bottom row, so its lower edge stays clear of the
         // system's navigation-gesture zone (touches inside it never reach the keys).
-        int totalHeight = (int) contentHeightForScale(fittedScale()) + Math.round(bottomSafeDp * density);
+        // Plus 1dp, so the keys sit a touch higher above the bottom of the screen.
+        int totalHeight = (int) contentHeightForScale(fittedScale()) + Math.round(bottomSafeDp * density)
+                + Math.round(KEYS_LIFT_DP * density);
         setMeasuredDimension(w, totalHeight);
     }
+
+    private static final float KEYS_LIFT_DP = 1f;
 
     @Override
     public android.view.WindowInsets onApplyWindowInsets(android.view.WindowInsets insets) {
