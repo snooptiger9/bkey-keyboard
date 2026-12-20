@@ -4335,6 +4335,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     public boolean onSwipeSelectAll() {
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return false;
+        // As with the swipe delete: the word being composed is ended before selecting.
+        finishRomanComposing();
         if (keyboardPrefs != null && keyboardPrefs.getSwipeSelectMode() == 1) {
             try {
                 return selectCurrentParagraph(ic);
