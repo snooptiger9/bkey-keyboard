@@ -122,12 +122,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (hindiComposer != null) hindiComposer.finish();
     }
 
-    /** Forgets any word being typed in English letters without touching the text on screen. */
-    private void resetRomanComposing() {
-        composer().reset();
-        if (hindiComposer != null) hindiComposer.reset();
-    }
-
     /** True when typed letters are Hindi written with English letters (the default Hindi layout). */
     private boolean hindiTranslitActive() {
         return keyboardView != null && keyboardView.isHindi() && keyboardPrefs.getHindiLayout() == 0
@@ -4280,7 +4274,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     public boolean onSwipeLeftDeleteWord() {
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return false;
-        resetRomanComposing();
+        // The word being composed (Bangla, Hindi) is ended in the field first, so the delete
+        // below and the next letter never act on a composing region the keyboard forgot.
+        finishRomanComposing();
 
         android.view.inputmethod.ExtractedTextRequest selReq = new android.view.inputmethod.ExtractedTextRequest();
         android.view.inputmethod.ExtractedText selEt = ic.getExtractedText(selReq, 0);
