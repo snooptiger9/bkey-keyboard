@@ -1,9 +1,14 @@
 name: Play fix (Google Play only)
 
 # Run by hand only (Actions > Play fix > Run workflow). Builds the Google Play bundle with the
-# next versionCode, named "N.1", for a fix that only Play needs. No GitHub release, no commit.
+# versionCode N+fix, named "N.fix", for a fix that only Play needs. No GitHub release, no commit.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      fix:
+        description: "Fix number (1 = N.1, 2 = N.2, ...)"
+        required: true
+        default: "1"
 
 jobs:
   bundle:
@@ -40,7 +45,7 @@ jobs:
       - name: Build Google Play app bundle
         run: |
           chmod +x gradlew
-          ./gradlew bundlePlayRelease --no-daemon -PplayTargetSdk=36 -PplayFix
+          ./gradlew bundlePlayRelease --no-daemon -PplayTargetSdk=36 -PplayFix=${{ inputs.fix }}
 
       - name: Upload Google Play app bundle
         uses: actions/upload-artifact@v4

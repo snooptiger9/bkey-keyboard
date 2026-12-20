@@ -87,12 +87,15 @@ android {
         }
     }
 
-    // Play-only fix build (the manual "Play fix" workflow passes -PplayFix): the next
-    // versionCode, named "N.1", for Google Play alone. The next normal release skips that code.
+    // Play-only fix build (the manual "Play fix" workflow passes -PplayFix=F): versionCode
+    // N+F, named "N.F", for Google Play alone. The next normal release skips past those codes.
     if (project.hasProperty('playFix')) {
+        def fixArg = project.property('playFix').toString()
+        def fix = fixArg.isEmpty() ? 1 : Integer.parseInt(fixArg)
+        if (fix < 1 || fix > 9) throw new GradleException("playFix must be 1..9")
         def baseCode = defaultConfig.versionCode
-        productFlavors.play.versionCode = baseCode + 1
-        productFlavors.play.versionName = "${baseCode}.1"
+        productFlavors.play.versionCode = baseCode + fix
+        productFlavors.play.versionName = "${baseCode}.${fix}"
     }
 
     sourceSets {
