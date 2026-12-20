@@ -25,7 +25,7 @@ final class StripTools {
 
     /** How many tools the bar holds at most. */
     static final int MAX_IN_BAR = 5;
-    static final List<String> DEFAULT_BAR = Arrays.asList(CLIPBOARD, EMOJI, SETTINGS);
+    static final List<String> DEFAULT_BAR = Arrays.asList(CLIPBOARD, SETTINGS);
 
     /** Every tool, in the order of the panel's tiles. GIF exists only in bkey Plus. */
     static List<String> all(boolean gifAvailable) {
