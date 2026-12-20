@@ -1118,12 +1118,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         searchFieldIcon = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
         searchFieldIcon.setStyle(0.9f, 1.7f);
-        // Tapping the magnifier searches, like Enter, but only once something is typed.
-        searchFieldIcon.setOnClickListener(v -> {
-            if (!gifSearchFocused || gifQueryBuilder.toString().trim().isEmpty()) return;
-            soundController.playKeyClick();
-            closeGifSearchKeyboard(true);
-        });
         LinearLayout.LayoutParams lpMag = new LinearLayout.LayoutParams(dp(29), dp(29));
         lpMag.rightMargin = dp(10);
         gifBarRow.addView(searchFieldIcon, lpMag);
