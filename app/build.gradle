@@ -87,6 +87,14 @@ android {
         }
     }
 
+    // Play-only fix build (the manual "Play fix" workflow passes -PplayFix): the next
+    // versionCode, named "N.1", for Google Play alone. The next normal release skips that code.
+    if (project.hasProperty('playFix')) {
+        def baseCode = defaultConfig.versionCode
+        productFlavors.play.versionCode = baseCode + 1
+        productFlavors.play.versionName = "${baseCode}.1"
+    }
+
     sourceSets {
         // Play uses the same manifest overlay and strings as lite (no INTERNET, no photo access).
         play {
