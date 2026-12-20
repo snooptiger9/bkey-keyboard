@@ -23,9 +23,13 @@
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
 <p align="center">
-<a href="#fr-download"><img src="docs/images/badges/dl_bkey_fr.png" alt="Télécharger bkey (APK)" width="300"></a>
+<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="Obtenir bkey sur Google Play" height="56"></a>
 &nbsp;
-<a href="#fr-download"><img src="docs/images/badges/dl_plus_fr.png" alt="Télécharger bkey Plus (APK)" width="300"></a>
+<a href="https://apt.izzysoft.de/packages/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="Obtenir bkey sur IzzyOnDroid" height="56"></a>
+<br>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v339.apk"><img src="docs/images/badges/gh_bkey_fr.png" alt="Télécharger bkey (APK)" height="56"></a>
+&nbsp;
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v339.apk"><img src="docs/images/badges/gh_plus_fr.png" alt="Télécharger bkey Plus (APK)" height="56"></a>
 </p>
 
 Si ce projet vous est utile, une <img src="docs/icons/star.svg" width="22" height="22" align="absmiddle" alt=""> étoile nous ferait très plaisir.
@@ -158,7 +162,7 @@ charge l'arabe, l'anglais, l'espagnol, l'hindi, le français, l'ourdou, l'indon�
 
 ### Téléchargement <img src="docs/icons/download.svg" width="24" height="24" align="absmiddle" alt="">
 
-> **Sources officielles uniquement :** bkey est publié uniquement dans les Releases de ce dépôt, sur IzzyOnDroid et sur APKPure. Les copies provenant d'ailleurs, y compris les versions modifiées issues de forks, ne sont pas officielles et peuvent être dangereuses.
+> **Sources officielles uniquement :** bkey est publié uniquement dans les Releases de ce dépôt, sur Google Play, sur IzzyOnDroid et sur APKPure. Les copies provenant d'ailleurs, y compris les versions modifiées issues de forks, ne sont pas officielles et peuvent être dangereuses.
 
 Deux versions, choisissez celle qui vous convient :
 

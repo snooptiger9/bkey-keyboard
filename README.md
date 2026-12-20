@@ -27,9 +27,13 @@
 </div>
 
 <p align="center">
-<a href="#en-download"><img src="docs/images/badges/dl_bkey_en.png" alt="Download bkey (APK)" width="300"></a>
+<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="Get bkey on Google Play" height="56"></a>
 &nbsp;
-<a href="#en-download"><img src="docs/images/badges/dl_plus_en.png" alt="Download bkey Plus (APK)" width="300"></a>
+<a href="https://apt.izzysoft.de/packages/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="Get bkey on IzzyOnDroid" height="56"></a>
+<br>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v339.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="Download bkey (APK)" height="56"></a>
+&nbsp;
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v339.apk"><img src="docs/images/badges/gh_plus_en.png" alt="Download bkey Plus (APK)" height="56"></a>
 </p>
 
 If you find this useful, a <img src="docs/icons/star.svg" width="22" height="22" align="absmiddle" alt=""> star would mean a lot.
@@ -162,7 +166,7 @@ tailored experience for each.
 
 ### Download <img src="docs/icons/download.svg" width="24" height="24" align="absmiddle" alt="">
 
-> **Official sources only:** bkey is published only on this repository's Releases, IzzyOnDroid and APKPure. Copies anywhere else, including modified versions from forks, are not official and may be unsafe.
+> **Official sources only:** bkey is published only on this repository's Releases, Google Play, IzzyOnDroid and APKPure. Copies anywhere else, including modified versions from forks, are not official and may be unsafe.
 
 Two builds — pick the one that fits you:
 

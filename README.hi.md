@@ -23,9 +23,13 @@
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
 <p align="center">
-<a href="#hi-download"><img src="docs/images/badges/dl_bkey_en.png" alt="bkey (APK) डाउनलोड करें" width="300"></a>
+<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="Google Play पर bkey पाएं" height="56"></a>
 &nbsp;
-<a href="#hi-download"><img src="docs/images/badges/dl_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" width="300"></a>
+<a href="https://apt.izzysoft.de/packages/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="bkey को IzzyOnDroid से पाएँ" height="56"></a>
+<br>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v339.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="56"></a>
+&nbsp;
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v339.apk"><img src="docs/images/badges/gh_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" height="56"></a>
 </p>
 
 अगर यह आपके काम आए, तो एक <img src="docs/icons/star.svg" width="22" height="22" align="absmiddle" alt=""> स्टार से बहुत हौसला मिलेगा।
@@ -157,7 +161,7 @@
 
 ### डाउनलोड <img src="docs/icons/download.svg" width="24" height="24" align="absmiddle" alt="">
 
-> **केवल आधिकारिक स्रोत:** bkey केवल इस रिपॉज़िटरी के Releases, IzzyOnDroid और APKPure पर प्रकाशित होता है। कहीं और की कॉपी, जिसमें fork से बने बदले हुए संस्करण भी शामिल हैं, आधिकारिक नहीं हैं और असुरक्षित हो सकती हैं।
+> **केवल आधिकारिक स्रोत:** bkey केवल इस रिपॉज़िटरी के Releases, Google Play, IzzyOnDroid और APKPure पर प्रकाशित होता है। कहीं और की कॉपी, जिसमें fork से बने बदले हुए संस्करण भी शामिल हैं, आधिकारिक नहीं हैं और असुरक्षित हो सकती हैं।
 
 दो संस्करण: जो आपके लिए बेहतर हो वह चुनें:
 
