@@ -28,9 +28,9 @@
 &nbsp;
 <a href="https://apt.izzysoft.de/packages/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="bkey को IzzyOnDroid से पाएँ" height="56"></a>
 <br>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v339.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="56"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v340.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="56"></a>
 &nbsp;
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v339.apk"><img src="docs/images/badges/gh_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" height="56"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v340.apk"><img src="docs/images/badges/gh_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" height="56"></a>
 </p>
 
 अगर यह आपके काम आए, तो एक <img src="docs/icons/star.svg" width="22" height="22" align="absmiddle" alt=""> स्टार से बहुत हौसला मिलेगा।
@@ -178,7 +178,7 @@
 #### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (अनुशंसित)
 
 <p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v339.apk"><img src="docs/images/badges/dl_bkey_en.png" alt="bkey (APK) डाउनलोड करें" width="300"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v340.apk"><img src="docs/images/badges/dl_bkey_en.png" alt="bkey (APK) डाउनलोड करें" width="300"></a>
 &nbsp;
 <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Google Play पर bkey पाएं" width="300"></a>
 &nbsp;
@@ -190,7 +190,7 @@
 #### <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus
 
 <p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v339.apk"><img src="docs/images/badges/dl_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" width="300"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v340.apk"><img src="docs/images/badges/dl_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" width="300"></a>
 &nbsp;
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.snooptiger9.bkey%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsnooptiger9%2Fbkey-keyboard%22%2C%22author%22%3A%22snooptiger9%22%2C%22name%22%3A%22bkey%20Plus%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Ebkey-plus-v%5B0-9%5D%2B%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D"><img src="docs/images/badges/ob_plus_en.png" alt="bkey Plus को Obtainium में जोड़ें" width="300"></a>
 </p>
