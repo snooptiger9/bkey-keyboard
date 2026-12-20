@@ -42,8 +42,8 @@ android {
         // Only the Google Play bundle built by CI passes -PplayTargetSdk=36; every other build stays on 34.
         targetSdk Integer.parseInt(String.valueOf(project.findProperty('playTargetSdk') ?: '34'))
 
-        versionCode 339
-        versionName "339.0"
+        versionCode 340
+        versionName "340.0"
         buildConfigField "int", "BETA_NUMBER", "0"
     }
 
