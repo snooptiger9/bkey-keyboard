@@ -1988,7 +1988,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             int color = keyboardView.getNavBarColor();
             // Painted with the search bar open too: the bar is solid now, and in one-handed mode
             // the strip beside the keys would otherwise show the app behind (white).
-            if (rootContainer != null) rootContainer.setBackgroundColor(color);
+            if (rootContainer != null) {
+                boolean panel = emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE;
+                if (panel) {
+                    // Behind the emoji window's rounded corners the app shows, not this color.
+                    float r = dp(PANEL_CORNER_DP);
+                    GradientDrawable bg = new GradientDrawable();
+                    bg.setColor(color);
+                    bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+                    rootContainer.setBackground(bg);
+                } else {
+                    rootContainer.setBackgroundColor(color);
+                }
+            }
             android.view.Window w = getWindow() != null ? getWindow().getWindow() : null;
             if (w == null) return;
             w.setNavigationBarColor(color);
@@ -2315,6 +2327,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             clipboardDrawerView.setVisibility(View.GONE);
             emojiDrawerView.setVisibility(View.GONE);
             if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
+            if (fromEmoji) applyNavigationBarColor();   // square corners again under the keys
             if (fromEmoji) {
                 keyboardView.animate().cancel();
                 keyboardView.setAlpha(1f);
@@ -3214,6 +3227,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             b.setBackground(roundedBg(keyBgC(), 12));
         }
         fadeIn(emojiDrawerView, 10, 260);
+        applyNavigationBarColor();
         rollSmileyTab();
         updateInlineStripVisibility();
         updateOneHandedSwitchButton();
@@ -5737,11 +5751,21 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return item;
     }
 
+    private static final int PANEL_CORNER_DP = 6;
+
     private LinearLayout buildCategorizedEmojiDrawer() {
         panelBackBtns.clear();   // the emoji and GIF pages are built again here
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
         setShellBackground(container);
+        // Softly rounded top corners for the emoji, GIF and kaomoji window.
+        container.setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override public void getOutline(View v, android.graphics.Outline o) {
+                int r = dp(PANEL_CORNER_DP);
+                o.setRoundRect(0, 0, v.getWidth(), v.getHeight() + r, r);
+            }
+        });
+        container.setClipToOutline(true);
         container.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(309)));
         container.setVisibility(View.GONE);
 
@@ -6703,6 +6727,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.setVisibility(View.GONE);
         }
         if (emojiDrawerView != null) emojiDrawerView.setVisibility(View.VISIBLE);
+        applyNavigationBarColor();
         if (wasEmojiSearch) {
             gifQueryBuilder.setLength(0);
             // Emoji picked from the search show up in "Recently used" right away.
