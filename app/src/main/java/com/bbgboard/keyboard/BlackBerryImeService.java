@@ -6897,9 +6897,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp.width = 0;
             lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
             lp.height = tileH;
-            lp.setMargins(dp(1), dp(2), dp(1), dp(2));
+            // The same gap down as across, and slightly rounded corners.
+            lp.setMargins(dp(1), dp(1), dp(1), dp(1));
             iv.setLayoutParams(lp);
-            iv.setBackgroundColor(sugBarC());
+            iv.setBackground(roundedBg(sugBarC(), 4));
+            iv.setClipToOutline(true);
             try {
                 Glide.with(this).load(gif.previewUrl)
                         .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(160))
@@ -6930,7 +6932,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 flp.width = 0;
                 flp.height = tileH;
                 flp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-                flp.setMargins(dp(1), dp(2), dp(1), dp(2));
+                flp.setMargins(dp(1), dp(1), dp(1), dp(1));
                 filler.setLayoutParams(flp);
                 filler.setVisibility(View.INVISIBLE);
                 grid.addView(filler);
