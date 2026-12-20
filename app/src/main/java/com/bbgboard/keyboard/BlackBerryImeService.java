@@ -69,8 +69,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         static void reserve(View root) {
             root.setOnApplyWindowInsetsListener((v, insets) -> {
                 android.graphics.Insets nav = insets.getInsets(android.view.WindowInsets.Type.navigationBars());
-                // 75% of the bar's height under the keyboard matches where it sits on Android 14.
-                int bottom = Math.round(nav.bottom * 0.75f);
+                // The whole bar's height, so no key sits under it (as on Android 14).
+                int bottom = nav.bottom;
                 if (v.getPaddingLeft() != nav.left || v.getPaddingRight() != nav.right || v.getPaddingBottom() != bottom) {
                     v.setPadding(nav.left, v.getPaddingTop(), nav.right, bottom);
                 }
