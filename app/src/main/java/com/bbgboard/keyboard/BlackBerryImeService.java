@@ -6269,7 +6269,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         abc.setText(keyboardView == null ? "أبجد" : lettersKeyLabel(keyboardView.isArabic()));
         abc.setTextColor(labelC());
         abc.setTypeface(Typeface.DEFAULT_BOLD);
-        abc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
+        abc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17.5f);
         abc.setGravity(Gravity.CENTER);
         abc.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -6285,7 +6285,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         bar.addView(tabs, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
 
         ModernIconView emojiTab = new ModernIconView(this, ModernIconView.ICON_EMOJI_SMILE, labelC(), Color.TRANSPARENT);
-        emojiTab.setStyle(0.85f, 1.7f);
+        emojiTab.setStyle(0.95f, 1.7f);
         emojiTab.setContentDescription("Emoji");
         emojiTab.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -6305,7 +6305,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             gifTab.setGravity(Gravity.CENTER);
             gifTab.setIncludeFontPadding(false);
             gifTab.setTextColor(labelC());
-            gifTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
+            gifTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
             gifTab.setTypeface(Typeface.DEFAULT_BOLD);
             gifTabView = gifTab;
             gifTab.setOnClickListener(v -> {
@@ -6331,7 +6331,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaoTab.setGravity(Gravity.CENTER);
         kaoTab.setIncludeFontPadding(false);
         kaoTab.setTextColor(labelC());
-        kaoTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17.5f);
+        kaoTab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f);
         kaoTab.setTypeface(Typeface.DEFAULT_BOLD);
         kaoTab.setContentDescription("Kaomoji");
         kaomojiTabView = kaoTab;
@@ -6345,7 +6345,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         tabs.addView(kaoTab, lpKao);
 
         ModernIconView del = new ModernIconView(this, ModernIconView.ICON_BACKSPACE, labelC(), Color.TRANSPARENT);
-        del.setStyle(0.92f, 1.7f);
+        del.setStyle(1.02f, 1.7f);
         del.setContentDescription("Delete");
         del.setOnClickListener(v -> {
             soundController.playKeyClick();
