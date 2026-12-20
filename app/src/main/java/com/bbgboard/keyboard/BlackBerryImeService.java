@@ -5954,6 +5954,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // Opening the page isn't the user scrolling: the bar stays in view until they scroll.
         emojiBarFollowsScroll = false;
         emojiScroll.scrollTo(0, 0);
+        // A fling still running when the panel closed would carry on when it opens again and
+        // undo this; a still fling from here replaces it.
+        emojiScroll.fling(0);
         if (!keyboardPrefs.getRecentEmojis().isEmpty() || emojiSectionHeaders.size() < 2) return;
         final View faces = emojiSectionHeaders.get(1);
         final ViewTreeObserver vto = emojiScroll.getViewTreeObserver();
@@ -5964,6 +5967,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 int y = faces.getTop();
                 if (y > 0 && emojiScroll.getScrollY() != y) {
                     emojiScroll.scrollTo(0, y);
+                    emojiScroll.fling(0);
                     return false;
                 }
                 return true;
