@@ -905,6 +905,7 @@ public class BlackBerryKeyboardView extends View {
         // The gradient theme's own Enter is pink when no color is picked.
         if (c == 0 && themeMode == KeyboardPreferences.THEME_GRADIENT) c = GRADIENT_ENTER;
         if (c == 0 && themeMode == KeyboardPreferences.THEME_NEO) c = NEO_COLOR;
+        if (c == 0 && isDynamicTheme()) c = DynamicTheme.colors(getContext(), prefs.systemIsNight())[DynamicTheme.ENTER];
         enterCustom = c != 0;
         if (enterCustom) {
             enterFillPaint.setColor(c);
@@ -1022,8 +1023,47 @@ public class BlackBerryKeyboardView extends View {
         canvas.drawCircle(getWidth() * 0.86f, h * 0.55f, r, gradientGlowPaint);
     }
 
+    public boolean isDynamicTheme() {
+        return themeMode == KeyboardPreferences.THEME_DYNAMIC;
+    }
+
     private void applyThemeColors() {
         bgShellPaint.setShader(null);
+        // Dynamic starts from the white or Matte black theme and then takes the system palette.
+        final int mode = !isDynamicTheme() ? themeMode
+                : prefs.systemIsNight() ? KeyboardPreferences.THEME_BLACKBERRY_DARK : KeyboardPreferences.THEME_GBOARD_WHITE;
+        applyThemeColors(mode);
+        if (isDynamicTheme()) applyDynamicColors(DynamicTheme.colors(getContext(), prefs.systemIsNight()));
+    }
+
+    private void applyDynamicColors(int[] c) {
+        bgShellPaint.setColor(c[DynamicTheme.SHELL]);
+        sugBarPaint.setColor(c[DynamicTheme.SHELL]);
+        sugCenterHighlightPaint.setColor(c[DynamicTheme.KEY]);
+        sugFlashPaint.setColor(c[DynamicTheme.SPECIAL]);
+        keyBgPaint.setColor(c[DynamicTheme.KEY]);
+        keyShadowPaint.setColor(c[DynamicTheme.SHADOW]);
+        keySpecialBgPaint.setColor(c[DynamicTheme.SPECIAL]);
+        keyPressedPaint.setColor(c[DynamicTheme.PRESSED]);
+        fretLinePaint.setColor(c[DynamicTheme.LINE]);
+        keyDividerPaint.setColor(c[DynamicTheme.LINE]);
+        mainTextPaint.setColor(c[DynamicTheme.LABEL]);
+        subTextPaint.setColor(c[DynamicTheme.SUB]);
+        sugTextPaint.setColor(c[DynamicTheme.LABEL]);
+        sugPrimaryTextPaint.setColor(c[DynamicTheme.LABEL]);
+        flyingWordPaint.setColor(c[DynamicTheme.LABEL]);
+        flyingBadgeBgPaint.setColor(c[DynamicTheme.KEY]);
+        flyingBadgeBorderPaint.setColor(c[DynamicTheme.ENTER]);
+        popupCardBgPaint.setColor(c[DynamicTheme.KEY]);
+        popupCardBorderPaint.setColor(c[DynamicTheme.OUTLINE]);
+        popupTextPaint.setColor(c[DynamicTheme.LABEL]);
+        popupEdgePaint.setColor(c[DynamicTheme.SHADOW]);
+        iconStrokePaint.setColor(c[DynamicTheme.LABEL]);
+        toolbarIconColor = c[DynamicTheme.LABEL];
+        enterArrowPaint.setColor(c[DynamicTheme.LABEL]);
+    }
+
+    private void applyThemeColors(int themeMode) {
         if (themeMode == KeyboardPreferences.THEME_NEO) {
             bgShellPaint.setColor(NEO_SHELL);
             sugBarPaint.setColor(Color.parseColor("#0C0E17"));
@@ -1187,7 +1227,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     public boolean isLightTheme() {
-        return themeMode == KeyboardPreferences.THEME_GBOARD_WHITE;
+        return themeMode == KeyboardPreferences.THEME_GBOARD_WHITE || (isDynamicTheme() && !prefs.systemIsNight());
     }
 
     private float getSuggestionBarHeight() {

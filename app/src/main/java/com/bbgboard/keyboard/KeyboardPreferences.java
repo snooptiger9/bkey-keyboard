@@ -24,6 +24,8 @@ public class KeyboardPreferences {
     /** Navy to plum gradient with see-through keys. */
     public static final int THEME_GRADIENT = 5;
     public static final int THEME_NEO = 6;
+    /** Material You: colors from the system palette (Android 12+), light or dark with the system. */
+    public static final int THEME_DYNAMIC = 7;
 
     public static final int STYLE_BLACKBERRY_FRETS = 0;
     public static final int STYLE_GBOARD_ROUNDED = 1;
@@ -420,9 +422,19 @@ public class KeyboardPreferences {
         return getRawThemeMode() == THEME_AUTO;
     }
 
-    private boolean systemIsNight() {
+    /** Themes that change with the system (day/night, wallpaper colors). */
+    public boolean themeFollowsSystem() {
+        int raw = getRawThemeMode();
+        return raw == THEME_AUTO || raw == THEME_DYNAMIC;
+    }
+
+    boolean systemIsNight() {
+        return isNight(appCtx);
+    }
+
+    static boolean isNight(Context c) {
         try {
-            int ui = appCtx.getResources().getConfiguration().uiMode
+            int ui = c.getResources().getConfiguration().uiMode
                     & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
             return ui == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         } catch (Exception e) {
@@ -433,7 +445,9 @@ public class KeyboardPreferences {
     /** Effective theme: "Auto" resolves to white (system light) or Matte black (system dark). */
     public int getThemeMode() {
         int raw = getRawThemeMode();
-        if (raw != THEME_AUTO) return raw;
+        // Dynamic colors need Android 12; older phones get the Auto theme instead.
+        if (raw == THEME_DYNAMIC && DynamicTheme.available()) return raw;
+        if (raw != THEME_AUTO && raw != THEME_DYNAMIC) return raw;
         return systemIsNight() ? THEME_BLACKBERRY_DARK : THEME_GBOARD_WHITE;
     }
 

@@ -3436,7 +3436,7 @@ public class PredictionEngine {
             int n = 0;
             while (nk.hasNext() && n++ < BACKUP_MAX_NEXT) {
                 String w = nk.next();
-                if (!okKey(w)) continue;
+                if (!okKey(w) || !isLearnable(w)) continue;
                 int c = clampCount(inner.optInt(w, 1));
                 Integer old = map.get(w);
                 map.put(w, old == null ? c : Math.max(old, c));
@@ -3457,7 +3457,8 @@ public class PredictionEngine {
             Iterator<String> keys = words.keys();
             while (keys.hasNext() && seen < BACKUP_MAX_WORDS) {
                 String k = keys.next();
-                if (!okKey(k)) continue;
+                // Same rule as typing: links, numbers and symbols are never learned words.
+                if (!okKey(k) || !isLearnable(k)) continue;
                 int c = clampCount(words.optInt(k, 1));
                 Integer old = learnedWords.get(k);
                 learnedWords.put(k, old == null ? c : Math.max(old, c));

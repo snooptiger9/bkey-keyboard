@@ -1265,6 +1265,7 @@ public class MainActivity extends Activity {
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_FOREST_GREEN ? tr("السمة الخضراء", "Forest theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_GRADIENT ? tr("السمة المتدرجة", "Gradient theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_NEO ? tr("سمة النيون", "Neon theme")
+                : prefs.getThemeMode() == KeyboardPreferences.THEME_DYNAMIC ? tr("السمة الديناميكية", "Dynamic theme")
                 : tr("سمة bkey السوداء", "bkey black theme");
         String[] styleSummariesAr = {"شكل bkey الكلاسيكي", "شكل bkey الحديث", "شكل كبسولات عصرية",
                 "الشكل الافتراضي", "شكل bkey بدون إطار", "شكل كبسولات عصرية", "شكل بإطار خفيف", "شكل أزرار ثلاثية الأبعاد",
@@ -3455,15 +3456,19 @@ public class MainActivity extends Activity {
         themeCard.addView(sectionHeader(tr("لون السمة", "Theme color")));
 
         String[] themeNames = tr(
-                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج", "نيون"},
-                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient", "Neon"});
+                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج", "نيون", "ديناميكي"},
+                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient", "Neon", "Dynamic"});
         // Each tile is a tiny keyboard (like Gboard's): the theme's background, its space bar and
         // the chosen Enter color. Colors match the keyboard's own theme colors.
         final int curEnter = prefs.getEnterColor();
         List<View> themeTiles = new ArrayList<>();
         // Auto first (leftmost), then Default (white) before Matte black, then the rest.
-        int[] themeOrder = {KeyboardPreferences.THEME_AUTO, 1, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT,
-                KeyboardPreferences.THEME_NEO};
+        // Dynamic (wallpaper colors) needs Android 12, so older phones don't list it.
+        int[] themeOrder = DynamicTheme.available()
+                ? new int[]{KeyboardPreferences.THEME_AUTO, KeyboardPreferences.THEME_DYNAMIC, 1, 0, 2, 3,
+                        KeyboardPreferences.THEME_GRADIENT, KeyboardPreferences.THEME_NEO}
+                : new int[]{KeyboardPreferences.THEME_AUTO, 1, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT,
+                        KeyboardPreferences.THEME_NEO};
         for (int oi = 0; oi < themeOrder.length; oi++) {
             final int i = themeOrder[oi];
             final int idx = i;
@@ -3472,9 +3477,10 @@ public class MainActivity extends Activity {
                     prefs.getRawThemeMode() == i,
                     v -> {
                         prefs.setThemeMode(idx);
-                        // Gradient and Neon come with their own Enter color; the other themes use
-                        // the usual blue unless another color was picked.
-                        if (idx == KeyboardPreferences.THEME_GRADIENT || idx == KeyboardPreferences.THEME_NEO) {
+                        // Gradient, Neon and Dynamic come with their own Enter color; the other
+                        // themes use the usual blue unless another color was picked.
+                        if (idx == KeyboardPreferences.THEME_GRADIENT || idx == KeyboardPreferences.THEME_NEO
+                                || idx == KeyboardPreferences.THEME_DYNAMIC) {
                             prefs.setEnterColor(0);
                         } else if (prefs.getEnterColor() == 0) {
                             prefs.setEnterColor(0xFF8AB4F8);
@@ -3841,14 +3847,20 @@ public class MainActivity extends Activity {
     private static final String[] SWATCH_KEY = {"#303030", "#FFFFFF", "#33446E", "#2F5340"};
     private static final String[] SWATCH_SPECIAL = {"#222222", "#DCE2EA", "#28365A", "#23402F"};
 
+    /** The Dynamic theme's colors as the keyboard shows them now (light or dark with the system). */
+    private int[] dynamicSwatch() {
+        return DynamicTheme.colors(this, prefs.systemIsNight());
+    }
+
     private static int swatchTheme(int theme) {
         return theme >= 0 && theme < SWATCH_BG.length ? theme : 0;
     }
 
     /** The default Enter key (the theme's special-key color), nudged a little so it shows in a small tile. */
-    private static int swatchDefaultEnter(int theme) {
+    private int swatchDefaultEnter(int theme) {
         if (theme == KeyboardPreferences.THEME_GRADIENT) return BlackBerryKeyboardView.GRADIENT_ENTER;
         if (theme == KeyboardPreferences.THEME_NEO) return BlackBerryKeyboardView.NEO_COLOR;
+        if (theme == KeyboardPreferences.THEME_DYNAMIC) return dynamicSwatch()[DynamicTheme.ENTER];
         int t = swatchTheme(theme);
         int c = Color.parseColor(SWATCH_SPECIAL[t]);
         int toward = t == KeyboardPreferences.THEME_GBOARD_WHITE ? Color.BLACK : Color.WHITE;
@@ -3878,12 +3890,13 @@ public class MainActivity extends Activity {
         holder.setElevation(selected ? dp(3) : dp(1));
         final boolean gradient = theme == KeyboardPreferences.THEME_GRADIENT;
         final boolean neo = theme == KeyboardPreferences.THEME_NEO;
+        final int[] dyn = theme == KeyboardPreferences.THEME_DYNAMIC ? dynamicSwatch() : null;
 
         // A tiny keyboard: background, a space bar and the Enter key at the bottom.
         // "Auto" is split down the middle: light theme on the left, dark on the right.
         final int t = swatchTheme(theme);
-        final int bgColor = Color.parseColor(SWATCH_BG[t]);
-        final int spaceColor = Color.parseColor(SWATCH_KEY[t]);
+        final int bgColor = dyn != null ? dyn[DynamicTheme.SHELL] : Color.parseColor(SWATCH_BG[t]);
+        final int spaceColor = dyn != null ? dyn[DynamicTheme.SPECIAL] : Color.parseColor(SWATCH_KEY[t]);
         final int strokeColor = Color.parseColor(dm("#E5E7EB"));
         final float sw = dp(1);
         View circle = new View(this) {
@@ -5195,7 +5208,72 @@ public class MainActivity extends Activity {
                 false,
                 this::openErrorLogScreen
         ));
+        dataCard.addView(createMenuRow(
+                ModernIconView.ICON_GLOBE_LANG,
+                tr("فحص دعم الترجمة", "Translation support check"),
+                null,
+                false,
+                this::checkTranslationSupport
+        ));
         root.addView(dataCard);
+    }
+
+    /** Shows whether this phone has Android's on-device translation service, and its languages. */
+    private void checkTranslationSupport() {
+        if (android.os.Build.VERSION.SDK_INT < 31) {
+            showTranslationCheck(tr("تحتاج أندرويد 12 أو أحدث.", "Needs Android 12 or newer."));
+            return;
+        }
+        new Thread(() -> {
+            String msg;
+            try {
+                msg = translationSupportText();
+            } catch (Exception e) {
+                AppLogger.log("MainActivity", "checkTranslationSupport()", e);
+                msg = e.getClass().getSimpleName() + ": " + e.getMessage();
+            }
+            final String text = msg;
+            runOnUiThread(() -> showTranslationCheck(text));
+        }, "translation-check").start();
+    }
+
+    @android.annotation.TargetApi(31)
+    private String translationSupportText() {
+        android.view.translation.TranslationManager tm =
+                getSystemService(android.view.translation.TranslationManager.class);
+        if (tm == null) return tr("لا توجد خدمة ترجمة في هذا الجوال.", "This phone has no translation service.");
+        java.util.Set<android.view.translation.TranslationCapability> caps = tm.getOnDeviceTranslationCapabilities(
+                android.view.translation.TranslationSpec.DATA_FORMAT_TEXT,
+                android.view.translation.TranslationSpec.DATA_FORMAT_TEXT);
+        if (caps == null || caps.isEmpty()) {
+            return tr("الخدمة موجودة، لكن بدون أي لغات.", "The service is there, but with no languages.");
+        }
+        int onDevice = 0, toDownload = 0;
+        java.util.TreeSet<String> arabic = new java.util.TreeSet<>();
+        for (android.view.translation.TranslationCapability c : caps) {
+            int st = c.getState();
+            if (st == android.view.translation.TranslationCapability.STATE_ON_DEVICE) onDevice++;
+            else if (st == android.view.translation.TranslationCapability.STATE_AVAILABLE_TO_DOWNLOAD) toDownload++;
+            String from = c.getSourceSpec().getLocale().getLanguage();
+            String to = c.getTargetSpec().getLocale().getLanguage();
+            if ("ar".equals(from) || "ar".equals(to)) {
+                arabic.add(from + " → " + to + (st == android.view.translation.TranslationCapability.STATE_ON_DEVICE ? " ✓" : ""));
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(tr("أزواج اللغات: ", "Language pairs: ")).append(caps.size())
+                .append(tr("\nعلى الجهاز: ", "\nOn device: ")).append(onDevice)
+                .append(tr("\nللتنزيل: ", "\nTo download: ")).append(toDownload);
+        if (!arabic.isEmpty()) sb.append(tr("\n\nالعربية:\n", "\n\nArabic:\n")).append(String.join("\n", arabic));
+        return sb.toString();
+    }
+
+    private void showTranslationCheck(String text) {
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(tr("فحص دعم الترجمة", "Translation support check"))
+                .setMessage(text)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     private void openBackupScreen() {

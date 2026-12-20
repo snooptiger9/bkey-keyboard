@@ -1118,8 +1118,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         searchFieldIcon = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
         searchFieldIcon.setStyle(0.9f, 1.7f);
-        LinearLayout.LayoutParams lpMag = new LinearLayout.LayoutParams(dp(25), dp(25));
-        lpMag.rightMargin = dp(12);
+        // Tapping the magnifier searches, like Enter, but only once something is typed.
+        searchFieldIcon.setOnClickListener(v -> {
+            if (!gifSearchFocused || gifQueryBuilder.toString().trim().isEmpty()) return;
+            soundController.playKeyClick();
+            closeGifSearchKeyboard(true);
+        });
+        LinearLayout.LayoutParams lpMag = new LinearLayout.LayoutParams(dp(29), dp(29));
+        lpMag.rightMargin = dp(10);
         gifBarRow.addView(searchFieldIcon, lpMag);
 
         FrameLayout.LayoutParams lpGifBar = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SEARCH_ROW_DP));
@@ -1169,9 +1175,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         lastOrientation = newConfig.orientation;
         // Day/night switch of the system: re-resolve the theme when "follow system" is on.
         try {
-            if (keyboardPrefs != null && keyboardPrefs.isThemeAuto() && keyboardView != null) {
+            if (keyboardPrefs != null && keyboardPrefs.themeFollowsSystem() && keyboardView != null) {
                 keyboardView.reloadAppearanceFromPrefs();
                 keyboardView.invalidate();
+                // Dynamic keeps its theme number when the wallpaper colors change: rebuild anyway.
+                if (keyboardView.isDynamicTheme()) drawersTheme = -1;
                 rebuildDrawersIfThemeChanged();
             }
         } catch (Exception e) {
@@ -1603,6 +1611,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         fbBg = Color.parseColor("#3B3C7E"); fbText = Color.WHITE; break;
                     case KeyboardPreferences.THEME_NEO:
                         fbBg = BlackBerryKeyboardView.NEO_KEY_BG; fbText = Color.parseColor("#F8FAFC"); break;
+                    case KeyboardPreferences.THEME_DYNAMIC: {
+                        int[] dc = DynamicTheme.colors(this, keyboardPrefs.systemIsNight());
+                        fbBg = dc[DynamicTheme.KEY]; fbText = dc[DynamicTheme.LABEL]; break;
+                    }
                     default:
                         fbBg = Color.parseColor("#303030"); fbText = Color.WHITE;
                 }
@@ -6774,6 +6786,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
+    /** Shown in the emoji search before anything is typed, after the recently used ones. */
+    private static final String[] QUICK_EMOJI = {
+            "😂", "❤️", "🤣", "👍", "😭", "🙏", "😘", "🥰", "😍", "😊", "🎉", "😁",
+            "💕", "🥺", "😅", "🔥", "😢", "🤔", "😆", "🤗", "😉", "👏", "💯", "😎"};
+
     private void refreshEmojiSearchResults() {
         if (emojiSearchResultsRow == null) return;
         emojiSearchResultsRow.removeAllViews();
@@ -6781,8 +6798,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         List<String> recents = keyboardPrefs.getRecentEmojis();
         List<String> results;
         if (q.isEmpty()) {
-            // Nothing typed yet: show nothing, only the placeholder.
-            results = java.util.Collections.emptyList();
+            // Nothing typed yet: the most used emoji for a quick pick (recent ones first, then
+            // the everyday favourites); typing replaces them with the matches.
+            java.util.LinkedHashSet<String> quick = new java.util.LinkedHashSet<>(recents);
+            quick.addAll(Arrays.asList(QUICK_EMOJI));
+            results = new ArrayList<>(quick);
+            if (results.size() > QUICK_EMOJI.length) results = results.subList(0, QUICK_EMOJI.length);
         } else {
             List<EmojiSearch.Index> indexes = new ArrayList<>();
             for (String c : emojiSearchLangCodes()) indexes.add(emojiSearchIndex(c));
