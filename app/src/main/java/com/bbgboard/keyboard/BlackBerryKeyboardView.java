@@ -5683,6 +5683,25 @@ public class BlackBerryKeyboardView extends View {
                 handler.removeCallbacks(spaceCursorHoldRunnable);
                 handler.removeCallbacks(spacePickerRunnable);
 
+                // A touch the system cancelled (palm, system gesture, screenshot) is dropped:
+                // it types nothing and runs no swipe, as in LatinIME.
+                if (event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                    isLongPressPopupVisible = false;
+                    longPressAwaitingTap = false;
+                    backspaceHeld = false;
+                    spaceCursorModeActive = false;
+                    touchDownKey = null;
+                    visualPressedKey = null;
+                    activePreviewKey = null;
+                    menuButtonPressed = false;
+                    micButtonPressed = false;
+                    stripToolPressed = -1;
+                    touchDownSuggestionSlot = -1;
+                    isDragging = false;
+                    invalidate();
+                    return true;
+                }
+
                 if (spaceCursorModeActive) {
 
                     spaceCursorModeActive = false;
