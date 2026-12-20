@@ -39,8 +39,8 @@ android {
     defaultConfig {
         applicationId "com.snooptiger9.bkey"
         minSdk 24
-        // Only the Google Play bundle built by CI passes -PplayTargetSdk=36; every other build stays on 34.
-        targetSdk Integer.parseInt(String.valueOf(project.findProperty('playTargetSdk') ?: '34'))
+        // lite and play target 36 (lite mirrors the Play build); full (bkey Plus) stays on 34.
+        targetSdk 36
 
         versionCode 340
         versionName "340.0"
@@ -81,6 +81,7 @@ android {
         }
         full {
             dimension "features"
+            targetSdk 34
             versionNameSuffix "-full"
             buildConfigField "boolean", "OTP_FEATURES_ENABLED", "true"
             buildConfigField "String", "KLIPY_API_KEY", "\"${klipyProps.getProperty('KLIPY_API_KEY', '')}\""

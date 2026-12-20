@@ -45,7 +45,7 @@ jobs:
       - name: Build Google Play app bundle
         run: |
           chmod +x gradlew
-          ./gradlew bundlePlayRelease --no-daemon -PplayTargetSdk=36 -PplayFix=${{ inputs.fix }}
+          ./gradlew bundlePlayRelease --no-daemon -PplayFix=${{ inputs.fix }}
 
       - name: Upload Google Play app bundle
         uses: actions/upload-artifact@v4
