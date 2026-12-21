@@ -5236,6 +5236,23 @@ public class MainActivity extends Activity {
     }
 
 
+    private void confirmResetTypingStats() {
+        int theme = prefs.isAppDarkMode()
+                ? android.R.style.Theme_DeviceDefault_Dialog_Alert
+                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
+        new android.app.AlertDialog.Builder(this, theme)
+                .setTitle(tr("تصفير إحصائيات الكتابة؟", "Reset typing stats?"))
+                .setMessage(tr("ترجع كل الأرقام وقائمة الأخطاء إلى الصفر. الكلمات المتعلّمة تبقى.",
+                        "All counters and the typo list go back to zero. Learned words are kept."))
+                .setNegativeButton(tr("إلغاء", "Cancel"), null)
+                .setPositiveButton(tr("تصفير", "Reset"), (d, w) -> {
+                    prefs.resetTypingStats();
+                    showCoolToast(tr("تم تصفير الإحصائيات", "Typing stats reset"), false);
+                    reopenKeepingScroll(this::openStatsScreen);
+                })
+                .show();
+    }
+
     private void openLink(String url) {
         try {
             startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
@@ -5816,6 +5833,17 @@ public class MainActivity extends Activity {
         LinearLayout root = createSubScreenTemplate(tr("إحصائيات الكتابة", "Typing stats"));
         layoutScreenOpen = true;
         updateFloatingFab();
+
+        // A trash button across from the title: zeroes the stats after asking.
+        ModernIconView resetBtn = new ModernIconView(this, ModernIconView.ICON_TRASH,
+                Color.parseColor(dm("#DC2626")), Color.parseColor(dm("#FEE2E2")));
+        resetBtn.setStyle(0.78f, 2.0f);
+        resetBtn.setContentDescription(tr("تصفير الإحصائيات", "Reset stats"));
+        resetBtn.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            confirmResetTypingStats();
+        });
+        ((LinearLayout) root.getChildAt(0)).addView(resetBtn, new LinearLayout.LayoutParams(dp(42), dp(42)));
 
         int learned = 0;
         try { learned = predictionEngine.getLearnedWordCount(); } catch (Exception ignored) {}

@@ -464,6 +464,16 @@ public class KeyboardPreferences {
         prefs.edit().putInt(key, (int) Math.min(v, 2_000_000_000L)).apply();
     }
 
+    /** Zeroes the typing stats page: every counter and the typo list. Learned words are kept. */
+    public void resetTypingStats() {
+        SharedPreferences.Editor e = prefs.edit();
+        for (String k : prefs.getAll().keySet()) {
+            if (k.startsWith("stat_")) e.remove(k);
+        }
+        e.remove(KEY_TYPO_COUNTS);
+        e.apply();
+    }
+
     /** One finished word, typed, corrected or picked from the bar, credited to a language. */
     public void recordWord(String langCode) {
         addStat("stat_words_total", 1);
