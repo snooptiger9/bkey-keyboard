@@ -1080,7 +1080,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         lpPreview.topMargin = dp(10);
         stickerMakeRow.addView(stickerMakePreview, lpPreview);
         stickerMakeHint = new TextView(this);
-        stickerMakeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+        stickerMakeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
         stickerMakeHint.setGravity(Gravity.CENTER);
         stickerMakeHint.setMaxLines(1);
         stickerMakeHint.setEllipsize(android.text.TextUtils.TruncateAt.END);
