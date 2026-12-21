@@ -6323,7 +6323,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         // Word stickers are drawn on the phone, so every build has this tab.
         ModernIconView stickerTab = new ModernIconView(this, ModernIconView.ICON_STICKER, labelC(), Color.TRANSPARENT);
-        stickerTab.setStyle(0.95f, 1.7f);
+        // The sticker symbol fills less of its square than the smiley, so it's drawn a bit
+        // larger to look the same size as the emoji tab.
+        stickerTab.setStyle(1.05f, 1.7f);
         stickerTab.setContentDescription("Stickers");
         stickerTabView = stickerTab;
         stickerTab.setOnClickListener(v -> {
