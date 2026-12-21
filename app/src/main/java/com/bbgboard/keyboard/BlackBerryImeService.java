@@ -2320,6 +2320,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             emojiDrawerView.setVisibility(View.GONE);
             if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
             if (fromEmoji) applyNavigationBarColor();
+            // Leaving the window resets its bottom tab from Stickers to Emoji, so stickers
+            // never come back in the language that was on before.
+            if (fromEmoji) hideStickerPanel();
             if (fromEmoji) {
                 keyboardView.animate().cancel();
                 keyboardView.setAlpha(1f);
@@ -6361,6 +6364,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerTabView = stickerTab;
         stickerTab.setOnClickListener(v -> {
             soundController.playKeyClick();
+            // Grey where the app takes no images, and it says so instead of opening, as GIF does.
+            if (stickerMime() == null) {
+                showKbToast(uiText("هذا التطبيق لا يتيح إرسال الملصقات هنا",
+                        "This app doesn't allow sending stickers here",
+                        "Esta aplicación no permite enviar stickers aquí"));
+                return;
+            }
             showStickerPanel();
         });
         LinearLayout.LayoutParams lpSticker = new LinearLayout.LayoutParams(dp(64), dp(34));
@@ -6420,7 +6430,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         if (stickerTabView != null) {
             stickerTabView.setBackground(which == BAR_TAB_STICKER ? roundedBg(pressedC(), 12) : null);
-            stickerTabView.setAlpha(which == BAR_TAB_STICKER ? 1f : 0.7f);
+            stickerTabView.setAlpha(which == BAR_TAB_STICKER ? 1f : (stickerMime() != null ? 0.7f : 0.3f));
         }
     }
 
