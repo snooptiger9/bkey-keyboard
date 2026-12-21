@@ -1584,6 +1584,13 @@ public class BlackBerryKeyboardView extends View {
         if (dimmed ? dimmedStripTools.add(id) : dimmedStripTools.remove(id)) invalidate();
     }
 
+    /** A tool that is switched on (incognito) keeps its pressed pill until it's switched off. */
+    private final java.util.Set<String> activeStripTools = new java.util.HashSet<>();
+
+    public void setStripToolActive(String id, boolean active) {
+        if (active ? activeStripTools.add(id) : activeStripTools.remove(id)) invalidate();
+    }
+
     public void setStripTools(List<String> tools) {
         if (stripTools.equals(tools)) return;
         stripTools.clear();
@@ -1686,7 +1693,7 @@ public class BlackBerryKeyboardView extends View {
             RectF r = stripToolRects.get(i);
             float cx = stripToolCenterX(i, n, getWidth());
             r.set(cx - slot / 2f, first.top, cx + slot / 2f, first.bottom);
-            if (i == stripToolPressed) {
+            if (i == stripToolPressed || activeStripTools.contains(stripTools.get(i))) {
                 // A compact pill around the icon, not the whole slot.
                 float ph = Math.min(r.height() - 8f * density, 30f * density);
                 float pw = Math.min(r.width() - 8f * density, 64f * density);

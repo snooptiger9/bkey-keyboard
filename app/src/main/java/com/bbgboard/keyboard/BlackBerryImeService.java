@@ -2115,8 +2115,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         autoSpaceBlockedField = !allowed || emailField || numericOnly;
         // A name typed into an email field before the @ must never be changed into another word.
         if (emailField) autoCorrectBlocked = true;
-        if (keyboardPrefs.isIncognitoMode()) allowed = false;
-        predictionEngine.setLearningAllowed(allowed);
+        fieldAllowsLearning = allowed;
         updatePrivacyIndicator();
         numericFieldActive = numericOnly;
         passwordFieldActive = passwordField;
@@ -2151,9 +2150,21 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         updateOneHandedSwitchButton();
     }
 
-    /** In incognito mode the toolbar's tools button shows a shield instead, like Gboard's incognito icon. */
+    /** Whether the current field itself lets the keyboard learn (not a password or no-learning field). */
+    private boolean fieldAllowsLearning = true;
+
+    /**
+     * Applies incognito mode to the open field: no learning while it's on, and the field's own
+     * rule again once it's off. The tools button shows a shield and the incognito tool looks
+     * switched on, like Gboard's incognito icon.
+     */
     private void updatePrivacyIndicator() {
-        if (keyboardView != null) keyboardView.setIncognitoIcon(keyboardPrefs.isIncognitoMode());
+        boolean incognito = keyboardPrefs.isIncognitoMode();
+        if (predictionEngine != null) predictionEngine.setLearningAllowed(fieldAllowsLearning && !incognito);
+        if (keyboardView != null) {
+            keyboardView.setIncognitoIcon(incognito);
+            keyboardView.setStripToolActive(StripTools.INCOGNITO, incognito);
+        }
     }
 
     /** Keeps the two side buttons readable on any theme: dark icon on light shells, white on dark. */
@@ -2374,6 +2385,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return !StripTools.GIF.equals(id) || editorAcceptsGif();
     }
 
+    private boolean toolSwitchedOn(String id) {
+        return StripTools.INCOGNITO.equals(id) && keyboardPrefs.isIncognitoMode();
+    }
+
     /** One-handed mode is for phone-sized screens; an unfolded foldable or a tablet keeps the full keyboard. */
     private boolean oneHandedAvailable() {
         return getResources().getConfiguration().smallestScreenWidthDp < 600;
@@ -2430,7 +2445,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 case StripTools.PREFERENCES: openSettingsScreen("preferences"); break;
                 case StripTools.SHORTCUTS: openSettingsScreen("shortcuts"); break;
                 case StripTools.INCOGNITO:
-                    // Same switch as in settings; the pill on the bar shows while it's on.
+                    // Same switch as in settings; the bar's shield and the tool's pressed look show while it's on.
                     showKeyboardMain();
                     keyboardPrefs.setIncognitoMode(!keyboardPrefs.isIncognitoMode());
                     updatePrivacyIndicator();
@@ -2711,7 +2726,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final boolean rtl = android.text.BidiFormatter.getInstance().isRtl(text);
         tile.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(keyBgC());
+        // A switched-on tool (incognito) stays looking pressed until it's tapped off.
+        bg.setColor(toolSwitchedOn(id) ? pressedC() : keyBgC());
         // Between sharp and round, the same 12dp corners as the emoji and GIF search fields.
         bg.setCornerRadius(dp(12));
         tile.setBackground(bg);
