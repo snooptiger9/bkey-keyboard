@@ -1028,6 +1028,8 @@ public class KeyboardPreferences {
             if (!prefs.contains("clip_retention_hours") && !prefs.contains("clip_retention_days")) prefs.edit().putInt("clip_retention_hours", 1).apply();
             // Fresh install: key taps use the phone's own system click (upgrades keep their sound).
             if (!prefs.contains("sound_profile")) prefs.edit().putInt("sound_profile", SOUND_PROFILE_SYSTEM).apply();
+            // Fresh install: suggestion text starts at +3 (upgrades keep theirs).
+            if (!prefs.contains("suggestion_text_level")) prefs.edit().putInt("suggestion_text_level", 3).apply();
             // Fresh install: every keyboard sound starts off until the person turns it on (upgrades keep theirs).
             prefs.edit().putBoolean("sound_enabled", false).putBoolean("swipe_sound_enabled", false).apply();
             android.os.LocaleList locales = android.content.res.Resources.getSystem().getConfiguration().getLocales();
