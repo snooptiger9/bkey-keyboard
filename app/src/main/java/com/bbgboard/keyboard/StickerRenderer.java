@@ -57,6 +57,11 @@ final class StickerRenderer {
         return true;
     }
 
+    /** How many color sets there are; a sticker's index picks one (index mod this). */
+    static int colorCount() {
+        return COLORS.length;
+    }
+
     static Bitmap render(Context c, String text, int index, int size) {
         Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bmp);

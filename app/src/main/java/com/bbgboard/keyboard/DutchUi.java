@@ -48,6 +48,12 @@ final class DutchUi {
         TEXT.put("Incognito mode", "Incognitomodus");
         TEXT.put("Share", "Delen");
         TEXT.put("Stickers", "Stickers");
+        TEXT.put("My stickers", "Mijn stickers");
+        TEXT.put("  •  Long-press your sticker to delete it", "  •  Houd je sticker ingedrukt om hem te verwijderen");
+        TEXT.put("New sticker", "Nieuwe sticker");
+        TEXT.put("Type your sticker's words...", "Typ de woorden van je sticker...");
+        TEXT.put("Tap the sticker to change its color", "Tik op de sticker om de kleur te wijzigen");
+        TEXT.put("My sticker", "Mijn sticker");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Houd een sticker ingedrukt om hem te verwijderen");
         TEXT.put("All stickers", "Alle stickers");
         TEXT.put("This app doesn't allow sending stickers here", "Deze app staat hier geen stickers toe");

@@ -310,6 +310,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     // Emoji search reuses the GIF search bar above the keyboard: the typed words sit at the
     // start of the bar and the matching emoji scroll beside them, so the emoji grid loses no space.
     private boolean emojiSearchMode = false;
+    /** The search bar is being used to write a new sticker (its words go in the same field). */
+    private boolean stickerMakeMode = false;
+    private LinearLayout stickerMakeRow;
+    private android.widget.ImageView stickerMakePreview;
+    private TextView stickerMakeHint;
+    private ModernIconView stickerSaveBtn;
+    private int stickerMakeColor;
+    private int stickerMakeGen;
+    private static final int STICKER_MAKE_ROW_DP = 112;
     private HorizontalScrollView emojiSearchResultsScroll;
     private LinearLayout emojiSearchResultsRow;
     private final java.util.Map<String, EmojiSearch.Index> emojiSearchIndexes = new java.util.HashMap<>();
@@ -1053,6 +1062,28 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiSearchResultsScroll.setVisibility(View.GONE);
         searchCol.addView(emojiSearchResultsScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SEARCH_ROW_DP)));
 
+        // Writing a sticker: a live preview above the field; a tap on it changes the color.
+        stickerMakeRow = new LinearLayout(this);
+        stickerMakeRow.setOrientation(LinearLayout.VERTICAL);
+        stickerMakeRow.setGravity(Gravity.CENTER);
+        stickerMakeRow.setVisibility(View.GONE);
+        stickerMakePreview = new android.widget.ImageView(this);
+        stickerMakePreview.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        stickerMakePreview.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            stickerMakeColor = (stickerMakeColor + 1) % StickerRenderer.colorCount();
+            refreshStickerMakePreview();
+        });
+        stickerMakeRow.addView(stickerMakePreview, new LinearLayout.LayoutParams(dp(92), dp(92)));
+        stickerMakeHint = new TextView(this);
+        stickerMakeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+        stickerMakeHint.setGravity(Gravity.CENTER);
+        stickerMakeHint.setMaxLines(1);
+        stickerMakeHint.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        stickerMakeHint.setIncludeFontPadding(false);
+        stickerMakeRow.addView(stickerMakeHint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        searchCol.addView(stickerMakeRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_MAKE_ROW_DP)));
+
         LinearLayout searchRow = new LinearLayout(this);
         searchRow.setOrientation(LinearLayout.HORIZONTAL);
         searchRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -1095,6 +1126,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout.LayoutParams lpMag = new LinearLayout.LayoutParams(dp(29), dp(29));
         lpMag.rightMargin = dp(10);
         gifBarRow.addView(searchFieldIcon, lpMag);
+
+        // Writing a sticker: a check at the field's end saves it (Enter does too).
+        stickerSaveBtn = new ModernIconView(this, ModernIconView.ICON_CHECK, labelC(), Color.TRANSPARENT);
+        stickerSaveBtn.setStyle(0.9f, 1.7f);
+        stickerSaveBtn.setVisibility(View.GONE);
+        stickerSaveBtn.setContentDescription("Save");
+        stickerSaveBtn.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            closeGifSearchKeyboard(true);
+        });
+        LinearLayout.LayoutParams lpSave = new LinearLayout.LayoutParams(dp(29), dp(29));
+        lpSave.rightMargin = dp(10);
+        gifBarRow.addView(stickerSaveBtn, lpSave);
 
         FrameLayout.LayoutParams lpGifBar = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SEARCH_ROW_DP));
         lpGifBar.gravity = Gravity.TOP;
@@ -1200,6 +1244,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifSearchFocused) {
             gifSearchFocused = false;
             emojiSearchMode = false;
+            stickerMakeMode = false;
             applySearchBarMode();
             if (gifSearchBar != null) gifSearchBar.setVisibility(View.GONE);
             if (keyboardView != null) {
@@ -1314,6 +1359,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onVoiceInputRequested() {
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
+        if (gifSearchFocused) return;
         if (passwordFieldActive || numericFieldActive) return;
         if (!VoiceInputController.hasPermission(this)) {
 
@@ -1844,6 +1891,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifPanelShown = false;
         gifSearchFocused = false;
         emojiSearchMode = false;
+        stickerMakeMode = false;
         applySearchBarMode();
         applyNavigationBarColor();
         gifQueryBuilder.setLength(0);
@@ -1948,6 +1996,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** Height of the search bar: one row for GIF, two (emoji results above the field) for emoji. */
     private int searchBarHeightPx() {
+        if (stickerMakeMode) return dp(SEARCH_ROW_DP + STICKER_MAKE_ROW_DP);
         return dp(emojiSearchMode ? SEARCH_ROW_DP * 2 - 4 : SEARCH_ROW_DP);
     }
 
@@ -3456,6 +3505,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onCursorStep(boolean moveRight) {
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
+        if (gifSearchFocused) return;
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
         // Terminals (Termux, SSH apps) don't share their text, so the cursor can't be placed
@@ -3512,6 +3563,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onCursorLine(boolean down) {
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
+        if (gifSearchFocused) return;
         InputConnection ic = getCurrentInputConnection();
         EditorInfo info = getCurrentInputEditorInfo();
         // Terminals take up and down as command history, not as a line move.
@@ -3550,6 +3603,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onEmojiSuggestionAccepted(String emoji) {
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
+        if (gifSearchFocused) return;
         InputConnection ic = getCurrentInputConnection();
         if (ic == null || emoji == null) return;
         clearUndo();
@@ -4011,6 +4066,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onKeyWordFlick(int suggestionIndex) {
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
+        if (gifSearchFocused) return;
         keyWordFlickPick = true;
         try {
             onSwipeUpSuggestion(suggestionIndex);
@@ -4075,6 +4132,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         justLearnedWord = null;   // typing on: the word learned last was kept
         if (gifSearchFocused) {
             gifQueryBuilder.append(text);
+            if (stickerMakeMode) {
+                // A sticker holds a short line: letters past the limit aren't taken.
+                int max = KeyboardPreferences.MY_STICKER_MAX_CHARS;
+                if (gifQueryBuilder.codePointCount(0, gifQueryBuilder.length()) > max) {
+                    gifQueryBuilder.setLength(gifQueryBuilder.offsetByCodePoints(0, max));
+                }
+            }
             updateGifQueryDisplay();
             return;
         }
@@ -4276,7 +4340,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifSearchFocused) {
             int len = gifQueryBuilder.length();
             if (len <= 0) return false;
-            gifQueryBuilder.deleteCharAt(len - 1);
+            // A whole character, so an emoji's two halves go together.
+            gifQueryBuilder.setLength(gifQueryBuilder.offsetByCodePoints(len, -1));
             updateGifQueryDisplay();
             return true;
         }
@@ -4412,6 +4477,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public boolean onSwipeLeftDeleteWord() {
+        if (gifSearchFocused) {
+            // In the keyboard's own field: the last word goes, as in the app's field.
+            String q = gifQueryBuilder.toString();
+            int end = q.length();
+            while (end > 0 && Character.isWhitespace(q.charAt(end - 1))) end--;
+            int start = end;
+            while (start > 0 && !Character.isWhitespace(q.charAt(start - 1))) start--;
+            if (start == q.length()) return false;
+            gifQueryBuilder.setLength(start);
+            updateGifQueryDisplay();
+            return true;
+        }
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return false;
         // The word being composed (Bangla, Hindi) is ended in the field first, so the delete
@@ -4473,6 +4550,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public boolean onSwipeSelectAll() {
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
+        if (gifSearchFocused) return false;
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return false;
         // As with the swipe delete: the word being composed is ended before selecting.
@@ -4540,6 +4619,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public boolean onSwipeDownCopyPaste() {
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
+        if (gifSearchFocused) return false;
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return false;
         long now = android.os.SystemClock.uptimeMillis();
@@ -4588,6 +4669,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onSwipeUpSuggestion(int zoneIndex) {
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
+        if (gifSearchFocused) return;
         composer().finish();
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
@@ -6013,6 +6096,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchRow.setOnClickListener(v -> {
             soundController.playKeyClick();
             emojiSearchMode = false;
+            stickerMakeMode = false;
             applySearchBarMode();
             openGifSearchKeyboard();
         });
@@ -6888,7 +6972,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             stickerPreviewKey = key;
         }
         stickerGrid.removeAllViews();
-        // Recently sent stickers first, like the GIF tab; a long press takes one off the list.
+        // The user's own stickers first, after the tile that makes a new one.
+        List<String[]> mine = keyboardPrefs.getMyStickers();
+        TextView mineHeader = gifSectionHeader(uiText("ملصقاتي", "My stickers", "Mis stickers"));
+        if (!mine.isEmpty()) {
+            mineHeader.append(uiText("  •  اضغط مطولاً على ملصقك لحذفه",
+                    "  •  Long-press your sticker to delete it",
+                    "  •  Mantén pulsado tu sticker para eliminarlo"));
+        }
+        addStickerHeader(mineHeader, cell);
+        addNewStickerCell(cell);
+        for (String[] m : mine) addStickerCell(m[0], parseIndex(m[1]), cell, STICKER_MINE);
+        // Then the recently sent ones, like the GIF tab; a long press takes one off the list.
         List<String[]> recents = keyboardPrefs.getRecentStickers();
         if (!recents.isEmpty()) {
             TextView recentHeader = gifSectionHeader(uiText("آخر ما استخدمته", "Recently used", "Usados recientemente"));
@@ -6896,14 +6991,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     "  •  Long-press any sticker to delete it",
                     "  •  Mantén pulsado un sticker para eliminarlo"));
             addStickerHeader(recentHeader, cell);
-            for (String[] r : recents) {
-                int index;
-                try { index = Integer.parseInt(r[1]); } catch (NumberFormatException e) { index = 0; }
-                addStickerCell(r[0], index, cell, true);
-            }
-            addStickerHeader(gifSectionHeader(uiText("كل الملصقات", "All stickers", "Todos los stickers")), cell);
+            for (String[] r : recents) addStickerCell(r[0], parseIndex(r[1]), cell, STICKER_RECENT);
         }
-        for (int i = 0; i < phrases.length; i++) addStickerCell(phrases[i], i, cell, false);
+        addStickerHeader(gifSectionHeader(uiText("كل الملصقات", "All stickers", "Todos los stickers")), cell);
+        for (int i = 0; i < phrases.length; i++) addStickerCell(phrases[i], i, cell, STICKER_READY);
         // Back to the top, and stop any fling still running from the last visit, so the panel
         // never reopens part-way down.
         stickerScroll.scrollTo(0, 0);
@@ -6919,7 +7010,52 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerGrid.addView(header);
     }
 
-    private void addStickerCell(final String phrase, final int index, final int cell, boolean recent) {
+    private static final int STICKER_READY = 0, STICKER_RECENT = 1, STICKER_MINE = 2;
+
+    private static int parseIndex(String s) {
+        try { return Integer.parseInt(s); } catch (NumberFormatException e) { return 0; }
+    }
+
+    /** The first tile of "My stickers": a plus that opens the field to write a new one. */
+    private void addNewStickerCell(int cell) {
+        LinearLayout tile = new LinearLayout(this);
+        tile.setOrientation(LinearLayout.VERTICAL);
+        tile.setGravity(Gravity.CENTER);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(dp(14));
+        bg.setStroke(Math.max(1, Math.round(1.5f * getResources().getDisplayMetrics().density)), (labelC() & 0x00FFFFFF) | 0x66000000, dp(6), dp(4));
+        android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_pressed}, roundedBg(pressedC(), 14));
+        states.addState(new int[]{}, bg);
+        tile.setBackground(states);
+        ModernIconView plus = new ModernIconView(this, ModernIconView.ICON_ADD, labelC(), Color.TRANSPARENT);
+        plus.setStyle(1f / 0.828f, 1.7f);
+        tile.addView(plus, new LinearLayout.LayoutParams(dp(32), dp(32)));
+        TextView label = new TextView(this);
+        label.setText(uiText("ملصق جديد", "New sticker", "Nuevo sticker"));
+        label.setTextColor(labelC());
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        label.setGravity(Gravity.CENTER);
+        label.setMaxLines(1);
+        label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams lpL = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpL.topMargin = dp(6);
+        tile.addView(label, lpL);
+        tile.setContentDescription(label.getText());
+        tile.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            openStickerMaker();
+        });
+        GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+        int m = dp(6);
+        lp.width = cell - 2 * m;
+        lp.height = cell - 2 * m;
+        lp.setMargins(m, m, m, m);
+        tile.setLayoutParams(lp);
+        stickerGrid.addView(tile);
+    }
+
+    private void addStickerCell(final String phrase, final int index, final int cell, int kind) {
         final android.widget.ImageView iv = new android.widget.ImageView(this);
         iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
         iv.setPadding(dp(4), dp(4), dp(4), dp(4));
@@ -6932,8 +7068,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         lp.height = cell;
         iv.setLayoutParams(lp);
         iv.setOnClickListener(v -> sendSticker(phrase, index));
-        if (recent) {
+        if (kind == STICKER_RECENT) {
             iv.setOnLongClickListener(v -> {
+                keyboardPrefs.removeRecentSticker(phrase, index);
+                soundController.playKeyClick();
+                fillStickerGrid();
+                return true;
+            });
+        } else if (kind == STICKER_MINE) {
+            // Deleting one of the user's stickers also takes it out of "Recently used".
+            iv.setOnLongClickListener(v -> {
+                keyboardPrefs.removeMySticker(phrase, index);
                 keyboardPrefs.removeRecentSticker(phrase, index);
                 soundController.playKeyClick();
                 fillStickerGrid();
@@ -7042,6 +7187,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifSearchBar != null) gifSearchBar.setBackgroundColor(sugBarC());
         if (gifBarRowView != null) gifBarRowView.setBackground(gifFloatingPillBg());
         if (searchFieldIcon != null) searchFieldIcon.setColors(labelC(), Color.TRANSPARENT);
+        if (stickerSaveBtn != null) stickerSaveBtn.setColors(labelC(), Color.TRANSPARENT);
+        if (stickerMakeHint != null) stickerMakeHint.setTextColor(subC());
         if (gifCancelBtnView != null) gifCancelBtnView.setTextColor(labelC());
         updateGifQueryDisplay();
     }
@@ -7051,7 +7198,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchFocused = true;
         refreshGifSearchBarColors();
         gifQueryBuilder.setLength(0);
-        if (!emojiSearchMode && gifLastQuery != null) gifQueryBuilder.append(gifLastQuery);
+        if (!emojiSearchMode && !stickerMakeMode && gifLastQuery != null) gifQueryBuilder.append(gifLastQuery);
         updateGifQueryDisplay();
 
         keyboardView.exitSymbolsIfActive();
@@ -7087,7 +7234,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (!gifSearchFocused) return;
         gifSearchFocused = false;
         final boolean wasEmojiSearch = emojiSearchMode;
+        final boolean wasStickerMake = stickerMakeMode;
         emojiSearchMode = false;
+        stickerMakeMode = false;
         applySearchBarMode();
         applyNavigationBarColor();
         String typed = gifQueryBuilder.toString().trim();
@@ -7102,7 +7251,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         if (emojiDrawerView != null) emojiDrawerView.setVisibility(View.VISIBLE);
         applyNavigationBarColor();
-        if (wasEmojiSearch) {
+        if (wasStickerMake) {
+            // Enter or the check saves the words as a sticker; X (which empties them) doesn't.
+            if (runSearch && keyboardPrefs.addMySticker(typed, stickerMakeColor)) fillStickerGrid();
+            gifQueryBuilder.setLength(0);
+        } else if (wasEmojiSearch) {
             gifQueryBuilder.setLength(0);
             // Emoji picked from the search show up in "Recently used" right away.
             if (emojiRecentGrid != null) {
@@ -7122,7 +7275,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifQueryDisplay == null) return;
         String q = gifQueryBuilder.toString();
         if (q.isEmpty()) {
-            gifQueryDisplay.setText(emojiSearchMode
+            gifQueryDisplay.setText(stickerMakeMode
+                    ? uiText("اكتب كلمات الملصق...", "Type your sticker's words...", "Escribe las palabras del sticker...")
+                    : emojiSearchMode
                     ? uiText("ابحث عن إيموجي...", "Search emoji...", "Buscar emoji...")
                     : uiText("ابحث في KLIPY...", "Search KLIPY...", "Buscar en KLIPY..."));
             gifQueryDisplay.setTextColor(subC());
@@ -7131,6 +7286,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             gifQueryDisplay.setTextColor(labelC());
         }
         if (emojiSearchMode) refreshEmojiSearchResults();
+        if (stickerMakeMode) refreshStickerMakePreview();
     }
 
     private void openEmojiSearchKeyboard() {
@@ -7153,6 +7309,50 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             emojiSearchResultsScroll.setVisibility(emojiSearchMode ? View.VISIBLE : View.GONE);
         }
         if (!emojiSearchMode && emojiSearchResultsRow != null) emojiSearchResultsRow.removeAllViews();
+        if (stickerMakeRow != null) stickerMakeRow.setVisibility(stickerMakeMode ? View.VISIBLE : View.GONE);
+        if (searchFieldIcon != null) searchFieldIcon.setVisibility(stickerMakeMode ? View.GONE : View.VISIBLE);
+        if (stickerSaveBtn != null) stickerSaveBtn.setVisibility(stickerMakeMode ? View.VISIBLE : View.GONE);
+    }
+
+    /** Opens the field for writing a new sticker, over the keys like the emoji search. */
+    private void openStickerMaker() {
+        if (keyboardView == null || gifSearchBar == null) return;
+        if (gifPanelShown) hideGifPanel();
+        emojiSearchMode = false;
+        stickerMakeMode = true;
+        // Each new sticker starts on the next color, so a few in a row don't all look alike.
+        stickerMakeColor = keyboardPrefs.getMyStickers().size() % StickerRenderer.colorCount();
+        if (stickerMakeHint != null) {
+            stickerMakeHint.setText(uiText("اضغط على الملصق لتغيير لونه",
+                    "Tap the sticker to change its color", "Toca el sticker para cambiar su color"));
+        }
+        if (stickerMakePreview != null) stickerMakePreview.setImageDrawable(null);
+        applySearchBarMode();
+        openGifSearchKeyboard();
+    }
+
+    /** Redraws the preview of the sticker being written, off the main thread; a sample until
+     *  something is typed. Only the newest drawing is shown. */
+    private void refreshStickerMakePreview() {
+        if (stickerMakePreview == null) return;
+        String typed = gifQueryBuilder.toString().trim();
+        final boolean sample = typed.isEmpty();
+        final String text = sample ? uiText("ملصقي", "My sticker", "Mi sticker") : typed;
+        final int color = stickerMakeColor;
+        final int size = dp(92);
+        final int gen = ++stickerMakeGen;
+        stickerMakePreview.setAlpha(sample ? 0.35f : 1f);
+        if (stickerSaveBtn != null) {
+            stickerSaveBtn.setAlpha(sample ? 0.35f : 1f);
+            stickerSaveBtn.setEnabled(!sample);
+        }
+        stickerExec.execute(() -> {
+            if (gen != stickerMakeGen) return;
+            Bitmap b = StickerRenderer.render(this, text, color, size);
+            uiHandler.post(() -> {
+                if (gen == stickerMakeGen && stickerMakePreview != null) stickerMakePreview.setImageBitmap(b);
+            });
+        });
     }
 
     /** Arabic and English are always searched, plus the language being typed. */

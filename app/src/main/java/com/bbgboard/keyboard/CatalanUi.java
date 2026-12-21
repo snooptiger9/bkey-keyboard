@@ -48,6 +48,12 @@ final class CatalanUi {
         TEXT.put("Incognito mode", "Mode d'incògnit");
         TEXT.put("Share", "Comparteix");
         TEXT.put("Stickers", "Adhesius");
+        TEXT.put("My stickers", "Els meus adhesius");
+        TEXT.put("  •  Long-press your sticker to delete it", "  •  Mantén premut el teu adhesiu per suprimir-lo");
+        TEXT.put("New sticker", "Adhesiu nou");
+        TEXT.put("Type your sticker's words...", "Escriu les paraules de l'adhesiu...");
+        TEXT.put("Tap the sticker to change its color", "Toca l'adhesiu per canviar-ne el color");
+        TEXT.put("My sticker", "El meu adhesiu");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Mantén premut un adhesiu per suprimir-lo");
         TEXT.put("All stickers", "Tots els adhesius");
         TEXT.put("This app doesn't allow sending stickers here", "Aquesta aplicació no permet enviar adhesius aquí");

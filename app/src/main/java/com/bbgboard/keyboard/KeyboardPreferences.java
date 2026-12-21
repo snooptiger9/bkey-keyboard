@@ -244,6 +244,56 @@ public class KeyboardPreferences {
         }
     }
 
+    /** The longest text a sticker the user makes can have (in characters). */
+    public static final int MY_STICKER_MAX_CHARS = 30;
+    private static final int MY_STICKERS_MAX = 60;
+
+    /** Stickers the user wrote, newest first, as {words, color index}. Only the text is kept. */
+    public List<String[]> getMyStickers() {
+        List<String[]> list = new ArrayList<>();
+        try {
+            String raw = prefs.getString("my_stickers_v1", null);
+            if (raw != null && !raw.isEmpty()) {
+                JSONArray arr = new JSONArray(raw);
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject o = arr.optJSONObject(i);
+                    if (o == null) continue;
+                    String t = cleanMyStickerText(o.optString("t", ""));
+                    if (t != null) list.add(new String[]{t, String.valueOf(o.optInt("i", 0))});
+                }
+            }
+        } catch (Exception e) {
+            AppLogger.log("KeyboardPreferences", "getMyStickers()", e);
+        }
+        return list;
+    }
+
+    /** Adds a sticker the user wrote at the top; false if the text is empty or too long. */
+    public boolean addMySticker(String words, int color) {
+        String t = cleanMyStickerText(words);
+        if (t == null) return false;
+        List<String[]> current = getMyStickers();
+        removeSticker(current, t, color);
+        current.add(0, new String[]{t, String.valueOf(color)});
+        while (current.size() > MY_STICKERS_MAX) current.remove(current.size() - 1);
+        saveStickers("my_stickers_v1", current);
+        return true;
+    }
+
+    public void removeMySticker(String words, int color) {
+        List<String[]> current = getMyStickers();
+        removeSticker(current, words, color);
+        saveStickers("my_stickers_v1", current);
+    }
+
+    /** One line of text, trimmed, 1 to MY_STICKER_MAX_CHARS characters; null if it isn't. */
+    static String cleanMyStickerText(String words) {
+        if (words == null) return null;
+        String t = words.replace('\n', ' ').replace('\r', ' ').trim();
+        if (t.isEmpty() || t.codePointCount(0, t.length()) > MY_STICKER_MAX_CHARS) return null;
+        return t;
+    }
+
     /** Word stickers sent, newest first, as {words, index in their language's list}. */
     public List<String[]> getRecentStickers() {
         List<String[]> list = new ArrayList<>();
@@ -287,6 +337,10 @@ public class KeyboardPreferences {
     }
 
     private void saveRecentStickers(List<String[]> list) {
+        saveStickers("recent_stickers_v1", list);
+    }
+
+    private void saveStickers(String key, List<String[]> list) {
         try {
             JSONArray arr = new JSONArray();
             for (String[] s : list) {
@@ -295,9 +349,9 @@ public class KeyboardPreferences {
                 o.put("i", Integer.parseInt(s[1]));
                 arr.put(o);
             }
-            prefs.edit().putString("recent_stickers_v1", arr.toString()).apply();
+            prefs.edit().putString(key, arr.toString()).apply();
         } catch (Exception e) {
-            AppLogger.log("KeyboardPreferences", "saveRecentStickers()", e);
+            AppLogger.log("KeyboardPreferences", "saveStickers(" + key + ")", e);
         }
     }
 

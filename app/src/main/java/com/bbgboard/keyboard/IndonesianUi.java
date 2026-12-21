@@ -48,6 +48,12 @@ final class IndonesianUi {
         TEXT.put("Incognito mode", "Mode penyamaran");
         TEXT.put("Share", "Bagikan");
         TEXT.put("Stickers", "Stiker");
+        TEXT.put("My stickers", "Stiker saya");
+        TEXT.put("  •  Long-press your sticker to delete it", "  •  Tekan lama stiker Anda untuk menghapusnya");
+        TEXT.put("New sticker", "Stiker baru");
+        TEXT.put("Type your sticker's words...", "Ketik kata-kata stiker...");
+        TEXT.put("Tap the sticker to change its color", "Ketuk stiker untuk mengganti warnanya");
+        TEXT.put("My sticker", "Stiker saya");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Tekan lama stiker untuk menghapusnya");
         TEXT.put("All stickers", "Semua stiker");
         TEXT.put("This app doesn't allow sending stickers here", "Aplikasi ini tidak mengizinkan pengiriman stiker di sini");

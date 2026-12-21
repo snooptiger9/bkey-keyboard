@@ -48,6 +48,12 @@ final class PolishUi {
         TEXT.put("Incognito mode", "Tryb incognito");
         TEXT.put("Share", "Udostępnij");
         TEXT.put("Stickers", "Naklejki");
+        TEXT.put("My stickers", "Moje naklejki");
+        TEXT.put("  •  Long-press your sticker to delete it", "  •  Przytrzymaj swoją naklejkę, aby ją usunąć");
+        TEXT.put("New sticker", "Nowa naklejka");
+        TEXT.put("Type your sticker's words...", "Wpisz słowa naklejki...");
+        TEXT.put("Tap the sticker to change its color", "Dotknij naklejki, aby zmienić jej kolor");
+        TEXT.put("My sticker", "Moja naklejka");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Przytrzymaj naklejkę, aby ją usunąć");
         TEXT.put("All stickers", "Wszystkie naklejki");
         TEXT.put("This app doesn't allow sending stickers here", "Ta aplikacja nie pozwala tu wysyłać naklejek");

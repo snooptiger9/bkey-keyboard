@@ -67,6 +67,7 @@ public class ModernIconView extends View {
     public static final int ICON_STAR = 55;
     public static final int ICON_CALL = 56;
     public static final int ICON_MAIL = 57;
+    public static final int ICON_ADD = 58;
 
     private boolean filled = false;
     private boolean bold = false;
@@ -283,6 +284,7 @@ public class ModernIconView extends View {
             case ICON_STAR: return R.drawable.ms_star;
             case ICON_CALL: return R.drawable.ms_call;
             case ICON_MAIL: return R.drawable.ms_mail;
+            case ICON_ADD: return R.drawable.ms_add;
             default: return 0;
         }
     }

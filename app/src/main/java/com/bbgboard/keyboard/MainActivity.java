@@ -5342,6 +5342,15 @@ public class MainActivity extends Activity {
                 org.json.JSONObject sc = new org.json.JSONObject();
                 for (java.util.Map.Entry<String, String> e : prefs.getShortcuts().entrySet()) sc.put(e.getKey(), e.getValue());
                 out.put("shortcuts", sc);
+                // Stickers the user wrote: just their words and color.
+                org.json.JSONArray mine = new org.json.JSONArray();
+                for (String[] st : prefs.getMyStickers()) {
+                    org.json.JSONObject o = new org.json.JSONObject();
+                    o.put("t", st[0]);
+                    o.put("i", Integer.parseInt(st[1]));
+                    mine.put(o);
+                }
+                out.put("myStickers", mine);
                 try (java.io.OutputStream os = getContentResolver().openOutputStream(uri, "wt")) {
                     if (os == null) throw new java.io.IOException("no stream");
                     os.write(out.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
@@ -5380,6 +5389,17 @@ public class MainActivity extends Activity {
                         if (k.isEmpty() || k.length() > 40 || v.isEmpty() || v.length() > 500) continue;
                         prefs.addShortcut(k, v);
                         sc++;
+                    }
+                }
+                org.json.JSONArray mine = in.optJSONArray("myStickers");
+                if (mine != null) {
+                    // Oldest first, so they keep their order at the top of the list.
+                    for (int i = Math.min(mine.length(), 60) - 1; i >= 0; i--) {
+                        org.json.JSONObject o = mine.optJSONObject(i);
+                        if (o == null) continue;
+                        int color = o.optInt("i", 0);
+                        if (color < 0 || color >= StickerRenderer.colorCount()) color = 0;
+                        prefs.addMySticker(o.optString("t", ""), color);
                     }
                 }
                 showCoolToast(trf("تمت الاستعادة: %s كلمة و%s اختصار",

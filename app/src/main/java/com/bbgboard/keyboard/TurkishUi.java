@@ -49,6 +49,12 @@ final class TurkishUi {
         TEXT.put("Incognito mode", "Gizli mod");
         TEXT.put("Share", "Paylaş");
         TEXT.put("Stickers", "Çıkartmalar");
+        TEXT.put("My stickers", "Çıkartmalarım");
+        TEXT.put("  •  Long-press your sticker to delete it", "  •  Silmek için çıkartmanıza uzun basın");
+        TEXT.put("New sticker", "Yeni çıkartma");
+        TEXT.put("Type your sticker's words...", "Çıkartmanın sözlerini yazın...");
+        TEXT.put("Tap the sticker to change its color", "Rengini değiştirmek için çıkartmaya dokunun");
+        TEXT.put("My sticker", "Çıkartmam");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Silmek için bir çıkartmaya uzun basın");
         TEXT.put("All stickers", "Tüm çıkartmalar");
         TEXT.put("This app doesn't allow sending stickers here", "Bu uygulama burada çıkartma gönderilmesine izin vermiyor");

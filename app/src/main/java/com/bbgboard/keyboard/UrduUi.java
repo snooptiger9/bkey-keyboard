@@ -49,6 +49,12 @@ final class UrduUi {
         TEXT.put("Incognito mode", "پوشیدہ موڈ");
         TEXT.put("Share", "شیئر کریں");
         TEXT.put("Stickers", "اسٹیکرز");
+        TEXT.put("My stickers", "میرے اسٹیکرز");
+        TEXT.put("  •  Long-press your sticker to delete it", "  •  حذف کرنے کے لیے اپنے اسٹیکر کو دیر تک دبائیں");
+        TEXT.put("New sticker", "نیا اسٹیکر");
+        TEXT.put("Type your sticker's words...", "اسٹیکر کے الفاظ لکھیں...");
+        TEXT.put("Tap the sticker to change its color", "رنگ بدلنے کے لیے اسٹیکر پر ٹیپ کریں");
+        TEXT.put("My sticker", "میرا اسٹیکر");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  کسی بھی اسٹیکر کو حذف کرنے کے لیے دیر تک دبائیں");
         TEXT.put("All stickers", "تمام اسٹیکرز");
         TEXT.put("This app doesn't allow sending stickers here", "یہ ایپ یہاں اسٹیکر بھیجنے کی اجازت نہیں دیتی");

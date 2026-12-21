@@ -51,6 +51,12 @@ final class PortugueseUi {
         TEXT.put("Incognito mode", "Modo de navegação anónima");
         TEXT.put("Share", "Partilhar");
         TEXT.put("Stickers", "Autocolantes");
+        TEXT.put("My stickers", "Os meus autocolantes");
+        TEXT.put("  •  Long-press your sticker to delete it", "  •  Mantenha premido o seu autocolante para o eliminar");
+        TEXT.put("New sticker", "Novo autocolante");
+        TEXT.put("Type your sticker's words...", "Escreva as palavras do autocolante...");
+        TEXT.put("Tap the sticker to change its color", "Toque no autocolante para mudar a cor");
+        TEXT.put("My sticker", "O meu autocolante");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Mantenha premido um autocolante para o eliminar");
         TEXT.put("All stickers", "Todos os autocolantes");
         TEXT.put("This app doesn't allow sending stickers here", "Esta aplicação não permite enviar autocolantes aqui");
@@ -82,6 +88,12 @@ final class PortugueseUi {
         BRAZIL.put("Incognito mode", "Modo anônimo");
         BRAZIL.put("Share", "Compartilhar");
         BRAZIL.put("Stickers", "Figurinhas");
+        BRAZIL.put("My stickers", "Minhas figurinhas");
+        BRAZIL.put("  •  Long-press your sticker to delete it", "  •  Toque e segure sua figurinha para excluí-la");
+        BRAZIL.put("New sticker", "Nova figurinha");
+        BRAZIL.put("Type your sticker's words...", "Digite as palavras da figurinha...");
+        BRAZIL.put("Tap the sticker to change its color", "Toque na figurinha para mudar a cor");
+        BRAZIL.put("My sticker", "Minha figurinha");
         BRAZIL.put("  •  Long-press any sticker to delete it", "  •  Toque e segure uma figurinha para excluí-la");
         BRAZIL.put("All stickers", "Todas as figurinhas");
         BRAZIL.put("This app doesn't allow sending stickers here", "Este app não permite enviar figurinhas aqui");
