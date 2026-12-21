@@ -56,6 +56,14 @@ public class SpellCheckerServiceTest {
     }
 
     @Test
+    public void twoWordsWithoutTheSpaceAreMarked() throws Exception {
+        SpellCheckerService.Session s = session(KeyboardPreferences.LANG_EN);
+        SuggestionsInfo si = s.onGetSuggestions(new TextInfo("thisis"), 3);
+        assertTrue(marked(si));
+        assertArrayEquals(new String[]{"this is"}, suggestions(si));
+    }
+
+    @Test
     public void realWordsNamesAndLinksAreLeftAlone() throws Exception {
         SpellCheckerService.Session s = session(KeyboardPreferences.LANG_EN);
         for (String w : new String[]{"window", "Wondow", "WONDOW", "wondow2", "a@b.co", "qzxvqzxv", "ok"}) {

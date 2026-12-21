@@ -378,6 +378,52 @@ public class TypingFlowTest {
     }
 
     @Test
+    public void aClearWordIsCorrectedByLikelihoodWhenTheTouchesAreKnown() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_EN);
+        BlackBerryKeyboardView view = laidOutView();
+        tapWord(view, "lettr", -1, null);   // a letter left out, every key hit in its centre
+        type(" ", true);
+        assertEquals("letter ", text().toLowerCase());
+    }
+
+    @Test
+    public void aLetterFarFromTheTouchIsNotChangedOnItsOwn() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_EN);
+        BlackBerryKeyboardView view = laidOutView();
+        tapWord(view, "ehat", -1, null);    // "that" is far more common, but t is far from e
+        type(" ", true);
+        assertEquals("ehat ", text().toLowerCase());
+    }
+
+    @Test
+    public void germanSlipShownByTheTouchIsCorrected() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_DE);
+        BlackBerryKeyboardView view = laidOutView();
+        tapWord(view, "bittr", 4, "e");     // "r" touched right by the "e"
+        type(" ", true);
+        assertEquals("bitte ", text().toLowerCase());
+    }
+
+    @Test
+    public void germanWordTouchedInTheKeyCentreIsLeftAlone() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_DE);
+        BlackBerryKeyboardView view = laidOutView();
+        tapWord(view, "bittr", -1, null);
+        type(" ", true);
+        assertEquals("bittr ", text().toLowerCase());
+    }
+
+    @Test
+    public void twoWordsWithoutTheSpaceAreOfferedNotPutIn() throws Exception {
+        Field pe = BlackBerryImeService.class.getDeclaredField("predictionEngine");
+        pe.setAccessible(true);
+        PredictionEngine engine = (PredictionEngine) pe.get(ime);
+        assertTrue(engine.getThreeSuggestions("thisis", "", false).contains("this is"));
+        type("thisis ", true);
+        assertEquals("thisis ", text());
+    }
+
+    @Test
     public void sameSlipWithoutTouchesIsLeftAlone() throws Exception {
         // Typed without touch points (as from a hardware keyboard): too unsure to change.
         type("ftom ", true);

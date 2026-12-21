@@ -257,10 +257,12 @@ public class BkeySpellCheckerService extends SpellCheckerService {
             KeyboardPreferences.LANG_ES, KeyboardPreferences.LANG_FR, KeyboardPreferences.LANG_AR);
     /** The close word must be among a language's most common words. */
     private static final int NEAR_MAX_RANK = 20000;
+    /** Each word of a split must be among a language's 2000 most common words. */
+    private static final int SPLIT_MAX_RANK = 2000;
 
     /**
      * A word that no turned-on language knows, one letter away from a common word of one of
-     * them: that word. Null for a known word, a word the user taught, a capitalised word (a
+     * them: that word; or two common words typed without the space: both. Null for a known word, a word the user taught, a capitalised word (a
      * name or on purpose), or a word with digits or symbols (links, emails).
      */
     @SuppressWarnings("unchecked")
@@ -269,7 +271,7 @@ public class BkeySpellCheckerService extends SpellCheckerService {
             if (langs == null || typed.length() < 3 || typed.length() >= 25 || !SureMisspellings.isPlainWord(typed)) return null;
             if (!typed.equals(typed.toLowerCase(java.util.Locale.ROOT))) return null;
             if (userWords.contains(typed) || learned.contains(typed)) return null;
-            String best = null;
+            String best = null, split = null;
             int bestRank = NEAR_MAX_RANK;
             for (String lang : langs) {
                 Object[] d = foldedDict(getApplicationContext(), lang);
@@ -278,11 +280,24 @@ public class BkeySpellCheckerService extends SpellCheckerService {
                 String t = spellFold(typed, lang);
                 if (rank.containsKey(t) || knownWithClitic(t, rank)) return null;   // a real word of a language that is on
                 if (!FULL_DICTS.contains(lang)) continue;
-                String near = SpellNear.nearWord(t, null, rank, (String) d[1]);
+                // Two common words without the space between them ("thisis"): the two words,
+                // once no turned-on language knows the letters as one word.
+                if (split == null && !arabicScript(lang)) {
+                    String[] two = SpellNear.missingSpace(t, rank, SPLIT_MAX_RANK, KeyboardPreferences.LANG_EN.equals(lang));
+                    if (two != null) {
+                        Map<String, String> forms = (Map<String, String>) d[2];
+                        String a = forms.get(two[0]), b = forms.get(two[1]);
+                        split = (a != null ? a : two[0]) + " " + (b != null ? b : two[1]);
+                    }
+                }
+                // English and Spanish are typed on QWERTY: a slip onto a neighbouring key wins.
+                boolean qwerty = KeyboardPreferences.LANG_EN.equals(lang) || KeyboardPreferences.LANG_ES.equals(lang);
+                String near = qwerty ? SpellNear.nearWordOnKeys(t, rank, (String) d[1])
+                        : SpellNear.nearWord(t, null, rank, (String) d[1]);
                 Integer r = near == null ? null : rank.get(near);
                 if (r != null && r < bestRank) { bestRank = r; best = ((Map<String, String>) d[2]).get(near); }
             }
-            return best;
+            return split != null ? split : best;
         } catch (Exception e) {
             return null;
         }

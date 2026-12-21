@@ -2219,12 +2219,7 @@ public class PredictionEngine {
             }
 
             boolean hadCompletions = !scored.isEmpty();
-            if (scored.isEmpty() && prefixLower.length() >= 3) {
-                if (!personalOff()) collectNearMissCandidates(prefixLower, learnedByFold, learnedWords, scored, 30, !isArabic);
-                if (scored.isEmpty()) {
-                    collectNearMissCandidates(prefixLower, baseByFold, baseWords, scored, 1);
-                }
-            }
+            if (scored.isEmpty() && prefixLower.length() >= 3) collectNearWords(prefixLower, isArabic, scored);
 
             List<String> sorted = sortKeysByScoreDesc(scored);
             keepExtras(sorted);
@@ -2246,6 +2241,14 @@ public class PredictionEngine {
                 if (!fold(w).equals(prefixFolded)) ordered.add(w);
             }
             if (ordered.isEmpty()) ordered.add(prefix);
+            if (!hadCompletions && !isArabic) {
+                // "thisis" -> "this is": offered right after the word as typed, never put in on its own.
+                String split = missingSpaceSplit(prefixLower);
+                if (split != null) {
+                    int at = ordered.indexOf(prefix);
+                    ordered.add(Math.min(at < 0 ? 1 : at + 1, ordered.size()), split);
+                }
+            }
             // A shortcut from the phone's dictionary offers its word next to the top one. It's
             // only a suggestion: findAutoCorrection never picks it, so space keeps what was typed.
             String target = phoneShortcutTarget(prefix);
@@ -2590,7 +2593,12 @@ public class PredictionEngine {
         // Hindi, Urdu, Bangla and Indonesian: their bundled lists leave out many real words, so a
         // real word they don't know must never be silently swapped for a "close" one. Only the
         // certain-typo map above corrects them on its own; everything else stays a suggestion.
-        if ((latinIsHindi || latinIsUrdu || latinIsBangla || latinIsIndonesian || latinIsPortugal || latinIsBrazil || latinIsRussian || latinIsGerman || latinIsFarsi || latinIsTurkish || latinIsFilipino || latinIsItalian || latinIsMalay || latinIsPolish || latinIsDutch || latinIsUkrainian || latinIsRomanian || latinIsCzech || latinIsCatalan || latinIsSwedish || latinIsSwahili) && !isArabic) return null;
+        if ((latinIsHindi || latinIsUrdu || latinIsBangla || latinIsIndonesian || latinIsPortugal || latinIsBrazil || latinIsRussian || latinIsGerman || latinIsFarsi || latinIsTurkish || latinIsFilipino || latinIsItalian || latinIsMalay || latinIsPolish || latinIsDutch || latinIsUkrainian || latinIsRomanian || latinIsCzech || latinIsCatalan || latinIsSwedish || latinIsSwahili) && !isArabic) {
+            // Hindi, Urdu and Bangla are typed through their own composers: nothing more here.
+            if (latinIsHindi || latinIsUrdu || latinIsBangla) return null;
+            String slip = touchConfirmedSlip(wordLower);
+            return slip == null ? null : latinIsTurkish ? matchCaseTurkish(word, slip) : matchCase(word, slip);
+        }
         if (!isArabic) {
             // Spanish/French typed without accents ("despues", "garcon"): a real word is never
             // touched (checked above); only a clear accented form is used.
@@ -2601,19 +2609,16 @@ public class PredictionEngine {
             String fixed = COMMON_EN_TYPOS.get(wordLower);
             if (fixed != null) return matchCase(word, fixed);
         }
-        Map<String, Integer> candidates = new HashMap<>();
-        if (!personalOff()) collectNearMissCandidates(wordLower, learnedByFold, learnedWords, candidates, 30, !isArabic);
-        int baseScore = 30;
-        if (candidates.isEmpty()) {
-            java.util.TreeMap<String, List<String>> baseByFold = isArabic ? baseArByFold : currentLatinByFold();
-            Map<String, Integer> baseWords = isArabic ? baseArWords : currentLatinWords();
-            collectNearMissCandidates(wordLower, baseByFold, baseWords, candidates, 1);
-            baseScore = 1;
-        }
-        if (candidates.isEmpty()) return null;
-        weighByPreviousWord(candidates, baseScore);
-        List<String> ranked = sortKeysByScoreDesc(candidates);
-        String top = ranked.get(0);
+        // Weighing by likelihood needs to know where each letter was touched: without the
+        // touches (Arabic, a hardware keyboard, a word edited later) the stricter count rule
+        // decides.
+        // Two words typed without the space ("thisis"): offered as a suggestion, never swapped
+        // for a near word ("thesis").
+        if (!isArabic && missingSpaceSplit(wordLower) != null) return null;
+        if (isArabic || taps == null || !wordLower.equals(tapsWord)) return countNearCorrection(wordLower, isArabic, strong);
+        List<NearMiss> ranked = nearMisses(wordLower);
+        if (ranked.isEmpty()) return null;
+        String top = ranked.get(0).word;
         // 3-letter words are too ambiguous for silent correction: only fix a letter swap or a
         // slip onto a neighbouring key (Latin QWERTY); everything else stays a suggestion.
         if (wordLower.length() == 3) {
@@ -2623,39 +2628,310 @@ public class PredictionEngine {
             return null;
         }
         if (ranked.size() == 1 || strong) return top;
-        // Only correct silently when the winner is clear. Letter-swap typos ("hte") always are;
-        // otherwise the winner must clearly beat the runner-up. An ambiguous word is left alone
-        // and its candidates simply stay in the suggestion bar for the user to pick.
+        // Letter-swap typos ("hte") are always clear. Otherwise, as LatinIME and SwiftKey do,
+        // the word is changed only when the winner holds most of the likelihood among all the
+        // near words; an ambiguous word is left alone and its candidates stay in the bar.
         if (isAdjacentSwap(wordLower, fold(top))) return top;
-        int topScore = candidates.get(top), secondScore = candidates.get(ranked.get(1));
-        final int DIST1 = 100000;
-        boolean topClose = topScore >= DIST1, secondClose = secondScore >= DIST1;
-        if (topClose && !secondClose) return top;
-        int offset = topClose ? DIST1 + baseScore : baseScore;
-        int topCnt = Math.max(topScore - offset, 1), secondCnt = Math.max(secondScore - offset, 1);
-        return topCnt >= 2 * secondCnt ? top : null;
+        // A letter changed for one far from where the finger landed is rarely a slip (often a
+        // real word the dictionary lacks), so it needs a much clearer winner (LatinIME).
+        double needed = ranked.get(0).slipLikely ? AUTOCORRECT_CONFIDENCE : FAR_KEY_CONFIDENCE;
+        return confidence(ranked) >= needed ? top : null;
     }
 
     /**
-     * A candidate the user has typed after the previous word gets its frequency multiplied by
-     * how often (x2 once, up to x5), so context picks between near candidates. The distance
-     * band of each score is kept, so a closer candidate still beats a farther one.
+     * The strict rule: a word is changed only when one candidate is clearly ahead by count.
+     * Used for Arabic, where many everyday dialect words are missing from the dictionary and sit
+     * one letter from a standard word ("عشان", "مافي"), and whenever the touches are unknown.
+     * Learned words and dictionary words are compared together.
      */
-    private void weighByPreviousWord(Map<String, Integer> candidates, int baseScore) {
-        if (correctionPrev == null) return;
-        Map<String, Integer> next = learnedBigrams.get(fold(correctionPrev));
-        if (next == null) next = learnedBigrams.get(correctionPrev);
+    private String countNearCorrection(String wordLower, boolean isArabic, boolean strong) {
+        // Each pool keeps its own scale (learned words from 30 up, dictionary words from 1 up);
+        // a word in both takes its higher score.
+        Map<String, Integer> candidates = new HashMap<>();
+        Map<String, Integer> offset = new HashMap<>();
+        collectNearMissCandidates(wordLower, isArabic ? baseArByFold : currentLatinByFold(),
+                isArabic ? baseArWords : currentLatinWords(), candidates, 1);
+        for (String w : candidates.keySet()) offset.put(w, 1);
+        if (!personalOff()) {
+            Map<String, Integer> learned = new HashMap<>();
+            collectNearMissCandidates(wordLower, learnedByFold, learnedWords, learned, 30, !isArabic);
+            for (Map.Entry<String, Integer> e : learned.entrySet()) {
+                Integer b = candidates.get(e.getKey());
+                if (b == null || e.getValue() > b) {
+                    candidates.put(e.getKey(), e.getValue());
+                    offset.put(e.getKey(), 30);
+                }
+            }
+        }
+        if (candidates.isEmpty()) return null;
+        weighByPreviousWord(candidates, offset);
+        List<String> ranked = sortKeysByScoreDesc(candidates);
+        String top = ranked.get(0);
+        // 3-letter words are too ambiguous for silent correction: only fix a letter swap or a
+        // slip onto a neighbouring key (Latin QWERTY); everything else stays a suggestion.
+        if (wordLower.length() == 3) {
+            String tf = fold(top);
+            if (isAdjacentSwap(wordLower, tf)) return top;
+            return !isArabic && isNeighborKeySlip(wordLower, tf) ? top : null;
+        }
+        if (ranked.size() == 1 || strong) return top;
+        if (isAdjacentSwap(wordLower, fold(top))) return top;
+        String second = ranked.get(1);
+        int topScore = candidates.get(top), secondScore = candidates.get(second);
+        boolean topClose = topScore >= DIST1, secondClose = secondScore >= DIST1;
+        if (topClose && !secondClose) return top;
+        int topCnt = Math.max(topScore - (topClose ? DIST1 : 0) - offset.get(top), 1);
+        int secondCnt = Math.max(secondScore - (secondClose ? DIST1 : 0) - offset.get(second), 1);
+        return topCnt >= 2 * secondCnt ? top : null;
+    }
+
+    private static final int DIST1 = 100000;
+
+    /**
+     * A candidate the user has typed after the previous word gets its count multiplied by how
+     * often (x2 once, up to x5), so context picks between near candidates. The distance band
+     * of each score is kept, so a closer candidate still beats a farther one.
+     */
+    private void weighByPreviousWord(Map<String, Integer> candidates, Map<String, Integer> offsets) {
+        Map<String, Integer> next = previousWordFollowers();
         if (next == null || next.isEmpty()) return;
-        final int DIST1 = 100000;
         for (Map.Entry<String, Integer> e : candidates.entrySet()) {
             Integer seen = next.get(e.getKey());
             if (seen == null) seen = next.get(normalize(e.getKey()));
             if (seen == null || seen <= 0) continue;
             int score = e.getValue();
-            int offset = score >= DIST1 ? DIST1 + baseScore : baseScore;
+            int offset = (score >= DIST1 ? DIST1 : 0) + offsets.get(e.getKey());
             int cnt = Math.max(score - offset, 1);
             e.setValue(offset + (int) Math.min(99999L, (long) cnt * (1 + Math.min(seen, 4))));
         }
+    }
+
+    /** What the user has typed after the word before the one being corrected (null if nothing). */
+    private Map<String, Integer> previousWordFollowers() {
+        if (correctionPrev == null) return null;
+        Map<String, Integer> next = learnedBigrams.get(fold(correctionPrev));
+        return next != null ? next : learnedBigrams.get(correctionPrev);
+    }
+
+    /**
+     * Languages whose word lists are too small for corrections by likelihood alone: a word is
+     * changed only for a plain slip the touch itself shows, a single letter whose touch landed
+     * at the edge of the intended key's neighbour, to one of the language's common words, with
+     * no other near word in contention.
+     */
+    private String touchConfirmedSlip(String wordLower) {
+        if (wordLower.length() < 4 || taps == null || !wordLower.equals(tapsWord)) return null;
+        List<NearMiss> ranked = nearMisses(wordLower);
+        if (ranked.isEmpty()) return null;
+        NearMiss top = ranked.get(0);
+        if (top.dist != 1 || !isOneLetterChanged(wordLower, fold(top.word))) return null;
+        float d = tapSlip(wordLower, fold(top.word));
+        if (Float.isNaN(d) || d > EDGE_SLIP) return null;
+        if (top.prior < COMMON_PRIOR) return null;
+        return confidence(ranked) >= CAREFUL_CONFIDENCE ? top.word : null;
+    }
+
+    /** The touch was within this many key widths of the intended key (the near half of its neighbour). */
+    private static final float EDGE_SLIP = 0.45f;
+    /** About the language's 3000 most common words. */
+    private static final double COMMON_PRIOR = 1.0 / 3000;
+    private static final double CAREFUL_CONFIDENCE = 0.8;
+
+    /**
+     * The near words for the suggestion bar, scored so they sort in the same order auto-correct
+     * weighs them: learned and dictionary words together.
+     */
+    private void collectNearWords(String typedFolded, boolean isArabic, Map<String, Integer> scored) {
+        if (isArabic) {
+            if (!personalOff()) collectNearMissCandidates(typedFolded, learnedByFold, learnedWords, scored, 30, false);
+            collectNearMissCandidates(typedFolded, baseArByFold, baseArWords, scored, 1);
+            return;
+        }
+        List<NearMiss> ranked = nearMisses(typedFolded);
+        for (int i = 0; i < ranked.size(); i++) scored.put(ranked.get(i).word, ranked.size() - i);
+    }
+
+    /** Each half of a split word must be about one of the language's 2000 most common words. */
+    private static final double SPLIT_MIN_PRIOR = 1.0 / 2000;
+
+    /**
+     * Letters typed without the space between two words ("thisis", "iam"): the two words, as
+     * LatinIME suggests them. Both must be common words; the most likely split wins. Null when
+     * the letters are a word themselves or no such split exists.
+     */
+    private String missingSpaceSplit(String typedFolded) {
+        if (typedFolded.length() < 3 || typedFolded.length() > 24) return null;
+        // Composed scripts, and languages that join words into one on purpose (Haustür).
+        if (latinIsHindi || latinIsUrdu || latinIsBangla || latinIsGerman || latinIsDutch || latinIsSwedish) return null;
+        java.util.TreeMap<String, List<String>> byFold = currentLatinByFold();
+        if (byFold.containsKey(typedFolded) || learnedByFold.containsKey(typedFolded)) return null;
+        for (int i = 0; i < typedFolded.length(); i++) {
+            if (!Character.isLetter(typedFolded.charAt(i))) return null;
+        }
+        Map<String, Integer> words = currentLatinWords();
+        double logSize = Math.log(Math.max(2, words.size()));
+        String best = null;
+        double bestP = 0;
+        for (int i = 1; i < typedFolded.length(); i++) {
+            String a = typedFolded.substring(0, i), b = typedFolded.substring(i);
+            if (!splitPartOk(a) || !splitPartOk(b)) continue;
+            String wa = commonForm(a, byFold, words, logSize), wb = commonForm(b, byFold, words, logSize);
+            if (wa == null || wb == null) continue;
+            double p = dictionaryPrior(words.get(wa), logSize) * dictionaryPrior(words.get(wb), logSize);
+            if (p > bestP) {
+                bestP = p;
+                best = wa + " " + wb;
+            }
+        }
+        return best;
+    }
+
+    /** Two letters at least, except English "a" and "I". */
+    private boolean splitPartOk(String part) {
+        if (part.length() >= 2) return true;
+        return KeyboardPreferences.LANG_EN.equals(activeLatinTag()) && (part.equals("a") || part.equals("i"));
+    }
+
+    /** The most common dictionary form of a folded word, when it is common enough. */
+    private static String commonForm(String folded, java.util.TreeMap<String, List<String>> byFold,
+                                     Map<String, Integer> words, double logSize) {
+        List<String> forms = byFold.get(folded);
+        if (forms == null) return null;
+        String best = null;
+        int bestWeight = 0;
+        for (String w : forms) {
+            Integer weight = words.get(w);
+            if (weight != null && weight > bestWeight && w.indexOf('\'') < 0) {
+                bestWeight = weight;
+                best = w;
+            }
+        }
+        return best != null && dictionaryPrior(bestWeight, logSize) >= SPLIT_MIN_PRIOR ? best : null;
+    }
+
+    /** Share of the likelihood the winner must hold to be put in silently (SwiftKey's default level). */
+    private static final double AUTOCORRECT_CONFIDENCE = 0.65;
+    /** The same when the winner needs a letter changed for one far from the touch. */
+    private static final double FAR_KEY_CONFIDENCE = 0.9;
+    /** A two-letter mistake is far less likely than a one-letter one (noisy-channel weight). */
+    private static final double TWO_EDITS = 0.02;
+    /** A letter changed for one on a key far from the touch. */
+    private static final double FAR_KEY = 0.1;
+
+    // Letters often swapped by sound rather than by a slip of the finger ("grasias").
+    private static final String[] SOUND_ALIKE = {"sc", "sz", "cz", "bv", "iy", "jg", "ck", "kq"};
+
+    /** One letter changed for another that sounds the same in the word. */
+    private static boolean soundAlikeChange(String a, String b) {
+        for (int i = 0; i < a.length(); i++) {
+            char x = a.charAt(i), y = b.charAt(i);
+            if (x == y) continue;
+            for (String pair : SOUND_ALIKE) {
+                if ((pair.charAt(0) == x && pair.charAt(1) == y) || (pair.charAt(0) == y && pair.charAt(1) == x)) return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    /** Same length, exactly one letter different. */
+    private static boolean isOneLetterChanged(String a, String b) {
+        if (a.length() != b.length()) return false;
+        int diff = 0;
+        for (int i = 0; i < a.length() && diff < 2; i++) if (a.charAt(i) != b.charAt(i)) diff++;
+        return diff == 1;
+    }
+
+    /** A word near the one typed, with how likely it is that it was meant. */
+    private static final class NearMiss {
+        final String word;
+        int dist;
+        double prior;
+        long boost = 1000L;
+        double p;
+        /** False for one letter changed for a key not near the one touched, or not known to be near. */
+        boolean slipLikely = true;
+
+        NearMiss(String word, int dist) {
+            this.word = word;
+            this.dist = dist;
+        }
+    }
+
+    /** The winner's share of the likelihood of all the near words. */
+    private static double confidence(List<NearMiss> ranked) {
+        double sum = 0;
+        for (NearMiss m : ranked) sum += m.p;
+        return sum <= 0 ? 0 : ranked.get(0).p / sum;
+    }
+
+    /**
+     * The words near the typed one (folded), most likely first, from the dictionary and the
+     * learned words together. Each is weighed as LatinIME does: how common the word is, times
+     * how likely the slip is (one or two letters, near the key the finger landed on), times how
+     * often it follows the word before.
+     */
+    private List<NearMiss> nearMisses(String typedFolded) {
+        final Map<String, NearMiss> found = new HashMap<>();
+        if (!personalOff()) {
+            collectNearMissImpl(typedFolded, learnedByFold, learnedWords, 1, (w, dist, cnt, boost) -> {
+                NearMiss m = nearMissOf(found, w, dist, boost);
+                m.prior = Math.max(m.prior, learnedPrior(cnt));
+            });
+        }
+        Map<String, Integer> baseWords = currentLatinWords();
+        final double logSize = Math.log(Math.max(2, baseWords.size()));
+        collectNearMissImpl(typedFolded, currentLatinByFold(), baseWords, 0, (w, dist, cnt, boost) -> {
+            NearMiss m = nearMissOf(found, w, dist, boost);
+            m.prior = Math.max(m.prior, dictionaryPrior(cnt, logSize));
+        });
+        if (found.isEmpty()) return new ArrayList<>();
+        Map<String, Integer> next = previousWordFollowers();
+        List<NearMiss> out = new ArrayList<>(found.values());
+        for (NearMiss m : out) {
+            boolean neighbour = m.boost > 1000L;
+            if (m.dist == 1 && !neighbour && isOneLetterChanged(typedFolded, fold(m.word))
+                    && !soundAlikeChange(typedFolded, fold(m.word))) {
+                // Far from the key touched: x0.1, LatinIME's proximity weighting.
+                m.slipLikely = false;
+                m.prior *= FAR_KEY;
+            }
+            m.p = m.prior * (m.dist == 1 ? 1.0 : TWO_EDITS) * (m.boost / 1000.0);
+            Integer seen = next == null ? null : next.get(m.word);
+            if (seen == null && next != null) seen = next.get(normalize(m.word));
+            // A word the user often types after the previous one: x2 once, up to x5.
+            if (seen != null && seen > 0) m.p *= 1 + Math.min(seen, 4);
+        }
+        out.sort((x, y) -> {
+            int c = Double.compare(y.p, x.p);
+            return c != 0 ? c : x.word.compareTo(y.word);
+        });
+        return out;
+    }
+
+    private static NearMiss nearMissOf(Map<String, NearMiss> found, String w, int dist, long boost) {
+        NearMiss m = found.get(w);
+        if (m == null) {
+            m = new NearMiss(w, dist);
+            found.put(w, m);
+        }
+        m.dist = Math.min(m.dist, dist);
+        m.boost = Math.max(m.boost, boost);
+        return m;
+    }
+
+    /**
+     * How common a dictionary word is, from its weight. Weights are spread over the list by the
+     * log of the word's place (60 for the first, 20 for the last), so this gives back the
+     * word's place-based frequency (Zipf): 1 for the most common word, 1/size for the last.
+     */
+    private static double dictionaryPrior(int weight, double logSize) {
+        return Math.exp((Math.min(weight, 60) - 60) / 40.0 * logSize);
+    }
+
+    /** A learned word: typed once counts like a word in the top thousand, more often higher. */
+    private static double learnedPrior(int count) {
+        return Math.min(Math.max(count, 1), 50) / 1000.0;
     }
 
     private static final String[] QWERTY_ROWS = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
@@ -2955,12 +3231,7 @@ public class PredictionEngine {
     private String findInlineFix(String prefix, String prefixLower, boolean isArabic) {
         if (prefixLower.length() < 3 || isProtectedToken(prefix) || isTrustedWord(prefix)) return null;
         Map<String, Integer> cand = new HashMap<>();
-        if (!personalOff()) collectNearMissCandidates(prefixLower, learnedByFold, learnedWords, cand, 30, !isArabic);
-        if (cand.isEmpty()) {
-            java.util.TreeMap<String, List<String>> baseByFold = isArabic ? baseArByFold : currentLatinByFold();
-            Map<String, Integer> baseWords = isArabic ? baseArWords : currentLatinWords();
-            collectNearMissCandidates(prefixLower, baseByFold, baseWords, cand, 1);
-        }
+        collectNearWords(prefixLower, isArabic, cand);
         for (java.util.Iterator<String> it = cand.keySet().iterator(); it.hasNext(); ) {
             String w = it.next();
             String wf = fold(w);
@@ -2983,7 +3254,7 @@ public class PredictionEngine {
 
     private void collectNearMissCandidates(String prefixLower, java.util.TreeMap<String, List<String>> byFold,
                                             Map<String, Integer> wordCounts, Map<String, Integer> scored, int baseScore) {
-        collectNearMissImpl(prefixLower, byFold, wordCounts, scored, baseScore, 0);
+        collectNearMissImpl(prefixLower, byFold, wordCounts, 0, scoreSink(scored, baseScore));
     }
 
     // filterLatin restricts to the active Latin sub-language (English vs Spanish) -- only
@@ -2992,14 +3263,27 @@ public class PredictionEngine {
     private void collectNearMissCandidates(String prefixLower, java.util.TreeMap<String, List<String>> byFold,
                                             Map<String, Integer> wordCounts, Map<String, Integer> scored, int baseScore,
                                             boolean filterLatin) {
-        collectNearMissImpl(prefixLower, byFold, wordCounts, scored, baseScore, filterLatin ? 1 : 2);
+        collectNearMissImpl(prefixLower, byFold, wordCounts, filterLatin ? 1 : 2, scoreSink(scored, baseScore));
+    }
+
+    /** Receives each near word found: its edit distance, its count, and the key-slip boost (x1000). */
+    private interface NearMissSink {
+        void add(String word, int dist, int count, long boost);
+    }
+
+    /** The suggestion bar's score: distance band, then count (raised for a neighbouring-key slip). */
+    private static NearMissSink scoreSink(Map<String, Integer> scored, int baseScore) {
+        return (w, dist, cnt, boost) -> {
+            int cur = scored.containsKey(w) ? scored.get(w) : 0;
+            int c = boost == 1000L ? cnt : (int) Math.min(99999L, cnt * boost / 1000L);
+            scored.put(w, cur + baseScore + (dist == 1 ? 100000 : 0) + Math.min(c, 99999));
+        };
     }
 
     // mode 0 = base dictionary of the active language (no filtering needed), 1 = learned words
     // while a Latin/Hindi/Urdu language is active, 2 = learned words while Arabic is active.
     private void collectNearMissImpl(String prefixLower, java.util.TreeMap<String, List<String>> byFold,
-                                            Map<String, Integer> wordCounts, Map<String, Integer> scored, int baseScore,
-                                            int mode) {
+                                            Map<String, Integer> wordCounts, int mode, NearMissSink sink) {
         final int plen = prefixLower.length();
         final int maxDist = plen >= 5 ? 2 : 1;
         // A bundled dictionary keeps its keys grouped by length, so only keys of a close length
@@ -3010,18 +3294,18 @@ public class PredictionEngine {
             for (int len = Math.max(1, plen - maxDist); len <= plen + maxDist && len < li.byLength.size(); len++) {
                 for (String key : li.byLength.get(len)) {
                     List<String> words = byFold.get(key);
-                    if (words != null) nearMissKey(prefixLower, plen, maxDist, key, words, wordCounts, scored, baseScore, mode);
+                    if (words != null) nearMissKey(prefixLower, plen, maxDist, key, words, wordCounts, mode, sink);
                 }
             }
             return;
         }
         for (Map.Entry<String, List<String>> entry : byFold.entrySet()) {
-            nearMissKey(prefixLower, plen, maxDist, entry.getKey(), entry.getValue(), wordCounts, scored, baseScore, mode);
+            nearMissKey(prefixLower, plen, maxDist, entry.getKey(), entry.getValue(), wordCounts, mode, sink);
         }
     }
 
     private void nearMissKey(String prefixLower, int plen, int maxDist, String key, List<String> words,
-                             Map<String, Integer> wordCounts, Map<String, Integer> scored, int baseScore, int mode) {
+                             Map<String, Integer> wordCounts, int mode, NearMissSink sink) {
         int lenDiff = Math.abs(key.length() - plen);
         if (lenDiff > maxDist) return;
         int dist;
@@ -3049,12 +3333,10 @@ public class PredictionEngine {
             if (!isTrustedWord(w)) continue;
             if (mode == 1 && !latinWordAllowed(w)) continue;
             if (mode == 2 && (!scriptOk(w, true) || !arabicTagOk(w))) continue;
-            int cur = scored.containsKey(w) ? scored.get(w) : 0;
             // A slip onto a neighbouring key ("tge" -> "the") is the most common way a word goes
             // wrong, so such a word is ranked a little higher (x1.3) than an equally common word
             // that differs by a letter far away on the keyboard.
-            int c = neighborSlip ? (int) Math.min(99999L, cnt * boost / 1000L) : cnt;
-            scored.put(w, cur + baseScore + (dist == 1 ? 100000 : 0) + Math.min(c, 99999));
+            sink.add(w, dist, cnt, neighborSlip ? boost : 1000L);
         }
     }
 
