@@ -2016,6 +2016,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             int color = keyboardView.getNavBarColor();
             // Under the emoji window the navigation area takes the bottom bar's color.
             if (emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE) color = sugBarC();
+            // The clipboard and tools panels: their own background (the plain color; over the
+            // gradient theme they show the gradient, whose bottom is the color above already).
+            else if (!keyboardView.isGradientTheme()
+                    && ((clipboardDrawerView != null && clipboardDrawerView.getVisibility() == View.VISIBLE)
+                    || (toolsPanelView != null && toolsPanelView.getVisibility() == View.VISIBLE))) color = shellC();
             // Painted with the search bar open too: the bar is solid now, and in one-handed mode
             // the strip beside the keys would otherwise show the app behind (white).
             if (rootContainer != null) rootContainer.setBackgroundColor(color);
@@ -2027,7 +2032,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
             View decor = w.getDecorView();
             int flags = decor.getSystemUiVisibility();
-            if (keyboardView.isLightTheme()) {
+            // Silver is light at the top and slate at the bottom: the bar's own color decides.
+            boolean lightBar = keyboardView.isSilverTheme() ? KeyStylePreviewView.isLightColor(color) : keyboardView.isLightTheme();
+            if (lightBar) {
                 flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
             } else {
                 flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
@@ -2336,7 +2343,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             clipboardDrawerView.setVisibility(View.GONE);
             emojiDrawerView.setVisibility(View.GONE);
             if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
-            if (fromEmoji) applyNavigationBarColor();
+            if (wasDrawer) applyNavigationBarColor();
             // Leaving the window resets its bottom tab from Stickers to Emoji, so stickers
             // never come back in the language that was on before.
             if (fromEmoji) hideStickerPanel();
