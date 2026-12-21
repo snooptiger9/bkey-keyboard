@@ -64,6 +64,7 @@ public class ModernIconView extends View {
     public static final int ICON_CHECK = 52;
     public static final int ICON_GIF_BOX = 53;
     public static final int ICON_STICKER = 54;
+    public static final int ICON_STAR = 55;
 
     private boolean filled = false;
     private boolean bold = false;
@@ -277,6 +278,7 @@ public class ModernIconView extends View {
             case ICON_CHECK: return R.drawable.ms_check;
             case ICON_GIF_BOX: return R.drawable.ms_gif_box;
             case ICON_STICKER: return R.drawable.ms_sticker;
+            case ICON_STAR: return R.drawable.ms_star;
             default: return 0;
         }
     }

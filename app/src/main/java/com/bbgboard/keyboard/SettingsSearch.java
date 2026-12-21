@@ -151,6 +151,8 @@ final class SettingsSearch {
         opt(ABOUT, "تحديث التطبيق", "Update the app", PLUS);
         opt(ABOUT, "تضمين النسخ التجريبية", "Include pre-releases", PLUS);
         opt(ABOUT, "الكود المصدري", "Source code");
+        opt(ABOUT, "سياسة الخصوصية", "Privacy policy");
+        opt(ABOUT, "قيّم التطبيق", "Rate the app", PLAY);
         opt(ABOUT, "النسخ الاحتياطي والاستعادة", "Backup & restore");
         opt(ABOUT, "سجل الأخطاء", "Error log");
         opt(BACKUP, "حفظ نسخة احتياطية", "Back up now");

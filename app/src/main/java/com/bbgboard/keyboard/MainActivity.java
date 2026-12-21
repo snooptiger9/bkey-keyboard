@@ -1441,6 +1441,8 @@ public class MainActivity extends Activity {
             case ModernIconView.ICON_SHARE: return Color.parseColor("#0EA5E9");
             case ModernIconView.ICON_INFO: return Color.parseColor("#64748B");
             case ModernIconView.ICON_HEART: return Color.parseColor("#EF4444");
+            case ModernIconView.ICON_SHIELD_CHECK: return Color.parseColor("#10B981");
+            case ModernIconView.ICON_STAR: return Color.parseColor("#F59E0B");
             case ModernIconView.ICON_SPARKLE: return Color.parseColor("#8B5CF6");
             case ModernIconView.ICON_SETTINGS_GEAR: return Color.parseColor("#EF4444");
             default: return Color.parseColor(dm("#5F6368"));
@@ -5184,22 +5186,32 @@ public class MainActivity extends Activity {
             appCard.addView(pre);
             root.addView(appCard);
         }
-        // Source code: a card of its own.
+        // Source code and privacy policy (every build), and rating on Google Play (Play build).
+        final boolean playBuild = "play".equals(BuildConfig.FLAVOR);
         LinearLayout codeCard = createGroupedWhiteCard();
         codeCard.addView(createMenuRow(
                 ModernIconView.ICON_CODE,
                 tr("الكود المصدري", "Source code"),
                 null,
-                false,
-                () -> {
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW,
-                                android.net.Uri.parse("https://github.com/snooptiger9/bkey-keyboard")));
-                    } catch (Exception e) {
-                        AppLogger.log("MainActivity", "openAboutScreen() source code", e);
-                    }
-                }
+                true,
+                () -> openLink("https://github.com/snooptiger9/bkey-keyboard")
         ));
+        codeCard.addView(createMenuRow(
+                ModernIconView.ICON_SHIELD_CHECK,
+                tr("سياسة الخصوصية", "Privacy policy"),
+                null,
+                playBuild,
+                () -> openLink("https://github.com/snooptiger9/bkey-keyboard/blob/main/PRIVACY.md")
+        ));
+        if (playBuild) {
+            codeCard.addView(createMenuRow(
+                    ModernIconView.ICON_STAR,
+                    tr("قيّم التطبيق", "Rate the app"),
+                    null,
+                    false,
+                    this::openPlayListing
+            ));
+        }
         root.addView(codeCard);
 
         LinearLayout dataCard = createGroupedWhiteCard();
@@ -5220,6 +5232,24 @@ public class MainActivity extends Activity {
         root.addView(dataCard);
     }
 
+
+    private void openLink(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+        } catch (Exception e) {
+            AppLogger.log("MainActivity", "openLink()", e);
+        }
+    }
+
+    /** The app's Play Store page, in the Play Store app if it's there, else in the browser. */
+    private void openPlayListing() {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                    android.net.Uri.parse("market://details?id=com.snooptiger9.bkey")));
+        } catch (android.content.ActivityNotFoundException e) {
+            openLink("https://play.google.com/store/apps/details?id=com.snooptiger9.bkey");
+        }
+    }
 
     private void openBackupScreen() {
         LinearLayout root = createSubScreenTemplate(tr("النسخ الاحتياطي والاستعادة", "Backup & restore"), this::openAboutScreen);
