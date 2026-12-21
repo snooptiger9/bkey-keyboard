@@ -1591,6 +1591,25 @@ public class BlackBerryKeyboardView extends View {
         if (active ? activeStripTools.add(id) : activeStripTools.remove(id)) invalidate();
     }
 
+    /**
+     * The fill of a switched-on tool over the given background: the keyboard's blue accent
+     * (the dynamic theme's own accent) at 30%, so it reads as on in light and dark themes alike.
+     */
+    public int getToolActiveColor(int under) {
+        int accent = isDynamicTheme()
+                ? DynamicTheme.colors(getContext(), prefs.systemIsNight())[DynamicTheme.ENTER]
+                : TOOL_ACTIVE_ACCENT;
+        float f = 0.3f;
+        int a = Math.round(Color.alpha(under) * (1 - f) + 255 * f);
+        int r = Math.round(Color.red(under) * (1 - f) + Color.red(accent) * f);
+        int g = Math.round(Color.green(under) * (1 - f) + Color.green(accent) * f);
+        int b = Math.round(Color.blue(under) * (1 - f) + Color.blue(accent) * f);
+        return Color.argb(a, r, g, b);
+    }
+
+    private static final int TOOL_ACTIVE_ACCENT = 0xFF3B82F6;
+    private final Paint stripToolActivePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
     public void setStripTools(List<String> tools) {
         if (stripTools.equals(tools)) return;
         stripTools.clear();
@@ -1693,12 +1712,18 @@ public class BlackBerryKeyboardView extends View {
             RectF r = stripToolRects.get(i);
             float cx = stripToolCenterX(i, n, getWidth());
             r.set(cx - slot / 2f, first.top, cx + slot / 2f, first.bottom);
-            if (i == stripToolPressed || activeStripTools.contains(stripTools.get(i))) {
+            boolean active = activeStripTools.contains(stripTools.get(i));
+            if (i == stripToolPressed || active) {
                 // A compact pill around the icon, not the whole slot.
                 float ph = Math.min(r.height() - 8f * density, 30f * density);
                 float pw = Math.min(r.width() - 8f * density, 64f * density);
                 drawRectB.set(r.centerX() - pw / 2f, r.centerY() - ph / 2f, r.centerX() + pw / 2f, r.centerY() + ph / 2f);
-                canvas.drawRoundRect(drawRectB, ph / 2f, ph / 2f, sugFlashPaint);
+                Paint pill = sugFlashPaint;
+                if (active) {
+                    stripToolActivePaint.setColor(getToolActiveColor(sugBarPaint.getColor()));
+                    pill = stripToolActivePaint;
+                }
+                canvas.drawRoundRect(drawRectB, ph / 2f, ph / 2f, pill);
             }
             int c = dimmedStripTools.contains(stripTools.get(i)) ? (color & 0x00FFFFFF) | 0x66000000 : color;
             stripToolIcons.get(i).draw(canvas, r.centerX(), r.centerY(), iconSize, c, false);

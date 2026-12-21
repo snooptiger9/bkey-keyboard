@@ -2726,8 +2726,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final boolean rtl = android.text.BidiFormatter.getInstance().isRtl(text);
         tile.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         GradientDrawable bg = new GradientDrawable();
-        // A switched-on tool (incognito) stays looking pressed until it's tapped off.
-        bg.setColor(toolSwitchedOn(id) ? pressedC() : keyBgC());
+        // A switched-on tool (incognito) keeps the toolbar's "on" fill until it's tapped off.
+        bg.setColor(toolSwitchedOn(id) && keyboardView != null ? keyboardView.getToolActiveColor(keyBgC()) : keyBgC());
         // Between sharp and round, the same 12dp corners as the emoji and GIF search fields.
         bg.setCornerRadius(dp(12));
         tile.setBackground(bg);
