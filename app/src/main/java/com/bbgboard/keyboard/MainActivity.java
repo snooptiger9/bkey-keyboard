@@ -5068,7 +5068,10 @@ public class MainActivity extends Activity {
                 keys.setPrices(prices);
                 boolean any = false;
                 for (String p : prices) if (p != null) any = true;
-                if (!any) status.setText(paymentUnavailableText());
+                // A first failed connection may have shown the "unavailable" text; the billing
+                // client reconnects on its own, so restore the normal text once prices arrive.
+                status.setText(any ? tr("دفعة لمرة واحدة، بدون اشتراك.", "One-time payment, no subscription.")
+                        : paymentUnavailableText());
             }
 
             @Override
