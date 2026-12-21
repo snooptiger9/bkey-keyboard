@@ -1018,6 +1018,9 @@ public class BlackBerryKeyboardView extends View {
     /** A neon rim around the key's visible shape: a soft wide glow under a thin bright line. */
     private void drawNeoKeyRim(Canvas canvas, KeyDef key, boolean pressed) {
         if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return;
+        // Borderless draws no letter keys or space bar, so they get no rim either (only when pressed).
+        if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_BORDERLESS && !pressed
+                && (key.type == KeyType.CHAR || key.type == KeyType.SPACE)) return;
         int w = Math.max(1, getWidth());
         if (neoShaderWidth != w) {
             neoShaderWidth = w;
@@ -1067,17 +1070,41 @@ public class BlackBerryKeyboardView extends View {
 
     /** Color for the navigation bar under the keyboard: the bottom of the gradient. */
     public int getNavBarColor() {
-        if (isSilverTheme()) {
-            // The bkey shape's keys reach the bottom edge: the bar under them takes their light grey.
-            return keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS ? SILVER_PANEL : SILVER_BOTTOM;
-        }
+        // The bkey shape's bottom row reaches the bottom edge: the bar under it takes the color
+        // of that row's keys (the strip below the row is painted the same, see drawShellBackground).
+        if (fretsBottomStrip()) return keySpecialBgPaint.getColor();
+        if (isSilverTheme()) return SILVER_BOTTOM;
         return isGradientTheme() ? GRADIENT_BOTTOM : bgShellPaint.getColor();
+    }
+
+    /** Color beside the keyboard (one-handed mode): the keyboard's own background, not the bottom row's. */
+    public int getSideStripColor() {
+        if (isSilverTheme()) return SILVER_BOTTOM;
+        return isGradientTheme() ? GRADIENT_BOTTOM : bgShellPaint.getColor();
+    }
+
+    /** The bkey shape on a theme with solid keys: the bottom row's color runs on under it. */
+    private boolean fretsBottomStrip() {
+        return keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS && !isGradientTheme();
+    }
+
+    private final Paint fretsStripPaint = new Paint();
+
+    /** Under the bkey shape's bottom row, down to the edge: that row's key color, so the bar below matches. */
+    private void drawFretsBottomStrip(Canvas canvas) {
+        if (!fretsBottomStrip() || rows.isEmpty() || rows.get(rows.size() - 1).isEmpty()) return;
+        float bottom = 0f;
+        for (KeyDef k : rows.get(rows.size() - 1)) bottom = Math.max(bottom, k.rect.bottom);
+        if (bottom <= 0f || bottom >= getHeight()) return;
+        fretsStripPaint.setColor(keySpecialBgPaint.getColor());
+        canvas.drawRect(0f, bottom, getWidth(), getHeight(), fretsStripPaint);
     }
 
     private void drawShellBackground(Canvas canvas) {
         if (!isGradientTheme() && !isSilverTheme()) {
             bgShellPaint.setShader(null);
             canvas.drawRect(0f, 0f, getWidth(), getHeight(), bgShellPaint);
+            drawFretsBottomStrip(canvas);
             return;
         }
         int h = Math.max(1, getHeight());
@@ -1088,7 +1115,10 @@ public class BlackBerryKeyboardView extends View {
             bgShellPaint.setShader(new LinearGradient(0f, 0f, 0f, h, colors, null, Shader.TileMode.CLAMP));
         }
         canvas.drawRect(0f, 0f, getWidth(), getHeight(), bgShellPaint);
-        if (isSilverTheme()) return;
+        if (isSilverTheme()) {
+            drawFretsBottomStrip(canvas);
+            return;
+        }
         // A large soft circle of light on the left, like a glow behind the keys.
         gradientGlowPaint.setStyle(Paint.Style.FILL);
         gradientGlowPaint.setColor(0x0FFFFFFF);

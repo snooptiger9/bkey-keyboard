@@ -2014,16 +2014,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (keyboardView == null) return;
         try {
             int color = keyboardView.getNavBarColor();
+            int side = keyboardView.getSideStripColor();
             // Under the emoji window the navigation area takes the bottom bar's color.
-            if (emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE) color = sugBarC();
+            if (emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE) color = side = sugBarC();
             // The clipboard and tools panels: their own background (the plain color; over the
             // gradient theme they show the gradient, whose bottom is the color above already).
             else if (!keyboardView.isGradientTheme()
                     && ((clipboardDrawerView != null && clipboardDrawerView.getVisibility() == View.VISIBLE)
-                    || (toolsPanelView != null && toolsPanelView.getVisibility() == View.VISIBLE))) color = shellC();
+                    || (toolsPanelView != null && toolsPanelView.getVisibility() == View.VISIBLE))) color = side = shellC();
             // Painted with the search bar open too: the bar is solid now, and in one-handed mode
             // the strip beside the keys would otherwise show the app behind (white).
-            if (rootContainer != null) rootContainer.setBackgroundColor(color);
+            if (rootContainer != null) rootContainer.setBackgroundColor(side);
             android.view.Window w = getWindow() != null ? getWindow().getWindow() : null;
             if (w == null) return;
             w.setNavigationBarColor(color);
@@ -2239,7 +2240,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void styleOneHandedButtons() {
         // Silver: the strip beside the keys has the navigation bar's color (slate), not the panels' grey.
         boolean silver = keyboardView != null && keyboardView.isSilverTheme();
-        int shell = silver ? keyboardView.getNavBarColor() : shellC();
+        int shell = silver ? keyboardView.getSideStripColor() : shellC();
         double lum = (0.299 * Color.red(shell) + 0.587 * Color.green(shell) + 0.114 * Color.blue(shell)) / 255.0;
         int ink = lum > 0.55 ? Color.parseColor("#374151") : silver ? Color.parseColor("#F1F5F9") : labelC();
         int fill = (ink & 0x00FFFFFF) | 0x26000000;

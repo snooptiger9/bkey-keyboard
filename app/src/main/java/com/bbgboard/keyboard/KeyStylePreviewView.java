@@ -127,6 +127,8 @@ final class KeyStylePreviewView extends View {
             case KeyboardPreferences.STYLE_OUTLINED: {
                 inset(raw, 3.2f * d * s, 4.2f * d * s); radius = 11f * d * s;
                 if (isSpecial) { p.setColor(fill); c.drawRoundRect(r, radius, radius, p); }
+                // Silver: a see-through white face on the letter keys, as on the keyboard.
+                else if (silver) { p.setColor(fill); p.setAlpha(150); c.drawRoundRect(r, radius, radius, p); p.setAlpha(255); }
                 p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(Math.max(1f, 1.3f * d * s)); p.setColor(outline); p.setAlpha(190);
                 c.drawRoundRect(r, radius, radius, p); p.setAlpha(255); break;
             }
@@ -166,7 +168,8 @@ final class KeyStylePreviewView extends View {
             }
         }
         // Neon theme: the blue rim around every key shape, as on the keyboard.
-        if (neo && style != KeyboardPreferences.STYLE_BLACKBERRY_FRETS) {
+        if (neo && style != KeyboardPreferences.STYLE_BLACKBERRY_FRETS
+                && !(style == KeyboardPreferences.STYLE_GBOARD_BORDERLESS && !isSpecial)) {
             float rr = neoRimRadius(isSpecial, s);
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(Math.max(1f, 1.2f * d * s));
             p.setColor(BlackBerryKeyboardView.NEO_COLOR); p.setAlpha(170);
