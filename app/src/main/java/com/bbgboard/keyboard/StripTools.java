@@ -38,6 +38,16 @@ final class StripTools {
         return out;
     }
 
+    /** The tools panel's order: the user's saved ids that still exist, then any tool not placed
+     *  yet (one added in an update) in the default order. */
+    static List<String> ordered(List<String> saved, boolean gifAvailable) {
+        List<String> known = all(gifAvailable);
+        List<String> out = new ArrayList<>();
+        for (String id : saved) if (known.contains(id) && !out.contains(id)) out.add(id);
+        for (String id : known) if (!out.contains(id)) out.add(id);
+        return out;
+    }
+
     /** Share stays in the tools panel only; every other tool can also sit in the bar. */
     static boolean canBeInBar(String id) {
         return !SHARE.equals(id);

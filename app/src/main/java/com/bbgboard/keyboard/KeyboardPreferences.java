@@ -1243,6 +1243,17 @@ public class KeyboardPreferences {
         prefs.edit().putString("strip_tools", sb.toString()).apply();
     }
 
+    /** Every tool in the user's order for the tools panel (StripTools ids). */
+    public List<String> getToolsOrder(boolean gifAvailable) {
+        List<String> ids = new ArrayList<>();
+        for (String t : prefs.getString("tools_order", "").split(",")) if (!t.trim().isEmpty()) ids.add(t.trim());
+        return StripTools.ordered(ids, gifAvailable);
+    }
+
+    public void setToolsOrder(List<String> tools) {
+        prefs.edit().putString("tools_order", android.text.TextUtils.join(",", tools)).apply();
+    }
+
     /** Quick swipes to delete in a row start removing two words, then three. Off by default. */
     public boolean isFastSwipeDelete() {
         return prefs.getBoolean("fast_swipe_delete", false);

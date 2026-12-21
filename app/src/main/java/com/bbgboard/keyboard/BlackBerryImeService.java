@@ -2544,6 +2544,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (gifPanelShown) hideGifPanel();
             hideKaomojiPanel();
             toolsEditMode = false;
+            toolsPage = 0;
             refreshToolsPanel();
             matchDrawerHeightToKeyboard(toolsPanelView);
             keyboardView.setVisibility(View.GONE);
@@ -2626,8 +2627,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // Tiles hold only what isn't already on the bar: six to a page (two columns, three rows),
         // or eight (four columns, two rows) on a large screen held sideways, as Gboard does there.
         toolsGrid.removeAllViews();
-        List<String> tiles = new ArrayList<>(StripTools.all(gifToolAvailable()));
+        List<String> tiles = keyboardPrefs.getToolsOrder(gifToolAvailable());
         tiles.removeAll(bar);
+        toolTileIds.clear();
+        toolTileViews.clear();
         final boolean wide = keyboardView.isLargeScreenLandscape(kbW);
         final int cols = wide ? 4 : 2, rows = wide ? 2 : 3;
         final int perPage = cols * rows;
@@ -2647,6 +2650,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
 
         final ToolsPager pager = new ToolsPager(this);
+        toolsPager = pager;
         LinearLayout strip = new LinearLayout(this);
         strip.setOrientation(LinearLayout.HORIZONTAL);
         pager.addView(strip, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -2669,7 +2673,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 for (int j = i; j < Math.min(to, i + cols); j++) {
                     LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(tileW, ViewGroup.LayoutParams.MATCH_PARENT);
                     if (j > i) tlp.leftMargin = colGap;
-                    row.addView(buildToolTile(tiles.get(j), rowH), tlp);
+                    View tile = buildToolTile(tiles.get(j), rowH);
+                    toolTileIds.add(tiles.get(j));
+                    toolTileViews.add(tile);
+                    row.addView(tile, tlp);
                 }
             }
         }
@@ -2685,7 +2692,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             for (int p = 0; p < pages; p++) {
                 View dot = new View(this);
                 dot.setBackground(roundedBg(labelC(), 4));
-                dot.setAlpha(p == 0 ? 0.9f : 0.3f);
+                dot.setAlpha(p == Math.min(toolsPage, pages - 1) ? 0.9f : 0.3f);
                 LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(dp(6), dp(6));
                 dlp.leftMargin = dp(3);
                 dlp.rightMargin = dp(3);
@@ -2694,8 +2701,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         bottom.addView(dots, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER));
         pager.setPageListener(page -> {
+            toolsPage = page;
             for (int p = 0; p < dots.getChildCount(); p++) dots.getChildAt(p).setAlpha(p == page ? 0.9f : 0.3f);
         });
+        // A refresh (a tool moved, edit mode switched) stays on the page the user is on.
+        toolsPage = Math.min(toolsPage, pages - 1);
+        if (toolsPage > 0) {
+            final int keep = toolsPage;
+            pager.post(() -> pager.scrollTo(keep * pager.getWidth(), 0));
+        }
 
         FrameLayout edit = new FrameLayout(this);
         GradientDrawable editBg = new GradientDrawable();
@@ -2765,7 +2779,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (toolsEditMode) toggleBarTool(id);
             else runTool(id);
         });
-        if (barTool) attachToolDrag(tile, id, false);
+        attachToolDrag(tile, id, false);
         return tile;
     }
 
@@ -2788,6 +2802,23 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private View toolDragFloat;
     private String toolDragId;
     private boolean toolDragFromBar;
+    /** The panel's tiles as laid out, for dropping a dragged tool onto one to take its place. */
+    private final List<String> toolTileIds = new ArrayList<>();
+    private final List<View> toolTileViews = new ArrayList<>();
+    private ToolsPager toolsPager;
+    private int toolsPage;
+    private View toolDropTarget;
+    /** -1 or 1 while a dragged tool is held at the pages' left or right edge, else 0. */
+    private int toolEdgeDir;
+    private final Runnable toolEdgeFlip = new Runnable() {
+        @Override
+        public void run() {
+            if (toolDragFloat == null || toolEdgeDir == 0 || toolsPager == null) return;
+            // As on a launcher's home screen: held at an edge, the pages turn, again and again.
+            toolsPager.turnPage(toolEdgeDir);
+            uiHandler.postDelayed(this, 900);
+        }
+    };
 
     /** In edit mode a tool can be dragged: from the tiles onto the bar (at the spot it's let go),
      *  along the bar to reorder it, or off the bar to take it away. A tap still adds or removes. */
@@ -2869,7 +2900,46 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         toolDragFloat.setTranslationX(rawX - o[0] - dp(24));
         toolDragFloat.setTranslationY(rawY - o[1] - dp(24));
         boolean overBar = overToolsBar(rawY);
-        toolsHeaderTools.setBackground(overBar ? roundedBg(pressedC(), 12) : null);
+        // Share can't go in the bar, so the bar doesn't light up for it.
+        toolsHeaderTools.setBackground(overBar && StripTools.canBeInBar(toolDragId) ? roundedBg(pressedC(), 12) : null);
+        View under = overBar ? null : toolTileViewAt(rawX, rawY);
+        // Its own tile isn't a place to drop it.
+        if (under != null && toolDragId != null && toolDragId.equals(toolTileIds.get(toolTileViews.indexOf(under)))) under = null;
+        setToolDropTarget(under);
+        int edge = 0;
+        if (!overBar && toolsPager != null) {
+            int[] g = new int[2];
+            toolsPager.getLocationOnScreen(g);
+            if (rawX < g[0] + dp(28)) edge = -1;
+            else if (rawX > g[0] + toolsPager.getWidth() - dp(28)) edge = 1;
+        }
+        if (edge != toolEdgeDir) {
+            toolEdgeDir = edge;
+            uiHandler.removeCallbacks(toolEdgeFlip);
+            if (edge != 0) uiHandler.postDelayed(toolEdgeFlip, 600);
+        }
+    }
+
+    /** The tile under the finger on the page that's showing, or null. */
+    private View toolTileViewAt(float rawX, float rawY) {
+        int[] o = new int[2];
+        for (View t : toolTileViews) {
+            t.getLocationOnScreen(o);
+            if (rawX >= o[0] && rawX < o[0] + t.getWidth() && rawY >= o[1] && rawY < o[1] + t.getHeight()) return t;
+        }
+        return null;
+    }
+
+    /** Outlines the tile a dragged tool would take the place of. */
+    private void setToolDropTarget(View t) {
+        if (t == toolDropTarget) return;
+        if (toolDropTarget != null && toolDropTarget.getBackground() instanceof GradientDrawable) {
+            ((GradientDrawable) toolDropTarget.getBackground()).setStroke(0, Color.TRANSPARENT);
+        }
+        toolDropTarget = t;
+        if (t != null && t.getBackground() instanceof GradientDrawable) {
+            ((GradientDrawable) t.getBackground()).setStroke(dp(2), (labelC() & 0x00FFFFFF) | 0x88000000);
+        }
     }
 
     private boolean overToolsBar(float rawY) {
@@ -2882,6 +2952,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (toolDragFloat != null) rootContainer.removeView(toolDragFloat);
         toolDragFloat = null;
         toolsHeaderTools.setBackground(null);
+        View dropTile = toolDropTarget;
+        setToolDropTarget(null);
+        toolEdgeDir = 0;
+        uiHandler.removeCallbacks(toolEdgeFlip);
         String id = toolDragId;
         boolean fromBar = toolDragFromBar;
         toolDragId = null;
@@ -2890,7 +2964,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             return;
         }
         List<String> bar = new ArrayList<>(keyboardPrefs.getStripTools(gifToolAvailable()));
-        if (overToolsBar(rawY)) {
+        boolean overBar = overToolsBar(rawY);
+        if (overBar && !StripTools.canBeInBar(id)) {
+            refreshToolsPanel();
+            return;
+        }
+        if (overBar) {
             // Insert where the finger is: after every other bar icon whose middle is to its left.
             List<String> shown = new ArrayList<>(bar);
             bar.remove(id);
@@ -2910,11 +2989,24 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 return;
             }
             bar.add(Math.min(at, bar.size()), id);
-        } else if (fromBar) {
-            bar.remove(id);
         } else {
-            refreshToolsPanel();
-            return;
+            // Dropped on a tile: the tool takes that tile's place and the rest move along,
+            // the same order on every screen size.
+            int t = dropTile != null ? toolTileViews.indexOf(dropTile) : -1;
+            String target = t >= 0 ? toolTileIds.get(t) : null;
+            boolean moved = target != null && !target.equals(id);
+            if (moved) {
+                List<String> order = keyboardPrefs.getToolsOrder(gifToolAvailable());
+                int at = order.indexOf(target);
+                order.remove(id);
+                order.add(Math.min(at, order.size()), id);
+                keyboardPrefs.setToolsOrder(order);
+            }
+            if (fromBar) bar.remove(id);
+            else if (!moved) {
+                refreshToolsPanel();
+                return;
+            }
         }
         soundController.playKeyClick();
         keyboardPrefs.setStripTools(bar);
@@ -7412,6 +7504,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (getWidth() == 0) return;
             flung = true;
             goTo(startPage + (velocityX > 0 ? 1 : -1));
+        }
+
+        /** One page left (-1) or right (1) from the page showing. */
+        void turnPage(int dir) {
+            if (getWidth() == 0) return;
+            goTo(Math.round(getScrollX() / (float) getWidth()) + dir);
         }
 
         private void goTo(int page) {
