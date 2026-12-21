@@ -46,6 +46,10 @@ final class UrduUi {
         TEXT.put("GIF copied — paste it here", "GIF کاپی ہو گیا — یہاں پیسٹ کریں");
         TEXT.put("Text editing", "متن میں ترمیم");
         TEXT.put("Shortcuts", "شارٹ کٹس");
+        TEXT.put("Incognito mode", "پوشیدہ موڈ");
+        TEXT.put("Share", "شیئر کریں");
+        TEXT.put("Stickers", "اسٹیکرز");
+        TEXT.put("This app doesn't allow sending stickers here", "یہ ایپ یہاں اسٹیکر بھیجنے کی اجازت نہیں دیتی");
         TEXT.put("Preferences", "ترجیحات");
         TEXT.put("Settings", "ترتیبات");
         TEXT.put("Emoji", "ایموجی");

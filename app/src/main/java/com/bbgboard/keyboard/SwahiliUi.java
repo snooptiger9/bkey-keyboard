@@ -63,6 +63,10 @@ final class SwahiliUi {
         TEXT.put("Languages", "Lugha");
         TEXT.put("Preferences", "Mapendeleo");
         TEXT.put("Shortcuts", "Njia za mkato");
+        TEXT.put("Incognito mode", "Hali fiche");
+        TEXT.put("Share", "Shiriki");
+        TEXT.put("Stickers", "Vibandiko");
+        TEXT.put("This app doesn't allow sending stickers here", "Programu hii hairuhusu kutuma vibandiko hapa");
         TEXT.put("Tap + or − to pick the bar's tools", "Gusa + au − kuchagua zana za upau");
         TEXT.put("The bar is full; remove a tool first", "Upau umejaa; ondoa zana kwanza");
         TEXT.put("Select", "Chagua");

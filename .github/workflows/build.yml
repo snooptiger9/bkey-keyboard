@@ -121,6 +121,18 @@ jobs:
             app/build/outputs/mapping/playRelease/mapping.txt
           if-no-files-found: warn
 
+      # The same play build as one signed APK, for stores that take APKs (APKPure).
+      - name: Build Google Play APK
+        continue-on-error: true
+        run: ./gradlew assemblePlayRelease --no-daemon || true
+
+      - name: Upload Google Play APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: bkey-play-apk
+          path: app/build/outputs/apk/play/release/*.apk
+          if-no-files-found: warn
+
       - name: Check whether the app version changed
         id: verdiff
         run: |

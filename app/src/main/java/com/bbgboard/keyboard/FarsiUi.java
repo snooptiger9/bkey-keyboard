@@ -46,6 +46,10 @@ final class FarsiUi {
         TEXT.put("GIF copied — paste it here", "GIF کپی شد — اینجا جای‌گذاری کنید");
         TEXT.put("Text editing", "ویرایش متن");
         TEXT.put("Shortcuts", "میان‌برها");
+        TEXT.put("Incognito mode", "حالت ناشناس");
+        TEXT.put("Share", "اشتراک‌گذاری");
+        TEXT.put("Stickers", "استیکرها");
+        TEXT.put("This app doesn't allow sending stickers here", "این برنامه اجازهٔ ارسال استیکر را اینجا نمی‌دهد");
         TEXT.put("Preferences", "ترجیحات");
         TEXT.put("Settings", "تنظیمات");
         TEXT.put("Emoji", "ایموجی");

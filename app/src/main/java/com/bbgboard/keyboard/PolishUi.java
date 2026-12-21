@@ -45,6 +45,10 @@ final class PolishUi {
         TEXT.put("GIF copied — paste it here", "GIF skopiowany — wklej go tutaj");
         TEXT.put("Text editing", "Edycja tekstu");
         TEXT.put("Shortcuts", "Skróty");
+        TEXT.put("Incognito mode", "Tryb incognito");
+        TEXT.put("Share", "Udostępnij");
+        TEXT.put("Stickers", "Naklejki");
+        TEXT.put("This app doesn't allow sending stickers here", "Ta aplikacja nie pozwala tu wysyłać naklejek");
         TEXT.put("Preferences", "Preferencje");
         TEXT.put("Settings", "Ustawienia");
         TEXT.put("Emoji", "Emoji");

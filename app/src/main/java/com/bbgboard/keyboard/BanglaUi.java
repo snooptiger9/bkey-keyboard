@@ -47,6 +47,10 @@ final class BanglaUi {
         TEXT.put("GIF copied — paste it here", "GIF কপি হয়েছে — এখানে পেস্ট করুন");
         TEXT.put("Text editing", "টেক্সট সম্পাদনা");
         TEXT.put("Shortcuts", "শর্টকাট");
+        TEXT.put("Incognito mode", "ছদ্মবেশী মোড");
+        TEXT.put("Share", "শেয়ার");
+        TEXT.put("Stickers", "স্টিকার");
+        TEXT.put("This app doesn't allow sending stickers here", "এই অ্যাপে এখানে স্টিকার পাঠানো যায় না");
         TEXT.put("Preferences", "পছন্দসমূহ");
         TEXT.put("Settings", "সেটিংস");
         TEXT.put("Emoji", "ইমোজি");

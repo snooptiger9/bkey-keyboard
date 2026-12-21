@@ -63,6 +63,7 @@ public class ModernIconView extends View {
     public static final int ICON_EDIT_PENCIL = 51;
     public static final int ICON_CHECK = 52;
     public static final int ICON_GIF_BOX = 53;
+    public static final int ICON_STICKER = 54;
 
     private boolean filled = false;
     private boolean bold = false;
@@ -206,6 +207,7 @@ public class ModernIconView extends View {
             case ICON_GLOBE_LANG: return R.drawable.ms_language_w400;
             case ICON_TEXT_CURSOR: return R.drawable.ms_text_select_start_w400;
             case ICON_GIF_BOX: return R.drawable.ms_gif_box_w400;
+            case ICON_STICKER: return R.drawable.ms_sticker_w400;
             case ICON_SLIDERS_PREFS: return R.drawable.ms_tune_w400;
             case ICON_BOLT: return R.drawable.ms_bolt_w400;
             case ICON_CLOSE: return R.drawable.ms_close_w400;
@@ -272,6 +274,7 @@ public class ModernIconView extends View {
             case ICON_EDIT_PENCIL: return R.drawable.ms_edit;
             case ICON_CHECK: return R.drawable.ms_check;
             case ICON_GIF_BOX: return R.drawable.ms_gif_box;
+            case ICON_STICKER: return R.drawable.ms_sticker;
             default: return 0;
         }
     }

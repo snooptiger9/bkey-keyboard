@@ -58,6 +58,13 @@
             android:exported="false"
             android:grantUriPermissions="true" />
 
+        <!-- Stickers drawn on the phone, handed to the app they are sent to -->
+        <provider
+            android:name=".StickerProvider"
+            android:authorities="${applicationId}.stickers"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <!-- يعطي رابط content:// لملف APK التحديث المنزّل، عشان مثبّت الحزم بالنظام يقدر يفتحه -->
         <provider
             android:name="androidx.core.content.FileProvider"

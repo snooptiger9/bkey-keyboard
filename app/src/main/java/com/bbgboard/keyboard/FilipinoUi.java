@@ -45,6 +45,10 @@ final class FilipinoUi {
         TEXT.put("GIF copied — paste it here", "Nakopya ang GIF — i-paste dito");
         TEXT.put("Text editing", "Pag-edit ng teksto");
         TEXT.put("Shortcuts", "Mga shortcut");
+        TEXT.put("Incognito mode", "Incognito mode");
+        TEXT.put("Share", "Ibahagi");
+        TEXT.put("Stickers", "Mga sticker");
+        TEXT.put("This app doesn't allow sending stickers here", "Hindi pinapayagan ng app na ito ang pagpapadala ng sticker dito");
         TEXT.put("Preferences", "Mga kagustuhan");
         TEXT.put("Settings", "Mga Setting");
         TEXT.put("Emoji", "Emoji");

@@ -45,6 +45,10 @@ final class IndonesianUi {
         TEXT.put("GIF copied — paste it here", "GIF disalin — tempel di sini");
         TEXT.put("Text editing", "Edit teks");
         TEXT.put("Shortcuts", "Pintasan");
+        TEXT.put("Incognito mode", "Mode penyamaran");
+        TEXT.put("Share", "Bagikan");
+        TEXT.put("Stickers", "Stiker");
+        TEXT.put("This app doesn't allow sending stickers here", "Aplikasi ini tidak mengizinkan pengiriman stiker di sini");
         TEXT.put("Preferences", "Preferensi");
         TEXT.put("Settings", "Setelan");
         TEXT.put("Emoji", "Emoji");

@@ -45,6 +45,10 @@ final class CatalanUi {
         TEXT.put("GIF copied — paste it here", "GIF copiat — enganxa'l aquí");
         TEXT.put("Text editing", "Edició de text");
         TEXT.put("Shortcuts", "Dreceres");
+        TEXT.put("Incognito mode", "Mode d'incògnit");
+        TEXT.put("Share", "Comparteix");
+        TEXT.put("Stickers", "Adhesius");
+        TEXT.put("This app doesn't allow sending stickers here", "Aquesta aplicació no permet enviar adhesius aquí");
         TEXT.put("Preferences", "Preferències");
         TEXT.put("Settings", "Configuració");
         TEXT.put("Emoji", "Emoji");

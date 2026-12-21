@@ -46,6 +46,10 @@ final class ItalianUi {
         TEXT.put("GIF copied — paste it here", "GIF copiata — incollala qui");
         TEXT.put("Text editing", "Modifica del testo");
         TEXT.put("Shortcuts", "Scorciatoie");
+        TEXT.put("Incognito mode", "Modalità in incognito");
+        TEXT.put("Share", "Condividi");
+        TEXT.put("Stickers", "Adesivi");
+        TEXT.put("This app doesn't allow sending stickers here", "Questa app non consente di inviare adesivi qui");
         TEXT.put("Preferences", "Preferenze");
         TEXT.put("Settings", "Impostazioni");
         TEXT.put("Emoji", "Emoji");

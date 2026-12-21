@@ -46,6 +46,10 @@ final class FrenchUi {
         TEXT.put("GIF copied — paste it here", "GIF copié — collez-le ici");
         TEXT.put("Text editing", "Modification du texte");
         TEXT.put("Shortcuts", "Raccourcis");
+        TEXT.put("Incognito mode", "Mode privé");
+        TEXT.put("Share", "Partager");
+        TEXT.put("Stickers", "Autocollants");
+        TEXT.put("This app doesn't allow sending stickers here", "Cette application ne permet pas d'envoyer des autocollants ici");
         TEXT.put("Preferences", "Préférences");
         TEXT.put("Settings", "Paramètres");
         TEXT.put("Emoji", "Emoji");

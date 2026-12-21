@@ -45,6 +45,10 @@ final class CzechUi {
         TEXT.put("GIF copied — paste it here", "GIF zkopírován — vložte ho sem");
         TEXT.put("Text editing", "Úprava textu");
         TEXT.put("Shortcuts", "Zkratky");
+        TEXT.put("Incognito mode", "Anonymní režim");
+        TEXT.put("Share", "Sdílet");
+        TEXT.put("Stickers", "Nálepky");
+        TEXT.put("This app doesn't allow sending stickers here", "Tato aplikace zde nepovoluje posílat nálepky");
         TEXT.put("Preferences", "Předvolby");
         TEXT.put("Settings", "Nastavení");
         TEXT.put("Emoji", "Emoji");

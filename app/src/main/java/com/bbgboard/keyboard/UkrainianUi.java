@@ -45,6 +45,10 @@ final class UkrainianUi {
         TEXT.put("GIF copied — paste it here", "GIF скопійовано — вставте його сюди");
         TEXT.put("Text editing", "Редагування тексту");
         TEXT.put("Shortcuts", "Скорочення");
+        TEXT.put("Incognito mode", "Режим інкогніто");
+        TEXT.put("Share", "Поділитися");
+        TEXT.put("Stickers", "Стікери");
+        TEXT.put("This app doesn't allow sending stickers here", "Цей застосунок не дозволяє надсилати стікери тут");
         TEXT.put("Preferences", "Уподобання");
         TEXT.put("Settings", "Налаштування");
         TEXT.put("Emoji", "Емодзі");

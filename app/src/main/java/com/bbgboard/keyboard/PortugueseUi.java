@@ -48,6 +48,10 @@ final class PortugueseUi {
         TEXT.put("GIF copied — paste it here", "GIF copiado — cole-o aqui");
         TEXT.put("Text editing", "Edição de texto");
         TEXT.put("Shortcuts", "Atalhos");
+        TEXT.put("Incognito mode", "Modo de navegação anónima");
+        TEXT.put("Share", "Partilhar");
+        TEXT.put("Stickers", "Autocolantes");
+        TEXT.put("This app doesn't allow sending stickers here", "Esta aplicação não permite enviar autocolantes aqui");
         TEXT.put("Preferences", "Preferências");
         TEXT.put("Settings", "Configurações");
         TEXT.put("Emoji", "Emoji");
@@ -73,6 +77,10 @@ final class PortugueseUi {
         TEXT.put("Copy", "Copiar");
         TEXT.put("Paste", "Colar");
 
+        BRAZIL.put("Incognito mode", "Modo anônimo");
+        BRAZIL.put("Share", "Compartilhar");
+        BRAZIL.put("Stickers", "Figurinhas");
+        BRAZIL.put("This app doesn't allow sending stickers here", "Este app não permite enviar figurinhas aqui");
         BRAZIL.put("Screenshot copied — paste it here", "Captura de tela copiada — cole aqui");
         BRAZIL.put("Delete", "Excluir");
         BRAZIL.put("Screenshot", "Captura de tela");

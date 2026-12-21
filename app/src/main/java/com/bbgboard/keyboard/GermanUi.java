@@ -45,6 +45,10 @@ final class GermanUi {
         TEXT.put("GIF copied — paste it here", "GIF kopiert – hier einfügen");
         TEXT.put("Text editing", "Textbearbeitung");
         TEXT.put("Shortcuts", "Kürzel");
+        TEXT.put("Incognito mode", "Inkognitomodus");
+        TEXT.put("Share", "Teilen");
+        TEXT.put("Stickers", "Sticker");
+        TEXT.put("This app doesn't allow sending stickers here", "Diese App erlaubt hier keine Sticker");
         TEXT.put("Preferences", "Präferenzen");
         TEXT.put("Settings", "Einstellungen");
         TEXT.put("Emoji", "Emoji");

@@ -45,6 +45,10 @@ final class MalayUi {
         TEXT.put("GIF copied — paste it here", "GIF disalin — tampalkannya di sini");
         TEXT.put("Text editing", "Pengeditan teks");
         TEXT.put("Shortcuts", "Pintasan");
+        TEXT.put("Incognito mode", "Mod inkognito");
+        TEXT.put("Share", "Kongsi");
+        TEXT.put("Stickers", "Pelekat");
+        TEXT.put("This app doesn't allow sending stickers here", "Apl ini tidak membenarkan penghantaran pelekat di sini");
         TEXT.put("Preferences", "Keutamaan");
         TEXT.put("Settings", "Tetapan");
         TEXT.put("Emoji", "Emoji");

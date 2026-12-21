@@ -46,6 +46,10 @@ final class TurkishUi {
         TEXT.put("GIF copied — paste it here", "GIF kopyalandı — buraya yapıştırın");
         TEXT.put("Text editing", "Metin düzenleme");
         TEXT.put("Shortcuts", "Kısayollar");
+        TEXT.put("Incognito mode", "Gizli mod");
+        TEXT.put("Share", "Paylaş");
+        TEXT.put("Stickers", "Çıkartmalar");
+        TEXT.put("This app doesn't allow sending stickers here", "Bu uygulama burada çıkartma gönderilmesine izin vermiyor");
         TEXT.put("Preferences", "Tercihler");
         TEXT.put("Settings", "Ayarlar");
         TEXT.put("Emoji", "Emoji");

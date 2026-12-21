@@ -45,6 +45,10 @@ final class SwedishUi {
         TEXT.put("GIF copied — paste it here", "GIF kopierad — klistra in den här");
         TEXT.put("Text editing", "Textredigering");
         TEXT.put("Shortcuts", "Genvägar");
+        TEXT.put("Incognito mode", "Inkognitoläge");
+        TEXT.put("Share", "Dela");
+        TEXT.put("Stickers", "Klistermärken");
+        TEXT.put("This app doesn't allow sending stickers here", "Den här appen tillåter inte klistermärken här");
         TEXT.put("Preferences", "Preferenser");
         TEXT.put("Settings", "Inställningar");
         TEXT.put("Emoji", "Emoji");

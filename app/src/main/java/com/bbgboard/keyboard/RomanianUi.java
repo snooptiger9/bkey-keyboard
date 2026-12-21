@@ -45,6 +45,10 @@ final class RomanianUi {
         TEXT.put("GIF copied — paste it here", "GIF copiat — lipește-l aici");
         TEXT.put("Text editing", "Editare text");
         TEXT.put("Shortcuts", "Comenzi rapide");
+        TEXT.put("Incognito mode", "Mod incognito");
+        TEXT.put("Share", "Distribuie");
+        TEXT.put("Stickers", "Autocolante");
+        TEXT.put("This app doesn't allow sending stickers here", "Această aplicație nu permite trimiterea de autocolante aici");
         TEXT.put("Preferences", "Preferințe");
         TEXT.put("Settings", "Setări");
         TEXT.put("Emoji", "Emoji");

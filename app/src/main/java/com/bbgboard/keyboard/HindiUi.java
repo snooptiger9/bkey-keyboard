@@ -47,6 +47,10 @@ final class HindiUi {
         TEXT.put("GIF copied — paste it here", "GIF कॉपी हो गया — यहाँ पेस्ट करें");
         TEXT.put("Text editing", "टेक्स्ट संपादन");
         TEXT.put("Shortcuts", "शॉर्टकट");
+        TEXT.put("Incognito mode", "गुप्त मोड");
+        TEXT.put("Share", "शेयर करें");
+        TEXT.put("Stickers", "स्टिकर");
+        TEXT.put("This app doesn't allow sending stickers here", "यह ऐप यहाँ स्टिकर भेजने की अनुमति नहीं देता");
         TEXT.put("Preferences", "प्राथमिकताएँ");
         TEXT.put("Settings", "सेटिंग्स");
         TEXT.put("Emoji", "इमोजी");

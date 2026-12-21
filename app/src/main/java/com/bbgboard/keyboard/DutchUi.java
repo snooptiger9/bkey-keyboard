@@ -45,6 +45,10 @@ final class DutchUi {
         TEXT.put("GIF copied — paste it here", "GIF gekopieerd — plak hem hier");
         TEXT.put("Text editing", "Tekst bewerken");
         TEXT.put("Shortcuts", "Snelkoppelingen");
+        TEXT.put("Incognito mode", "Incognitomodus");
+        TEXT.put("Share", "Delen");
+        TEXT.put("Stickers", "Stickers");
+        TEXT.put("This app doesn't allow sending stickers here", "Deze app staat hier geen stickers toe");
         TEXT.put("Preferences", "Voorkeuren");
         TEXT.put("Settings", "Instellingen");
         TEXT.put("Emoji", "Emoji");

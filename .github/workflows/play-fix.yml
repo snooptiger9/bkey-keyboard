@@ -45,7 +45,7 @@ jobs:
       - name: Build Google Play app bundle
         run: |
           chmod +x gradlew
-          ./gradlew bundlePlayRelease --no-daemon -PplayFix=${{ inputs.fix }}
+          ./gradlew bundlePlayRelease assemblePlayRelease --no-daemon -PplayFix=${{ inputs.fix }}
 
       - name: Upload Google Play app bundle
         uses: actions/upload-artifact@v4
@@ -53,4 +53,5 @@ jobs:
           name: bkey-play-fix-aab
           path: |
             app/build/outputs/bundle/playRelease/*.aab
+            app/build/outputs/apk/play/release/*.apk
             app/build/outputs/mapping/playRelease/mapping.txt

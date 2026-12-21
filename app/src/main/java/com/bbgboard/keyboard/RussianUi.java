@@ -45,6 +45,10 @@ final class RussianUi {
         TEXT.put("GIF copied — paste it here", "GIF скопирован — вставьте его сюда");
         TEXT.put("Text editing", "Редактирование текста");
         TEXT.put("Shortcuts", "Сокращения");
+        TEXT.put("Incognito mode", "Режим инкогнито");
+        TEXT.put("Share", "Поделиться");
+        TEXT.put("Stickers", "Стикеры");
+        TEXT.put("This app doesn't allow sending stickers here", "Это приложение не позволяет отправлять стикеры здесь");
         TEXT.put("Preferences", "Предпочтения");
         TEXT.put("Settings", "Настройки");
         TEXT.put("Emoji", "Эмодзи");

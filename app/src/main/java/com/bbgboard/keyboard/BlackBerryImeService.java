@@ -1886,6 +1886,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifPanel != null) gifPanel.setVisibility(View.GONE);
         kaomojiShown = false;
         if (kaomojiPanel != null) kaomojiPanel.setVisibility(View.GONE);
+        stickerShown = false;
+        if (stickerPanel != null) stickerPanel.setVisibility(View.GONE);
         if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.VISIBLE);
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.VISIBLE);
         selectEmojiBarTab(false);
@@ -2408,6 +2410,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             case StripTools.LANGUAGES: return uiText("اللغات", "Languages", "Idiomas");
             case StripTools.PREFERENCES: return uiText("التفضيلات", "Preferences", "Preferencias");
             case StripTools.SHORTCUTS: return uiText("الاختصارات", "Shortcuts", "Atajos");
+            case StripTools.INCOGNITO: return uiText("وضع الخصوصية", "Incognito mode", "Modo incógnito");
+            case StripTools.SHARE: return uiText("مشاركة", "Share", "Compartir");
             case StripTools.GIF: return "GIF";
             default: return uiText("تحرير النص", "Text editing", "Edición de texto");
         }
@@ -2441,6 +2445,20 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         runTool(tool);
     }
 
+    /** Opens the share sheet with a link to bkey (its Play page in the Play build, GitHub otherwise). */
+    private void shareApp() {
+        String link = "play".equals(BuildConfig.FLAVOR)
+                ? "https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"
+                : "https://github.com/snooptiger9/bkey-keyboard";
+        Intent send = new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, "bkey keyboard: " + link);
+        Intent chooser = Intent.createChooser(send, toolLabel(StripTools.SHARE));
+        chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        requestHideSelf(0);
+        startActivity(chooser);
+    }
+
     private void runTool(String id) {
         try {
             switch (id) {
@@ -2462,6 +2480,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 case StripTools.LANGUAGES: openSettingsScreen("languages"); break;
                 case StripTools.PREFERENCES: openSettingsScreen("preferences"); break;
                 case StripTools.SHORTCUTS: openSettingsScreen("shortcuts"); break;
+                case StripTools.INCOGNITO:
+                    // Same switch as in settings; the pill on the bar shows while it's on.
+                    showKeyboardMain();
+                    keyboardPrefs.setIncognitoMode(!keyboardPrefs.isIncognitoMode());
+                    updatePrivacyIndicator();
+                    refreshPredictions();
+                    break;
+                case StripTools.SHARE: shareApp(); break;
                 case StripTools.GIF:
                     if (!editorAcceptsGif()) {
                         showKbToast(uiText("هذا التطبيق لا يتيح إرسال GIF هنا",
@@ -3228,7 +3254,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         scrollEmojiToStart();
         matchEmojiDrawerHeight();
         showEmojiBar();
-        selectEmojiBarTab(kaomojiShown ? BAR_TAB_KAOMOJI : gifPanelShown ? BAR_TAB_GIF : BAR_TAB_EMOJI);
+        selectEmojiBarTab(kaomojiShown ? BAR_TAB_KAOMOJI : stickerShown ? BAR_TAB_STICKER
+                : gifPanelShown ? BAR_TAB_GIF : BAR_TAB_EMOJI);
         keyboardView.setVisibility(View.GONE);
         clipboardDrawerView.setVisibility(View.GONE);
         if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
@@ -5951,6 +5978,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         buildGifAttributionBar();
         emojiBody.addView(gifPanel);
         emojiBody.addView(buildKaomojiPanel());
+        emojiBody.addView(buildStickerPanel());
         emojiBarView = buildEmojiBottomBar();
         emojiBody.addView(emojiBarView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 Math.round(43.5f * getResources().getDisplayMetrics().density), Gravity.BOTTOM));
@@ -6291,6 +6319,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             soundController.playKeyClick();
             hideGifPanel();
             hideKaomojiPanel();
+            hideStickerPanel();
         });
         emojiBarEmojiTab = emojiTab;
         LinearLayout.LayoutParams lpTab = new LinearLayout.LayoutParams(dp(64), dp(34));
@@ -6325,6 +6354,20 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (!keyboardPrefs.isGifTabEnabled()) gifTab.setVisibility(View.GONE);
         }
 
+        // Word stickers are drawn on the phone, so every build has this tab.
+        ModernIconView stickerTab = new ModernIconView(this, ModernIconView.ICON_STICKER, labelC(), Color.TRANSPARENT);
+        stickerTab.setStyle(0.95f, 1.7f);
+        stickerTab.setContentDescription("Stickers");
+        stickerTabView = stickerTab;
+        stickerTab.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            showStickerPanel();
+        });
+        LinearLayout.LayoutParams lpSticker = new LinearLayout.LayoutParams(dp(64), dp(34));
+        lpSticker.leftMargin = dp(4);
+        lpSticker.rightMargin = dp(4);
+        tabs.addView(stickerTab, lpSticker);
+
         // Text faces work offline, so every build has this tab.
         TextView kaoTab = new TextView(this);
         kaoTab.setText(":-)");
@@ -6355,7 +6398,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return bar;
     }
 
-    private static final int BAR_TAB_EMOJI = 0, BAR_TAB_GIF = 1, BAR_TAB_KAOMOJI = 2;
+    private static final int BAR_TAB_EMOJI = 0, BAR_TAB_GIF = 1, BAR_TAB_KAOMOJI = 2, BAR_TAB_STICKER = 3;
 
     private void selectEmojiBarTab(boolean gif) {
         selectEmojiBarTab(gif ? BAR_TAB_GIF : BAR_TAB_EMOJI);
@@ -6374,6 +6417,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (kaomojiTabView != null) {
             kaomojiTabView.setBackground(which == BAR_TAB_KAOMOJI ? roundedBg(pressedC(), 12) : null);
             kaomojiTabView.setAlpha(which == BAR_TAB_KAOMOJI ? 1f : 0.7f);
+        }
+        if (stickerTabView != null) {
+            stickerTabView.setBackground(which == BAR_TAB_STICKER ? roundedBg(pressedC(), 12) : null);
+            stickerTabView.setAlpha(which == BAR_TAB_STICKER ? 1f : 0.7f);
         }
     }
 
@@ -6414,6 +6461,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void showGifPanel() {
         if (gifPanel == null) return;
         hideKaomojiPanel();
+        hideStickerPanel();
         gifPanelShown = true;
         showEmojiBar();
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.GONE);
@@ -6550,6 +6598,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void showKaomojiPanel() {
         if (kaomojiPanel == null) return;
         if (gifPanelShown) hideGifPanel();
+        if (stickerShown) {
+            stickerShown = false;
+            stickerPanel.setVisibility(View.GONE);
+        }
         kaomojiShown = true;
         showEmojiBar();
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.GONE);
@@ -6645,6 +6697,196 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private String kaomojiArabicName(int i) { return KAOMOJI_AR[i]; }
     private String kaomojiSpanishName(int i) { return KAOMOJI_ES[i]; }
+
+    // ---- Word stickers (drawn on the phone by StickerRenderer, sent as an image) ----
+    private boolean stickerShown = false;
+    private LinearLayout stickerPanel;
+    private LinearLayout stickerHeader;
+    private ModernIconView stickerBackBtn;
+    private TextView stickerTitle;
+    private ScrollView stickerScroll;
+    private GridLayout stickerGrid;
+    private ModernIconView stickerTabView;
+    private final java.util.concurrent.ExecutorService stickerExec =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+    /** Previews drawn for the grid, kept while the language and cell size stay the same. */
+    private final java.util.Map<String, Bitmap> stickerPreviews = new java.util.HashMap<>();
+    private String stickerPreviewKey = "";
+
+    private View buildStickerPanel() {
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setLayoutParams(new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        panel.setVisibility(View.GONE);
+        stickerPanel = panel;
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(dp(8), dp(5), dp(8), dp(5));
+        stickerHeader = header;
+        stickerBackBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
+        stickerBackBtn.setStyle(0.95f, 1.9f);
+        stickerBackBtn.setContentDescription("Back");
+        stickerBackBtn.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            showKeyboardMain();
+        });
+        LinearLayout.LayoutParams lpBack = new LinearLayout.LayoutParams(dp(34), dp(34));
+        lpBack.rightMargin = dp(10);
+        header.addView(stickerBackBtn, lpBack);
+        stickerTitle = new TextView(this);
+        stickerTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+        stickerTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        stickerTitle.setGravity(Gravity.CENTER_VERTICAL);
+        header.addView(stickerTitle, new LinearLayout.LayoutParams(0, dp(34), 1f));
+        panel.addView(header);
+
+        stickerScroll = new ScrollView(this);
+        stickerScroll.setVerticalScrollBarEnabled(false);
+        stickerScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
+        stickerGrid = new GridLayout(this);
+        stickerGrid.setColumnCount(3);
+        stickerGrid.setPadding(dp(6), dp(2), dp(6), dp(56));
+        stickerScroll.addView(stickerGrid);
+        panel.addView(stickerScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        return panel;
+    }
+
+    private void showStickerPanel() {
+        if (stickerPanel == null) return;
+        if (gifPanelShown) hideGifPanel();
+        if (kaomojiShown) {
+            kaomojiShown = false;
+            kaomojiPanel.setVisibility(View.GONE);
+        }
+        stickerShown = true;
+        showEmojiBar();
+        if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.GONE);
+        if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.GONE);
+        stickerPanel.setVisibility(View.VISIBLE);
+        selectEmojiBarTab(BAR_TAB_STICKER);
+        stickerHeader.setBackgroundColor(sugBarC());
+        stickerBackBtn.setColors(labelC(), Color.TRANSPARENT);
+        stickerBackBtn.setBackground(roundedBg(keyBgC(), 12));
+        stickerTitle.setTextColor(labelC());
+        stickerTitle.setText(uiText("ملصقات", "Stickers", "Stickers"));
+        fillStickerGrid();
+    }
+
+    private void hideStickerPanel() {
+        if (!stickerShown) return;
+        stickerShown = false;
+        showEmojiBar();
+        if (stickerPanel != null) stickerPanel.setVisibility(View.GONE);
+        if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.VISIBLE);
+        if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.VISIBLE);
+        selectEmojiBarTab(BAR_TAB_EMOJI);
+    }
+
+    private void fillStickerGrid() {
+        String lang = keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
+        final String[] phrases = StickerPhrases.forLanguage(lang);
+        int width = emojiDrawerView != null && emojiDrawerView.getWidth() > 0
+                ? emojiDrawerView.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        final int cell = (width - dp(12)) / 3;
+        String key = lang + ":" + cell;
+        if (!key.equals(stickerPreviewKey)) {
+            stickerPreviews.clear();
+            stickerPreviewKey = key;
+        }
+        stickerGrid.removeAllViews();
+        for (int i = 0; i < phrases.length; i++) {
+            final int index = i;
+            final String phrase = phrases[i];
+            final android.widget.ImageView iv = new android.widget.ImageView(this);
+            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            iv.setPadding(dp(4), dp(4), dp(4), dp(4));
+            iv.setContentDescription(phrase);
+            android.graphics.drawable.StateListDrawable press = new android.graphics.drawable.StateListDrawable();
+            press.addState(new int[]{android.R.attr.state_pressed}, roundedBg(pressedC(), 14));
+            iv.setBackground(press);
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = cell;
+            lp.height = cell;
+            iv.setLayoutParams(lp);
+            iv.setOnClickListener(v -> sendSticker(phrase, index));
+            Bitmap ready = stickerPreviews.get(phrase);
+            if (ready != null) {
+                iv.setImageBitmap(ready);
+            } else {
+                // Drawn off the main thread so the panel opens at once.
+                stickerExec.execute(() -> {
+                    Bitmap b = StickerRenderer.render(this, phrase, index, cell);
+                    uiHandler.post(() -> {
+                        stickerPreviews.put(phrase, b);
+                        iv.setImageBitmap(b);
+                    });
+                });
+            }
+            stickerGrid.addView(iv);
+        }
+        stickerScroll.scrollTo(0, 0);
+        showEmojiBar();
+    }
+
+    /** The image type to send a sticker as: WebP, or PNG for apps that only take that; null for none. */
+    private String stickerMime() {
+        EditorInfo info = getCurrentInputEditorInfo();
+        if (info == null || info.contentMimeTypes == null || Build.VERSION.SDK_INT < 25) return null;
+        boolean png = false;
+        for (String mime : info.contentMimeTypes) {
+            if (mime == null) continue;
+            if (mime.equalsIgnoreCase("image/webp") || mime.equalsIgnoreCase("image/*")) return "image/webp";
+            if (mime.equalsIgnoreCase("image/png")) png = true;
+        }
+        return png ? "image/png" : null;
+    }
+
+    private void sendSticker(String phrase, int index) {
+        soundController.playKeyClick();
+        final String mime = stickerMime();
+        if (mime == null) {
+            showKbToast(uiText("هذا التطبيق لا يتيح إرسال الملصقات هنا",
+                    "This app doesn't allow sending stickers here",
+                    "Esta aplicación no permite enviar stickers aquí"));
+            return;
+        }
+        final android.content.Context ctx = this;
+        stickerExec.execute(() -> {
+            try {
+                Bitmap b = StickerRenderer.render(ctx, phrase, index, StickerRenderer.SEND_SIZE);
+                boolean webp = "image/webp".equals(mime);
+                // One file, replaced each time, so the cache never grows.
+                java.io.File f = new java.io.File(StickerProvider.dir(ctx), webp ? "sticker.webp" : "sticker.png");
+                try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) {
+                    @SuppressWarnings("deprecation")
+                    Bitmap.CompressFormat fmt = webp
+                            ? (Build.VERSION.SDK_INT >= 30 ? Bitmap.CompressFormat.WEBP_LOSSY : Bitmap.CompressFormat.WEBP)
+                            : Bitmap.CompressFormat.PNG;
+                    b.compress(fmt, 90, out);
+                }
+                b.recycle();
+                uiHandler.post(() -> commitSticker(StickerProvider.uriFor(f.getName()), mime, phrase));
+            } catch (Exception e) {
+                AppLogger.log("BlackBerryImeService", "sendSticker()", e);
+            }
+        });
+    }
+
+    private void commitSticker(Uri uri, String mime, String phrase) {
+        EditorInfo info = getCurrentInputEditorInfo();
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null || info == null) return;
+        try {
+            finishBanglaComposing();
+            grantUriPermission(info.packageName, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            InputContentInfo ici = new InputContentInfo(uri, new ClipDescription(phrase, new String[]{mime}), null);
+            ic.commitContent(ici, InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION, null);
+        } catch (Exception e) {
+            AppLogger.log("BlackBerryImeService", "commitSticker()", e);
+        }
+    }
 
     // The search bar's colors used to be fixed once, when the keyboard view was first built, so
     // after any theme change the bar kept the old theme's background while its text followed the
