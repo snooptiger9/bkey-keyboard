@@ -1065,7 +1065,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // Writing a sticker: a live preview above the field; a tap on it changes the color.
         stickerMakeRow = new LinearLayout(this);
         stickerMakeRow.setOrientation(LinearLayout.VERTICAL);
-        stickerMakeRow.setGravity(Gravity.CENTER);
+        stickerMakeRow.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         stickerMakeRow.setVisibility(View.GONE);
         stickerMakePreview = new android.widget.ImageView(this);
         stickerMakePreview.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
@@ -1075,15 +1075,21 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             refreshStickerMakePreview();
         });
         // The sticker is drawn without its clear margin, so it fills the preview's height.
-        stickerMakeRow.addView(stickerMakePreview, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(66)));
+        // A little room above it, so it doesn't sit against the bar's top edge.
+        LinearLayout.LayoutParams lpPreview = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(62));
+        lpPreview.topMargin = dp(10);
+        stickerMakeRow.addView(stickerMakePreview, lpPreview);
         stickerMakeHint = new TextView(this);
         stickerMakeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         stickerMakeHint.setGravity(Gravity.CENTER);
         stickerMakeHint.setMaxLines(1);
         stickerMakeHint.setEllipsize(android.text.TextUtils.TruncateAt.END);
         stickerMakeHint.setIncludeFontPadding(false);
+        // At the far left, in line with the X under it.
         LinearLayout.LayoutParams lpHint = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lpHint.topMargin = dp(6);
+        lpHint.topMargin = dp(4);
+        lpHint.gravity = Gravity.LEFT;
+        lpHint.leftMargin = dp(12);
         stickerMakeRow.addView(stickerMakeHint, lpHint);
         searchCol.addView(stickerMakeRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_MAKE_ROW_DP)));
 
