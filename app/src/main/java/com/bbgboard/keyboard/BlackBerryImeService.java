@@ -2237,9 +2237,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** Keeps the two side buttons readable on any theme: dark icon on light shells, white on dark. */
     private void styleOneHandedButtons() {
-        int shell = shellC();
+        // Silver: the strip beside the keys has the navigation bar's color (slate), not the panels' grey.
+        boolean silver = keyboardView != null && keyboardView.isSilverTheme();
+        int shell = silver ? keyboardView.getNavBarColor() : shellC();
         double lum = (0.299 * Color.red(shell) + 0.587 * Color.green(shell) + 0.114 * Color.blue(shell)) / 255.0;
-        int ink = lum > 0.55 ? Color.parseColor("#374151") : labelC();
+        int ink = lum > 0.55 ? Color.parseColor("#374151") : silver ? Color.parseColor("#F1F5F9") : labelC();
         int fill = (ink & 0x00FFFFFF) | 0x26000000;
         int ring = (ink & 0x00FFFFFF) | 0x80000000;
         FrameLayout[] btns = {oneHandedSwitchBtn, oneHandedRestoreBtn};
