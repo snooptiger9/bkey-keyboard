@@ -38,12 +38,17 @@ final class StripTools {
         return out;
     }
 
-    /** Keeps known tools only, once each, at most MAX_IN_BAR of them. */
+    /** Share stays in the tools panel only; every other tool can also sit in the bar. */
+    static boolean canBeInBar(String id) {
+        return !SHARE.equals(id);
+    }
+
+    /** Keeps known bar tools only, once each, at most MAX_IN_BAR of them. */
     static List<String> clean(List<String> ids, boolean gifAvailable) {
         List<String> known = all(gifAvailable);
         List<String> out = new ArrayList<>();
         for (String id : ids) {
-            if (known.contains(id) && !out.contains(id) && out.size() < MAX_IN_BAR) out.add(id);
+            if (known.contains(id) && canBeInBar(id) && !out.contains(id) && out.size() < MAX_IN_BAR) out.add(id);
         }
         return out;
     }

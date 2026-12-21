@@ -2748,7 +2748,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         label.setPadding(rtl ? dp(2) : dp(13), 0, rtl ? dp(13) : dp(2), 0);
         label.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         tile.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
-        if (toolsEditMode) {
+        final boolean barTool = StripTools.canBeInBar(id);
+        if (toolsEditMode && barTool) {
             tile.addView(editBadge(true), new LinearLayout.LayoutParams(dp(22), dp(22)));
         }
         boolean usable = toolUsable(id);
@@ -2759,11 +2760,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (!StripTools.GIF.equals(id)) tile.setEnabled(false);
         }
         tile.setOnClickListener(v -> {
+            if (toolsEditMode && !barTool) return; // not addable to the bar
             soundController.playKeyClick();
             if (toolsEditMode) toggleBarTool(id);
             else runTool(id);
         });
-        attachToolDrag(tile, id, false);
+        if (barTool) attachToolDrag(tile, id, false);
         return tile;
     }
 
