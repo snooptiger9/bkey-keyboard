@@ -46,6 +46,17 @@ final class StickerRenderer {
         return display;
     }
 
+    /** Paint.hasGlyph takes one character (one cluster) at a time, so each one is checked. */
+    private static boolean hasAllGlyphs(Paint p, String text) {
+        for (int i = 0; i < text.length(); ) {
+            int cp = text.codePointAt(i);
+            int n = Character.charCount(cp);
+            if (!Character.isWhitespace(cp) && !p.hasGlyph(text.substring(i, i + n))) return false;
+            i += n;
+        }
+        return true;
+    }
+
     static Bitmap render(Context c, String text, int index, int size) {
         Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bmp);
@@ -53,8 +64,12 @@ final class StickerRenderer {
 
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setTypeface(displayFont(c));
-        if (!p.hasGlyph(text.replace(" ", ""))) {
+        if (!hasAllGlyphs(p, text)) {
             p.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        } else {
+            // Lalezar's space is narrow (0.15em), and the thick white border closes it up, so
+            // the words on a line ran together. Each space is drawn double.
+            text = text.replace(" ", "  ");
         }
         boolean rtl = isRtl(text);
 
@@ -63,7 +78,7 @@ final class StickerRenderer {
         float ts = fitSize(p, lines, k);
         int space = middleSpace(text);
         if (ts < 150f * k && space > 0) {
-            String[] two = {text.substring(0, space), text.substring(space + 1)};
+            String[] two = {text.substring(0, space).trim(), text.substring(space + 1).trim()};
             float ts2 = fitSize(p, two, k);
             if (ts2 > ts) { lines = two; ts = ts2; }
         }
