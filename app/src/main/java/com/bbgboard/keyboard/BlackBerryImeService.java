@@ -236,7 +236,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private FrameLayout oneHandedSwitchBtn;
     private ModernIconView oneHandedSwitchIcon;
     private FrameLayout oneHandedRestoreBtn;
-    private LinearLayout privacyPill;
     // Mic in the clipboard header: shown only when the suggestion-bar mic is turned off.
     private View clipListFrame;
     private View textEditPanel;
@@ -246,9 +245,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     // Pad keys that only make sense when the field has text, and Copy, which needs a selection.
     private final List<View> textEditNeedsText = new ArrayList<>();
     private View textEditCopyKey;
-    private View privacyDot;
-    private TextView privacyText;
-    private android.animation.ObjectAnimator privacyPulse;
     private boolean privateFieldNow = false;
     private LinearLayout clipboardDrawerView;
     private LinearLayout toolsPanelView;
@@ -1034,29 +1030,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             soundController.playKeyClick();
         });
         rootContainer.addView(oneHandedRestoreBtn, new FrameLayout.LayoutParams(dp(40), dp(40)));
-
-        // Tiny shield badge (icon only) in the very top corner, so it never covers suggestions.
-        privacyPill = new LinearLayout(this);
-        privacyPill.setOrientation(LinearLayout.HORIZONTAL);
-        privacyPill.setGravity(Gravity.CENTER);
-        GradientDrawable pillBg = new GradientDrawable();
-        pillBg.setShape(GradientDrawable.OVAL);
-        pillBg.setColor(Color.parseColor("#E60F172A"));
-        pillBg.setStroke(dp(1), Color.parseColor("#9922C55E"));
-        privacyPill.setBackground(pillBg);
-        privacyPill.setElevation(dp(2));
-        privacyDot = privacyPill; // the whole badge breathes softly
-        ModernIconView privacyIcon = new ModernIconView(this, ModernIconView.ICON_SHIELD_CHECK,
-                Color.parseColor("#4ADE80"), Color.TRANSPARENT);
-        privacyIcon.setStyle(0.8f, 1.7f);
-        privacyPill.addView(privacyIcon, new LinearLayout.LayoutParams(dp(9), dp(9)));
-        privacyText = new TextView(this); // kept only for the accessibility label
-        FrameLayout.LayoutParams lpPill = new FrameLayout.LayoutParams(dp(14), dp(14));
-        lpPill.gravity = Gravity.TOP | Gravity.END;
-        lpPill.topMargin = dp(3);
-        lpPill.rightMargin = dp(3);
-        privacyPill.setVisibility(View.GONE);
-        rootContainer.addView(privacyPill, lpPill);
 
         // Gboard-style search: a solid bar over the keys with an X, then the field with a magnifier.
         // Emoji search adds a row of matching emoji above the field.
@@ -1846,13 +1819,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             inlineStrip.setVisibility(View.GONE);
         }
         unregisterShotObserver();
-        // The incognito dot pulses forever; stop it while the keyboard is hidden so it doesn't
-        // keep the CPU busy every frame. It starts again with the next field.
-        if (privacyPulse != null) {
-            privacyPulse.cancel();
-            privacyPulse = null;
-            if (privacyDot != null) privacyDot.setAlpha(1f);
-        }
         if (voiceController != null) voiceController.cancel();
         invalidateTextCache();
         if (predictionEngine != null) {
@@ -2185,29 +2151,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         updateOneHandedSwitchButton();
     }
 
+    /** In incognito mode the toolbar's tools button shows a shield instead, like Gboard's incognito icon. */
     private void updatePrivacyIndicator() {
-        if (privacyPill == null) return;
-        boolean incognito = keyboardPrefs.isIncognitoMode();
-        boolean show = incognito;
-        if (!show) {
-            if (privacyPulse != null) { privacyPulse.cancel(); privacyPulse = null; }
-            privacyPill.setVisibility(View.GONE);
-            return;
-        }
-        boolean ar = "ar".equals(java.util.Locale.getDefault().getLanguage());
-        privacyPill.setContentDescription(incognito ? (ar ? "وضع الخصوصية" : "Incognito") : (ar ? "حقل محمي" : "Protected field"));
-        if (privacyPill.getVisibility() != View.VISIBLE) {
-            privacyPill.setAlpha(0f);
-            privacyPill.setVisibility(View.VISIBLE);
-            privacyPill.animate().alpha(1f).setDuration(220).start();
-        }
-        if (privacyPulse == null) {
-            privacyPulse = android.animation.ObjectAnimator.ofFloat(privacyDot, "alpha", 1f, 0.45f);
-            privacyPulse.setDuration(1100);
-            privacyPulse.setRepeatMode(android.animation.ValueAnimator.REVERSE);
-            privacyPulse.setRepeatCount(android.animation.ValueAnimator.INFINITE);
-            privacyPulse.start();
-        }
+        if (keyboardView != null) keyboardView.setIncognitoIcon(keyboardPrefs.isIncognitoMode());
     }
 
     /** Keeps the two side buttons readable on any theme: dark icon on light shells, white on dark. */
