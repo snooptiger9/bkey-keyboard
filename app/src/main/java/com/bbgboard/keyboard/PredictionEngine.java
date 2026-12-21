@@ -402,14 +402,22 @@ public class PredictionEngine {
     private volatile java.util.Set<String> phoneFolded = Collections.emptySet();
 
     /** entries: {word, locale} pairs from the phone's dictionary (locale may be null for all). */
+    /**
+     * The phone's personal dictionary, as {word, locale, shortcut} rows. As on LatinIME, a word
+     * with a shortcut is offered when the shortcut is typed; as a plain word it follows the same
+     * rule as learning, so a link or a number saved there isn't suggested for its first letters.
+     */
     public void setPhoneDictionary(List<String[]> entries) {
         List<String[]> words = new ArrayList<>();
         java.util.Set<String> folded = new java.util.HashSet<>();
+        Map<String, String> shortcuts = new HashMap<>();
         if (entries != null) {
             for (String[] e : entries) {
                 if (e == null || e[0] == null) continue;
                 String w = e[0].trim();
-                if (w.isEmpty() || w.indexOf(' ') >= 0) continue;
+                String sc = e.length > 2 && e[2] != null ? e[2].trim() : "";
+                if (!w.isEmpty() && !sc.isEmpty() && !shortcuts.containsKey(fold(sc))) shortcuts.put(fold(sc), w);
+                if (w.isEmpty() || w.indexOf(' ') >= 0 || !isLearnable(w)) continue;
                 String f = fold(w);
                 String loc = e.length > 1 && e[1] != null ? e[1].toLowerCase(Locale.ROOT) : "";
                 int cut = loc.indexOf('_');
@@ -419,6 +427,15 @@ public class PredictionEngine {
         }
         phoneWords = words;
         phoneFolded = folded;
+        phoneShortcuts = shortcuts;
+    }
+
+    private volatile Map<String, String> phoneShortcuts = Collections.emptyMap();
+
+    /** The phone's dictionary word saved under this shortcut, or null. */
+    private String phoneShortcutTarget(String typed) {
+        if (typed == null || typed.isEmpty() || phoneShortcuts.isEmpty() || personalOff()) return null;
+        return phoneShortcuts.get(fold(typed));
     }
 
     private boolean isPhoneWord(String w) {
@@ -2229,6 +2246,10 @@ public class PredictionEngine {
                 if (!fold(w).equals(prefixFolded)) ordered.add(w);
             }
             if (ordered.isEmpty()) ordered.add(prefix);
+            // A shortcut from the phone's dictionary offers its word next to the top one. It's
+            // only a suggestion: findAutoCorrection never picks it, so space keeps what was typed.
+            String target = phoneShortcutTarget(prefix);
+            if (target != null && !ordered.contains(target)) ordered.add(Math.min(1, ordered.size()), target);
             return formatToThreeSlots(ordered, isArabic);
         } else if (!lastWord.isEmpty() && keyboardPrefs.isNextWordPredictionEnabled()) {
             String prevKey = fold(lastWord);

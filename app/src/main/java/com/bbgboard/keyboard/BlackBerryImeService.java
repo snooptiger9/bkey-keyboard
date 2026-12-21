@@ -883,10 +883,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         Thread t = new Thread(() -> {
             List<String[]> out = new ArrayList<>();
             try (android.database.Cursor c = ctx.getContentResolver().query(android.provider.UserDictionary.Words.CONTENT_URI,
-                    new String[]{android.provider.UserDictionary.Words.WORD, android.provider.UserDictionary.Words.LOCALE},
+                    new String[]{android.provider.UserDictionary.Words.WORD, android.provider.UserDictionary.Words.LOCALE,
+                            android.provider.UserDictionary.Words.SHORTCUT},
                     null, null, null)) {
                 if (c != null) {
-                    while (c.moveToNext() && out.size() < 5000) out.add(new String[]{c.getString(0), c.getString(1)});
+                    while (c.moveToNext() && out.size() < 5000) out.add(new String[]{c.getString(0), c.getString(1), c.getString(2)});
                 }
             } catch (Exception e) {
                 // No access to the phone's dictionary: nothing to add.
