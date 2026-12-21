@@ -5186,7 +5186,8 @@ public class MainActivity extends Activity {
             appCard.addView(pre);
             root.addView(appCard);
         }
-        // Source code and privacy policy (every build), and rating on Google Play (Play build).
+        // Source code in every build; then the privacy policy (GitHub and IzzyOnDroid builds; the
+        // Play listing links it already) or rating the app (Play build).
         final boolean playBuild = "play".equals(BuildConfig.FLAVOR);
         LinearLayout codeCard = createGroupedWhiteCard();
         codeCard.addView(createMenuRow(
@@ -5196,13 +5197,15 @@ public class MainActivity extends Activity {
                 true,
                 () -> openLink("https://github.com/snooptiger9/bkey-keyboard")
         ));
-        codeCard.addView(createMenuRow(
-                ModernIconView.ICON_SHIELD_CHECK,
-                tr("سياسة الخصوصية", "Privacy policy"),
-                null,
-                playBuild,
-                () -> openLink("https://github.com/snooptiger9/bkey-keyboard/blob/main/PRIVACY.md")
-        ));
+        if (!playBuild) {
+            codeCard.addView(createMenuRow(
+                    ModernIconView.ICON_SHIELD_CHECK,
+                    tr("سياسة الخصوصية", "Privacy policy"),
+                    null,
+                    false,
+                    () -> openLink("https://github.com/snooptiger9/bkey-keyboard/blob/main/PRIVACY.md")
+            ));
+        }
         if (playBuild) {
             codeCard.addView(createMenuRow(
                     ModernIconView.ICON_STAR,

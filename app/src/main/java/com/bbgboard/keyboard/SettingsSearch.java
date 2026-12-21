@@ -18,8 +18,9 @@ final class SettingsSearch {
             GESTURES = 6, SOUND = 7, EMOJI = 8, CLIPBOARD = 9, SHORTCUTS = 10, STATS = 11,
             ABOUT = 12, BACKUP = 13, SUPPORT = 14;
 
-    /** Which builds show an option: all, bkey Plus only, or the Google Play build only. */
-    static final int ALL = 0, PLUS = 1, PLAY = 2;
+    /** Which builds show an option: all, bkey Plus only, the Google Play build only, or every
+     *  build but Google Play. */
+    static final int ALL = 0, PLUS = 1, PLAY = 2, NOT_PLAY = 3;
 
     interface Tr { String tr(String ar, String en); }
 
@@ -151,7 +152,7 @@ final class SettingsSearch {
         opt(ABOUT, "تحديث التطبيق", "Update the app", PLUS);
         opt(ABOUT, "تضمين النسخ التجريبية", "Include pre-releases", PLUS);
         opt(ABOUT, "الكود المصدري", "Source code");
-        opt(ABOUT, "سياسة الخصوصية", "Privacy policy");
+        opt(ABOUT, "سياسة الخصوصية", "Privacy policy", NOT_PLAY);
         opt(ABOUT, "قيّم التطبيق", "Rate the app", PLAY);
         opt(ABOUT, "النسخ الاحتياطي والاستعادة", "Backup & restore");
         opt(ABOUT, "سجل الأخطاء", "Error log");
@@ -205,6 +206,7 @@ final class SettingsSearch {
             Entry e = ENTRIES.get(i);
             if (e.build == PLUS && !plus) continue;
             if (e.build == PLAY && !play) continue;
+            if (e.build == NOT_PLAY && play) continue;
             String title = norm(shownTitle(t.tr(e.ar, e.en)));
             boolean all = true;
             for (String w : words) {
