@@ -1139,8 +1139,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             soundController.playKeyClick();
             closeGifSearchKeyboard(true);
         });
-        LinearLayout.LayoutParams lpSave = new LinearLayout.LayoutParams(dp(29), dp(29));
-        lpSave.rightMargin = dp(10);
+        LinearLayout.LayoutParams lpSave = new LinearLayout.LayoutParams(dp(33), dp(33));
+        lpSave.rightMargin = dp(8);
         gifBarRow.addView(stickerSaveBtn, lpSave);
 
         FrameLayout.LayoutParams lpGifBar = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SEARCH_ROW_DP));
