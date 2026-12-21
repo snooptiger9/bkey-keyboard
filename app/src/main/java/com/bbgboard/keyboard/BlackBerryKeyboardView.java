@@ -5018,7 +5018,12 @@ public class BlackBerryKeyboardView extends View {
 
     private void drawToolbarIcon(Canvas canvas, RectF rect) {
         // Gboard's four-square tools button; a shield while incognito mode is on.
-        (incognitoIcon ? msIncognito : msMenu).draw(canvas, rect.centerX(), rect.centerY(), 23f * density, toolbarIconColor, false);
+        if (incognitoIcon) {
+            // Same weight and size as the other toolbar icons.
+            msIncognito.draw(canvas, rect.centerX(), rect.centerY(), getStripIconSizePx(), toolbarIconColor, false);
+        } else {
+            msMenu.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, toolbarIconColor, false);
+        }
     }
 
     private boolean incognitoIcon;
@@ -5047,7 +5052,7 @@ public class BlackBerryKeyboardView extends View {
     private final KeyIcon msArrowForward = new KeyIcon(getContext(), R.drawable.ms_enter_arrow_forward);
     private final KeyIcon msSend = new KeyIcon(getContext(), R.drawable.ms_enter_send);
     private final KeyIcon msMenu = new KeyIcon(getContext(), R.drawable.ms_widgets_fill1);
-    private final KeyIcon msIncognito = new KeyIcon(getContext(), R.drawable.ms_verified_user);
+    private final KeyIcon msIncognito = new KeyIcon(getContext(), R.drawable.ms_verified_user_w400);
     private final KeyIcon msMic = new KeyIcon(getContext(), R.drawable.ms_mic_w400);
 
     /** One vector icon, drawn centred and square at a given size, tinted only when its color changes. */

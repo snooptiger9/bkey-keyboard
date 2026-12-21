@@ -214,6 +214,8 @@ public class ModernIconView extends View {
             case ICON_EDIT_PENCIL: return R.drawable.ms_edit_w400;
             case ICON_CHECK: return R.drawable.ms_enter_check;
             case ICON_MIC: return R.drawable.ms_mic_w400;
+            case ICON_SHIELD_CHECK: return R.drawable.ms_verified_user_w400;
+            case ICON_SHARE: return R.drawable.ms_share_w400;
             default: return iconRes(type, false);
         }
     }
