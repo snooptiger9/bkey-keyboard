@@ -6768,38 +6768,74 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             stickerPreviewKey = key;
         }
         stickerGrid.removeAllViews();
-        for (int i = 0; i < phrases.length; i++) {
-            final int index = i;
-            final String phrase = phrases[i];
-            final android.widget.ImageView iv = new android.widget.ImageView(this);
-            iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
-            iv.setPadding(dp(4), dp(4), dp(4), dp(4));
-            iv.setContentDescription(phrase);
-            android.graphics.drawable.StateListDrawable press = new android.graphics.drawable.StateListDrawable();
-            press.addState(new int[]{android.R.attr.state_pressed}, roundedBg(pressedC(), 14));
-            iv.setBackground(press);
-            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
-            lp.width = cell;
-            lp.height = cell;
-            iv.setLayoutParams(lp);
-            iv.setOnClickListener(v -> sendSticker(phrase, index));
-            Bitmap ready = stickerPreviews.get(phrase);
-            if (ready != null) {
-                iv.setImageBitmap(ready);
-            } else {
-                // Drawn off the main thread so the panel opens at once.
-                stickerExec.execute(() -> {
-                    Bitmap b = StickerRenderer.render(this, phrase, index, cell);
-                    uiHandler.post(() -> {
-                        stickerPreviews.put(phrase, b);
-                        iv.setImageBitmap(b);
-                    });
-                });
+        // Recently sent stickers first, like the GIF tab; a long press takes one off the list.
+        List<String[]> recents = keyboardPrefs.getRecentStickers();
+        if (!recents.isEmpty()) {
+            TextView recentHeader = gifSectionHeader(uiText("آخر ما استخدمته", "Recently used", "Usados recientemente"));
+            recentHeader.append(uiText("  •  اضغط مطولاً على أي ملصق لحذفه",
+                    "  •  Long-press any sticker to delete it",
+                    "  •  Mantén pulsado un sticker para eliminarlo"));
+            addStickerHeader(recentHeader, cell);
+            for (String[] r : recents) {
+                int index;
+                try { index = Integer.parseInt(r[1]); } catch (NumberFormatException e) { index = 0; }
+                addStickerCell(r[0], index, cell, true);
             }
-            stickerGrid.addView(iv);
+            addStickerHeader(gifSectionHeader(uiText("كل الملصقات", "All stickers", "Todos los stickers")), cell);
         }
+        for (int i = 0; i < phrases.length; i++) addStickerCell(phrases[i], i, cell, false);
+        // Back to the top, and stop any fling still running from the last visit, so the panel
+        // never reopens part-way down.
         stickerScroll.scrollTo(0, 0);
+        stickerScroll.fling(0);
         showEmojiBar();
+    }
+
+    private void addStickerHeader(TextView header, int cell) {
+        GridLayout.LayoutParams lp = new GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED),
+                GridLayout.spec(GridLayout.UNDEFINED, 3));
+        lp.width = cell * 3;
+        header.setLayoutParams(lp);
+        stickerGrid.addView(header);
+    }
+
+    private void addStickerCell(final String phrase, final int index, final int cell, boolean recent) {
+        final android.widget.ImageView iv = new android.widget.ImageView(this);
+        iv.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        iv.setPadding(dp(4), dp(4), dp(4), dp(4));
+        iv.setContentDescription(phrase);
+        android.graphics.drawable.StateListDrawable press = new android.graphics.drawable.StateListDrawable();
+        press.addState(new int[]{android.R.attr.state_pressed}, roundedBg(pressedC(), 14));
+        iv.setBackground(press);
+        GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+        lp.width = cell;
+        lp.height = cell;
+        iv.setLayoutParams(lp);
+        iv.setOnClickListener(v -> sendSticker(phrase, index));
+        if (recent) {
+            iv.setOnLongClickListener(v -> {
+                keyboardPrefs.removeRecentSticker(phrase, index);
+                soundController.playKeyClick();
+                fillStickerGrid();
+                return true;
+            });
+        }
+        // The colors come from the index, so the same words can look different per index.
+        final String cacheKey = index + "\u0001" + phrase;
+        Bitmap ready = stickerPreviews.get(cacheKey);
+        if (ready != null) {
+            iv.setImageBitmap(ready);
+        } else {
+            // Drawn off the main thread so the panel opens at once.
+            stickerExec.execute(() -> {
+                Bitmap b = StickerRenderer.render(this, phrase, index, cell);
+                uiHandler.post(() -> {
+                    stickerPreviews.put(cacheKey, b);
+                    iv.setImageBitmap(b);
+                });
+            });
+        }
+        stickerGrid.addView(iv);
     }
 
     /** The image type to send a sticker as: WebP, or PNG for apps that only take that; null for none. */
@@ -6839,14 +6875,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     b.compress(fmt, 90, out);
                 }
                 b.recycle();
-                uiHandler.post(() -> commitSticker(StickerProvider.uriFor(f.getName()), mime, phrase));
+                uiHandler.post(() -> commitSticker(StickerProvider.uriFor(f.getName()), mime, phrase, index));
             } catch (Exception e) {
                 AppLogger.log("BlackBerryImeService", "sendSticker()", e);
             }
         });
     }
 
-    private void commitSticker(Uri uri, String mime, String phrase) {
+    private void commitSticker(Uri uri, String mime, String phrase, int index) {
         EditorInfo info = getCurrentInputEditorInfo();
         InputConnection ic = getCurrentInputConnection();
         if (ic == null || info == null) return;
@@ -6854,7 +6890,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             finishBanglaComposing();
             grantUriPermission(info.packageName, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
             InputContentInfo ici = new InputContentInfo(uri, new ClipDescription(phrase, new String[]{mime}), null);
-            ic.commitContent(ici, InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION, null);
+            if (ic.commitContent(ici, InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION, null)) {
+                keyboardPrefs.recordUsedSticker(phrase, index);
+            }
         } catch (Exception e) {
             AppLogger.log("BlackBerryImeService", "commitSticker()", e);
         }

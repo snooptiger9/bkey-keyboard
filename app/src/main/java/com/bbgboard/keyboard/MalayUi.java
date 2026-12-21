@@ -48,6 +48,8 @@ final class MalayUi {
         TEXT.put("Incognito mode", "Mod inkognito");
         TEXT.put("Share", "Kongsi");
         TEXT.put("Stickers", "Pelekat");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Tekan lama mana-mana pelekat untuk memadamnya");
+        TEXT.put("All stickers", "Semua pelekat");
         TEXT.put("This app doesn't allow sending stickers here", "Apl ini tidak membenarkan penghantaran pelekat di sini");
         TEXT.put("Preferences", "Keutamaan");
         TEXT.put("Settings", "Tetapan");

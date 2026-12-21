@@ -48,6 +48,8 @@ final class CzechUi {
         TEXT.put("Incognito mode", "Anonymní režim");
         TEXT.put("Share", "Sdílet");
         TEXT.put("Stickers", "Nálepky");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Nálepku smažete dlouhým stisknutím");
+        TEXT.put("All stickers", "Všechny nálepky");
         TEXT.put("This app doesn't allow sending stickers here", "Tato aplikace zde nepovoluje posílat nálepky");
         TEXT.put("Preferences", "Předvolby");
         TEXT.put("Settings", "Nastavení");

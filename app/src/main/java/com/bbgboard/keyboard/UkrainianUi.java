@@ -48,6 +48,8 @@ final class UkrainianUi {
         TEXT.put("Incognito mode", "Режим інкогніто");
         TEXT.put("Share", "Поділитися");
         TEXT.put("Stickers", "Стікери");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Утримуйте стікер, щоб видалити його");
+        TEXT.put("All stickers", "Усі стікери");
         TEXT.put("This app doesn't allow sending stickers here", "Цей застосунок не дозволяє надсилати стікери тут");
         TEXT.put("Preferences", "Уподобання");
         TEXT.put("Settings", "Налаштування");

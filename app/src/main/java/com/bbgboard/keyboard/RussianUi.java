@@ -48,6 +48,8 @@ final class RussianUi {
         TEXT.put("Incognito mode", "Режим инкогнито");
         TEXT.put("Share", "Поделиться");
         TEXT.put("Stickers", "Стикеры");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Нажмите и удерживайте стикер, чтобы удалить его");
+        TEXT.put("All stickers", "Все стикеры");
         TEXT.put("This app doesn't allow sending stickers here", "Это приложение не позволяет отправлять стикеры здесь");
         TEXT.put("Preferences", "Предпочтения");
         TEXT.put("Settings", "Настройки");

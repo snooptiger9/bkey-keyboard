@@ -49,6 +49,8 @@ final class ItalianUi {
         TEXT.put("Incognito mode", "Modalità in incognito");
         TEXT.put("Share", "Condividi");
         TEXT.put("Stickers", "Adesivi");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Tieni premuto un adesivo per eliminarlo");
+        TEXT.put("All stickers", "Tutti gli adesivi");
         TEXT.put("This app doesn't allow sending stickers here", "Questa app non consente di inviare adesivi qui");
         TEXT.put("Preferences", "Preferenze");
         TEXT.put("Settings", "Impostazioni");

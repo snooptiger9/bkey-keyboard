@@ -50,6 +50,8 @@ final class BanglaUi {
         TEXT.put("Incognito mode", "ছদ্মবেশী মোড");
         TEXT.put("Share", "শেয়ার");
         TEXT.put("Stickers", "স্টিকার");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  যেকোনো স্টিকার মুছতে দীর্ঘক্ষণ চাপুন");
+        TEXT.put("All stickers", "সব স্টিকার");
         TEXT.put("This app doesn't allow sending stickers here", "এই অ্যাপে এখানে স্টিকার পাঠানো যায় না");
         TEXT.put("Preferences", "পছন্দসমূহ");
         TEXT.put("Settings", "সেটিংস");

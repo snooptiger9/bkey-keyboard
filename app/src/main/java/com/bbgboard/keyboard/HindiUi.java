@@ -50,6 +50,8 @@ final class HindiUi {
         TEXT.put("Incognito mode", "गुप्त मोड");
         TEXT.put("Share", "शेयर करें");
         TEXT.put("Stickers", "स्टिकर");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  किसी भी स्टिकर को हटाने के लिए देर तक दबाएँ");
+        TEXT.put("All stickers", "सभी स्टिकर");
         TEXT.put("This app doesn't allow sending stickers here", "यह ऐप यहाँ स्टिकर भेजने की अनुमति नहीं देता");
         TEXT.put("Preferences", "प्राथमिकताएँ");
         TEXT.put("Settings", "सेटिंग्स");

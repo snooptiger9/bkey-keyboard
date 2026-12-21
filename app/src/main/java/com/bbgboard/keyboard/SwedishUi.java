@@ -48,6 +48,8 @@ final class SwedishUi {
         TEXT.put("Incognito mode", "Inkognitoläge");
         TEXT.put("Share", "Dela");
         TEXT.put("Stickers", "Klistermärken");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Håll ned ett klistermärke för att radera det");
+        TEXT.put("All stickers", "Alla klistermärken");
         TEXT.put("This app doesn't allow sending stickers here", "Den här appen tillåter inte klistermärken här");
         TEXT.put("Preferences", "Preferenser");
         TEXT.put("Settings", "Inställningar");

@@ -49,6 +49,8 @@ final class FarsiUi {
         TEXT.put("Incognito mode", "حالت ناشناس");
         TEXT.put("Share", "اشتراک‌گذاری");
         TEXT.put("Stickers", "استیکرها");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  برای حذف هر استیکر، آن را لمس کنید و نگه دارید");
+        TEXT.put("All stickers", "همه استیکرها");
         TEXT.put("This app doesn't allow sending stickers here", "این برنامه اجازهٔ ارسال استیکر را اینجا نمی‌دهد");
         TEXT.put("Preferences", "ترجیحات");
         TEXT.put("Settings", "تنظیمات");

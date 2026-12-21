@@ -48,6 +48,8 @@ final class FilipinoUi {
         TEXT.put("Incognito mode", "Incognito mode");
         TEXT.put("Share", "Ibahagi");
         TEXT.put("Stickers", "Mga sticker");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Pindutin nang matagal ang sticker para burahin");
+        TEXT.put("All stickers", "Lahat ng sticker");
         TEXT.put("This app doesn't allow sending stickers here", "Hindi pinapayagan ng app na ito ang pagpapadala ng sticker dito");
         TEXT.put("Preferences", "Mga kagustuhan");
         TEXT.put("Settings", "Mga Setting");

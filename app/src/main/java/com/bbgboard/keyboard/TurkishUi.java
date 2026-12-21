@@ -49,6 +49,8 @@ final class TurkishUi {
         TEXT.put("Incognito mode", "Gizli mod");
         TEXT.put("Share", "Paylaş");
         TEXT.put("Stickers", "Çıkartmalar");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Silmek için bir çıkartmaya uzun basın");
+        TEXT.put("All stickers", "Tüm çıkartmalar");
         TEXT.put("This app doesn't allow sending stickers here", "Bu uygulama burada çıkartma gönderilmesine izin vermiyor");
         TEXT.put("Preferences", "Tercihler");
         TEXT.put("Settings", "Ayarlar");

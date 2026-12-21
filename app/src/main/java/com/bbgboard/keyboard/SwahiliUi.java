@@ -66,6 +66,8 @@ final class SwahiliUi {
         TEXT.put("Incognito mode", "Hali fiche");
         TEXT.put("Share", "Shiriki");
         TEXT.put("Stickers", "Vibandiko");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Bonyeza kibandiko kwa muda kukifuta");
+        TEXT.put("All stickers", "Vibandiko vyote");
         TEXT.put("This app doesn't allow sending stickers here", "Programu hii hairuhusu kutuma vibandiko hapa");
         TEXT.put("Tap + or − to pick the bar's tools", "Gusa + au − kuchagua zana za upau");
         TEXT.put("The bar is full; remove a tool first", "Upau umejaa; ondoa zana kwanza");

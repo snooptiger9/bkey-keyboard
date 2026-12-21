@@ -244,6 +244,63 @@ public class KeyboardPreferences {
         }
     }
 
+    /** Word stickers sent, newest first, as {words, index in their language's list}. */
+    public List<String[]> getRecentStickers() {
+        List<String[]> list = new ArrayList<>();
+        try {
+            String raw = prefs.getString("recent_stickers_v1", null);
+            if (raw != null && !raw.isEmpty()) {
+                JSONArray arr = new JSONArray(raw);
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject o = arr.optJSONObject(i);
+                    if (o == null) continue;
+                    String t = o.optString("t", "");
+                    if (!t.isEmpty()) list.add(new String[]{t, String.valueOf(o.optInt("i", 0))});
+                }
+            }
+        } catch (Exception e) {
+            AppLogger.log("KeyboardPreferences", "getRecentStickers()", e);
+        }
+        return list;
+    }
+
+    public void recordUsedSticker(String words, int index) {
+        if (words == null || words.isEmpty()) return;
+        List<String[]> current = getRecentStickers();
+        removeSticker(current, words, index);
+        current.add(0, new String[]{words, String.valueOf(index)});
+        while (current.size() > 12) current.remove(current.size() - 1);
+        saveRecentStickers(current);
+    }
+
+    public void removeRecentSticker(String words, int index) {
+        List<String[]> current = getRecentStickers();
+        removeSticker(current, words, index);
+        saveRecentStickers(current);
+    }
+
+    private static void removeSticker(List<String[]> list, String words, int index) {
+        String i = String.valueOf(index);
+        for (int k = list.size() - 1; k >= 0; k--) {
+            if (list.get(k)[0].equals(words) && list.get(k)[1].equals(i)) list.remove(k);
+        }
+    }
+
+    private void saveRecentStickers(List<String[]> list) {
+        try {
+            JSONArray arr = new JSONArray();
+            for (String[] s : list) {
+                JSONObject o = new JSONObject();
+                o.put("t", s[0]);
+                o.put("i", Integer.parseInt(s[1]));
+                arr.put(o);
+            }
+            prefs.edit().putString("recent_stickers_v1", arr.toString()).apply();
+        } catch (Exception e) {
+            AppLogger.log("KeyboardPreferences", "saveRecentStickers()", e);
+        }
+    }
+
     /** Text faces from the :-) tab, newest first. */
     public List<String> getRecentKaomoji() {
         List<String> list = new ArrayList<>();

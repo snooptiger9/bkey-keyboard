@@ -48,6 +48,8 @@ final class RomanianUi {
         TEXT.put("Incognito mode", "Mod incognito");
         TEXT.put("Share", "Distribuie");
         TEXT.put("Stickers", "Autocolante");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Ține apăsat un autocolant pentru a-l șterge");
+        TEXT.put("All stickers", "Toate autocolantele");
         TEXT.put("This app doesn't allow sending stickers here", "Această aplicație nu permite trimiterea de autocolante aici");
         TEXT.put("Preferences", "Preferințe");
         TEXT.put("Settings", "Setări");

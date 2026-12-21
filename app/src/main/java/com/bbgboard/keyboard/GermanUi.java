@@ -48,6 +48,8 @@ final class GermanUi {
         TEXT.put("Incognito mode", "Inkognitomodus");
         TEXT.put("Share", "Teilen");
         TEXT.put("Stickers", "Sticker");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Sticker lange drücken, um ihn zu löschen");
+        TEXT.put("All stickers", "Alle Sticker");
         TEXT.put("This app doesn't allow sending stickers here", "Diese App erlaubt hier keine Sticker");
         TEXT.put("Preferences", "Präferenzen");
         TEXT.put("Settings", "Einstellungen");

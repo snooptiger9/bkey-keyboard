@@ -49,6 +49,8 @@ final class FrenchUi {
         TEXT.put("Incognito mode", "Mode privé");
         TEXT.put("Share", "Partager");
         TEXT.put("Stickers", "Autocollants");
+        TEXT.put("  •  Long-press any sticker to delete it", "  •  Appuyez longuement sur un autocollant pour le supprimer");
+        TEXT.put("All stickers", "Tous les autocollants");
         TEXT.put("This app doesn't allow sending stickers here", "Cette application ne permet pas d'envoyer des autocollants ici");
         TEXT.put("Preferences", "Préférences");
         TEXT.put("Settings", "Paramètres");
