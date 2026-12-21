@@ -950,15 +950,20 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    /** The silver theme's thin corner lines on the space bar, top left and bottom right. */
+    /**
+     * The silver theme's thin corner lines on the space bar, top left and bottom right. They
+     * follow the key's own outline, a little inside it, so they fit every key shape (a pill too).
+     */
     private void drawSpaceCorners(Canvas canvas, KeyDef key) {
         RectF v = neoRimRect;
         float radius = neoKeyShape(key, v);
-        float in = 5f * density, r = Math.max(2f * density, Math.min(radius - in, 7f * density));
+        float in = 5f * density;
         float l = v.left + in, t = v.top + in, rt = v.right - in, b = v.bottom - in;
         if (rt - l < 60f * density || b - t < 12f * density) return;
+        float r = Math.max(2f * density, Math.min(radius - in, Math.min((b - t) / 2f, (rt - l) / 2f)));
+        float cx = (l + rt) / 2f, cy = (t + b) / 2f;
         float run = Math.min(18f * density, (rt - l) * 0.12f), gap = 4f * density, dash = run * 0.9f;
-        float side = Math.min(7f * density, (b - t) * 0.3f);
+        float side = Math.min(7f * density, (b - t) * 0.3f), sideDash = 3f * density;
         Paint p = softShadowPaint;
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(1.1f * density);
@@ -966,19 +971,22 @@ public class BlackBerryKeyboardView extends View {
         p.setColor(0xFFC3C8D0);
         android.graphics.Path path = spaceCornerPath;
         path.reset();
-        path.moveTo(l, t + r + side);
-        path.lineTo(l, t + r);
-        path.arcTo(l, t, l + 2 * r, t + 2 * r, 180f, 90f, false);
-        path.lineTo(l + r + run, t);
-        path.moveTo(l + r + run + gap, t);
-        path.lineTo(l + r + run + gap + dash, t);
-        path.moveTo(rt, b - r - side);
-        path.lineTo(rt, b - r);
-        path.arcTo(rt - 2 * r, b - 2 * r, rt, b, 0f, 90f, false);
-        path.lineTo(rt - r - run, b);
-        path.moveTo(rt - r - run - gap, b);
-        path.lineTo(rt - r - run - gap - dash, b);
+        path.addRoundRect(l, t, rt, b, r, r, android.graphics.Path.Direction.CW);
+        float pad = 2f * density;
+        // Top left: the corner with a run along each edge, then one dash on each edge.
+        int save = canvas.save();
+        canvas.clipRect(l - pad, t - pad, Math.min(l + r + run, cx), Math.min(t + r + side, cy));
         canvas.drawPath(path, p);
+        canvas.restoreToCount(save);
+        if (l + r + run + gap + dash < cx) canvas.drawLine(l + r + run + gap, t, l + r + run + gap + dash, t, p);
+        if (t + r + side + gap + sideDash < cy) canvas.drawLine(l, t + r + side + gap, l, t + r + side + gap + sideDash, p);
+        // Bottom right, the same turned round.
+        save = canvas.save();
+        canvas.clipRect(Math.max(rt - r - run, cx), Math.max(b - r - side, cy), rt + pad, b + pad);
+        canvas.drawPath(path, p);
+        canvas.restoreToCount(save);
+        if (rt - r - run - gap - dash > cx) canvas.drawLine(rt - r - run - gap, b, rt - r - run - gap - dash, b, p);
+        if (b - r - side - gap - sideDash > cy) canvas.drawLine(rt, b - r - side - gap, rt, b - r - side - gap - sideDash, p);
         p.setStyle(Paint.Style.FILL);
     }
 
@@ -1059,7 +1067,11 @@ public class BlackBerryKeyboardView extends View {
 
     /** Color for the navigation bar under the keyboard: the bottom of the gradient. */
     public int getNavBarColor() {
-        return isGradientTheme() ? GRADIENT_BOTTOM : isSilverTheme() ? SILVER_BOTTOM : bgShellPaint.getColor();
+        if (isSilverTheme()) {
+            // The bkey shape's keys reach the bottom edge: the bar under them takes their light grey.
+            return keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS ? SILVER_PANEL : SILVER_BOTTOM;
+        }
+        return isGradientTheme() ? GRADIENT_BOTTOM : bgShellPaint.getColor();
     }
 
     private void drawShellBackground(Canvas canvas) {
@@ -4326,7 +4338,8 @@ public class BlackBerryKeyboardView extends View {
 
             RectF r = insetRect(rawRect, 3.0f * density + gx, 4.5f * density + gy);
             float radius = pillKey ? r.height() / 2f : 13f * density;
-            if (pressed || isSpecialKey) {
+            // Silver also shows the space bar: its corner lines and label sit on it, over the gradient.
+            if (pressed || isSpecialKey || (isSilverTheme() && key.type == KeyType.SPACE)) {
                 if (!pressed) drawSoftKeyShadow(canvas, r, radius);
                 canvas.drawRoundRect(r, radius, radius, fillPaint);
             }
@@ -4339,6 +4352,12 @@ public class BlackBerryKeyboardView extends View {
                 canvas.drawRoundRect(r, radius, radius, fillPaint);
             } else if (isSpecialKey) {
                 canvas.drawRoundRect(r, radius, radius, fillPaint);
+            } else if (isSilverTheme()) {
+                // Over the silver gradient the letter keys get a see-through white face.
+                stylePaint.setStyle(Paint.Style.FILL);
+                stylePaint.setColor(fillPaint.getColor());
+                stylePaint.setAlpha(150);
+                canvas.drawRoundRect(r, radius, radius, stylePaint);
             }
             outlinePaint.setStyle(Paint.Style.STROKE);
             outlinePaint.setStrokeWidth(1.3f * density);
