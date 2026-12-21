@@ -3834,7 +3834,9 @@ public class BlackBerryKeyboardView extends View {
 
         drawStyledKeyCell(canvas, k, bg);
         if (isNeoTheme()) drawNeoKeyRim(canvas, k, bg == keyPressedPaint);
-        if (isSilverTheme() && k.type == KeyType.SPACE && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS) {
+        // Not on the bkey shape (no gaps) or borderless (no space bar drawn).
+        if (isSilverTheme() && k.type == KeyType.SPACE && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS
+                && keyboardStyle != KeyboardPreferences.STYLE_GBOARD_BORDERLESS) {
             drawSpaceCorners(canvas, k);
         }
 
@@ -4338,8 +4340,7 @@ public class BlackBerryKeyboardView extends View {
 
             RectF r = insetRect(rawRect, 3.0f * density + gx, 4.5f * density + gy);
             float radius = pillKey ? r.height() / 2f : 13f * density;
-            // Silver also shows the space bar: its corner lines and label sit on it, over the gradient.
-            if (pressed || isSpecialKey || (isSilverTheme() && key.type == KeyType.SPACE)) {
+            if (pressed || isSpecialKey) {
                 if (!pressed) drawSoftKeyShadow(canvas, r, radius);
                 canvas.drawRoundRect(r, radius, radius, fillPaint);
             }
