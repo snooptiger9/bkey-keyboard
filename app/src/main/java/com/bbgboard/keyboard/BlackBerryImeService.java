@@ -2374,6 +2374,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             case StripTools.INCOGNITO: return uiText("وضع الخصوصية", "Incognito mode", "Modo incógnito");
             case StripTools.SHARE: return uiText("مشاركة", "Share", "Compartir");
             case StripTools.GIF: return "GIF";
+            case StripTools.STICKERS: return uiText("ملصقات", "Stickers", "Stickers");
             default: return uiText("تحرير النص", "Text editing", "Edición de texto");
         }
     }
@@ -2383,7 +2384,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private boolean toolUsable(String id) {
         if (StripTools.ONE_HAND.equals(id)) return oneHandedAvailable();
         if (StripTools.EMOJI.equals(id)) return !passwordFieldActive && !numericFieldActive;
+        // Stickers are images: only where the app takes them, like the sticker tab.
+        if (StripTools.STICKERS.equals(id)) return stickerMime() != null;
         return !StripTools.GIF.equals(id) || editorAcceptsGif();
+    }
+
+    /** GIF and stickers stay pressable while grey, to say why they can't be used here. */
+    private static boolean explainsWhenGrey(String id) {
+        return StripTools.GIF.equals(id) || StripTools.STICKERS.equals(id);
     }
 
     private boolean toolSwitchedOn(String id) {
@@ -2453,6 +2461,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     refreshPredictions();
                     break;
                 case StripTools.SHARE: shareApp(); break;
+                case StripTools.STICKERS:
+                    if (stickerMime() == null) {
+                        showKbToast(uiText("هذا التطبيق لا يتيح إرسال الملصقات هنا",
+                                "This app doesn't allow sending stickers here",
+                                "Esta aplicación no permite enviar stickers aquí"));
+                        return;
+                    }
+                    onToggleEmoji();
+                    showStickerPanel();
+                    break;
                 case StripTools.GIF:
                     if (!editorAcceptsGif()) {
                         showKbToast(uiText("هذا التطبيق لا يتيح إرسال GIF هنا",
@@ -2616,7 +2634,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 slot.addView(badge, blp);
             }
             slot.setAlpha(toolUsable(id) ? 1f : 0.4f);
-            if (!toolsEditMode && !StripTools.GIF.equals(id) && !toolUsable(id)) slot.setEnabled(false);
+            if (!toolsEditMode && !explainsWhenGrey(id) && !toolUsable(id)) slot.setEnabled(false);
             slot.setContentDescription(toolLabel(id));
             slot.setOnClickListener(v -> {
                 soundController.playKeyClick();
@@ -2774,8 +2792,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (!usable && !toolsEditMode) {
             tile.setAlpha(0.4f);
             // Greyed out and not pressable (one-handed on a big screen, emoji in a password);
-            // GIF keeps its tap to explain.
-            if (!StripTools.GIF.equals(id)) tile.setEnabled(false);
+            // GIF and stickers keep their tap to explain.
+            if (!explainsWhenGrey(id)) tile.setEnabled(false);
         }
         tile.setOnClickListener(v -> {
             if (toolsEditMode && !barTool) return; // not addable to the bar
