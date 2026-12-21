@@ -244,12 +244,13 @@ public class MainActivity extends Activity {
 
     /** API 30+ code kept in its own class so older phones never load it. */
     private static final class SystemBars {
-        static void padForSystemBars(View root) {
+        static void padForSystemBars(View root, java.util.function.Consumer<Boolean> onKeyboardShown) {
             root.setOnApplyWindowInsetsListener((v, insets) -> {
                 android.graphics.Insets bars = insets.getInsets(
                         android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
                 android.graphics.Insets ime = insets.getInsets(android.view.WindowInsets.Type.ime());
                 v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+                onKeyboardShown.accept(insets.isVisible(android.view.WindowInsets.Type.ime()));
                 return insets;
             });
         }
@@ -325,7 +326,11 @@ public class MainActivity extends Activity {
         // Android 15+ draws apps that target it under the status and navigation bars: keep the
         // pages (and the typing area above the keyboard) clear of them. Older builds and older
         // phones are not edge-to-edge, so nothing changes there.
-        if (isEdgeToEdge()) SystemBars.padForSystemBars(rootContainer);
+        if (isEdgeToEdge()) SystemBars.padForSystemBars(rootContainer, shown -> {
+            if (shown == keyboardShown) return;
+            keyboardShown = shown;
+            updateBackCallback();
+        });
         // Android 16 no longer calls onBackPressed() for apps that target it: back from a
         // sub-page is handled by a back callback, registered only while a sub-page is shown.
         mainFrame.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
@@ -465,18 +470,22 @@ public class MainActivity extends Activity {
 
     private Object backCallback;
     private boolean backCallbackOn = false;
+    private boolean keyboardShown = false;
 
     /** Registers the back callback while a sub-page is shown and removes it on the home page, so
      *  back on the home page still leaves the app normally. Only where onBackPressed() is no
-     *  longer called (Android 16+ with a build that targets it); everywhere else nothing changes. */
+     *  longer called (Android 16+ with a build that targets it); everywhere else nothing changes.
+     *  It is also off while the keyboard is up: a callback registered after the keyboard's own
+     *  would get back first and change the page instead of closing the keyboard. */
     private void updateBackCallback() {
         if (android.os.Build.VERSION.SDK_INT < 36 || getApplicationInfo().targetSdkVersion < 36 || mainFrame == null) return;
         boolean onSubPage = mainFrame.getChildCount() > 0 && mainFrame.getChildAt(0) != homeMenuView;
-        if (onSubPage == backCallbackOn) return;
+        boolean want = onSubPage && !keyboardShown;
+        if (want == backCallbackOn) return;
         if (backCallback == null) backCallback = BackCallbacks.create(this::backFromSubPage);
-        if (onSubPage) BackCallbacks.register(this, backCallback);
+        if (want) BackCallbacks.register(this, backCallback);
         else BackCallbacks.unregister(this, backCallback);
-        backCallbackOn = onSubPage;
+        backCallbackOn = want;
     }
 
     private void backFromSubPage() {
