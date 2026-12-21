@@ -2136,7 +2136,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (mode == 0) {
             lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         } else {
-            int w = (int) (getResources().getDisplayMetrics().widthPixels * 0.85f);
+            // 87% of the screen's width; the other 13% holds the side buttons.
+            int w = (int) (getResources().getDisplayMetrics().widthPixels * 0.87f);
             lp = new FrameLayout.LayoutParams(w, ViewGroup.LayoutParams.MATCH_PARENT);
             lp.gravity = (mode == 1) ? Gravity.LEFT : Gravity.RIGHT;
         }
@@ -2201,8 +2202,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) oneHandedSwitchBtn.getLayoutParams();
         lp.gravity = Gravity.CENTER_VERTICAL | (mode == 1 ? Gravity.RIGHT : Gravity.LEFT);
-        lp.rightMargin = mode == 1 ? dp(10) : 0;
-        lp.leftMargin = mode == 1 ? 0 : dp(10);
+        // Centered in the free strip beside the keyboard, which is narrow on small phones.
+        int side = Math.max(0, (getResources().getDisplayMetrics().widthPixels - keyboardLayoutWidth() - dp(40)) / 2);
+        lp.rightMargin = mode == 1 ? side : 0;
+        lp.leftMargin = mode == 1 ? 0 : side;
         oneHandedSwitchBtn.setLayoutParams(lp);
         oneHandedSwitchIcon.setIconType(mode == 1 ? ModernIconView.ICON_FORWARD_ARROW : ModernIconView.ICON_BACK_ARROW);
         oneHandedSwitchBtn.setVisibility(View.VISIBLE);

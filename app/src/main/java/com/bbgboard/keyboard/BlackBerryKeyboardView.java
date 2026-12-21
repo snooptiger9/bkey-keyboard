@@ -1255,14 +1255,14 @@ public class BlackBerryKeyboardView extends View {
         float scale = keysAtOne <= 0f || maxKeys <= 0f ? keyboardScale
                 : Math.min(keyboardScale, Math.max(0.5f, maxKeys / keysAtOne));
         if (!oneHandedLayout) return scale;
-        // Only the key rows give up the room, so the whole keyboard ends up 3% shorter.
+        // Only the key rows give up the room, so the whole keyboard ends up 5% shorter.
         float keys = keyRowsHeightForScale(scale) + bottomRowHeightForScale(scale);
         float total = contentHeightForScale(scale) + bottomSafeDp * density;
         return keys <= 0f ? scale : scale * (1f - (1f - ONE_HANDED_HEIGHT) * total / keys);
     }
 
-    /** One-handed mode makes the narrower keyboard 3% shorter, so its keys keep their shape. */
-    private static final float ONE_HANDED_HEIGHT = 0.97f;
+    /** One-handed mode makes the narrower keyboard 5% shorter, so its keys keep their shape. */
+    private static final float ONE_HANDED_HEIGHT = 0.95f;
     private boolean oneHandedLayout;
 
     public void setOneHandedLayout(boolean on) {
