@@ -1,29 +1,35 @@
-<!-- versionCode: 340 -->
-### Release v340.0
+<!-- versionCode: 342 -->
+### Release v342.0
 
-- **Swahili:** Swahili keyboard with word suggestions, a Swahili dictionary of about 15,000 words, auto-correct for common misspellings and key slips, and the spell checker. Voice typing uses Swahili (Kenya). Keyboard typing only, the settings stay in English.
-- **Neon theme:** New dark theme with a glowing blue rim around every key. It's static, so it costs no battery.
-- **Clicky Switch sound:** New key sound, recorded from a real clicky mechanical keyboard.
-- **Smarter autocorrect:** Looks at the word before and picks the fix you usually type after it ("letter form" becomes "letter from").
-- **Learned words:** A word deleted right after typing is learned one time less, rarely used words are forgotten after 60 days, and a new word one letter away from a common word ("thw") is suggested only after you type it 3 times.
-- **Cursor:** Sliding on the space bar speeds up with your finger. Slow moves one letter at a time, fast crosses long text quickly, up and down too.
-- **Key widths:** Letter keys are the same width on every row, the asdf row sits half a key in from each side, and Shift and Backspace are one and a half keys wide.
-- **Side taps:** A tap in the margin beside the first or last key of a row types that key (A, L, Q, P and so on).
-- **Turkish Q:** The asdf row sits half a key in from each side and Shift and Backspace are narrower, like the standard Turkish Q layout.
-- **Russian and Ukrainian:** Shift and Backspace are a bit wider than the letters, like the standard layouts.
-- **Arabic, Persian and Urdu:** Backspace is one letter wide, so every letter key is the same size.
-- **bkey key style:** The asdf row reaches both edges of the keyboard.
-- **Shortcuts tool:** A new Shortcuts tile in the tools panel opens your word shortcuts, and you can drag it to the toolbar.
-- **Toolbar:** New installs start with clipboard and settings on the toolbar.
-- **Bangla:** Backspace deletes one character at a time, the last typed first, so a vowel sign goes before its letter.
-- **Key preview:** The popup sits closer to the key and shows a bigger letter.
-- **Emoji window:** 20% taller, with a bigger back button at the top left, rounded highlights and a rolling smiley on the emoji tab. Emoji are a size bigger by default.
-- **Clipboard:** The back button moved to the left, next to the title.
-- **Number row:** The always-on number row sits a little closer to the letters.
-- **Settings:** Shorter, clearer titles and descriptions on every page. The Shortcuts and Preferences tools are translated in every language.
-- **Look:** Letters keep one size on every keyboard (wide Probhat letters like আ ো ৌ are no longer smaller), and Gradient and Neon use their own Enter color.
-- **Fixes:** Key sounds no longer turn back on by themselves after you switch them off. The asdf row keeps its side gap when the number row is on. Text editing arrows stop at the start and end of the text. The toolbar shows whenever there are no suggestions.
+#### What's New
 
-**bkey Plus only**
+- **Word stickers:** A new Stickers tab in the emoji window (between emoji and kaomoji) with built-in phrases generated on your phone — 42 in Arabic and 39 in other languages. Recent stickers appear at the top (long-press to remove). The tab greys out in apps that don't support images.
+- **Custom stickers:** Tap "New sticker" in the Stickers tab, enter your text, tap the preview to change the color, and save. Long-press to delete. Custom stickers are included in backups.
+- **Dynamic theme:** Matches your wallpaper colors on Android 12+.
+- **Incognito mode tool:** Toggle it from the toolbar or tools panel. While active, the tools button turns into a shield, the tile stays highlighted, and nothing you type is learned or saved.
+- **New tools:** Added Share bkey and Stickers tools to the tools panel (Stickers can also be pinned to the toolbar).
+- **Typing stats reset:** A new button to reset typing stats while keeping your learned words.
+- **Privacy policy:** Added a link in About.
 
-- **GIF:** Bigger GIFs with the same gap on every side, slightly rounded corners, and a back button at the top left.
+#### Improvements
+
+- **Tools panel:** Shows 8 tools per page on tablets and unfolded phones in landscape.
+- **Reorder tools:** In edit mode, drop a tile onto another to move it there, or hold it at the edge to move it to the next page.
+- **Emoji search:** Recent and popular emojis now appear immediately before you type.
+- **Emoji bottom bar:** Now matches the keyboard's bottom row height with a seamless color and larger icons/labels.
+- **Clipboard:** Updated call and email icons, and keys now return instantly when exiting.
+- **One-handed mode:** Slightly wider and shorter keyboard, with side buttons centered in the open space.
+- **Key spacing:** Keyboard sits slightly higher, with the number row closer to the letters.
+
+#### Fixes
+
+- Bottom row no longer overlaps the navigation bar or hide-keyboard bar.
+- Swipe delete and swipe select no longer mix up words in Bangla and Hindi.
+- Emoji and sticker panels now always reopen at the top.
+- System-cancelled touches no longer insert accidental letters.
+- Typed text now stays properly synced with the app's input field.
+- Backup restore no longer adds links and numbers to your learned words.
+- Links and numbers saved in the phone's personal dictionary are no longer suggested while typing; a word saved there with a shortcut now appears when you type the shortcut.
+- Gestures, suggestions, and the mic no longer leak into the app when typing inside the keyboard's own search or sticker fields.
+- On Android 16, pressing back in settings now closes the keyboard first.
+- Turning off incognito mode resumes learning immediately.
