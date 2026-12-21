@@ -3940,8 +3940,6 @@ public class MainActivity extends Activity {
                                     BlackBerryKeyboardView.GRADIENT_BOTTOM}, null, android.graphics.Shader.TileMode.CLAMP));
                     c.drawRect(0, 0, w, h, p);
                     p.setShader(null);
-                    p.setColor(0x14FFFFFF);
-                    c.drawCircle(w * 0.86f, h * 0.55f, Math.max(w, h) * 0.62f, p);
                 } else if (silver) {
                     p.setShader(new android.graphics.LinearGradient(0, 0, 0, h,
                             new int[]{BlackBerryKeyboardView.SILVER_TOP, BlackBerryKeyboardView.SILVER_MID,

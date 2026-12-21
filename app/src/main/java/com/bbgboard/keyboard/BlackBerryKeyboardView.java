@@ -918,7 +918,6 @@ public class BlackBerryKeyboardView extends View {
     static final int GRADIENT_MID = 0xFF4A4A92;
     static final int GRADIENT_BOTTOM = 0xFF7A3F86;
     static final int GRADIENT_ENTER = 0xFFE58BE8;
-    private final Paint gradientGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private int gradientShaderHeight = -1;
 
     public boolean isGradientTheme() {
@@ -1115,15 +1114,7 @@ public class BlackBerryKeyboardView extends View {
             bgShellPaint.setShader(new LinearGradient(0f, 0f, 0f, h, colors, null, Shader.TileMode.CLAMP));
         }
         canvas.drawRect(0f, 0f, getWidth(), getHeight(), bgShellPaint);
-        if (isSilverTheme()) {
-            drawFretsBottomStrip(canvas);
-            return;
-        }
-        // A large soft circle of light on the left, like a glow behind the keys.
-        gradientGlowPaint.setStyle(Paint.Style.FILL);
-        gradientGlowPaint.setColor(0x0FFFFFFF);
-        float r = Math.max(getWidth(), h) * 0.62f;
-        canvas.drawCircle(getWidth() * 0.86f, h * 0.55f, r, gradientGlowPaint);
+        drawFretsBottomStrip(canvas);
     }
 
     public boolean isDynamicTheme() {
@@ -3712,7 +3703,7 @@ public class BlackBerryKeyboardView extends View {
         if (signaturePaints == null) {
             signaturePaints = new Paint[]{keyBgPaint, keyShadowPaint, keySpecialBgPaint, keyPressedPaint, fretLinePaint,
                     keyDividerPaint, mainTextPaint, subTextPaint, iconStrokePaint, enterArrowPaint, enterFillPaint,
-                    stylePaint, shiftActiveAccentPaint, gradientGlowPaint, outlinePaint};
+                    stylePaint, shiftActiveAccentPaint, outlinePaint};
         }
         for (Paint p : signaturePaints) {
             h = mixPaint(h, p);
