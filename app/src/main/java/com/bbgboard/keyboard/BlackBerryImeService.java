@@ -318,7 +318,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private ModernIconView stickerSaveBtn;
     private int stickerMakeColor;
     private int stickerMakeGen;
-    private static final int STICKER_MAKE_ROW_DP = 112;
+    private static final int STICKER_MAKE_ROW_DP = 92;
     private HorizontalScrollView emojiSearchResultsScroll;
     private LinearLayout emojiSearchResultsRow;
     private final java.util.Map<String, EmojiSearch.Index> emojiSearchIndexes = new java.util.HashMap<>();
@@ -1074,14 +1074,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             stickerMakeColor = (stickerMakeColor + 1) % StickerRenderer.colorCount();
             refreshStickerMakePreview();
         });
-        stickerMakeRow.addView(stickerMakePreview, new LinearLayout.LayoutParams(dp(92), dp(92)));
+        // The sticker is drawn without its clear margin, so it fills the preview's height.
+        stickerMakeRow.addView(stickerMakePreview, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(66)));
         stickerMakeHint = new TextView(this);
         stickerMakeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
         stickerMakeHint.setGravity(Gravity.CENTER);
         stickerMakeHint.setMaxLines(1);
         stickerMakeHint.setEllipsize(android.text.TextUtils.TruncateAt.END);
         stickerMakeHint.setIncludeFontPadding(false);
-        stickerMakeRow.addView(stickerMakeHint, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams lpHint = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpHint.topMargin = dp(6);
+        stickerMakeRow.addView(stickerMakeHint, lpHint);
         searchCol.addView(stickerMakeRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_MAKE_ROW_DP)));
 
         LinearLayout searchRow = new LinearLayout(this);
@@ -7322,10 +7325,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerMakeMode = true;
         // Each new sticker starts on the next color, so a few in a row don't all look alike.
         stickerMakeColor = keyboardPrefs.getMyStickers().size() % StickerRenderer.colorCount();
-        if (stickerMakeHint != null) {
-            stickerMakeHint.setText(uiText("اضغط على الملصق لتغيير لونه",
-                    "Tap the sticker to change its color", "Toca el sticker para cambiar su color"));
-        }
         if (stickerMakePreview != null) stickerMakePreview.setImageDrawable(null);
         applySearchBarMode();
         openGifSearchKeyboard();
@@ -7339,8 +7338,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final boolean sample = typed.isEmpty();
         final String text = sample ? uiText("ملصقي", "My sticker", "Mi sticker") : typed;
         final int color = stickerMakeColor;
-        final int size = dp(92);
+        // Drawn large, then trimmed to the sticker itself.
+        final int size = dp(150);
         final int gen = ++stickerMakeGen;
+        // In the keyboard's current language, which can change while the field is open.
+        if (stickerMakeHint != null) {
+            stickerMakeHint.setText(uiText("اضغط على الملصق لتغيير لونه",
+                    "Tap the sticker to change its color", "Toca el sticker para cambiar su color"));
+        }
         stickerMakePreview.setAlpha(sample ? 0.35f : 1f);
         if (stickerSaveBtn != null) {
             stickerSaveBtn.setAlpha(sample ? 0.35f : 1f);
@@ -7348,7 +7353,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         stickerExec.execute(() -> {
             if (gen != stickerMakeGen) return;
-            Bitmap b = StickerRenderer.render(this, text, color, size);
+            Bitmap b = StickerRenderer.trimmed(StickerRenderer.render(this, text, color, size));
             uiHandler.post(() -> {
                 if (gen == stickerMakeGen && stickerMakePreview != null) stickerMakePreview.setImageBitmap(b);
             });

@@ -57,6 +57,26 @@ final class StickerRenderer {
         return true;
     }
 
+    /** The sticker without the clear margin around it (for a preview that fills its space). */
+    static Bitmap trimmed(Bitmap b) {
+        int w = b.getWidth(), h = b.getHeight();
+        int[] px = new int[w * h];
+        b.getPixels(px, 0, w, 0, 0, w, h);
+        int left = w, top = h, right = -1, bottom = -1;
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                if ((px[y * w + x] >>> 24) > 8) {
+                    if (x < left) left = x;
+                    if (x > right) right = x;
+                    if (y < top) top = y;
+                    if (y > bottom) bottom = y;
+                }
+            }
+        }
+        if (right < left || bottom < top) return b;
+        return Bitmap.createBitmap(b, left, top, right - left + 1, bottom - top + 1);
+    }
+
     /** How many color sets there are; a sticker's index picks one (index mod this). */
     static int colorCount() {
         return COLORS.length;
