@@ -925,6 +925,65 @@ public class BlackBerryKeyboardView extends View {
         return themeMode == KeyboardPreferences.THEME_GRADIENT;
     }
 
+    // Silver theme: light grey at the top to slate at the bottom, white keys with a soft shadow.
+    static final int SILVER_TOP = 0xFFD8DBE0;
+    static final int SILVER_MID = 0xFFA3AAB4;
+    static final int SILVER_BOTTOM = 0xFF636B77;
+    static final int SILVER_PANEL = 0xFFDDE1E6;
+    private final Paint softShadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final RectF softShadowRect = new RectF();
+
+    public boolean isSilverTheme() {
+        return themeMode == KeyboardPreferences.THEME_SILVER;
+    }
+
+    /** A soft shadow under a key: a few faint layers, each a little lower and wider. */
+    private void drawSoftKeyShadow(Canvas canvas, RectF r, float radius) {
+        if (!isSilverTheme()) return;
+        softShadowPaint.setStyle(Paint.Style.FILL);
+        final int[] alphas = {26, 16, 8};
+        for (int i = 0; i < alphas.length; i++) {
+            float dy = (0.8f + i * 0.9f) * density, grow = i * 0.6f * density;
+            softShadowRect.set(r.left - grow, r.top + dy, r.right + grow, r.bottom + dy + grow);
+            softShadowPaint.setColor(Color.argb(alphas[i], 15, 23, 42));
+            canvas.drawRoundRect(softShadowRect, radius + grow, radius + grow, softShadowPaint);
+        }
+    }
+
+    /** The silver theme's thin corner lines on the space bar, top left and bottom right. */
+    private void drawSpaceCorners(Canvas canvas, KeyDef key) {
+        RectF v = neoRimRect;
+        float radius = neoKeyShape(key, v);
+        float in = 5f * density, r = Math.max(2f * density, Math.min(radius - in, 7f * density));
+        float l = v.left + in, t = v.top + in, rt = v.right - in, b = v.bottom - in;
+        if (rt - l < 60f * density || b - t < 12f * density) return;
+        float run = Math.min(18f * density, (rt - l) * 0.12f), gap = 4f * density, dash = run * 0.9f;
+        float side = Math.min(7f * density, (b - t) * 0.3f);
+        Paint p = softShadowPaint;
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.1f * density);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setColor(0xFFC3C8D0);
+        android.graphics.Path path = spaceCornerPath;
+        path.reset();
+        path.moveTo(l, t + r + side);
+        path.lineTo(l, t + r);
+        path.arcTo(l, t, l + 2 * r, t + 2 * r, 180f, 90f, false);
+        path.lineTo(l + r + run, t);
+        path.moveTo(l + r + run + gap, t);
+        path.lineTo(l + r + run + gap + dash, t);
+        path.moveTo(rt, b - r - side);
+        path.lineTo(rt, b - r);
+        path.arcTo(rt - 2 * r, b - 2 * r, rt, b, 0f, 90f, false);
+        path.lineTo(rt - r - run, b);
+        path.moveTo(rt - r - run - gap, b);
+        path.lineTo(rt - r - run - gap - dash, b);
+        canvas.drawPath(path, p);
+        p.setStyle(Paint.Style.FILL);
+    }
+
+    private final android.graphics.Path spaceCornerPath = new android.graphics.Path();
+
     // Neo theme: dark navy keys with a static blue neon rim, glowing at 35%.
     static final int NEO_SHELL = 0xFF07080D;
     static final int NEO_KEY_BG = 0xFF131624;
@@ -1000,11 +1059,11 @@ public class BlackBerryKeyboardView extends View {
 
     /** Color for the navigation bar under the keyboard: the bottom of the gradient. */
     public int getNavBarColor() {
-        return isGradientTheme() ? GRADIENT_BOTTOM : bgShellPaint.getColor();
+        return isGradientTheme() ? GRADIENT_BOTTOM : isSilverTheme() ? SILVER_BOTTOM : bgShellPaint.getColor();
     }
 
     private void drawShellBackground(Canvas canvas) {
-        if (!isGradientTheme()) {
+        if (!isGradientTheme() && !isSilverTheme()) {
             bgShellPaint.setShader(null);
             canvas.drawRect(0f, 0f, getWidth(), getHeight(), bgShellPaint);
             return;
@@ -1012,10 +1071,12 @@ public class BlackBerryKeyboardView extends View {
         int h = Math.max(1, getHeight());
         if (bgShellPaint.getShader() == null || gradientShaderHeight != h) {
             gradientShaderHeight = h;
-            bgShellPaint.setShader(new LinearGradient(0f, 0f, 0f, h,
-                    new int[]{GRADIENT_TOP, GRADIENT_MID, GRADIENT_BOTTOM}, null, Shader.TileMode.CLAMP));
+            int[] colors = isSilverTheme() ? new int[]{SILVER_TOP, SILVER_MID, SILVER_BOTTOM}
+                    : new int[]{GRADIENT_TOP, GRADIENT_MID, GRADIENT_BOTTOM};
+            bgShellPaint.setShader(new LinearGradient(0f, 0f, 0f, h, colors, null, Shader.TileMode.CLAMP));
         }
         canvas.drawRect(0f, 0f, getWidth(), getHeight(), bgShellPaint);
+        if (isSilverTheme()) return;
         // A large soft circle of light on the left, like a glow behind the keys.
         gradientGlowPaint.setStyle(Paint.Style.FILL);
         gradientGlowPaint.setColor(0x0FFFFFFF);
@@ -1116,6 +1177,32 @@ public class BlackBerryKeyboardView extends View {
             // Letters, key icons and toolbar icons share one white.
             toolbarIconColor = mainTextPaint.getColor();
             enterArrowPaint.setColor(mainTextPaint.getColor());
+        } else if (themeMode == KeyboardPreferences.THEME_SILVER) {
+            // The keyboard draws the gradient; panels that cover it use the plain light grey.
+            bgShellPaint.setColor(SILVER_PANEL);
+            sugBarPaint.setColor(SILVER_TOP);
+            sugCenterHighlightPaint.setColor(Color.parseColor("#E8EBEF"));
+            sugFlashPaint.setColor(Color.parseColor("#DBEAFE"));
+            keyBgPaint.setColor(Color.parseColor("#FFFFFF"));
+            keyShadowPaint.setColor(Color.parseColor("#8E97A4"));
+            keySpecialBgPaint.setColor(Color.parseColor("#DCE2EA"));
+            keyPressedPaint.setColor(Color.parseColor("#CBD5E1"));
+            fretLinePaint.setColor(Color.parseColor("#C3CAD4"));
+            keyDividerPaint.setColor(Color.parseColor("#C3CAD4"));
+            mainTextPaint.setColor(Color.parseColor("#1E293B"));
+            subTextPaint.setColor(Color.parseColor("#64748B"));
+            sugTextPaint.setColor(Color.parseColor("#334155"));
+            sugPrimaryTextPaint.setColor(Color.parseColor("#0F172A"));
+            flyingWordPaint.setColor(Color.parseColor("#0F172A"));
+            flyingBadgeBgPaint.setColor(Color.parseColor("#FFFFFF"));
+            flyingBadgeBorderPaint.setColor(Color.parseColor("#2563EB"));
+            popupCardBgPaint.setColor(keyBgPaint.getColor());
+            popupCardBorderPaint.setColor(Color.parseColor("#94A3B8"));
+            popupTextPaint.setColor(Color.parseColor("#0F172A"));
+            popupEdgePaint.setColor(Color.parseColor("#C5CDD8"));
+            iconStrokePaint.setColor(Color.parseColor("#334155"));
+            toolbarIconColor = iconStrokePaint.getColor();
+            enterArrowPaint.setColor(Color.parseColor("#1E293B"));
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
             bgShellPaint.setColor(Color.parseColor("#EAEEF3"));
             sugBarPaint.setColor(Color.parseColor("#F5F7FA"));
@@ -1227,7 +1314,8 @@ public class BlackBerryKeyboardView extends View {
     }
 
     public boolean isLightTheme() {
-        return themeMode == KeyboardPreferences.THEME_GBOARD_WHITE || (isDynamicTheme() && !prefs.systemIsNight());
+        return themeMode == KeyboardPreferences.THEME_GBOARD_WHITE || isSilverTheme()
+                || (isDynamicTheme() && !prefs.systemIsNight());
     }
 
     private float getSuggestionBarHeight() {
@@ -3734,6 +3822,9 @@ public class BlackBerryKeyboardView extends View {
 
         drawStyledKeyCell(canvas, k, bg);
         if (isNeoTheme()) drawNeoKeyRim(canvas, k, bg == keyPressedPaint);
+        if (isSilverTheme() && k.type == KeyType.SPACE && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS) {
+            drawSpaceCorners(canvas, k);
+        }
 
         final String subStr = k.sub;
         // On the round keys the riyal hint collides with the $, so it stays on long-press only.
@@ -4227,6 +4318,7 @@ public class BlackBerryKeyboardView extends View {
             scratchKeyRect.set(rawRect.left + hInset, rawRect.top + topInset, rawRect.right - hInset, rawRect.bottom - bottomInset);
             RectF r = scratchKeyRect;
             float radius = pillKey ? r.height() / 2f : (soft ? 17f : 9.5f) * density;
+            if (!pressed) drawSoftKeyShadow(canvas, r, radius);
             canvas.drawRoundRect(r, radius, radius, fillPaint);
             return;
         }
@@ -4235,6 +4327,7 @@ public class BlackBerryKeyboardView extends View {
             RectF r = insetRect(rawRect, 3.0f * density + gx, 4.5f * density + gy);
             float radius = pillKey ? r.height() / 2f : 13f * density;
             if (pressed || isSpecialKey) {
+                if (!pressed) drawSoftKeyShadow(canvas, r, radius);
                 canvas.drawRoundRect(r, radius, radius, fillPaint);
             }
             return;
@@ -4295,6 +4388,7 @@ public class BlackBerryKeyboardView extends View {
             } else {
                 r.set(rawRect.left + 3f * density + gx, rawRect.centerY() - d / 2f, rawRect.right - 3f * density - gx, rawRect.centerY() + d / 2f);
             }
+            if (!pressed) drawSoftKeyShadow(canvas, r, r.height() / 2f);
             canvas.drawRoundRect(r, r.height() / 2f, r.height() / 2f, fillPaint);
             return;
         }
@@ -4349,6 +4443,7 @@ public class BlackBerryKeyboardView extends View {
                     rawRect.bottom - insetY
             );
             float radius = 14f * density;
+            if (!pressed) drawSoftKeyShadow(canvas, pillRect, radius);
             canvas.drawRoundRect(pillRect, radius, radius, fillPaint);
         } else {
             canvas.drawRect(rawRect, fillPaint);

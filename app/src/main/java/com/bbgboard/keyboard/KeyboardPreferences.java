@@ -26,6 +26,8 @@ public class KeyboardPreferences {
     public static final int THEME_NEO = 6;
     /** Material You: colors from the system palette (Android 12+), light or dark with the system. */
     public static final int THEME_DYNAMIC = 7;
+    /** Light grey to slate gradient with white keys and soft shadows. */
+    public static final int THEME_SILVER = 8;
 
     public static final int STYLE_BLACKBERRY_FRETS = 0;
     public static final int STYLE_GBOARD_ROUNDED = 1;

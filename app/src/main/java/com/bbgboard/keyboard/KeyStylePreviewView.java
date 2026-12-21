@@ -14,6 +14,7 @@ final class KeyStylePreviewView extends View {
     private final boolean light;
     private final boolean gradient;
     private final boolean neo;
+    private final boolean silver;
     private final float d;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF r = new RectF();
@@ -24,13 +25,14 @@ final class KeyStylePreviewView extends View {
         this.style = style;
         this.gradient = themeMode == KeyboardPreferences.THEME_GRADIENT;
         this.neo = themeMode == KeyboardPreferences.THEME_NEO;
+        this.silver = themeMode == KeyboardPreferences.THEME_SILVER;
         boolean night = KeyboardPreferences.isNight(c);
         this.enterColor = enterColor == 0 && gradient ? BlackBerryKeyboardView.GRADIENT_ENTER
                 : enterColor == 0 && themeMode == KeyboardPreferences.THEME_NEO ? BlackBerryKeyboardView.NEO_COLOR
                 : enterColor == 0 && themeMode == KeyboardPreferences.THEME_DYNAMIC
                         ? DynamicTheme.colors(c, night)[DynamicTheme.ENTER] : enterColor;
         this.d = c.getResources().getDisplayMetrics().density;
-        light = themeMode == KeyboardPreferences.THEME_GBOARD_WHITE
+        light = themeMode == KeyboardPreferences.THEME_GBOARD_WHITE || silver
                 || (themeMode == KeyboardPreferences.THEME_DYNAMIC && !night);
         if (themeMode == KeyboardPreferences.THEME_DYNAMIC) {
             int[] dc = DynamicTheme.colors(c, night);
@@ -73,10 +75,11 @@ final class KeyStylePreviewView extends View {
         float w = getWidth(), h = getHeight();
         p.setStyle(Paint.Style.FILL);
         p.setColor(shell);
-        if (gradient) {
-            p.setShader(new android.graphics.LinearGradient(0, 0, 0, h,
-                    new int[]{BlackBerryKeyboardView.GRADIENT_TOP, BlackBerryKeyboardView.GRADIENT_MID,
-                            BlackBerryKeyboardView.GRADIENT_BOTTOM}, null, android.graphics.Shader.TileMode.CLAMP));
+        if (gradient || silver) {
+            int[] colors = silver
+                    ? new int[]{BlackBerryKeyboardView.SILVER_TOP, BlackBerryKeyboardView.SILVER_MID, BlackBerryKeyboardView.SILVER_BOTTOM}
+                    : new int[]{BlackBerryKeyboardView.GRADIENT_TOP, BlackBerryKeyboardView.GRADIENT_MID, BlackBerryKeyboardView.GRADIENT_BOTTOM};
+            p.setShader(new android.graphics.LinearGradient(0, 0, 0, h, colors, null, android.graphics.Shader.TileMode.CLAMP));
         }
         canvas.drawRoundRect(0, 0, w, h, 14 * d, 14 * d, p);
         p.setShader(null);

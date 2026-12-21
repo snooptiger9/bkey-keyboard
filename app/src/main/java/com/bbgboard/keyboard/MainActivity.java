@@ -1275,6 +1275,7 @@ public class MainActivity extends Activity {
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_GRADIENT ? tr("السمة المتدرجة", "Gradient theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_NEO ? tr("سمة النيون", "Neon theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_DYNAMIC ? tr("السمة الديناميكية", "Dynamic theme")
+                : prefs.getThemeMode() == KeyboardPreferences.THEME_SILVER ? tr("السمة الفضية", "Silver theme")
                 : tr("سمة bkey السوداء", "bkey black theme");
         String[] styleSummariesAr = {"شكل bkey الكلاسيكي", "شكل bkey الحديث", "شكل كبسولات عصرية",
                 "الشكل الافتراضي", "شكل bkey بدون إطار", "شكل كبسولات عصرية", "شكل بإطار خفيف", "شكل أزرار ثلاثية الأبعاد",
@@ -3467,8 +3468,8 @@ public class MainActivity extends Activity {
         themeCard.addView(sectionHeader(tr("لون السمة", "Theme color")));
 
         String[] themeNames = tr(
-                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج", "نيون", "ديناميكي"},
-                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient", "Neon", "Dynamic"});
+                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج", "نيون", "ديناميكي", "فضي"},
+                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient", "Neon", "Dynamic", "Silver"});
         // Each tile is a tiny keyboard (like Gboard's): the theme's background, its space bar and
         // the chosen Enter color. Colors match the keyboard's own theme colors.
         final int curEnter = prefs.getEnterColor();
@@ -3476,10 +3477,10 @@ public class MainActivity extends Activity {
         // Auto first (leftmost), then Default (white) before Matte black, then the rest.
         // Dynamic (wallpaper colors) needs Android 12, so older phones don't list it.
         int[] themeOrder = DynamicTheme.available()
-                ? new int[]{KeyboardPreferences.THEME_AUTO, KeyboardPreferences.THEME_DYNAMIC, 1, 0, 2, 3,
-                        KeyboardPreferences.THEME_GRADIENT, KeyboardPreferences.THEME_NEO}
-                : new int[]{KeyboardPreferences.THEME_AUTO, 1, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT,
-                        KeyboardPreferences.THEME_NEO};
+                ? new int[]{KeyboardPreferences.THEME_AUTO, KeyboardPreferences.THEME_DYNAMIC, 1,
+                        KeyboardPreferences.THEME_SILVER, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT, KeyboardPreferences.THEME_NEO}
+                : new int[]{KeyboardPreferences.THEME_AUTO, 1, KeyboardPreferences.THEME_SILVER, 0, 2, 3,
+                        KeyboardPreferences.THEME_GRADIENT, KeyboardPreferences.THEME_NEO};
         for (int oi = 0; oi < themeOrder.length; oi++) {
             final int i = themeOrder[oi];
             final int idx = i;
@@ -3864,6 +3865,8 @@ public class MainActivity extends Activity {
     }
 
     private static int swatchTheme(int theme) {
+        // Silver has the white theme's keys.
+        if (theme == KeyboardPreferences.THEME_SILVER) return KeyboardPreferences.THEME_GBOARD_WHITE;
         return theme >= 0 && theme < SWATCH_BG.length ? theme : 0;
     }
 
@@ -3901,6 +3904,7 @@ public class MainActivity extends Activity {
         holder.setElevation(selected ? dp(3) : dp(1));
         final boolean gradient = theme == KeyboardPreferences.THEME_GRADIENT;
         final boolean neo = theme == KeyboardPreferences.THEME_NEO;
+        final boolean silver = theme == KeyboardPreferences.THEME_SILVER;
         final int[] dyn = theme == KeyboardPreferences.THEME_DYNAMIC ? dynamicSwatch() : null;
 
         // A tiny keyboard: background, a space bar and the Enter key at the bottom.
@@ -3938,6 +3942,12 @@ public class MainActivity extends Activity {
                     p.setShader(null);
                     p.setColor(0x14FFFFFF);
                     c.drawCircle(w * 0.86f, h * 0.55f, Math.max(w, h) * 0.62f, p);
+                } else if (silver) {
+                    p.setShader(new android.graphics.LinearGradient(0, 0, 0, h,
+                            new int[]{BlackBerryKeyboardView.SILVER_TOP, BlackBerryKeyboardView.SILVER_MID,
+                                    BlackBerryKeyboardView.SILVER_BOTTOM}, null, android.graphics.Shader.TileMode.CLAMP));
+                    c.drawRect(0, 0, w, h, p);
+                    p.setShader(null);
                 } else {
                     p.setColor(neo ? BlackBerryKeyboardView.NEO_SHELL : bgColor);
                     c.drawRect(0, 0, w, h, p);
