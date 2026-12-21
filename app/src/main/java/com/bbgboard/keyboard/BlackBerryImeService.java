@@ -2623,24 +2623,27 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             toolsHeaderTools.addView(slot, new FrameLayout.LayoutParams(slotW, ViewGroup.LayoutParams.MATCH_PARENT));
         }
 
-        // Tiles hold only what isn't already on the bar, six to a page (two columns, three rows).
+        // Tiles hold only what isn't already on the bar: six to a page (two columns, three rows),
+        // or eight (four columns, two rows) on a large screen held sideways, as Gboard does there.
         toolsGrid.removeAllViews();
         List<String> tiles = new ArrayList<>(StripTools.all(gifToolAvailable()));
         tiles.removeAll(bar);
-        final int perPage = 6;
+        final boolean wide = keyboardView.isLargeScreenLandscape(kbW);
+        final int cols = wide ? 4 : 2, rows = wide ? 2 : 3;
+        final int perPage = cols * rows;
         final int pages = Math.max(1, (tiles.size() + perPage - 1) / perPage);
         // The width the panel is about to get, not the one it had last time: one-handed mode
         // narrows it, and leaving that mode widens it again before it is laid out.
         int pageW = keyboardLayoutWidth() - toolsGrid.getPaddingLeft() - toolsGrid.getPaddingRight();
-        // Rows are 52dp, or less on a short keyboard so three always fit above the edit button.
+        // Rows are 52dp, or less on a short keyboard so all rows always fit above the edit button.
         final int colGap = dp(14), rowGap = dp(8), bottomRowH = dp(31);
         int rowH = dp(52);
         int kbH = keyboardView != null ? keyboardView.getHeight() : 0;
         if (kbH > 0) {
             int barH = Math.round(keyboardView.getSuggestionBarHeightPx());
             int avail = kbH - barH - toolsGrid.getPaddingTop() - toolsGrid.getPaddingBottom()
-                    - bottomRowH - dp(8) - 2 * rowGap;
-            rowH = Math.max(dp(40), Math.min(rowH, avail / 3));
+                    - bottomRowH - dp(8) - (rows - 1) * rowGap;
+            rowH = Math.max(dp(40), Math.min(rowH, avail / rows));
         }
 
         final ToolsPager pager = new ToolsPager(this);
@@ -2655,16 +2658,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             page.setGravity(Gravity.CENTER);
             strip.addView(page, new LinearLayout.LayoutParams(pageW, ViewGroup.LayoutParams.MATCH_PARENT));
             int from = p * perPage, to = Math.min(tiles.size(), from + perPage);
-            for (int i = from; i < to; i += 2) {
+            for (int i = from; i < to; i += cols) {
                 LinearLayout row = new LinearLayout(this);
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 row.setGravity(Gravity.CENTER_HORIZONTAL);
                 LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowH);
                 rlp.topMargin = i == from ? 0 : rowGap;
                 page.addView(row, rlp);
-                int half = (pageW - colGap) / 2;
-                for (int j = i; j < Math.min(to, i + 2); j++) {
-                    LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(half, ViewGroup.LayoutParams.MATCH_PARENT);
+                int tileW = (pageW - (cols - 1) * colGap) / cols;
+                for (int j = i; j < Math.min(to, i + cols); j++) {
+                    LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(tileW, ViewGroup.LayoutParams.MATCH_PARENT);
                     if (j > i) tlp.leftMargin = colGap;
                     row.addView(buildToolTile(tiles.get(j), rowH), tlp);
                 }

@@ -3211,6 +3211,15 @@ public class BlackBerryKeyboardView extends View {
         return isSplitKeyboardActive(widthPx) ? 0.8f * density : 0f;
     }
 
+    /**
+     * A tablet or an unfolded foldable held sideways: the keyboard is wider than the screen's
+     * short side. Upright, the keyboard is only as wide as that side, so it doesn't count.
+     */
+    public boolean isLargeScreenLandscape(int widthPx) {
+        int sw = getResources().getConfiguration().smallestScreenWidthDp;
+        return sw >= 600 && widthPx > sw * density * 1.1f;
+    }
+
     private boolean isSplitKeyboardActive(int widthPx) {
         // smallestScreenWidthDp is the device's shorter axis, which stays the same
         // across rotation -- unlike a live widthPx check, which on a tall-and-narrow
