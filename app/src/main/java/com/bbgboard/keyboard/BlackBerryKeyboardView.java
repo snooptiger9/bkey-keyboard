@@ -1284,8 +1284,8 @@ public class BlackBerryKeyboardView extends View {
     }
 
     // The number row (always-on or for passwords) sits closer to the letters below it: the
-    // room under its keys shrinks from 5.5dp to 4dp on the default shape, and by the same share
-    // (4/5.5) on every other shape. The bkey style has no gap there, so it stays as it is.
+    // room under its keys shrinks from 5.5dp to 3dp on the default shape, and by the same share
+    // (3/5.5) on every other shape. The bkey style has no gap there, so it stays as it is.
     private float numberRowGapPx() {
         if (!numberRowShown || keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
         float under;
@@ -1296,7 +1296,7 @@ public class BlackBerryKeyboardView extends View {
         } else {
             under = keyVisibleInsetTopRight(KeyType.CHAR)[1] - tabletKeyGapY;
         }
-        return -under * (1f - 4f / 5.5f);
+        return -under * (1f - 3f / 5.5f);
     }
 
     // A little room between the line under the suggestion bar and the first row of keys.
