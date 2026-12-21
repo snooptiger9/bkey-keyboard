@@ -2267,10 +2267,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (gifPanelShown) hideGifPanel();
             hideKaomojiPanel();
             boolean wasDrawer = drawerOrGifShowing();
-            // Leaving the emoji window shows the keys at once, with no animation.
             boolean fromEmoji = emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE;
-            // The toolbar never moves when the tools panel closes, so the keys come back without a fade.
-            boolean fromTools = toolsPanelView != null && toolsPanelView.getVisibility() == View.VISIBLE;
             if (clipSelectMode) { clipSelectMode = false; clipSelected.clear(); setClipSelectModeLook(); }
             keyboardView.setVisibility(View.VISIBLE);
             clipboardDrawerView.setVisibility(View.GONE);
@@ -2280,12 +2277,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             // Leaving the window resets its bottom tab from Stickers to Emoji, so stickers
             // never come back in the language that was on before.
             if (fromEmoji) hideStickerPanel();
-            if (fromEmoji) {
+            // Leaving the emoji window, the clipboard or the tools panel shows the keys at once,
+            // with no animation.
+            if (wasDrawer) {
                 keyboardView.animate().cancel();
                 keyboardView.setAlpha(1f);
                 keyboardView.setTranslationY(0f);
-            } else if (wasDrawer && !fromTools) {
-                fadeIn(keyboardView, 0);
             }
             updateInlineStripVisibility();
             updateOneHandedSwitchButton();
@@ -5548,11 +5545,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (phone != null) {
             // Phone numbers only: a quick button that opens the dialer with the number filled in.
             // It never places the call itself (ACTION_DIAL needs no permission); the user decides.
-            TextView callBtn = new TextView(this);
-            callBtn.setText("📞");
-            callBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
-            callBtn.setGravity(Gravity.CENTER);
-            callBtn.setBackground(roundedBg(pressedC(), 12));
+            View callBtn = clipActionIcon(ModernIconView.ICON_CALL);
             LinearLayout.LayoutParams lpCall = new LinearLayout.LayoutParams(dp(40), dp(36));
             lpCall.setMargins(dp(4), 0, dp(6), 0);
             callBtn.setLayoutParams(lpCall);
@@ -5571,11 +5564,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (email != null) {
             // Email addresses only: opens a new message with just the address in "To".
             // ACTION_SENDTO with a mailto: URI sends nothing by itself; the user writes and sends.
-            TextView mailBtn = new TextView(this);
-            mailBtn.setText("✉️");
-            mailBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
-            mailBtn.setGravity(Gravity.CENTER);
-            mailBtn.setBackground(roundedBg(pressedC(), 12));
+            View mailBtn = clipActionIcon(ModernIconView.ICON_MAIL);
             LinearLayout.LayoutParams lpMail = new LinearLayout.LayoutParams(dp(40), dp(36));
             lpMail.setMargins(dp(4), 0, dp(6), 0);
             mailBtn.setLayoutParams(lpMail);
@@ -5593,6 +5582,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         return row;
     }
+
+    /** The call or mail button on a clipboard card: the keyboard's own icon on the card's pill. */
+    private View clipActionIcon(int icon) {
+        ModernIconView b = new ModernIconView(this, icon, labelC(), Color.TRANSPARENT);
+        b.setStyle(CLIP_ACTION_ICON_SCALE, 1.7f);
+        b.setBackground(roundedBg(pressedC(), 12));
+        return b;
+    }
+
+    private static final float CLIP_ACTION_ICON_SCALE = 0.74f;
 
     /** Returns the address if the whole text is a single plain email address, else null. */
     static String emailOrNull(String text) {
