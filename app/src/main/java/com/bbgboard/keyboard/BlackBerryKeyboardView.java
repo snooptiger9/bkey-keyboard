@@ -3423,12 +3423,24 @@ public class BlackBerryKeyboardView extends View {
         // The asdf row: second letter row, one further down when the number row is on top. As on
         // Gboard, it sits half a key in from each side when it has one key fewer than the row above.
         final int asdfRow = numberRowShown ? 2 : 1;
+        // Rows taller than usual (the symbols pages filling the number row's room): as on Gboard,
+        // the keys take only part of the extra height and the rest goes to the gaps between rows,
+        // so the keys don't turn huge. The bkey style has no gaps: its keys fill their rows.
+        final float usualRowH = keyRowHeightForScale(fittedScale());
+        final boolean stretchToGaps = keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS;
         for (int rIdx = 0; rIdx < rows.size(); rIdx++) {
             List<KeyDef> row = rows.get(rIdx);
-            float rowH = (rIdx == rows.size() - 1) ? botH
+            float slotH = (rIdx == rows.size() - 1) ? botH
                     : (rIdx == 0 && numberRowShown) ? keyH * NUMBER_ROW_HEIGHT : keyH;
             if (rIdx == rows.size() - 1) topY += extraBottomRowGapPx();
             if (rIdx == 1 && numberRowShown) topY += numberRowGapPx();
+            float rowH = slotH;
+            float slotPad = 0f;
+            if (stretchToGaps && rIdx != rows.size() - 1 && slotH > usualRowH + 0.5f) {
+                rowH = usualRowH + (slotH - usualRowH) * STRETCH_KEY_SHARE;
+                slotPad = (slotH - rowH) / 2f;
+            }
+            topY += slotPad;
 
             if (splitActive && rIdx != rows.size() - 1) {
 
@@ -3464,9 +3476,12 @@ public class BlackBerryKeyboardView extends View {
                     leftX += kw;
                 }
             }
-            topY += rowH;
+            topY += rowH + slotPad;
         }
     }
+
+    /** How much of a stretched row's extra height its keys take; the gaps get the rest (Gboard: ~40%). */
+    private static final float STRETCH_KEY_SHARE = 0.4f;
 
     private static float bottomRowWeight(KeyDef k, boolean tablet) {
         if (!tablet) return k.weight;
@@ -5663,6 +5678,27 @@ public class BlackBerryKeyboardView extends View {
             if (y < first.rect.top || y >= first.rect.bottom) continue;
             if (x < first.rect.left) return first;
             if (x >= last.rect.right) return last;
+        }
+        // Stretched rows (the symbols pages filling the number row's room) leave wider gaps between
+        // their keys: a touch there goes to the nearest row, as in LatinIME.
+        if (!rows.isEmpty() && !rows.get(0).isEmpty() && !rows.get(rows.size() - 1).isEmpty()
+                && y >= rows.get(0).get(0).rect.top && y < rows.get(rows.size() - 1).get(0).rect.bottom) {
+            KeyDef best = null;
+            float bestD = Float.MAX_VALUE;
+            for (List<KeyDef> row : rows) {
+                if (row.isEmpty()) continue;
+                KeyDef first = row.get(0), last = row.get(row.size() - 1);
+                float d = y < first.rect.top ? first.rect.top - y : y - first.rect.bottom;
+                if (d < 0f || d >= bestD) continue;
+                KeyDef hit = x < first.rect.left ? first : x >= last.rect.right ? last : null;
+                if (hit == null) {
+                    for (KeyDef k : row) {
+                        if (x >= k.rect.left && x < k.rect.right) { hit = k; break; }
+                    }
+                }
+                if (hit != null) { best = hit; bestD = d; }
+            }
+            if (best != null) return best;
         }
         // A touch in the small gap under the suggestion bar belongs to the top row of keys.
         float sugB = getSuggestionBarHeight();
