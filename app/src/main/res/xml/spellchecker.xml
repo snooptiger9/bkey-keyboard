@@ -103,4 +103,8 @@
         android:label="@string/spell_subtype"
         android:subtypeLocale="sw"
         android:languageTag="sw" />
+    <subtype
+        android:label="@string/spell_subtype"
+        android:subtypeLocale="el"
+        android:languageTag="el" />
 </spell-checker>

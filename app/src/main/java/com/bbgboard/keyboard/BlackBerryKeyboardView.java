@@ -124,6 +124,8 @@ public class BlackBerryKeyboardView extends View {
     // Russian: its own Cyrillic layout (ЙЦУКЕН, as on Gboard), with capitals like Latin.
     private boolean isRussian = false;
     private boolean isUkrainian = false;
+    // Greek: its own layout (as on Gboard), with capitals like Latin and the tonos on long-press.
+    private boolean isGreek = false;
     // German: its own QWERTZ layout with ü ö ä keys (as on Gboard).
     private boolean isGerman = false;
     // Persian: Arabic script (right-to-left, ، ؛ ؟) with its own Gboard layout and words.
@@ -1526,6 +1528,10 @@ public class BlackBerryKeyboardView extends View {
         return isRussian || isUkrainian;
     }
 
+    public boolean isGreek() {
+        return isGreek;
+    }
+
     public boolean isTurkish() {
         return isTurkish;
     }
@@ -2201,6 +2207,8 @@ public class BlackBerryKeyboardView extends View {
                 rows.addAll(buildRussianRows());
             } else if (isUkrainian) {
                 rows.addAll(buildUkrainianRows());
+            } else if (isGreek) {
+                rows.addAll(buildGreekRows());
             } else if (isGerman) {
                 rows.addAll(buildGermanRows());
             } else if (KeyboardPreferences.LANG_SV.equals(currentLangCode)) {
@@ -2802,6 +2810,43 @@ public class BlackBerryKeyboardView extends View {
         return Arrays.asList(row1, row2, row3);
     }
 
+    // Greek long-press letters as on Gboard: the tonos (and the dialytika on ι and υ).
+    private static final Map<String, String> GREEK_ALTS = new HashMap<>();
+    static {
+        GREEK_ALTS.put("ε", "έ");
+        GREEK_ALTS.put("υ", "ύ,ϋ,ΰ");
+        GREEK_ALTS.put("ι", "ί,ϊ,ΐ");
+        GREEK_ALTS.put("ο", "ό");
+        GREEK_ALTS.put("α", "ά");
+        GREEK_ALTS.put("η", "ή");
+        GREEK_ALTS.put("ω", "ώ");
+    }
+
+    /** Greek as on Gboard: ; ς and 8 letters on top (digits on their long-press), 9 in the middle,
+     *  then Shift, 7 letters and Backspace. Accented vowels are on the long-press. */
+    private List<List<KeyDef>> buildGreekRows() {
+        boolean up = isShift || isCapsLock;
+        String[] letters = {";ςερτυθιοπ", "ασδφγηξκλ", "ζχψωβνμ"};
+        String digits = "1234567890";
+        List<List<KeyDef>> out = new ArrayList<>();
+        for (int r = 0; r < letters.length; r++) {
+            List<KeyDef> row = new ArrayList<>();
+            if (r == 2) row.add(new KeyDef("⬆", "", Collections.<String>emptyList(), KeyType.SHIFT, 1.5f));
+            for (int i = 0; i < letters[r].length(); i++) {
+                String l = String.valueOf(letters[r].charAt(i));
+                List<String> alts = new ArrayList<>();
+                String list = GREEK_ALTS.get(l);
+                if (list != null) for (String a : list.split(",")) alts.add(up ? a.toUpperCase(Locale.ROOT) : a);
+                if (r == 0) alts.add(String.valueOf(digits.charAt(i)));
+                // ; and ς keep their case: ς has no capital of its own (Σ is on the σ key), as on AOSP.
+                row.add(new KeyDef(";".equals(l) || "ς".equals(l) ? l : getTypedEnglishChar(l), "", alts));
+            }
+            if (r == 2) row.add(new KeyDef("⌫", "", Collections.<String>emptyList(), KeyType.BACKSPACE, 1.5f));
+            out.add(row);
+        }
+        return out;
+    }
+
     private List<List<KeyDef>> buildRussianRows() {
         boolean up = isShift || isCapsLock;
         String top = "йцукенгшщзх";
@@ -3092,7 +3137,8 @@ public class BlackBerryKeyboardView extends View {
         else if (KeyboardPreferences.LANG_SV.equals(currentLangCode)) own = "kr";
         else if (isGerman || KeyboardPreferences.LANG_IT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_NL.equals(currentLangCode)
-                || KeyboardPreferences.LANG_CA.equals(currentLangCode)) own = "€";
+                || KeyboardPreferences.LANG_CA.equals(currentLangCode)
+                || isGreek) own = "€";
 
         List<String> alts = new ArrayList<>();
         if (own != null) alts.add("$");
@@ -3152,7 +3198,7 @@ public class BlackBerryKeyboardView extends View {
 
     private List<KeyDef> buildBottomRow() {
         String symLabel = isSymbols ? (isArabic ? "أبجد" : (isHindi && prefs.getHindiLayout() == 1 ? "अआइ" : ((isUrdu || isFarsi) ? "ابپ"
-                : (isBangla && prefs.getBanglaLayout() >= 1 ? "অআই" : (isRussian || isUkrainian) ? "АБВ" : "ABC"))))
+                : (isBangla && prefs.getBanglaLayout() >= 1 ? "অআই" : (isRussian || isUkrainian) ? "АБВ" : isGreek ? "ΑΒΓ" : "ABC"))))
                 : symbolsKeyLabel();
 
         boolean showSwipeArrows = prefs.isSpaceSwipeLangEnabled() && languageEntryCount() >= 2;
@@ -3623,7 +3669,7 @@ public class BlackBerryKeyboardView extends View {
             if (isNeoTheme()) drawNeoKeyRim(canvas, dup, dupBg == keyPressedPaint);
             float prevSize = mainTextPaint.getTextSize();
             String displayLabel = hindiDisplay(dup.main);
-            if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isSymbols && prefs.isAlwaysShowUppercaseKeycapsEn()) {
+            if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isGreek && !isSymbols && prefs.isAlwaysShowUppercaseKeycapsEn()) {
                 displayLabel = dup.main.toUpperCase(isTurkish ? TURKISH : Locale.ROOT);
             }
             float textY = dup.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
@@ -4117,7 +4163,7 @@ public class BlackBerryKeyboardView extends View {
                 if (tw > fitW && tw > 0f) mainTextPaint.setTextSize(16f * scaledDensity * fitW / tw);
             }
             String displayLabel = hindiDisplay(k.main);
-            if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
+            if (!isArabic && !isHindi && !isUrdu && !isFarsi && !isBangla && !isRussian && !isUkrainian && !isGreek && !isSymbols && k.type == KeyType.CHAR && prefs.isAlwaysShowUppercaseKeycapsEn()) {
                 displayLabel = k.main.toUpperCase(isTurkish ? TURKISH : Locale.ROOT);
             }
             float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.5f * density;
@@ -4788,6 +4834,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_SV.equals(code)) return "Svenska";
         if (KeyboardPreferences.LANG_SW.equals(code)) return "Kiswahili";
         if (KeyboardPreferences.LANG_UK.equals(code)) return "Українська";
+        if (KeyboardPreferences.LANG_EL.equals(code)) return "Ελληνικά";
         return "English";
     }
 
@@ -4799,6 +4846,7 @@ public class BlackBerryKeyboardView extends View {
         isBangla = KeyboardPreferences.LANG_BN.equals(code);
         isRussian = KeyboardPreferences.LANG_RU.equals(code);
         isUkrainian = KeyboardPreferences.LANG_UK.equals(code);
+        isGreek = KeyboardPreferences.LANG_EL.equals(code);
         isGerman = KeyboardPreferences.LANG_DE.equals(code);
         isFarsi = KeyboardPreferences.LANG_FA.equals(code);
         isTurkish = KeyboardPreferences.LANG_TR.equals(code);

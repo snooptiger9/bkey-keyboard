@@ -619,4 +619,16 @@ public class TypingFlowTest {
         type("habari ", true);
         assertEquals("ambayo habari ", text());
     }
+
+    @Test
+    public void greekAddsTheTonosToAnEverydayWordAndKeepsRealWords() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_EL);
+        type("ευχαριστω ", true);
+        assertEquals("ευχαριστώ ", text());
+        type("και ", true);
+        assertEquals("ευχαριστώ και ", text());
+        // Two accented forms (αλλά / άλλα): left as typed.
+        type("αλλα ", true);
+        assertEquals("ευχαριστώ και αλλα ", text());
+    }
 }

@@ -55,7 +55,9 @@ final class OtpDetector {
             // Swedish ("kod", "koden", "engångskod" already match "kod" in the Malay line)
             "lösenord", "engångs", "verifiering",
             // Swahili
-            "msimbo", "nambari ya siri", "neno la siri", "uthibitisho", "thibitisha"
+            "msimbo", "nambari ya siri", "neno la siri", "uthibitisho", "thibitisha",
+            // Greek (Greek letters, so no other language changes)
+            "κωδικ", "επιβεβαίωσ", "επαλήθευσ", "μιας χρήσης", "συνθηματικ"
     };
 
     private static final String[] NOT_CODE_HINTS = {
@@ -106,7 +108,9 @@ final class OtpDetector {
             // Swedish ("konto", "saldo", "telefon", "minuter" are covered above)
             "kortet", "belopp", "betalning", "sekunder",
             // Swahili (money messages: "Umepokea Tsh 5,000", "Salio lako ni")
-            "salio lako", "akaunti", "malipo", "umepokea", "umetuma"
+            "salio lako", "akaunti", "malipo", "umepokea", "umetuma",
+            // Greek
+            "λογαριασμ", "υπόλοιπ", "ποσό", "κάρτα", "πληρωμ", "ευρώ"
     };
 
     private static final Pattern DIGIT_RUN = Pattern.compile("\\d+(?:[ \\-]\\d+)*");

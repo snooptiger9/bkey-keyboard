@@ -613,6 +613,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (KeyboardPreferences.LANG_CA.equals(code)) return CatalanUi.EMOJI_CATEGORIES;
         if (KeyboardPreferences.LANG_SV.equals(code)) return SwedishUi.EMOJI_CATEGORIES;
         if (KeyboardPreferences.LANG_SW.equals(code)) return SwahiliUi.EMOJI_CATEGORIES;
+        if (KeyboardPreferences.LANG_EL.equals(code)) return GreekUi.EMOJI_CATEGORIES;
         return EMOJI_CAT_TITLES_EN;
     }
 
@@ -1412,7 +1413,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 : KeyboardPreferences.LANG_CS.equals(voiceLang) ? "cs-CZ"
                 : KeyboardPreferences.LANG_CA.equals(voiceLang) ? "ca-ES"
                 : KeyboardPreferences.LANG_SV.equals(voiceLang) ? "sv-SE"
-                : KeyboardPreferences.LANG_SW.equals(voiceLang) ? "sw-KE" : "en-US");
+                : KeyboardPreferences.LANG_SW.equals(voiceLang) ? "sw-KE"
+                : KeyboardPreferences.LANG_EL.equals(voiceLang) ? "el-GR" : "en-US");
     }
 
     private final ExecutorService predictionExecutor = Executors.newSingleThreadExecutor(r -> {
@@ -3503,6 +3505,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (KeyboardPreferences.LANG_CA.equals(code)) return CatalanUi.get(en);
         if (KeyboardPreferences.LANG_SV.equals(code)) return SwedishUi.get(en);
         if (KeyboardPreferences.LANG_SW.equals(code)) return SwahiliUi.get(en);
+        if (KeyboardPreferences.LANG_EL.equals(code)) return GreekUi.get(en);
         return en;
     }
 
@@ -3529,6 +3532,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // Phonetic Bangla types on Latin keys; BSTI mode returns to Bengali letters.
         if (keyboardView != null && keyboardView.isBangla() && keyboardPrefs.getBanglaLayout() >= 1) return "অআই";
         if (keyboardView != null && keyboardView.isRussian()) return "АБВ";
+        if (keyboardView != null && keyboardView.isGreek()) return "ΑΒΓ";
         return "ABC";
     }
 

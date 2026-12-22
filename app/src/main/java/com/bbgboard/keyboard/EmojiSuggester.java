@@ -43,6 +43,8 @@ final class EmojiSuggester {
     private static final Map<String, String> SV_MAP = new HashMap<>();
     // Swahili, used only while it is active.
     private static final Map<String, String> SW_MAP = new HashMap<>();
+    // Greek, used only on the Greek keyboard.
+    private static final Map<String, String> EL_MAP = new HashMap<>();
     // Portuguese (Portugal and Brazil), used only while one of them is active.
     private static final Map<String, String> PT_MAP = new HashMap<>();
     static {
@@ -421,6 +423,15 @@ final class EmojiSuggester {
         );
     }
 
+    static {
+        addAllTo(EL_MAP,
+            "αγάπη|❤️ αγαπώ|❤️ καρδιά|❤️ μου λείπεις|🥺 φιλιά|😘 φιλάκια|😘 φιλί|😘 χαρά|😊 χαρούμενος|😊 χαρούμενη|😊 χαμόγελο|😊 χαχα|😂 αστείο|😂 λύπη|😢 κλαίω|😭 θυμός|😠 κουρασμένος|😴 κουρασμένη|😴 ύπνος|😴 άρρωστος|🤒 τέλεια|👌 ωραία|👍 εντάξει|👌 τέλειο|🤩 ",
+            "ευχαριστώ|🙏 παρακαλώ|🙏 συγγνώμη|🙏 γεια|👋 καλημέρα|☀️ καληνύχτα|🌙 συγχαρητήρια|🎉 γιορτή|🎉 γενέθλια|🎂 τούρτα|🎂 δώρο|🎁 φίλος|🤝 φίλη|🤝 φίλοι|🤝 οικογένεια|👨‍👩‍👧 μαμά|👩 μπαμπάς|👨 μωρό|👶 γάμος|💒 ",
+            "φαγητό|🍽️ πεινάω|🍽️ πρωινό|🍳 καφές|☕ τσάι|🍵 νερό|💧 ψωμί|🍞 γάλα|🥛 πίτσα|🍕 σουβλάκι|🥙 ψάρι|🐟 κρέας|🥩 κοτόπουλο|🍗 παγωτό|🍦 σοκολάτα|🍫 μήλο|🍎 μπύρα|🍺 κρασί|🍷 ",
+            "σπίτι|🏠 σχολείο|🏫 δουλειά|💼 νοσοκομείο|🏥 γιατρός|👨‍⚕️ λεφτά|💰 αυτοκίνητο|🚗 λεωφορείο|🚌 αεροπλάνο|✈️ θάλασσα|🌊 παραλία|🏖️ ήλιος|☀️ βροχή|🌧️ χιόνι|❄️ ζέστη|🥵 κρύο|🥶 αστέρι|⭐ λουλούδια|💐 φωτιά|🔥 σκύλος|🐶 γάτα|🐱 μουσική|🎵 τραγούδι|🎶 ταινία|🎬 βιβλίο|📚 ποδόσφαιρο|⚽ νίκη|🏆 χριστούγεννα|🎄 ελλάδα|🇬🇷 "
+        );
+    }
+
     private static void addAllTo(Map<String, String> target, String... chunks) {
         java.util.regex.Pattern p = java.util.regex.Pattern.compile("([^|]+?)\\|(\\S+)(?:\\s+|$)");
         for (String chunk : chunks) {
@@ -490,6 +501,10 @@ final class EmojiSuggester {
         if (KeyboardPreferences.LANG_SW.equals(langCode)) {
             // Swahili words only: some look like English words with another meaning ("mama", "pole").
             return SW_MAP.get(k);
+        }
+        if (KeyboardPreferences.LANG_EL.equals(langCode)) {
+            // Greek words only.
+            return EL_MAP.get(k);
         }
         if (KeyboardPreferences.LANG_UK.equals(langCode)) {
             // Ukrainian words only, never the Russian list.
@@ -562,6 +577,15 @@ final class EmojiSuggester {
             else if (c == 'ź' || c == 'ż') c = 'z';
             else if (c == 'œ') c = 'o';
             else if (c == 'ё') c = 'е';
+            // Greek: the tonos and dialytika, and a final ς (no other language's words use them).
+            else if (c == 'ά') c = 'α';
+            else if (c == 'έ') c = 'ε';
+            else if (c == 'ή') c = 'η';
+            else if (c == 'ί' || c == 'ϊ' || c == 'ΐ') c = 'ι';
+            else if (c == 'ό') c = 'ο';
+            else if (c == 'ύ' || c == 'ϋ' || c == 'ΰ') c = 'υ';
+            else if (c == 'ώ') c = 'ω';
+            else if (c == 'ς') c = 'σ';
             else if (c == '’') c = '\'';
             else if (c == 0x093C || c == 0x200C || c == 0x200D) continue;
             else if (c == 0x0901) c = (char) 0x0902;

@@ -357,8 +357,25 @@ SwahiliTypos.java fixes 218 misspellings of everyday words found in the same web
 word in any of the keyboard's dictionaries nor seen in English, comes from one word only, and was
 checked by hand so that other forms of a verb are never listed. The Swahili next-word pairs in
 PredictionEngine.java are everyday phrases.
+dict_el.txt (Greek) comes from the Greek (el) list of the same FrequencyWords project (CC-BY-SA-4.0),
+in frequency order, and keeps the 15,000 most frequent words that passed three rules; any word the
+rules were unsure about was dropped:
+1. Form: Greek letters only (with the tonos and dialytika), at most 20 letters, seen at least 5 times;
+   ς only at the end of a word and σ never there. Single letters are kept only when they are words
+   (ο, η, ή, ω), and two-letter pieces of elided words (απ, γι, δω...) were dropped.
+2. Validity: accepted by the Greek Hunspell dictionary of LibreOffice (el_GR, MPL 1.1/GPL 2.0/LGPL 2.1).
+   Words it only accepts with a capital are mostly names and were dropped, except checked days, months,
+   holidays, countries, cities and peoples, which keep their capital (Ελλάδα, Αθήνα, Σάββατο).
+3. Safety: vulgar, sexual and offensive words and the words built on them were dropped by hand; words
+   that only contain such a stem by chance were kept (γάμος, μαλακός).
+These lists were used only as filters and are not included. GreekTypos.java adds the tonos to an
+everyday word (from the 3,000 most used) typed without it ("ευχαριστω" -> "ευχαριστώ") only when the
+form without the tonos is rejected by the Greek Hunspell dictionary even with a capital, is not a word
+of the Greek list, and the list holds no other word with the same letters (so "αλλα", which could be
+αλλά or άλλα, is never changed). Other words are not auto-corrected silently and show as suggestions.
+The Greek next-word pairs in PredictionEngine.java are everyday phrases.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
-Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Swedish, Swahili, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
+Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Swedish, Swahili, Greek, Filipino, Russian, Persian) are slips onto a neighbouring key in the 100 most common everyday words
 (5 letters or more) of each language's own list, made from the keyboard's own key positions. A slip
 is kept only when it is not a word in any of the keyboard's dictionaries, is rejected by the
 language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for Dutch; Ukrainian slips are also rejected by the
