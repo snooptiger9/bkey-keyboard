@@ -5071,6 +5071,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             emojiSectionsHost.setPadding(contentSidePad, emojiSectionsHost.getPaddingTop(),
                     contentSidePad, emojiSectionsHost.getPaddingBottom());
         }
+        if (gifGrid != null) {
+            gifGrid.setPadding(contentSidePad, gifGrid.getPaddingTop(),
+                    contentSidePad, gifGrid.getPaddingBottom());
+        }
 
         if (emojiHeaderRow != null) {
             emojiHeaderRow.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
@@ -7556,8 +7560,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
-    private static final int GIF_GRID_COLUMNS = 4;
-    private static final float GIF_TILE_HEIGHT_DP = 91f;
+    private static final int GIF_GRID_COLUMNS = 3;
+    private static final int GIF_GAP_DP = 3;
 
     private void fillGifSections(List<KlipyClient.GifResult> recents, List<KlipyClient.GifResult> main, boolean isSearch) {
         gifGrid.removeAllViews();
@@ -7594,20 +7598,22 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         grid.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         int panelW = (gifPanel != null && gifPanel.getWidth() > 0) ? gifPanel.getWidth()
                 : (rootContainer != null && rootContainer.getWidth() > 0 ? rootContainer.getWidth() : getResources().getDisplayMetrics().widthPixels);
-        // grid padding is dp(2) on each side, so subtract exactly that: equal gutters left and right
-        int cellW = Math.max(dp(64), (panelW - dp(4)) / GIF_GRID_COLUMNS);
-        int tileH = Math.round(GIF_TILE_HEIGHT_DP * getResources().getDisplayMetrics().density);
+        // Square tiles, three across, inside the same side margins as the emoji grid.
+        int gap = dp(GIF_GAP_DP);
+        int availW = panelW - gifGrid.getPaddingLeft() - gifGrid.getPaddingRight();
+        int cellW = Math.max(dp(64), (availW - gap * (GIF_GRID_COLUMNS - 1)) / GIF_GRID_COLUMNS);
+        int rest = availW - cellW * GIF_GRID_COLUMNS - gap * (GIF_GRID_COLUMNS - 1);
+        if (rest > 0) grid.setPadding(rest / 2, 0, rest - rest / 2, 0); // equal edges after rounding
+        int i = 0;
         for (final KlipyClient.GifResult gif : results) {
             ImageView iv = new ImageView(this);
             iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
             GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
-            // Equal-weight columns that fill the row exactly, so left and right gutters match
-            // regardless of rounding or the window width.
-            lp.width = 0;
-            lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-            lp.height = tileH;
-            // The same gap down as across, and slightly rounded corners.
-            lp.setMargins(dp(1), dp(1), dp(1), dp(1));
+            lp.width = cellW;
+            lp.height = cellW;
+            // The same gap across and down, only between tiles.
+            lp.setMargins(i % GIF_GRID_COLUMNS == 0 ? 0 : gap, i < GIF_GRID_COLUMNS ? 0 : gap, 0, 0);
+            i++;
             iv.setLayoutParams(lp);
             iv.setBackground(roundedBg(sugBarC(), 4));
             iv.setClipToOutline(true);
@@ -7631,21 +7637,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 });
             }
             grid.addView(iv);
-        }
-        // Invisible fillers so a short last row keeps the same four equal-width columns.
-        int rem = results.size() % GIF_GRID_COLUMNS;
-        if (rem != 0 && results.size() > 0) {
-            for (int i = rem; i < GIF_GRID_COLUMNS; i++) {
-                View filler = new View(this);
-                GridLayout.LayoutParams flp = new GridLayout.LayoutParams();
-                flp.width = 0;
-                flp.height = tileH;
-                flp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-                flp.setMargins(dp(1), dp(1), dp(1), dp(1));
-                filler.setLayoutParams(flp);
-                filler.setVisibility(View.INVISIBLE);
-                grid.addView(filler);
-            }
         }
         return grid;
     }
