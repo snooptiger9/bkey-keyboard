@@ -1631,15 +1631,35 @@ public class BlackBerryKeyboardView extends View {
         return isSplitKeyboardActive(widthPx) ? widthPx * 0.03f : sideMarginDp() * density;
     }
 
-    private static final float SIDE_MARGIN_DP = 1.7f;
-    /** Material keys have the wider Gboard gap, so their edge margin is smaller to match Gboard's edge. */
-    private static final float MATERIAL_SIDE_MARGIN_DP = 1.4f;
-
+    /** The margin that puts each style's first key at SCREEN_EDGE_TO_KEY_DP from the screen edge. */
     private float sideMarginDp() {
-        return keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL ? MATERIAL_SIDE_MARGIN_DP : SIDE_MARGIN_DP;
+        // The bkey style's keys fill their cells, edge to edge with lines; it keeps its own margin.
+        if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return BKEY_SIDE_MARGIN_DP;
+        return Math.max(0f, SCREEN_EDGE_TO_KEY_DP - keyFaceInsetXDp());
     }
+
+    /** How far each style draws its key face inside its cell, left and right (see drawStyledKeyCell). */
+    private float keyFaceInsetXDp() {
+        switch (keyboardStyle) {
+            case KeyboardPreferences.STYLE_GBOARD_MATERIAL: return MATERIAL_KEY_INSET_X_DP;
+            case KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND: return 2.6f;
+            case KeyboardPreferences.STYLE_GBOARD_BORDERLESS: return 3.0f;
+            case KeyboardPreferences.STYLE_OUTLINED: return 2.55f; // 3.2 less the outline stroke
+            case KeyboardPreferences.STYLE_KEYCAP_3D: return 2.8f;
+            case KeyboardPreferences.STYLE_SOFT_RAISED: return 2.6f;
+            case KeyboardPreferences.STYLE_CIRCLES: return 3.0f;
+            case KeyboardPreferences.STYLE_GLASS: return 2.15f; // 2.8 less the rim stroke
+            case KeyboardPreferences.STYLE_GBOARD_ROUNDED: return 2.6f;
+            case KeyboardPreferences.STYLE_MODERN_PILL: return 3.2f;
+            default: return 0f;
+        }
+    }
+
     /** Half the gap between two Material keys (so 6.4dp between keys, like Gboard). */
     private static final float MATERIAL_KEY_INSET_X_DP = 3.2f;
+    /** Screen edge to the first key's visible edge, the same for every key style (Material: 1.4 + 3.2). */
+    private static final float SCREEN_EDGE_TO_KEY_DP = 1.4f + MATERIAL_KEY_INSET_X_DP;
+    private static final float BKEY_SIDE_MARGIN_DP = 1.7f;
 
     private static final float ENGLISH_ROW2_INDENT_KEYS = 0.5f;
 
