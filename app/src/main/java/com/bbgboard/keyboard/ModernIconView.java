@@ -201,7 +201,7 @@ public class ModernIconView extends View {
     /** The toolbar's icons at weight 400, a little bolder than the rest of the keyboard's. */
     static int iconResBold(int type) {
         switch (type) {
-            case ICON_SETTINGS_GEAR: return R.drawable.ms_settings_w400;
+            case ICON_SETTINGS_GEAR: return R.drawable.ms_settings_fill1_w400;
             case ICON_EMOJI_SMILE: return R.drawable.ms_sentiment_satisfied_w400;
             case ICON_CLIPBOARD_PAD: return R.drawable.ms_content_paste_w400;
             case ICON_ONE_HAND: return R.drawable.ms_mobile_hand_w400;
@@ -212,7 +212,7 @@ public class ModernIconView extends View {
             case ICON_TEXT_CURSOR: return R.drawable.ms_text_select_start_w400;
             case ICON_GIF_BOX: return R.drawable.ms_gif_box_w400;
             case ICON_STICKER: return R.drawable.ms_sticker_w400;
-            case ICON_SLIDERS_PREFS: return R.drawable.ms_tune_w400;
+            case ICON_SLIDERS_PREFS: return R.drawable.ms_page_info_w400;
             case ICON_BOLT: return R.drawable.ms_bolt_w400;
             case ICON_CLOSE: return R.drawable.ms_close_w400;
             case ICON_EDIT_PENCIL: return R.drawable.ms_edit_w400;
@@ -228,10 +228,10 @@ public class ModernIconView extends View {
         switch (type) {
             case ICON_BACK_KEYBOARD: return R.drawable.ms_keyboard;
             case ICON_RESIZE_HEIGHT: return R.drawable.ms_height;
-            case ICON_SETTINGS_GEAR: return R.drawable.ms_settings;
+            case ICON_SETTINGS_GEAR: return R.drawable.ms_settings_fill1;
             case ICON_THEME_PALETTE: return R.drawable.ms_palette;
             case ICON_GLOBE_LANG: return R.drawable.ms_language;
-            case ICON_SLIDERS_PREFS: return R.drawable.ms_tune;
+            case ICON_SLIDERS_PREFS: return R.drawable.ms_page_info;
             case ICON_TEXT_CORRECTION: return R.drawable.ms_spellcheck;
             case ICON_GESTURE_SWIPE: return R.drawable.ms_gesture;
             case ICON_SOUND_WAVE: return R.drawable.ms_graphic_eq;
