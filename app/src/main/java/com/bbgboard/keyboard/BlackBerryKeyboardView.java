@@ -171,15 +171,16 @@ public class BlackBerryKeyboardView extends View {
     private boolean toolbarIdleMode = false;
 
     // The bar's tools (Gboard-style), drawn left-aligned after the left button while the bar has
-    // no words. They come in only once deleting has gone quiet, so holding Backspace through an
-    // empty field never makes them blink in and out.
-    private static final long STRIP_TOOLS_SETTLE_MS = 450L;
+    // no words. They come in only once no key is held and none was let go of for a moment, so
+    // holding Backspace through an empty field, or typing on right after a quote or after deleting
+    // the last letter, never makes them blink in and out.
+    private static final long STRIP_TOOLS_SETTLE_MS = 250L;
     private final List<String> stripTools = new ArrayList<>();
     private final List<KeyIcon> stripToolIcons = new ArrayList<>();
     private final List<RectF> stripToolRects = new ArrayList<>();
     private boolean stripToolsShown = false;
     private int stripToolPressed = -1;
-    private long lastDeleteUptime = 0L;
+    private long lastKeyUpUptime = 0L;
     private final Runnable showStripToolsRunnable = this::showStripToolsWhenSettled;
     // The tools gather into the tools button when words come in, and come back out of it when
     // the bar empties. 1 = in place, 0 = inside the button; only the bar is redrawn meanwhile.
@@ -839,7 +840,20 @@ public class BlackBerryKeyboardView extends View {
     }
 
     @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        // Hidden mid-touch, the lift never comes: no finger counts as down any more, and the bar's
+        // tools waiting for the keys to go quiet come in when the keyboard shows again.
+        if (visibility != View.VISIBLE) {
+            fingerOnKeys = false;
+        } else if (toolbarIdleMode && !stripToolsShown) {
+            showStripToolsWhenSettled();
+        }
+    }
+
+    @Override
     protected void onDetachedFromWindow() {
+        fingerOnKeys = false;
         // Defensive: if the view is torn down without Android first delivering an
         // ACTION_CANCEL (which is what normally cancels these), a self-rescheduling
         // runnable like the backspace-repeat timer could otherwise keep firing after
@@ -1804,16 +1818,19 @@ public class BlackBerryKeyboardView extends View {
         invalidate();
     }
 
-    private boolean deletingNow() {
-        return touchDownKey != null && touchDownKey.type == KeyType.BACKSPACE;
+    /** A finger is on the keyboard (a key held, a swipe to delete or a cursor drag going on). */
+    private boolean fingerOnKeys;
+
+    private boolean keyHeldNow() {
+        return fingerOnKeys;
     }
 
     private void showStripToolsWhenSettled() {
         handler.removeCallbacks(showStripToolsRunnable);
         if (!toolbarIdleMode || stripToolsShown) return;
-        long quiet = SystemClock.uptimeMillis() - lastDeleteUptime;
-        if (deletingNow() || quiet < STRIP_TOOLS_SETTLE_MS) {
-            handler.postDelayed(showStripToolsRunnable, deletingNow() ? STRIP_TOOLS_SETTLE_MS : STRIP_TOOLS_SETTLE_MS - quiet);
+        long quiet = SystemClock.uptimeMillis() - lastKeyUpUptime;
+        if (keyHeldNow() || quiet < STRIP_TOOLS_SETTLE_MS) {
+            handler.postDelayed(showStripToolsRunnable, keyHeldNow() ? STRIP_TOOLS_SETTLE_MS : STRIP_TOOLS_SETTLE_MS - quiet);
             return;
         }
         stripToolsShown = true;
@@ -5685,6 +5702,15 @@ public class BlackBerryKeyboardView extends View {
         if (velocityTracker == null) velocityTracker = VelocityTracker.obtain();
         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) velocityTracker.clear();
         velocityTracker.addMovement(event);
+        // The bar's tools wait while a finger is down and for a moment after it lifts (see
+        // showStripToolsWhenSettled), whatever the touch does: a tap, Backspace held, a swipe to delete.
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            fingerOnKeys = true;
+        } else if (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+            fingerOnKeys = false;
+            lastKeyUpUptime = SystemClock.uptimeMillis();
+            if (toolbarIdleMode && !stripToolsShown) showStripToolsWhenSettled();
+        }
 
         switch (event.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
@@ -6138,7 +6164,6 @@ public class BlackBerryKeyboardView extends View {
                 boolean wasMenuPressed = menuButtonPressed;
                 boolean wasMicPressed = micButtonPressed;
                 int wasToolPressed = stripToolPressed;
-                if (key != null && key.type == KeyType.BACKSPACE) lastDeleteUptime = SystemClock.uptimeMillis();
 
                 touchDownKey = null;
                 visualPressedKey = null;
