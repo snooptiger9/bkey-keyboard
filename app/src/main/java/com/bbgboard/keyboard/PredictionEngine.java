@@ -1352,6 +1352,17 @@ public class PredictionEngine {
         addEnBigram("how", "are", 92); addEnBigram("how", "is", 75); addEnBigram("how", "about", 60);
         addEnBigram("are", "you", 95); addEnBigram("are", "we", 60); addEnBigram("are", "they", 55);
         addEnBigram("thank", "you", 98); addEnBigram("thank", "god", 60);
+        addEnBigram("good", "morning", 95); addEnBigram("good", "night", 95); addEnBigram("good", "luck", 90);
+        addEnBigram("see", "you", 92); addEnBigram("talk", "to", 80); addEnBigram("let", "me", 88);
+        addEnBigram("me", "know", 90); addEnBigram("what", "are", 85); addEnBigram("where", "are", 88);
+        addEnBigram("happy", "birthday", 98); addEnBigram("happy", "new", 85); addEnBigram("new", "year", 90);
+        addEnBigram("merry", "Christmas", 95); addEnBigram("no", "problem", 90); addEnBigram("no", "worries", 85);
+        addEnBigram("of", "course", 92); addEnBigram("i", "love", 85); addEnBigram("love", "you", 95);
+        addEnBigram("miss", "you", 92); addEnBigram("take", "care", 92); addEnBigram("be", "safe", 80);
+        addEnBigram("my", "way", 85); addEnBigram("call", "me", 88); addEnBigram("text", "me", 80);
+        addEnBigram("have", "a", 85); addEnBigram("nice", "day", 85); addEnBigram("good", "job", 85);
+        addEnBigram("thanks", "for", 88); addEnBigram("sounds", "good", 90); addEnBigram("what", "time", 85);
+        addEnBigram("excuse", "me", 88); addEnBigram("right", "now", 85); addEnBigram("at", "home", 80);
 
         addHiWord("नमस्ते", 110); addHiWord("धन्यवाद", 105); addHiWord("शुक्रिया", 90);
         addHiWord("कृपया", 95); addHiWord("आप", 100); addHiWord("मैं", 100); addHiWord("हम", 90);
@@ -1366,6 +1377,14 @@ public class PredictionEngine {
         addHiBigram("आपका", "नाम", 85); addHiBigram("मेरा", "नाम", 90); addHiBigram("मुझे", "पता", 80);
         addHiBigram("मुझे", "नहीं", 75); addHiBigram("जन्मदिन", "की", 90); addHiBigram("की", "हार्दिक", 60);
         addHiBigram("हार्दिक", "शुभकामनाएँ", 95); addHiBigram("हार्दिक", "बधाई", 90);
+        addHiBigram("आपका", "स्वागत", 90); addHiBigram("बहुत", "सुंदर", 85); addHiBigram("कोई", "बात", 90);
+        addHiBigram("बात", "नहीं", 92); addHiBigram("मैं", "अभी", 80); addHiBigram("अभी", "आता", 85);
+        addHiBigram("रहा", "हूँ", 88); addHiBigram("घर", "पर", 80); addHiBigram("जल्दी", "मिलते", 85);
+        addHiBigram("फिर", "मिलेंगे", 88); addHiBigram("अपना", "ध्यान", 88); addHiBigram("ध्यान", "रखना", 92);
+        addHiBigram("नया", "साल", 85); addHiBigram("साल", "मुबारक", 85); addHiBigram("ईद", "मुबारक", 92);
+        addHiBigram("आता", "हूँ", 88); addHiBigram("खाना", "खा", 80); addHiBigram("क्या", "कर", 85);
+        addHiBigram("कर", "रहे", 88); addHiBigram("रहे", "हो", 85); addHiBigram("तुमसे", "प्यार", 90);
+        addHiBigram("प्यार", "करता", 90); addHiBigram("मैं", "तुमसे", 85); addHiBigram("हाँ", "जी", 80);
         addUrBigrams();
         addFaBigrams();
         addTrBigrams();
@@ -1379,6 +1398,13 @@ public class PredictionEngine {
         addCaBigrams();
         addSvBigrams();
         addSwBigrams();
+        addEsBigrams();
+        addFrBigrams();
+        addDeBigrams();
+        addRuBigrams();
+        addPtBigrams();
+        addPtBrBigrams();
+        addIdBigrams();
         addElBigrams();
         addUkBigrams();
         addBnBigrams();
@@ -1497,7 +1523,11 @@ public class PredictionEngine {
             "ne","zaman","80", "ne","oldu","80", "ne","kadar","78", "nasıl","gidiyor","85", "bir","şey","85",
             "her","şey","85", "hiçbir","şey","88", "seni","seviyorum","95", "görüşmek","üzere","98",
             "afiyet","olsun","98", "kendine","iyi","90", "iyi","bak","80", "rica","ederim","95", "sağ","ol","92",
-            "tamam","mı","70", "var","mı","70", "değil","mi","72"
+            "tamam","mı","70", "var","mı","70", "değil","mi","72",
+            "ben","de","85", "sen","de","80", "çok","özledim","88", "seni","özledim","90", "yeni","yılın","85",
+            "kutlu","olsun","88", "bayramın","kutlu","85", "bir","dakika","85", "biraz","sonra","85",
+            "eve","geliyorum","80", "ne","yapıyorsun","92", "haber","ver","85", "beni","ara","88", "sorun","yok","90",
+            "hayırlı","olsun","88", "iyi","şanslar","90", "iyi","yolculuklar","88"
     };
 
     // Filipino next-word seeds: everyday phrases only.
@@ -1506,7 +1536,14 @@ public class PredictionEngine {
             "magandang","hapon","90", "mahal","kita","95", "ingat","ka","90", "ano","ba","80", "kumusta","ka","92",
             "sige","po","85", "oo","naman","80", "wala","pa","75", "hindi","ko","78", "nasaan","ka","85",
             "gusto","ko","82", "saan","ka","82", "kain","na","80", "pasensya","na","92",
-            "walang","anuman","95"
+            "walang","anuman","95",
+            "salamat","sa","85", "sa","iyo","85", "ingat","kayo","85", "kumusta","po","85", "kumusta","na","85",
+            "anong","oras","85", "papunta","na","88", "na","ako","85", "nandito","na","85", "sige","na","80",
+            "tayo","na","85", "kain","tayo","80", "magandang","tanghali","85", "maligayang","kaarawan","95",
+            "maligayang","pasko","92", "ayos","lang","88", "bagong","taon","92", "uwi","na","80", "na","kita","85",
+            "ingat","lagi","80", "hindi","pa","80", "ginagawa","mo","88", "anong","ginagawa","85", "bahala","na","85",
+            "ingat","po","85", "lang","ako","75", "kita","tayo","85", "tayo","mamaya","80", "ano","na","75",
+            "ikaw","na","75", "ako","na","75"
     };
 
     // Bangla next-word seeds: everyday phrases only, so a word shows after the space from the start.
@@ -1516,7 +1553,14 @@ public class PredictionEngine {
             "শুভ","সকাল","95", "শুভ","রাত্রি","90", "শুভ","জন্মদিন","92", "শুভ","নববর্ষ","88",
             "ধন্যবাদ","আপনাকে","90", "অনেক","ধন্যবাদ","95", "তোমাকে","ভালোবাসি","95",
             "আল্লাহ","হাফেজ","95", "ঠিক","আছে","95", "সমস্যা","নেই","90", "দেখা","হবে","88",
-            "আমার","নাম","80", "নাম","কি","75"
+            "আমার","নাম","80", "নাম","কি","75",
+            "কি","করছেন","88", "কোথায়","আছেন","88", "আমি","আসছি","85", "একটু","পরে","85", "পরে","কথা","85",
+            "কথা","হবে","85", "ভালো","থেকো","90", "ভালো","থাকবেন","85", "কি","খবর","88", "শুভ","কামনা","88",
+            "অনেক","অনেক","85", "অনেক","ভালোবাসা","85", "ক্ষমা","করবেন","80", "কোনো","সমস্যা","80",
+            "বাসায়","আছি","80", "আমি","বাসায়","80", "রাস্তায়","আছি","80", "আমি","রাস্তায়","75",
+            "চিন্তা","করো","85", "করো","না","85", "সবাই","ভালো","80", "ভালো","লাগলো","80", "আবার","দেখা","80",
+            "জন্মদিনের","শুভেচ্ছা","92", "শুভেচ্ছা","রইল","80", "খুব","সুন্দর","85", "একটু","অপেক্ষা","80",
+            "অপেক্ষা","করুন","85", "তুমি","কোথায়","85", "আমি","জানি","80"
     };
 
     private void addBnBigrams() {
@@ -1536,7 +1580,12 @@ public class PredictionEngine {
             "a","domani","90", "a","presto","90", "va","bene","95", "di","niente","85", "per","favore","95",
             "non","lo","80", "non","so","85", "un","po'","90", "che","cosa","80", "tutto","bene","88",
             "in","bocca","85", "bocca","al","88", "al","lupo","92", "ci","vediamo","92", "mi","dispiace","90",
-            "fa","niente","80", "buon","lavoro","88"
+            "fa","niente","80", "buon","lavoro","88",
+            "buon","viaggio","88", "buona","fortuna","88", "buone","feste","85", "buon","anno","88", "come","va","92",
+            "sto","bene","90", "dove","sei","90", "che","fai","88", "a","casa","80", "sto","arrivando","85",
+            "nessun","problema","90", "di","nuovo","80", "un","bacio","85", "un","abbraccio","85",
+            "ci","sentiamo","88", "sentiamo","dopo","80", "mi","manchi","90", "molto","bene","85", "grazie","a","75",
+            "sono","a","75"
     };
 
     // Malay next-word seeds: everyday phrases only.
@@ -1546,7 +1595,13 @@ public class PredictionEngine {
             "saya","sayang","80", "sayang","awak","85", "jumpa","lagi","92", "sama","sama","90",
             "tak","apa","88", "boleh","tak","85", "tidak","apa","80", "jaga","diri","90",
             "minta","maaf","95", "insya","Allah","95", "selamat","jalan","85", "kat","mana","85",
-            "macam","mana","88", "pukul","berapa","85", "berapa","harga","80", "jom","makan","88"
+            "macam","mana","88", "pukul","berapa","85", "berapa","harga","80", "jom","makan","88",
+            "selamat","tinggal","88", "selamat","petang","88", "hari","raya","92", "maaf","zahir","85",
+            "zahir","batin","90", "kasih","banyak","85", "saya","cinta","80", "cinta","awak","85", "rindu","awak","88",
+            "awak","di","80", "di","mana","88", "dalam","perjalanan","85", "sekejap","lagi","85",
+            "tunggu","sekejap","85", "tak","tahu","85", "tak","ada","80", "ada","apa","80", "buat","apa","85",
+            "dah","makan","85", "semoga","berjaya","90", "cepat","sembuh","88", "nanti","malam","80",
+            "esok","pagi","80", "jumpa","esok","85", "tak","boleh","75", "selamat","tahun","85"
     };
 
     // Polish next-word seeds: everyday phrases only.
@@ -1558,7 +1613,11 @@ public class PredictionEngine {
             "przepraszam","bardzo","80", "nie","ma","80", "ma","sprawy","85", "proszę","bardzo","88",
             "dobrej","nocy","92", "miłego","dnia","95", "miłego","wieczoru","90",
             "na","pewno","88", "nie","martw","85", "martw","się","92", "trzymaj","się","92", "o","której","85",
-            "która","godzina","88", "ile","kosztuje","85", "po","prostu","85", "z","powrotem","85"
+            "która","godzina","88", "ile","kosztuje","85", "po","prostu","85", "z","powrotem","85",
+            "co","robisz","90", "gdzie","jesteś","90", "jestem","w","80", "w","domu","85", "w","drodze","85",
+            "zaraz","będę","88", "do","jutra","92", "dobrze","dziękuję","85", "u","mnie","80",
+            "wszystko","dobrze","88", "nie","szkodzi","85", "szczęśliwej","podróży","85", "dobranoc","kochanie","80",
+            "tęsknię","za","85", "za","tobą","88", "na","zdrowie","88", "mam","nadzieję","88", "nic","nie","75"
     };
 
     // Dutch next-word seeds: everyday phrases only.
@@ -1573,7 +1632,8 @@ public class PredictionEngine {
             "niet","meer","70", "wat","doe","80", "doe","je","85", "waar","ben","85", "ben","je","85",
             "hoe","laat","88", "eet","smakelijk","92", "veel","succes","95", "veel","plezier","95",
             "beterschap","en","60", "succes","morgen","70", "even","kijken","85", "maakt","niet","90",
-            "niet","uit","90", "in","ieder","80", "ieder","geval","95", "op","tijd","80"
+            "niet","uit","90", "in","ieder","80", "ieder","geval","95", "op","tijd","80",
+            "slaap","lekker","92", "tot","ziens","92", "fijne","avond","88", "ik","kom","80", "kom","eraan","85"
     };
 
     // Ukrainian next-word seeds: everyday phrases only.
@@ -1584,7 +1644,13 @@ public class PredictionEngine {
             "з","новим","88", "новим","роком","95", "я","тебе","88", "тебе","люблю","92",
             "немає","проблем","88", "не","знаю","85", "що","робиш","85", "де","ти","85",
             "гарного","дня","95", "слава","Україні","95", "героям","слава","95",
-            "добре","дякую","85", "вибач","будь","80", "на","жаль","90", "без","проблем","88"
+            "добре","дякую","85", "вибач","будь","80", "на","жаль","90", "без","проблем","88",
+            "що","ти","80", "як","ти","88", "я","вдома","80", "на","роботі","80", "вже","їду","85",
+            "скоро","буду","88", "дякую","за","85", "все","буде","88", "буде","добре","90", "бережи","себе","90",
+            "гарних","вихідних","88", "з","святом","88", "веселих","свят","88", "щасливої","дороги","85",
+            "сумую","за","85", "за","тобою","88", "напиши","мені","85", "подзвони","мені","90",
+            "нічого","страшного","85", "що","сталося","85", "до","завтра","92", "гарного","вечора","85",
+            "ти","де","75"
     };
 
     // Romanian next-word seeds: everyday phrases only.
@@ -1597,7 +1663,10 @@ public class PredictionEngine {
             "sărbători","fericite","95", "crăciun","fericit","95", "an","nou","92", "poftă","bună","95",
             "multă","baftă","90", "succes","mâine","70", "sunt","bine","85", "e","bine","80",
             "nu","știu","88", "nu","mai","80", "unde","ești","88", "cum","ești","85", "îmi","pare","92",
-            "pare","rău","95", "nu","contează","80", "imediat","vin","80", "vin","acum","75"
+            "pare","rău","95", "nu","contează","80", "imediat","vin","80", "vin","acum","75",
+            "pe","drum","85", "sunt","pe","75", "ajung","imediat","80", "dor","de","85", "de","tine","88",
+            "ai","grijă","90", "grijă","de","85", "drum","bun","92", "o","seară","80", "seară","bună","85",
+            "mult","noroc","85", "la","revedere","92"
     };
 
     // Czech next-word seeds: everyday phrases only.
@@ -1610,7 +1679,10 @@ public class PredictionEngine {
             "uvidíme","se","92", "zatím","ahoj","80", "nevím","co","80", "kde","jsi","88",
             "co","děláš","90", "to","je","85", "je","mi","80", "mi","líto","95", "nic","se","80",
             "nestalo","se","70", "za","chvíli","85", "na","shledanou","90", "v","pořádku","92",
-            "jsem","doma","75", "jdu","domů","80"
+            "jsem","doma","75", "jdu","domů","80",
+            "jsem","na","75", "na","cestě","85", "budu","tam","85", "za","hodinu","80", "mám","se","85",
+            "se","dobře","85", "mi","chybíš","90", "šťastnou","cestu","88", "dobrý","nápad","75", "to","nevadí","85",
+            "díky","moc","90", "ozvi","se","88", "zavolej","mi","88"
     };
 
     // Catalan next-word seeds: everyday phrases only.
@@ -1622,7 +1694,10 @@ public class PredictionEngine {
             "ho","sento","92", "em","sap","80", "sap","greu","95", "per","què","80",
             "a","reveure","88", "bon","profit","92", "feliç","aniversari","95", "bones","festes","92",
             "bon","Nadal","90", "bon","any","85", "molta","sort","92", "una","abraçada","85",
-            "estic","bé","80", "a","casa","80", "et","trobo","70", "trobo","a","60", "a","faltar","85"
+            "estic","bé","80", "a","casa","80", "et","trobo","70", "trobo","a","60", "a","faltar","85",
+            "bon","cap","88", "cap","de","85", "de","setmana","85", "fins","després","85", "estic","a","80",
+            "de","camí","80", "on","estàs","88", "què","tal","92", "cap","problema","88", "no","passa","85",
+            "passa","res","85", "ens","veiem","90", "bona","sort","88", "molt","bona","75", "a","punt","75"
     };
 
     // Greek next-word seeds: everyday phrases only.
@@ -1632,7 +1707,12 @@ public class PredictionEngine {
             "πού","είσαι","92", "τα","λέμε","95", "εντάξει","τότε","70", "ευχαριστώ","πολύ","98", "πολύ","ωραία","88",
             "να","προσέχεις","85", "περαστικά","σου","88", "καλώς","ήρθες","95",
             "καλώς","ορίσατε","88", "έρχομαι","τώρα","85", "θα","σε","80", "σε","παίρνω","85", "μου","λείπεις","90",
-            "με","συγχωρείς","88", "δεν","πειράζει","92", "κανένα","πρόβλημα","92", "καλή","χρονιά","90", "όλα","καλά","92"
+            "με","συγχωρείς","88", "δεν","πειράζει","92", "κανένα","πρόβλημα","92", "καλή","χρονιά","90", "όλα","καλά","92",
+            "τι","γίνεται","92", "πώς","είσαι","92", "είμαι","καλά","90", "καλά","είμαι","85", "εσύ","τι","80",
+            "θα","έρθω","85", "σε","λίγο","90", "είμαι","σπίτι","80", "στο","σπίτι","85", "στο","δρόμο","85",
+            "καλό","ταξίδι","92", "καλή","επιτυχία","92", "καλή","εβδομάδα","90", "καλό","σαββατοκύριακο","90",
+            "καλά","Χριστούγεννα","90", "μου","έλειψες","85", "πάρε","με","88", "στείλε","μου","85", "να","είσαι","80",
+            "είσαι","καλά","85", "ευχαριστώ","για","80", "για","όλα","80", "καλησπέρα","σας","80"
     };
 
     private void addElBigrams() {
@@ -1653,7 +1733,10 @@ public class PredictionEngine {
             "vad","gör","90", "gör","du","90", "var","är","85", "är","du","85", "jag","vet","85",
             "vet","inte","90", "trevlig","helg","95", "bra","dag","80", "glad","påsk","90",
             "lycka","till","98", "hej","då","92", "välkommen","hem","85", "tack","för","85",
-            "förlåt","mig","80", "kram","på","80", "på","dig","80", "hörs","senare","80"
+            "förlåt","mig","80", "kram","på","80", "på","dig","80", "hörs","senare","80",
+            "god","kväll","90", "ha","en","85", "en","bra","80", "trevlig","kväll","85", "jag","är","85",
+            "är","hemma","80", "på","väg","90", "kommer","snart","85", "saknar","dig","90", "jag","saknar","85",
+            "ring","mig","88", "ta","hand","85", "hand","om","85", "ingen","aning","85"
     };
 
     // Swahili next-word seeds: everyday phrases only.
@@ -1663,8 +1746,156 @@ public class PredictionEngine {
             "karibu","sana","90", "nakupenda","sana","92", "ninakupenda","sana","90", "tutaonana","kesho","88",
             "hakuna","matata","90", "mungu","akubariki","85", "heri","ya","85", "ya","kuzaliwa","88",
             "uko","wapi","90", "unafanya","nini","88", "niko","njiani","85", "nipo","nyumbani","80",
-            "kwa","nini","80", "si","mbaya","80", "hongera","sana","92", "jambo","rafiki","70"
+            "kwa","nini","80", "si","mbaya","80", "hongera","sana","92", "jambo","rafiki","70",
+            "habari","gani","92", "nzuri","sana","85", "asante","kwa","85", "karibu","tena","85",
+            "tutaonana","baadaye","88", "niko","nyumbani","85", "nipo","kazini","80", "uko","salama","85",
+            "mimi","ni","80", "ni","mzima","80", "kesho","asubuhi","80", "ya","mwaka","85", "mwaka","mpya","92",
+            "sikukuu","njema","88", "pole","kwa","80", "kwa","kazi","75", "nakupenda","pia","85", "jioni","njema","85",
+            "mchana","mwema","85", "chakula","cha","80", "cha","jioni","75", "safari","salama","85",
+            "nimefika","salama","85", "bado","sijui","75"
     };
+
+    /** Adds {prev, next, weight} triples to a language's next-word seeds. */
+    private void seedBigrams(Map<String, Map<String, Integer>> target, String[] triples) {
+        for (int i = 0; i + 2 < triples.length; i += 3) {
+            String prev = fold(triples[i]);
+            Map<String, Integer> m = target.get(prev);
+            if (m == null) { m = new HashMap<>(); target.put(prev, m); }
+            m.put(triples[i + 1], Integer.parseInt(triples[i + 2]));
+        }
+    }
+
+    // Spanish next-word seeds: everyday phrases only.
+    private static final String[] ES_BIGRAMS = {
+            "buenos","días","95", "buenas","noches","95", "buenas","tardes","92", "muchas","gracias","98",
+            "gracias","por","85", "por","favor","98", "de","nada","95", "qué","tal","92", "cómo","estás","95",
+            "estoy","bien","90", "muy","bien","92", "te","quiero","92", "te","amo","88", "lo","siento","92",
+            "hasta","luego","92", "hasta","mañana","90", "feliz","cumpleaños","95", "feliz","Navidad","90",
+            "buen","viaje","85", "no","sé","85", "no","pasa","75", "pasa","nada","80", "qué","pasa","85",
+            "dónde","estás","90", "voy","a","85", "vamos","a","85", "nos","vemos","92", "ten","cuidado","85",
+            "mucho","gusto","88", "un","beso","85", "un","abrazo","85", "me","gusta","85", "tengo","que","85",
+            "creo","que","85", "todo","bien","88", "está","bien","90", "de","acuerdo","90", "sin","problema","85",
+            "en","casa","80", "ahora","mismo","85", "más","tarde","85", "otra","vez","88", "buena","suerte","92",
+            "te","extraño","88", "feliz","año","85", "año","nuevo","90", "qué","haces","85", "fin","de","80",
+            "cada","día","80", "claro","que","80"
+    };
+
+    private void addEsBigrams() {
+        seedBigrams(baseEsBigrams, ES_BIGRAMS);
+    }
+
+    // French next-word seeds: everyday phrases only.
+    private static final String[] FR_BIGRAMS = {
+            "bonne","nuit","95", "bonne","journée","95", "bonne","soirée","92", "bon","anniversaire","95",
+            "bonne","année","90", "merci","beaucoup","98", "merci","pour","85", "de","rien","92", "ça","va","95",
+            "comment","ça","90", "comment","allez","85", "allez","vous","85", "je","suis","90", "à","bientôt","95",
+            "à","demain","92", "à","plus","80", "bonne","chance","90", "pas","de","80", "de","problème","75",
+            "va","bien","88", "très","bien","92", "ne","sais","80", "sais","pas","85", "il","y","80", "y","a","85",
+            "se","voit","80", "la","maison","80", "en","retard","75", "je","vais","85", "vais","bien","85",
+            "bon","courage","90", "bon","appétit","88", "bonne","fête","80", "joyeux","Noël","92",
+            "joyeux","anniversaire","92", "excuse","moi","88", "excusez","moi","85", "plus","tard","85",
+            "de","suite","80", "pas","mal","80", "avec","plaisir","85", "gros","bisous","85", "et","toi","88",
+            "et","vous","80", "il","fait","75", "fait","beau","75", "pour","toi","75", "on","se","75",
+            "tout","va","80", "je","ne","80"
+    };
+
+    private void addFrBigrams() {
+        seedBigrams(baseFrBigrams, FR_BIGRAMS);
+    }
+
+    // German next-word seeds: everyday phrases only.
+    private static final String[] DE_BIGRAMS = {
+            "guten","Morgen","95", "guten","Tag","92", "guten","Abend","92", "gute","Nacht","95", "vielen","Dank","98",
+            "danke","schön","92", "danke","sehr","85", "bitte","schön","85", "wie","geht","92", "geht","es","88",
+            "mir","geht","80", "geht","gut","85", "alles","gut","92", "alles","klar","92", "bis","bald","95",
+            "bis","morgen","92", "bis","später","90", "schönes","Wochenende","92", "alles","Gute","92",
+            "herzlichen","Glückwunsch","95", "frohe","Weihnachten","92", "neues","Jahr","90", "ich","bin","90",
+            "ich","habe","88", "ich","liebe","85", "liebe","dich","90", "hab","dich","85", "dich","lieb","85",
+            "kein","Problem","92", "keine","Ahnung","88", "tut","mir","90", "mir","leid","92", "wo","bist","92",
+            "bist","du","92", "was","machst","88", "machst","du","90", "gute","Besserung","90", "viel","Glück","92",
+            "viel","Spaß","90", "na","klar","85", "weiß","nicht","85", "zu","Hause","88", "nach","Hause","90",
+            "gleich","da","85", "bis","dann","88", "pass","auf","88", "auf","dich","80", "gern","geschehen","85",
+            "ich","weiß","80", "es","geht","80"
+    };
+
+    private void addDeBigrams() {
+        seedBigrams(baseDeBigrams, DE_BIGRAMS);
+    }
+
+    // Russian next-word seeds: everyday phrases only.
+    private static final String[] RU_BIGRAMS = {
+            "доброе","утро","95", "добрый","день","92", "добрый","вечер","92", "спокойной","ночи","95",
+            "большое","спасибо","98", "спасибо","большое","90", "как","дела","98", "у","меня","85",
+            "всё","хорошо","92", "очень","хорошо","88", "я","тебя","90", "тебя","люблю","95", "люблю","тебя","92",
+            "с","днём","90", "днём","рождения","98", "с","новым","90", "новым","годом","98", "до","встречи","92",
+            "до","завтра","92", "не","знаю","88", "я","не","80", "где","ты","92", "что","делаешь","90",
+            "как","ты","90", "ничего","страшного","88", "без","проблем","90", "извини","пожалуйста","85",
+            "спасибо","за","85", "скоро","буду","88", "я","дома","80", "на","работе","80", "уже","еду","85",
+            "хорошего","дня","92", "береги","себя","90", "приятного","аппетита","92", "всего","хорошего","90",
+            "с","праздником","88", "очень","рад","80", "тебя","видеть","80", "что","случилось","85", "в","смысле","75",
+            "напиши","мне","85", "позвони","мне","90", "ты","где","80", "удачи","тебе","80", "рад","тебя","75",
+            "я","скучаю","85", "скучаю","по","85", "по","тебе","85", "всё","в","70"
+    };
+
+    private void addRuBigrams() {
+        seedBigrams(baseRuBigrams, RU_BIGRAMS);
+    }
+
+    // Portuguese (Portugal) next-word seeds: everyday phrases only.
+    private static final String[] PT_BIGRAMS = {
+            "bom","dia","98", "boa","tarde","95", "boa","noite","98", "muito","obrigado","95", "muito","obrigada","92",
+            "obrigado","por","85", "por","favor","98", "de","nada","95", "tudo","bem","98", "tudo","bom","90",
+            "como","estás","90", "estás","bem","85", "estou","bem","88", "muito","bem","90", "até","logo","92",
+            "até","amanhã","92", "até","já","88", "feliz","aniversário","95", "feliz","Natal","92", "feliz","ano","85",
+            "ano","novo","92", "boa","sorte","92", "boa","viagem","88", "sem","problema","88", "com","certeza","92",
+            "não","sei","88", "eu","não","80", "onde","estás","88", "está","bem","85", "o","que","75",
+            "que","foi","75", "estou","a","80", "a","chegar","85", "um","abraço","88", "um","beijinho","88",
+            "fica","bem","85", "tem","um","80", "um","ótimo","80", "ótimo","dia","85", "de","novo","85",
+            "agora","mesmo","85", "mais","tarde","85", "tenho","saudades","85", "com","saudades","80",
+            "bom","fim","80", "fim","de","80", "de","semana","80", "então","e","70", "e","tu","85", "amo","te","80"
+    };
+
+    private void addPtBigrams() {
+        seedBigrams(basePtBigrams, PT_BIGRAMS);
+    }
+
+    // Portuguese (Brazil) next-word seeds: everyday phrases only.
+    private static final String[] PTBR_BIGRAMS = {
+            "bom","dia","98", "boa","tarde","95", "boa","noite","98", "muito","obrigado","95", "muito","obrigada","92",
+            "obrigado","por","85", "por","favor","98", "de","nada","95", "tudo","bem","98", "tudo","bom","90",
+            "como","vai","88", "como","você","85", "te","amo","95", "eu","te","85", "estou","bem","88",
+            "muito","bem","90", "até","logo","92", "até","amanhã","92", "até","mais","88", "feliz","aniversário","95",
+            "feliz","Natal","92", "feliz","ano","85", "ano","novo","92", "boa","sorte","92", "boa","viagem","88",
+            "sem","problema","88", "com","certeza","92", "não","sei","88", "eu","não","80", "onde","você","85",
+            "você","está","85", "está","bem","85", "o","que","75", "que","foi","75", "estou","chegando","85",
+            "um","abraço","88", "um","beijo","88", "fica","bem","85", "se","cuida","90", "tenha","um","80",
+            "um","ótimo","80", "ótimo","dia","85", "de","novo","85", "agora","mesmo","85", "mais","tarde","85",
+            "me","liga","88", "saudade","de","80", "estou","com","80", "com","saudade","85", "beijo","grande","80"
+    };
+
+    private void addPtBrBigrams() {
+        seedBigrams(basePtBrBigrams, PTBR_BIGRAMS);
+    }
+
+    // Indonesian next-word seeds: everyday phrases only.
+    private static final String[] ID_BIGRAMS = {
+            "selamat","pagi","98", "selamat","siang","92", "selamat","sore","92", "selamat","malam","95",
+            "selamat","ulang","90", "ulang","tahun","98", "terima","kasih","98", "kasih","banyak","88",
+            "sama","sama","85", "apa","kabar","98", "kabar","baik","92", "aku","sayang","85", "sayang","kamu","92",
+            "aku","cinta","85", "cinta","kamu","90", "hati","hati","88", "sampai","jumpa","92", "sampai","nanti","85",
+            "jumpa","lagi","88", "tidak","apa","85", "apa","apa","85", "tidak","tahu","85", "di","mana","90",
+            "kamu","di","85", "lagi","apa","85", "sedang","apa","80", "sudah","makan","85", "selamat","datang","92",
+            "semoga","sukses","90", "cepat","sembuh","92", "semoga","cepat","80", "hari","ini","85",
+            "besok","pagi","80", "mohon","maaf","92", "maaf","ya","85", "tunggu","sebentar","88",
+            "dalam","perjalanan","85", "sebentar","lagi","88", "nanti","malam","85", "selamat","tahun","85",
+            "tahun","baru","92", "jaga","diri","88", "ada","apa","85", "bagaimana","kabar","85",
+            "selamat","tidur","85", "baik","baik","80", "aku","lagi","80", "lagi","di","75", "di","rumah","85",
+            "sampai","ketemu","85"
+    };
+
+    private void addIdBigrams() {
+        seedBigrams(baseIdBigrams, ID_BIGRAMS);
+    }
 
     private void addSwBigrams() {
         for (int i = 0; i + 2 < SW_BIGRAMS.length; i += 3) {
