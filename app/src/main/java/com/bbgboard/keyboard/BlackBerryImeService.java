@@ -6914,6 +6914,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private LinearLayout stickerHeader;
     private ModernIconView stickerBackBtn;
     private TextView stickerTitle;
+    private ModernIconView stickerTitleIcon;
     private ScrollView stickerScroll;
     private GridLayout stickerGrid;
     private ModernIconView stickerTabView;
@@ -6933,6 +6934,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
+        // Laid out like the clipboard's: back button, then the icon and title on the left, in every language.
+        header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         header.setPadding(dp(8), dp(5), dp(8), dp(5));
         stickerHeader = header;
         stickerBackBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
@@ -6945,10 +6948,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout.LayoutParams lpBack = new LinearLayout.LayoutParams(dp(34), dp(34));
         lpBack.rightMargin = dp(10);
         header.addView(stickerBackBtn, lpBack);
+        // The stickers icon before the title, sized and dimmed like the clipboard's.
+        stickerTitleIcon = new ModernIconView(this, ModernIconView.ICON_STICKER,
+                (labelC() & 0x00FFFFFF) | 0xCC000000, Color.TRANSPARENT);
+        stickerTitleIcon.setStyle(1f, 1.6f);
+        LinearLayout.LayoutParams lpStickerIcon = new LinearLayout.LayoutParams(dp(32), dp(32));
+        lpStickerIcon.rightMargin = dp(6);
+        header.addView(stickerTitleIcon, lpStickerIcon);
         stickerTitle = new TextView(this);
         stickerTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
         stickerTitle.setTypeface(Typeface.DEFAULT_BOLD);
-        stickerTitle.setGravity(Gravity.CENTER_VERTICAL);
+        stickerTitle.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
         header.addView(stickerTitle, new LinearLayout.LayoutParams(0, dp(34), 1f));
         panel.addView(header);
 
@@ -6980,6 +6990,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerBackBtn.setColors(labelC(), Color.TRANSPARENT);
         stickerBackBtn.setBackground(roundedBg(keyBgC(), 12));
         stickerTitle.setTextColor(labelC());
+        stickerTitleIcon.setColors((labelC() & 0x00FFFFFF) | 0xCC000000, Color.TRANSPARENT);
         stickerTitle.setText(uiText("ملصقات", "Stickers", "Stickers"));
         fillStickerGrid();
     }
