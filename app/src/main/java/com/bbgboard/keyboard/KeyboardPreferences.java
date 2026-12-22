@@ -848,6 +848,15 @@ public class KeyboardPreferences {
         e.apply();
     }
 
+    /** Toolbar icons tuck into the menu button when suggestions show, and come back after. On by default. */
+    public boolean isToolbarAnimationEnabled() {
+        return prefs.getBoolean("toolbar_anim_enabled", true);
+    }
+
+    public void setToolbarAnimationEnabled(boolean enabled) {
+        prefs.edit().putBoolean("toolbar_anim_enabled", enabled).apply();
+    }
+
     public boolean isKeyBounceAnimationEnabled() {
         return prefs.getBoolean("key_bounce_anim_enabled", false);
     }

@@ -4793,6 +4793,14 @@ public class MainActivity extends Activity {
         LinearLayout root = createSubScreenTemplate(tr("إيماءات السحب والأنميشن", "Swipe gestures & animation"));
         final List<View> gestTiles = new ArrayList<>();
 
+        addGroup(root, tr("شريط الأدوات", "Toolbar"), createSwitchTile(
+                tr("أنميشن أيقونات شريط الأدوات", "Toolbar icons animation"),
+                tr("الأيقونات تدخل زر القائمة مع الاقتراحات وترجع بعدها",
+                        "Icons tuck into the menu button for suggestions, then return"),
+                prefs.isToolbarAnimationEnabled(),
+                checked -> prefs.setToolbarAnimationEnabled(checked)
+        ));
+
         gestTiles.add(createSwitchTile(
                 tr("أنميشن طيران الكلمة", "Flying-word animation"),
                 tr("الكلمة المسحوبة للأعلى تطير وتتلاشى", "A swiped-up word flies up and fades"),

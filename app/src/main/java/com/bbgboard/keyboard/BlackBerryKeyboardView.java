@@ -1756,12 +1756,13 @@ public class BlackBerryKeyboardView extends View {
         return stripAnimFrom + (stripAnimTo - stripAnimFrom) * (el / (float) stripAnimMs);
     }
 
-    /** Moves the tools toward {@code to} from wherever they are now; jumps when the bar isn't on screen. */
+    /** Moves the tools toward {@code to} from wherever they are now; jumps when the bar isn't on screen
+     *  or the toolbar animation is switched off. */
     private void animateStripTools(float to) {
         long now = SystemClock.uptimeMillis();
         float from = stripToolsAnim(now);
         stripAnimTo = to;
-        if (!isShown() || from == to) {
+        if (!isShown() || from == to || !prefs.isToolbarAnimationEnabled()) {
             stripAnimStart = -1L;
             return;
         }
