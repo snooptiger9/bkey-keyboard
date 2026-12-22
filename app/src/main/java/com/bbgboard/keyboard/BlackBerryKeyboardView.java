@@ -3702,12 +3702,14 @@ public class BlackBerryKeyboardView extends View {
         }
         if (stripAnimStart >= 0) postInvalidateOnAnimation();
 
-        // A faint hairline under the strip, much softer than the theme's line color.
+        // A faint hairline under the strip, much softer than the theme's line color, drawn 0.5dp up
+        // into the strip (only the line moves; the strip and the keys keep their places).
         int fretAlpha = fretLinePaint.getAlpha();
         float fretWidth = fretLinePaint.getStrokeWidth();
         fretLinePaint.setAlpha(Math.round(fretAlpha * 0.25f));
         fretLinePaint.setStrokeWidth(1.2f * density);
-        canvas.drawLine(0f, sugBottom, getWidth(), sugBottom, fretLinePaint);
+        float lineY = sugBottom - 0.5f * density;
+        canvas.drawLine(0f, lineY, getWidth(), lineY, fretLinePaint);
         fretLinePaint.setAlpha(fretAlpha);
         fretLinePaint.setStrokeWidth(fretWidth);
 
