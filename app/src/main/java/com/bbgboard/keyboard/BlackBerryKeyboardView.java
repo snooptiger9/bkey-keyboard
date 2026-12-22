@@ -1442,9 +1442,10 @@ public class BlackBerryKeyboardView extends View {
         return Math.max(3, rows.size() - 1 - (numberRowShown ? 1 : 0));
     }
 
-    /** The always-on number row keeps its room on every page (the symbols pages included). */
+    /** The number row keeps its room on every page (the symbols pages included) while it is on:
+     *  always, or in a password field when it is only for passwords. */
     private boolean numberRowRoomKept() {
-        return prefs.isNumberRowEnabled() && !isNumericFieldMode;
+        return isNumberRowActive() && !isNumericFieldMode;
     }
 
     /** The number row's keys are a little shorter than the letter rows. */
@@ -1453,9 +1454,9 @@ public class BlackBerryKeyboardView extends View {
 
     /**
      * The room above the bottom row, fixed as on Gboard and LatinIME: the keyboard keeps one height
-     * whatever page or field it shows, and the rows share it. With the always-on number row it holds
-     * that row, so the symbols pages (no number row) get taller rows; without it, the number row of a
-     * password field squeezes into the usual room.
+     * whatever page it shows, and the rows share it. With the always-on number row it holds
+     * that row (a password field too, when the row is only for passwords), so the symbols pages
+     * (no number row) get taller rows instead of a shorter keyboard.
      */
     private float keyAreaHeightForScale(float scale) {
         boolean kept = numberRowRoomKept();
