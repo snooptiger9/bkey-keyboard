@@ -1074,24 +1074,28 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             stickerMakeColor = (stickerMakeColor + 1) % StickerRenderer.colorCount();
             refreshStickerMakePreview();
         });
-        // The sticker is drawn without its clear margin, so it fills the preview's height.
-        // A little room above it, so it doesn't sit against the bar's top edge.
-        LinearLayout.LayoutParams lpPreview = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(62));
-        lpPreview.topMargin = dp(10);
+        // The preview sits in a field like the one under it (same color and corners), from the
+        // X's left edge to the field's right edge. The sticker is drawn without its clear margin,
+        // so it fills the preview's height.
+        stickerMakeRow.setBackground(gifFloatingPillBg());
+        LinearLayout.LayoutParams lpPreview = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(60));
+        lpPreview.topMargin = dp(5);
         stickerMakeRow.addView(stickerMakePreview, lpPreview);
         stickerMakeHint = new TextView(this);
         stickerMakeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
-        stickerMakeHint.setGravity(Gravity.CENTER);
         stickerMakeHint.setMaxLines(1);
         stickerMakeHint.setEllipsize(android.text.TextUtils.TruncateAt.END);
         stickerMakeHint.setIncludeFontPadding(false);
-        // At the far left, in line with the X under it.
-        LinearLayout.LayoutParams lpHint = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lpHint.topMargin = dp(4);
-        lpHint.gravity = Gravity.LEFT;
-        lpHint.leftMargin = dp(12);
+        // At the field's left, inside it. The full width keeps Arabic text from running past the edge.
+        stickerMakeHint.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
+        stickerMakeHint.setPadding(dp(10), 0, dp(10), 0);
+        LinearLayout.LayoutParams lpHint = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpHint.topMargin = dp(3);
         stickerMakeRow.addView(stickerMakeHint, lpHint);
-        searchCol.addView(stickerMakeRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_MAKE_ROW_DP)));
+        LinearLayout.LayoutParams lpMakeRow = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_MAKE_ROW_DP - 10));
+        // Its left edge lines up with the X's square under it.
+        lpMakeRow.setMargins(dp(6) + (dp(40) - dp(33)) / 2, dp(8), dp(10), dp(2));
+        searchCol.addView(stickerMakeRow, lpMakeRow);
 
         LinearLayout searchRow = new LinearLayout(this);
         searchRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -1111,6 +1115,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             gifQueryBuilder.setLength(0);
             closeGifSearchKeyboard(true);
         });
+        gifCancelBtn.setBackground(cancelBtnBg());
         searchRow.addView(gifCancelBtn, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         LinearLayout gifBarRow = new LinearLayout(this);
@@ -1997,6 +2002,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     /** Rounded, theme-colored pill with a hairline border: same look as the settings test field. */
+    /** The search bar's X: a key-colored 33dp square with 12dp corners, like the mic's, inside its 40dp touch area. */
+    private android.graphics.drawable.Drawable cancelBtnBg() {
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(keyBgC());
+        d.setCornerRadius(dp(12));
+        int in = (dp(40) - dp(33)) / 2;
+        return new android.graphics.drawable.InsetDrawable(d, in);
+    }
+
     private android.graphics.drawable.Drawable gifFloatingPillBg() {
         android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
         d.setColor(keyBgC());
@@ -7209,7 +7223,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (searchFieldIcon != null) searchFieldIcon.setColors(labelC(), Color.TRANSPARENT);
         if (stickerSaveBtn != null) stickerSaveBtn.setColors(labelC(), Color.TRANSPARENT);
         if (stickerMakeHint != null) stickerMakeHint.setTextColor(subC());
-        if (gifCancelBtnView != null) gifCancelBtnView.setTextColor(labelC());
+        if (stickerMakeRow != null) stickerMakeRow.setBackground(gifFloatingPillBg());
+        if (gifCancelBtnView != null) {
+            gifCancelBtnView.setTextColor(labelC());
+            gifCancelBtnView.setBackground(cancelBtnBg());
+        }
         updateGifQueryDisplay();
     }
 
