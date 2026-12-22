@@ -179,6 +179,11 @@ public class BlackBerryKeyboardView extends View {
     private int stripToolPressed = -1;
     private long lastDeleteUptime = 0L;
     private final Runnable showStripToolsRunnable = this::showStripToolsWhenSettled;
+    // The tools gather into the tools button when words come in, and come back out of it when
+    // the bar empties. 1 = in place, 0 = inside the button; only the bar is redrawn meanwhile.
+    private static final long STRIP_TOOLS_ANIM_MS = 180L;
+    private float stripAnimFrom = 0f, stripAnimTo = 0f;
+    private long stripAnimStart = -1L, stripAnimMs = 0L;
 
     /** Where picked words fly: a layer of the keyboard window above the keys (see flyingWordLayer()). */
     private TopOverlayCanvasView topOverlayView;
@@ -1691,10 +1696,35 @@ public class BlackBerryKeyboardView extends View {
             showStripToolsWhenSettled();
         } else {
             handler.removeCallbacks(showStripToolsRunnable);
+            if (stripToolsShown) animateStripTools(0f);
             stripToolsShown = false;
             stripToolPressed = -1;
         }
         invalidate();
+    }
+
+    private float stripToolsAnim(long now) {
+        if (stripAnimStart < 0) return stripAnimTo;
+        long el = now - stripAnimStart;
+        if (el >= stripAnimMs) {
+            stripAnimStart = -1L;
+            return stripAnimTo;
+        }
+        return stripAnimFrom + (stripAnimTo - stripAnimFrom) * (el / (float) stripAnimMs);
+    }
+
+    /** Moves the tools toward {@code to} from wherever they are now; jumps when the bar isn't on screen. */
+    private void animateStripTools(float to) {
+        long now = SystemClock.uptimeMillis();
+        float from = stripToolsAnim(now);
+        stripAnimTo = to;
+        if (!isShown() || from == to) {
+            stripAnimStart = -1L;
+            return;
+        }
+        stripAnimFrom = from;
+        stripAnimMs = Math.max(1L, Math.round(STRIP_TOOLS_ANIM_MS * Math.abs(to - from)));
+        stripAnimStart = now;
     }
 
     /** The tools for the empty bar, as StripTools ids, in order. */
@@ -1758,6 +1788,7 @@ public class BlackBerryKeyboardView extends View {
             return;
         }
         stripToolsShown = true;
+        animateStripTools(1f);
         invalidate();
     }
 
@@ -1823,16 +1854,34 @@ public class BlackBerryKeyboardView extends View {
         return toolbarIconColor;
     }
 
-    private void drawStripTools(Canvas canvas) {
+    private void drawStripTools(Canvas canvas, float anim) {
         RectF first = suggestionRects[0];
         int n = stripTools.size();
         float slot = stripToolPitch(n, getWidth());
         float iconSize = getStripIconSizePx();
         int color = toolbarIconColor;
+        float menuX = menuCenterX(getWidth());
+        // The tool next to the button goes in first and comes out last.
+        float stagger = n > 1 ? 0.4f : 0f;
         for (int i = 0; i < n; i++) {
             RectF r = stripToolRects.get(i);
             float cx = stripToolCenterX(i, n, getWidth());
             r.set(cx - slot / 2f, first.top, cx + slot / 2f, first.bottom);
+            if (anim < 1f) {
+                float delay = n > 1 ? stagger * (n - 1 - i) / (n - 1) : 0f;
+                float q = Math.max(0f, Math.min(1f, (anim - delay) / (1f - stagger)));
+                float e = q * q * (3f - 2f * q);
+                if (e <= 0f) continue;
+                int c = dimmedStripTools.contains(stripTools.get(i)) ? (color & 0x00FFFFFF) | 0x66000000 : color;
+                c = (c & 0x00FFFFFF) | (Math.round(Color.alpha(c) * e) << 24);
+                float x = menuX + (r.centerX() - menuX) * e;
+                float sc = 0.4f + 0.6f * e;
+                int save = canvas.save();
+                canvas.scale(sc, sc, x, r.centerY());
+                stripToolIcons.get(i).draw(canvas, x, r.centerY(), iconSize, c, false);
+                canvas.restoreToCount(save);
+                continue;
+            }
             boolean active = activeStripTools.contains(stripTools.get(i));
             if (i == stripToolPressed || active) {
                 // A compact pill around the icon, not the whole slot.
@@ -3477,6 +3526,13 @@ public class BlackBerryKeyboardView extends View {
         long now = SystemClock.uptimeMillis();
         boolean isFlyingActive = (flyingWordText != null && (now - flyingStartTime) < FLY_OUTSIDE_DURATION_MS);
 
+        float stripAnim = stripToolsAnim(now);
+        // While the tools gather into the button, the words fade in once most of them are in.
+        int wordsSave = -1;
+        if (!toolbarIdleMode && stripAnim > 0f) {
+            float wordsAlpha = Math.max(0f, 1f - stripAnim * 1.5f);
+            wordsSave = canvas.saveLayerAlpha(0f, sugTop, getWidth(), sugBottom, Math.round(255f * wordsAlpha));
+        }
         for (int i = 0; i < 3; i++) {
             RectF r = suggestionRects[i];
             if (i < 2 && !toolbarLook()) {
@@ -3539,7 +3595,11 @@ public class BlackBerryKeyboardView extends View {
 
         }
 
-        if (stripToolsShowing()) drawStripTools(canvas);
+        if (wordsSave >= 0) canvas.restoreToCount(wordsSave);
+        if (!stripTools.isEmpty() && (stripToolsShowing() || stripAnim > 0f)) {
+            drawStripTools(canvas, stripAnim);
+        }
+        if (stripAnimStart >= 0) postInvalidateOnAnimation();
 
         // A faint hairline under the strip, much softer than the theme's line color.
         int fretAlpha = fretLinePaint.getAlpha();
