@@ -1628,10 +1628,18 @@ public class BlackBerryKeyboardView extends View {
     }
 
     public float getBottomRowEdgeInsetPx(int widthPx) {
-        return isSplitKeyboardActive(widthPx) ? widthPx * 0.03f : SIDE_MARGIN_DP * density;
+        return isSplitKeyboardActive(widthPx) ? widthPx * 0.03f : sideMarginDp() * density;
     }
 
     private static final float SIDE_MARGIN_DP = 1.7f;
+    /** Material keys have the wider Gboard gap, so their edge margin is smaller to match Gboard's edge. */
+    private static final float MATERIAL_SIDE_MARGIN_DP = 1.4f;
+
+    private float sideMarginDp() {
+        return keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL ? MATERIAL_SIDE_MARGIN_DP : SIDE_MARGIN_DP;
+    }
+    /** Half the gap between two Material keys (so 6.4dp between keys, like Gboard). */
+    private static final float MATERIAL_KEY_INSET_X_DP = 3.2f;
 
     private static final float ENGLISH_ROW2_INDENT_KEYS = 0.5f;
 
@@ -3457,7 +3465,7 @@ public class BlackBerryKeyboardView extends View {
                 } else if (isNumericFieldMode) {
                     rowEdge = 5f * density;
                 } else {
-                    rowEdge = SIDE_MARGIN_DP * density;
+                    rowEdge = sideMarginDp() * density;
                 }
                 float availRowW = w - rowEdge * 2f;
                 boolean bottomRowTablet = splitActive && rIdx == rows.size() - 1;
@@ -4519,7 +4527,7 @@ public class BlackBerryKeyboardView extends View {
                 || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
 
             boolean soft = (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND);
-            float hInset = (soft ? 2.6f : 2.5f) * density + gx;
+            float hInset = (soft ? 2.6f : MATERIAL_KEY_INSET_X_DP) * density + gx;
             float topInset = materialTopInsetDp(key.type, soft) * density + gy;
             float bottomInset = materialBottomInsetDp(key.type, soft) * density + gy;
             scratchKeyRect.set(rawRect.left + hInset, rawRect.top + topInset, rawRect.right - hInset, rawRect.bottom - bottomInset);
@@ -5141,7 +5149,7 @@ public class BlackBerryKeyboardView extends View {
         final float gy = tabletKeyGapY + (isNumericFieldMode ? -1.9f * density : 0f);
         switch (keyboardStyle) {
             case KeyboardPreferences.STYLE_GBOARD_MATERIAL:
-                return new float[]{2.5f * density + gx, materialTopInsetDp(type, false) * density + gy, 9.5f * density};
+                return new float[]{MATERIAL_KEY_INSET_X_DP * density + gx, materialTopInsetDp(type, false) * density + gy, 9.5f * density};
             case KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND:
                 return new float[]{2.6f * density + gx, materialTopInsetDp(type, true) * density + gy, 17f * density};
             case KeyboardPreferences.STYLE_GBOARD_BORDERLESS:
