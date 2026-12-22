@@ -2898,6 +2898,29 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private List<List<KeyDef>> buildSymbolsRows() {
+        List<List<KeyDef>> rows = buildSymbolsRowsPlain();
+        return prefs.isSymbolHintsEnabled() ? withLongPressHints(rows) : rows;
+    }
+
+    /**
+     * Each symbol key with long-press symbols and no hint of its own shows the first of them
+     * small in its corner, as a reminder of what a long-press gives ("-" shows "—").
+     */
+    private static List<List<KeyDef>> withLongPressHints(List<List<KeyDef>> rows) {
+        List<List<KeyDef>> out = new ArrayList<>(rows.size());
+        for (List<KeyDef> row : rows) {
+            List<KeyDef> r = new ArrayList<>(row.size());
+            for (KeyDef k : row) {
+                boolean hint = k.type == KeyType.CHAR && k.sub.isEmpty() && !k.alts.isEmpty()
+                        && !k.alts.get(0).equals(k.main);
+                r.add(hint ? new KeyDef(k.main, k.alts.get(0), k.alts, k.type, k.weight) : k);
+            }
+            out.add(r);
+        }
+        return out;
+    }
+
+    private List<List<KeyDef>> buildSymbolsRowsPlain() {
 
         boolean arabicOff = !prefs.getEnabledLanguages().contains(KeyboardPreferences.LANG_AR);
         final boolean hindiOn = isHindi || prefs.getEnabledLanguages().contains(KeyboardPreferences.LANG_HI);

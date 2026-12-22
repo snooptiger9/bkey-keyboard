@@ -955,6 +955,15 @@ public class KeyboardPreferences {
         prefs.edit().putBoolean("number_row_enabled", enabled).apply();
     }
 
+    /** Symbols page: each key's first long-press symbol shown small in its corner. */
+    public boolean isSymbolHintsEnabled() {
+        return prefs.getBoolean("symbol_hints", false);
+    }
+
+    public void setSymbolHintsEnabled(boolean enabled) {
+        prefs.edit().putBoolean("symbol_hints", enabled).apply();
+    }
+
     public boolean isArabicIndicDigits() {
         return prefs.getBoolean("arabic_indic_digits", false);
     }

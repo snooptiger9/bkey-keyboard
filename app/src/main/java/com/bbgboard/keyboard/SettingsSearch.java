@@ -99,6 +99,7 @@ final class SettingsSearch {
         opt(PREFERENCES, "حروف إنجليزية كابيتال", "Uppercase English keys");
         opt(PREFERENCES, "صف الأرقام أعلى الحروف", "Number row");
         opt(PREFERENCES, "صف الأرقام لكلمات المرور", "Number row for passwords");
+        opt(PREFERENCES, "تلميحات الرموز", "Symbol hints");
         opt(PREFERENCES, "أرقام عربية هندية (١٢٣)", "Arabic-Indic digits (١٢٣)");
         folded(PREFERENCES, "وضع التخفي", "Incognito mode", "وضع التخفي", "Incognito mode");
         folded(PREFERENCES, "وضع التخفي", "Incognito mode",

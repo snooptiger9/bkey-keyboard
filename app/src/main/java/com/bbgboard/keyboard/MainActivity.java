@@ -3235,13 +3235,22 @@ public class MainActivity extends Activity {
                 checked -> prefs.setArabicIndicDigits(checked)
         ));
 
+        prefTiles.add(createSwitchTile(
+                tr("تلميحات الرموز", "Symbol hints"),
+                tr("يظهر رمز الضغط المطوّل صغيراً على أزرار صفحة الرموز",
+                        "Shows each symbol key's long-press symbol in its corner"),
+                prefs.isSymbolHintsEnabled(),
+                checked -> prefs.setSymbolHintsEnabled(checked)
+        ));
+
         // 0 auto-capitalize, 1 uppercase keycaps, 2 double-space period, 3 apostrophe switch,
         // 4 space after ? !, 5 no space before . , ?, 6 undo after deleting, 7 number row,
-        // 8 number row for passwords, 9 Arabic-Indic digits.
+        // 8 number row for passwords, 9 Arabic-Indic digits, 10 symbol hints.
         addGroup(root, tr("الكتابة", "Typing"),
                 prefTiles.get(0), prefTiles.get(2), prefTiles.get(4), prefTiles.get(5), prefTiles.get(6), prefTiles.get(3));
         addGroup(root, tr("الأزرار والأرقام", "Keys & numbers"),
-                prefTiles.get(1), createCommaIconTile(), prefTiles.get(7), prefTiles.get(8), prefTiles.get(9));
+                prefTiles.get(1), createCommaIconTile(), prefTiles.get(7), prefTiles.get(8), prefTiles.get(9),
+                prefTiles.get(10));
 
         addFoldSection(root, tr("وضع التخفي", "Incognito mode"),
                 createSwitchTile(
