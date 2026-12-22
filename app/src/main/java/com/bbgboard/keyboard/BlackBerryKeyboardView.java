@@ -5744,10 +5744,6 @@ public class BlackBerryKeyboardView extends View {
         // The bar's tools wait while a finger is down and for a moment after it lifts (see
         // showStripToolsWhenSettled), whatever the touch does: a tap, Backspace held, a swipe to delete.
         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-            // This touch reaches the keyboard as soon as it happens instead of with the next screen
-            // frame, so the press shows, clicks and vibrates up to a frame sooner. Android's own
-            // API for it; it changes only when touch events arrive, not what they do.
-            requestUnbufferedDispatch(event);
             fingerOnKeys = true;
         } else if (event.getActionMasked() == MotionEvent.ACTION_UP || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
             fingerOnKeys = false;
