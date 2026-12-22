@@ -12,8 +12,8 @@ import android.graphics.Typeface;
 
 /**
  * Draws a word sticker: bold words with a colour gradient, a dark edge, a wide white border, a
- * soft shadow, a light shine on the upper half and a small tilt. Lalezar (OFL, in assets) is used
- * when it has every letter (Arabic, Persian, Urdu, Latin); other scripts use the system's bold.
+ * soft shadow, a light shine on the upper half and a small tilt. Lemonada Bold (OFL, in assets) is
+ * used when it has every letter (Arabic, Persian, Urdu, Latin); other scripts use the system's bold.
  */
 final class StickerRenderer {
     private StickerRenderer() {}
@@ -38,7 +38,7 @@ final class StickerRenderer {
     private static Typeface displayFont(Context c) {
         if (display == null) {
             try {
-                display = Typeface.createFromAsset(c.getAssets(), "fonts/lalezar_regular.ttf");
+                display = Typeface.createFromAsset(c.getAssets(), "fonts/lemonada_bold.ttf");
             } catch (Exception e) {
                 display = Typeface.DEFAULT_BOLD;
             }
@@ -91,10 +91,6 @@ final class StickerRenderer {
         p.setTypeface(displayFont(c));
         if (!hasAllGlyphs(p, text)) {
             p.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
-        } else {
-            // Lalezar's space is narrow (0.15em), and the thick white border closes it up, so
-            // the words on a line ran together. Each space is drawn double.
-            text = text.replace(" ", "  ");
         }
         boolean rtl = isRtl(text);
 
