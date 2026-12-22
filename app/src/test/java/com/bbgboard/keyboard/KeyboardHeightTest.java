@@ -33,7 +33,7 @@ public class KeyboardHeightTest {
         rows.setAccessible(true);
         java.lang.reflect.Method bottom = BlackBerryKeyboardView.class.getDeclaredMethod("getBottomRowHeight");
         bottom.setAccessible(true);
-        java.lang.reflect.Method count = BlackBerryKeyboardView.class.getDeclaredMethod("keyRowCount");
+        java.lang.reflect.Method count = BlackBerryKeyboardView.class.getDeclaredMethod("letterRowCount");
         count.setAccessible(true);
         float keys = (Float) rows.invoke(kv) * (Integer) count.invoke(kv) + (Float) bottom.invoke(kv);
         return new float[]{kv.getMeasuredHeight() / dm.density, keys / dm.density, dm.heightPixels / dm.density};
