@@ -1655,10 +1655,10 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    /** Half the gap between two Material keys (so 6.4dp between keys, like Gboard). */
-    private static final float MATERIAL_KEY_INSET_X_DP = 3.2f;
-    /** Screen edge to the first key's visible edge, the same for every key style (Material: 1.4 + 3.2). */
-    private static final float SCREEN_EDGE_TO_KEY_DP = 1.4f + MATERIAL_KEY_INSET_X_DP;
+    /** Half the gap between two Material keys. */
+    private static final float MATERIAL_KEY_INSET_X_DP = 3.34f;
+    /** Screen edge to the first key's visible edge, the same for every key style. */
+    private static final float SCREEN_EDGE_TO_KEY_DP = 4.6f;
     private static final float BKEY_SIDE_MARGIN_DP = 1.7f;
 
     private static final float ENGLISH_ROW2_INDENT_KEYS = 0.5f;
@@ -4531,7 +4531,20 @@ public class BlackBerryKeyboardView extends View {
 
     private RectF insetRect(RectF raw, float dx, float dy) {
         scratchKeyRect.set(raw.left + dx, raw.top + dy, raw.right - dx, raw.bottom - dy);
+        snapX(scratchKeyRect, raw, dx);
         return scratchKeyRect;
+    }
+
+    /**
+     * Puts the left and right edges of a key face on whole pixels, inset {@code insetPx} from
+     * its cell, so the gap between any two neighbouring keys is the same number of pixels
+     * (cells start at fractional x, which otherwise makes gaps alternate by a pixel or two).
+     */
+    private static void snapX(RectF face, RectF cell, float insetPx) {
+        int gap = Math.round(2f * insetPx);
+        int in = gap / 2;
+        face.left = Math.round(cell.left) + in;
+        face.right = Math.round(cell.right) - (gap - in);
     }
 
     private void drawStyledKeyCell(Canvas canvas, KeyDef key, Paint fillPaint) {
@@ -4547,10 +4560,11 @@ public class BlackBerryKeyboardView extends View {
                 || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
 
             boolean soft = (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND);
-            float hInset = (soft ? 2.6f : MATERIAL_KEY_INSET_X_DP) * density + gx;
             float topInset = materialTopInsetDp(key.type, soft) * density + gy;
             float bottomInset = materialBottomInsetDp(key.type, soft) * density + gy;
+            float hInset = (soft ? 2.6f : MATERIAL_KEY_INSET_X_DP) * density + gx;
             scratchKeyRect.set(rawRect.left + hInset, rawRect.top + topInset, rawRect.right - hInset, rawRect.bottom - bottomInset);
+            snapX(scratchKeyRect, rawRect, hInset);
             RectF r = scratchKeyRect;
             float radius = pillKey ? r.height() / 2f : (soft ? 17f : 9.5f) * density;
             if (!pressed) drawSoftKeyShadow(canvas, r, radius);
@@ -4594,6 +4608,7 @@ public class BlackBerryKeyboardView extends View {
             RectF cap = drawRectA;
             cap.set(rawRect.left + 2.8f * density + gx, rawRect.top + 3.2f * density + gy,
                     rawRect.right - 2.8f * density - gx, rawRect.bottom - 3.4f * density - edge + 3.4f * density - gy);
+            snapX(cap, rawRect, 2.8f * density + gx);
             RectF base = drawRectB;
             base.set(cap.left, cap.top + edge, cap.right, cap.bottom + edge);
             float radius = 7.5f * density;
@@ -4626,8 +4641,10 @@ public class BlackBerryKeyboardView extends View {
             RectF r = drawRectA;
             if (w <= h * 1.1f) {
                 r.set(rawRect.centerX() - d / 2f, rawRect.centerY() - d / 2f, rawRect.centerX() + d / 2f, rawRect.centerY() + d / 2f);
+                snapX(r, rawRect, (w - d) / 2f);
             } else {
                 r.set(rawRect.left + 3f * density + gx, rawRect.centerY() - d / 2f, rawRect.right - 3f * density - gx, rawRect.centerY() + d / 2f);
+                snapX(r, rawRect, 3f * density + gx);
             }
             if (!pressed) drawSoftKeyShadow(canvas, r, r.height() / 2f);
             canvas.drawRoundRect(r, r.height() / 2f, r.height() / 2f, fillPaint);
@@ -4663,6 +4680,7 @@ public class BlackBerryKeyboardView extends View {
                     rawRect.right - insetX,
                     rawRect.bottom - insetY
             );
+            snapX(cardRect, rawRect, insetX);
             RectF shadowRect = drawRectB;
             shadowRect.set(
                     cardRect.left,
@@ -4683,6 +4701,7 @@ public class BlackBerryKeyboardView extends View {
                     rawRect.right - insetX,
                     rawRect.bottom - insetY
             );
+            snapX(pillRect, rawRect, insetX);
             float radius = 14f * density;
             if (!pressed) drawSoftKeyShadow(canvas, pillRect, radius);
             canvas.drawRoundRect(pillRect, radius, radius, fillPaint);
