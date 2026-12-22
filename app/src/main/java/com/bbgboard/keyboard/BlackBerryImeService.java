@@ -3431,7 +3431,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             b.setColors(labelC(), Color.TRANSPARENT);
             b.setBackground(roundedBg(keyBgC(), 12));
         }
-        fadeIn(emojiDrawerView, 10, 260);
+        emojiDrawerView.animate().cancel();
+        emojiDrawerView.setAlpha(1f);
+        emojiDrawerView.setTranslationY(0f);
         applyNavigationBarColor();
         rollSmileyTab();
         updateInlineStripVisibility();
