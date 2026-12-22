@@ -27,13 +27,19 @@
 
 </div>
 
+<p align="center"><b>bkey</b> (recommended)<br><sub>The same app on Google Play, IzzyOnDroid and GitHub</sub></p>
+
 <p align="center">
 <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="Get bkey on Google Play" height="56"></a>
 &nbsp;
 <a href="https://apt.izzysoft.de/packages/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="Get bkey on IzzyOnDroid" height="56"></a>
 <br>
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v342.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="Download bkey (APK)" height="56"></a>
-&nbsp;
+</p>
+
+<p align="center"><b>bkey Plus</b><br><sub>Adds GIF search, sticker pasting, verification-code suggestions and in-app updates. GitHub only</sub></p>
+
+<p align="center">
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v342.apk"><img src="docs/images/badges/gh_plus_en.png" alt="Download bkey Plus (APK)" height="56"></a>
 </p>
 

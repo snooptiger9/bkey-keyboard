@@ -23,13 +23,19 @@
 [![IzzyOnDroid](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapt.izzysoft.de%2Ffdroid%2Fapi%2Fv1%2Fshield%2Fcom.snooptiger9.bkey&query=%24.message&prefix=v&label=IzzyOnDroid&color=64748B)](https://apt.izzysoft.de/packages/com.snooptiger9.bkey)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
+<p align="center"><b>bkey</b> (recommandé)<br><sub>La même appli sur Google Play, IzzyOnDroid et GitHub</sub></p>
+
 <p align="center">
 <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="Obtenir bkey sur Google Play" height="56"></a>
 &nbsp;
 <a href="https://apt.izzysoft.de/packages/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="Obtenir bkey sur IzzyOnDroid" height="56"></a>
 <br>
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v342.apk"><img src="docs/images/badges/gh_bkey_fr.png" alt="Télécharger bkey (APK)" height="56"></a>
-&nbsp;
+</p>
+
+<p align="center"><b>bkey Plus</b><br><sub>Ajoute la recherche de GIF, le collage de stickers, les suggestions de codes de vérification et les mises à jour depuis l'appli. Uniquement sur GitHub</sub></p>
+
+<p align="center">
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v342.apk"><img src="docs/images/badges/gh_plus_fr.png" alt="Télécharger bkey Plus (APK)" height="56"></a>
 </p>
 
