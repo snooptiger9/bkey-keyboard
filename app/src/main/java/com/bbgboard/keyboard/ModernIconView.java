@@ -207,7 +207,7 @@ public class ModernIconView extends View {
             case ICON_ONE_HAND: return R.drawable.ms_mobile_hand_w400;
             case ICON_RESIZE_HEIGHT: return R.drawable.ms_height_w400;
             case ICON_THEME_PALETTE: return R.drawable.ms_palette_w400;
-            case ICON_PALETTE_BRUSH: return R.drawable.ms_brush_w400;
+            case ICON_PALETTE_BRUSH: return R.drawable.ms_format_paint_w400;
             case ICON_GLOBE_LANG: return R.drawable.ms_language_w400;
             case ICON_TEXT_CURSOR: return R.drawable.ms_text_select_start_w400;
             case ICON_GIF_BOX: return R.drawable.ms_gif_box_w400;
@@ -269,7 +269,7 @@ public class ModernIconView extends View {
             case ICON_CODE: return R.drawable.ms_code;
             case ICON_BOLT: return R.drawable.ms_bolt;
             case ICON_SPARKLE: return R.drawable.ms_auto_awesome;
-            case ICON_PALETTE_BRUSH: return R.drawable.ms_brush;
+            case ICON_PALETTE_BRUSH: return R.drawable.ms_format_paint;
             case ICON_HAND_SWIPE: return R.drawable.ms_swipe;
             case ICON_ONE_HAND: return R.drawable.ms_mobile_hand;
             case ICON_EXPAND_CORNERS: return R.drawable.ms_open_in_full;
