@@ -4074,9 +4074,9 @@ public class BlackBerryKeyboardView extends View {
     private static final long DELETE_TAG_MS = 380L;
     private long deleteTagStart = 0L;
     private float deleteTagX0 = 0f, deleteTagY = 0f, deleteTagDir = 1f;
-    private final android.graphics.Path deleteTagPath = new android.graphics.Path();
-    private final Paint deleteTagFill = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint deleteTagCross = new Paint(Paint.ANTI_ALIAS_FLAG);
+    // Their own copies of the delete icon: the key's copy keeps its tint while these change each frame.
+    private final KeyIcon msBackspaceTag = new KeyIcon(getContext(), R.drawable.ms_backspace);
+    private final KeyIcon msBackspaceHalo = new KeyIcon(getContext(), R.drawable.ms_backspace);
 
     private float keyBounceScale(long elapsedMs) {
         float t = Math.max(0f, Math.min(1f, elapsedMs / (float) KEY_BOUNCE_MS));
@@ -4134,38 +4134,22 @@ public class BlackBerryKeyboardView extends View {
         else if (t < 0.7f) alpha = 1f;
         else alpha = 1f - (t - 0.7f) / 0.3f;
 
-        float tw = 30f * density * scale;
-        float th = 14f * density * scale;
-        float tip = th * 0.5f;
-        float d = deleteTagDir;
-        float left = cx - d * tw / 2f;
-        float right = cx + d * tw / 2f;
-        float top = deleteTagY - th / 2f;
-        float bottom = deleteTagY + th / 2f;
-        deleteTagPath.reset();
-        deleteTagPath.moveTo(left, top);
-        deleteTagPath.lineTo(right - d * tip, top);
-        deleteTagPath.lineTo(right, deleteTagY);
-        deleteTagPath.lineTo(right - d * tip, bottom);
-        deleteTagPath.lineTo(left, bottom);
-        deleteTagPath.close();
-
-        // Light tag with a dark cross on dark keyboards; the other way round on light ones, so it
-        // stands out the same on both.
-        boolean light = isLightTheme();
-        int tagShade = light ? 40 : 232, crossShade = light ? 232 : 40;
-        deleteTagFill.setStyle(Paint.Style.FILL);
-        deleteTagFill.setColor(Color.argb((int) (230 * alpha), tagShade, tagShade, tagShade));
-        canvas.drawPath(deleteTagPath, deleteTagFill);
-
-        deleteTagCross.setStyle(Paint.Style.STROKE);
-        deleteTagCross.setStrokeCap(Paint.Cap.ROUND);
-        deleteTagCross.setStrokeWidth(Math.max(1f, 1.6f * density * scale));
-        deleteTagCross.setColor(Color.argb((int) (255 * alpha), crossShade, crossShade, crossShade));
-        float ccx = cx - d * tip * 0.25f;
-        float r = th * 0.2f;
-        canvas.drawLine(ccx - r, deleteTagY - r, ccx + r, deleteTagY + r, deleteTagCross);
-        canvas.drawLine(ccx - r, deleteTagY + r, ccx + r, deleteTagY - r, deleteTagCross);
+        // The delete key's own icon, its point leading the way it flies. Drawn in the key labels'
+        // color with a thin halo of the opposite shade, so it shows over keys and the gaps between
+        // them on every theme (the gaps are dark on the silver theme's lower rows).
+        float size = 26f * density * scale;
+        boolean mirror = deleteTagDir > 0f;
+        int ink = mainTextPaint.getColor();
+        boolean darkInk = !KeyStylePreviewView.isLightColor(ink);
+        int halo = darkInk ? Color.WHITE : Color.BLACK;
+        int haloColor = Color.argb((int) (150 * alpha), Color.red(halo), Color.green(halo), Color.blue(halo));
+        float o = Math.max(1f, 1.2f * density * scale);
+        msBackspaceHalo.draw(canvas, cx - o, deleteTagY, size, haloColor, mirror);
+        msBackspaceHalo.draw(canvas, cx + o, deleteTagY, size, haloColor, mirror);
+        msBackspaceHalo.draw(canvas, cx, deleteTagY - o, size, haloColor, mirror);
+        msBackspaceHalo.draw(canvas, cx, deleteTagY + o, size, haloColor, mirror);
+        msBackspaceTag.draw(canvas, cx, deleteTagY,
+                size, Color.argb((int) (255 * alpha), Color.red(ink), Color.green(ink), Color.blue(ink)), mirror);
         postInvalidateOnAnimation();
     }
 
