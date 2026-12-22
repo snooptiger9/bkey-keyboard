@@ -1362,8 +1362,9 @@ public class BlackBerryKeyboardView extends View {
         return 44f * density * suggestionBarScale;
     }
 
+    /** One letter row's height: the rows share the fixed key area (see keyAreaHeightForScale). */
     private float getKeyRowHeight() {
-        return keyRowHeightForScale(fittedScale());
+        return keyRowsHeightForScale(fittedScale()) / (letterRowCount() + (numberRowShown ? NUMBER_ROW_HEIGHT : 0f));
     }
 
     private float getBottomRowHeight() {
@@ -1378,13 +1379,13 @@ public class BlackBerryKeyboardView extends View {
      * screen's height (landscape, small screens), as LatinIME and the BlackBerry keyboard do.
      */
     private float fittedScale() {
-        float keysAtOne = keyRowsHeightForScale(1f) + bottomRowHeightForScale(1f);
+        float keysAtOne = keyAreaHeightForScale(1f) + bottomRowHeightForScale(1f);
         float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
         float scale = keysAtOne <= 0f || maxKeys <= 0f ? keyboardScale
                 : Math.min(keyboardScale, Math.max(0.5f, maxKeys / keysAtOne));
         if (!oneHandedLayout) return scale;
         // Only the key rows give up the room, so the whole keyboard ends up 5% shorter.
-        float keys = keyRowsHeightForScale(scale) + bottomRowHeightForScale(scale);
+        float keys = keyAreaHeightForScale(scale) + bottomRowHeightForScale(scale);
         float total = contentHeightForScale(scale) + bottomSafeDp * density;
         return keys <= 0f ? scale : scale * (1f - (1f - ONE_HANDED_HEIGHT) * total / keys);
     }
@@ -1415,7 +1416,11 @@ public class BlackBerryKeyboardView extends View {
     // room under its keys shrinks from 5.5dp to 3dp on the default shape, and by the same share
     // (3/5.5) on every other shape. The bkey style has no gap there, so it stays as it is.
     private float numberRowGapPx() {
-        if (!numberRowShown || keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
+        return numberRowShown ? numberRowGapForStylePx() : 0f;
+    }
+
+    private float numberRowGapForStylePx() {
+        if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
         float under;
         if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
             under = materialBottomInsetDp(KeyType.CHAR, keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) * density;
@@ -1432,18 +1437,35 @@ public class BlackBerryKeyboardView extends View {
         return 4f * density;
     }
 
-    private int keyRowCount() {
-        return Math.max(3, rows.size() - 1);
+    /** The rows of letters (or symbols), without the number row and the bottom row. */
+    private int letterRowCount() {
+        return Math.max(3, rows.size() - 1 - (numberRowShown ? 1 : 0));
+    }
+
+    /** The always-on number row keeps its room on every page (the symbols pages included). */
+    private boolean numberRowRoomKept() {
+        return prefs.isNumberRowEnabled() && !isNumericFieldMode;
     }
 
     /** The number row's keys are a little shorter than the letter rows. */
     private static final float NUMBER_ROW_HEIGHT = 0.94f;
     private boolean numberRowShown;
 
-    /** All the rows above the bottom row, the number row's share included. */
+    /**
+     * The room above the bottom row, fixed as on Gboard and LatinIME: the keyboard keeps one height
+     * whatever page or field it shows, and the rows share it. With the always-on number row it holds
+     * that row, so the symbols pages (no number row) get taller rows; without it, the number row of a
+     * password field squeezes into the usual room.
+     */
+    private float keyAreaHeightForScale(float scale) {
+        boolean kept = numberRowRoomKept();
+        return keyRowHeightForScale(scale) * (letterRowCount() + (kept ? NUMBER_ROW_HEIGHT : 0f))
+                + (kept ? numberRowGapForStylePx() : 0f);
+    }
+
+    /** All the rows above the bottom row, the number row's share included (the area less its gap). */
     private float keyRowsHeightForScale(float scale) {
-        float rowsCount = keyRowCount() - (numberRowShown ? 1f - NUMBER_ROW_HEIGHT : 0f);
-        return keyRowHeightForScale(scale) * rowsCount;
+        return keyAreaHeightForScale(scale) - numberRowGapPx();
     }
 
     // Total height the real (committed) keyboard content needs at the given scale --
@@ -1594,7 +1616,7 @@ public class BlackBerryKeyboardView extends View {
         return isSplitKeyboardActive(widthPx) ? widthPx * 0.03f : SIDE_MARGIN_DP * density;
     }
 
-    private static final float SIDE_MARGIN_DP = 1.6f;
+    private static final float SIDE_MARGIN_DP = 1.7f;
 
     private static final float ENGLISH_ROW2_INDENT_KEYS = 0.5f;
 
