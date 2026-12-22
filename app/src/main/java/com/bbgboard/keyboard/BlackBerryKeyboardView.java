@@ -1448,7 +1448,7 @@ public class BlackBerryKeyboardView extends View {
 
     // A little room between the line under the suggestion bar and the first row of keys.
     private float barKeyGapPx() {
-        return 3.8f * density;
+        return 3.5f * density;
     }
 
     /** The rows of letters (or symbols), without the number row and the bottom row. */
