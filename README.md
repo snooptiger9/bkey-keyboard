@@ -37,7 +37,7 @@
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v342.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="Download bkey (APK)" height="56"></a>
 </p>
 
-<p align="center"><b>bkey Plus</b><br><sub>Adds GIF search, sticker pasting, verification-code suggestions and in-app updates. GitHub only</sub></p>
+<p align="center"><b>bkey Plus</b><br><sub>Adds GIF search, verification-code suggestions and in-app updates. GitHub only</sub></p>
 
 <p align="center">
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v342.apk"><img src="docs/images/badges/gh_plus_en.png" alt="Download bkey Plus (APK)" height="56"></a>
