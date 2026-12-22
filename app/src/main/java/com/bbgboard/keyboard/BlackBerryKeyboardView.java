@@ -1448,7 +1448,7 @@ public class BlackBerryKeyboardView extends View {
 
     // A little room between the line under the suggestion bar and the first row of keys.
     private float barKeyGapPx() {
-        return 3.9f * density;
+        return 3.8f * density;
     }
 
     /** The rows of letters (or symbols), without the number row and the bottom row. */
@@ -1893,7 +1893,8 @@ public class BlackBerryKeyboardView extends View {
     }
 
     public float getStripIconSizePx() {
-        return 23f * density * Math.min(1.15f, suggestionBarScale);
+        // 24dp at the default bar size, growing with the bar up to 27dp (smaller bars, smaller icons).
+        return density * Math.min(27f, 24f * suggestionBarScale / KeyboardPreferences.DEFAULT_SUGGESTION_BAR_SCALE);
     }
 
     public int getToolbarIconColor() {
@@ -5364,7 +5365,7 @@ public class BlackBerryKeyboardView extends View {
             // Same weight and size as the other toolbar icons.
             msIncognito.draw(canvas, rect.centerX(), rect.centerY(), getStripIconSizePx(), toolbarIconColor, false);
         } else {
-            msMenu.draw(canvas, rect.centerX(), rect.centerY(), 23f * density, toolbarIconColor, false);
+            msMenu.draw(canvas, rect.centerX(), rect.centerY(), getStripIconSizePx(), toolbarIconColor, false);
         }
     }
 
