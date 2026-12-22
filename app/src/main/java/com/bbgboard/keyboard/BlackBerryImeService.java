@@ -3282,17 +3282,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (kbToastView != null) { rootContainer.removeView(kbToastView); kbToastView = null; }
         TextView tv = new TextView(this);
         tv.setText(msg);
-        tv.setTextColor(Color.WHITE);
+        // Light key labels mean a dark theme: dark glass there, white glass on light themes.
+        boolean dark = Color.luminance(labelC()) > 0.5f;
+        tv.setTextColor(GlassToast.textColor(dark));
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         tv.setGravity(Gravity.CENTER);
         tv.setMaxLines(3);
         tv.setPadding(dp(16), dp(10), dp(16), dp(10));
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.parseColor("#F2111827"));
-        bg.setCornerRadius(dp(22));
-        bg.setStroke(dp(1), Color.parseColor("#4D60A5FA"));
-        tv.setBackground(bg);
+        tv.setBackground(GlassToast.background(getResources().getDisplayMetrics().density, 22, dark));
         tv.setElevation(dp(10));
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
