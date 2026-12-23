@@ -4330,7 +4330,8 @@ public class MainActivity extends Activity {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-        lp.bottomMargin = dp(40);
+        // Above the floating keyboard-test button (10dp up, 52dp tall), not over it.
+        lp.bottomMargin = dp(80);
         lp.leftMargin = dp(24);
         lp.rightMargin = dp(24);
         toastHost.addView(pill, lp);
@@ -5264,7 +5265,7 @@ public class MainActivity extends Activity {
         int theme = prefs.isAppDarkMode()
                 ? android.R.style.Theme_DeviceDefault_Dialog_Alert
                 : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
-        new android.app.AlertDialog.Builder(this, theme)
+        android.app.AlertDialog dialog = new android.app.AlertDialog.Builder(this, theme)
                 .setTitle(tr("تصفير إحصائيات الكتابة؟", "Reset typing stats?"))
                 .setMessage(tr("ترجع كل الأرقام وقائمة الأخطاء إلى الصفر. الكلمات المتعلّمة تبقى.",
                         "All counters and the typo list go back to zero. Learned words are kept."))
@@ -5274,7 +5275,10 @@ public class MainActivity extends Activity {
                     showCoolToast(tr("تم تصفير الإحصائيات", "Typing stats reset"), false);
                     reopenKeepingScroll(this::openStatsScreen);
                 })
-                .show();
+                .create();
+        // Some phones (Samsung) put alert dialogs at the bottom of the screen: this one sits in the middle.
+        if (dialog.getWindow() != null) dialog.getWindow().setGravity(Gravity.CENTER);
+        dialog.show();
     }
 
     private void openLink(String url) {
