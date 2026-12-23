@@ -1388,7 +1388,8 @@ public class BlackBerryKeyboardView extends View {
 
     /** The keys never take more than this part of the screen's height (LatinIME and BlackBerry: 46%). */
     private static final float MAX_KEYS_SCREEN_FRACTION = 0.46f;
-    /** On its side, the whole keyboard (toolbar, keys, the gap under them) at most half the screen. */
+    /** On a phone-sized screen held sideways, the whole keyboard (toolbar, keys, the gap under
+     *  them) at most half the screen. */
     private static final float LANDSCAPE_MAX_SCREEN_FRACTION = 0.5f;
 
     /**
@@ -1402,10 +1403,11 @@ public class BlackBerryKeyboardView extends View {
         float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
         float scale = perScale <= 0f || maxKeys <= 0f ? keyboardScale
                 : Math.min(keyboardScale, Math.max(0.5f, (maxKeys - keysAtZero) / perScale));
-        // On its side the whole keyboard takes at most half the screen, as on Gboard, so the
-        // app keeps the other half; a field open over the keys on a short screen lowers that.
+        // On a phone-sized screen held sideways the whole keyboard takes at most half the screen,
+        // as on Gboard, so the app keeps the other half; a field open over the keys on a short
+        // screen lowers that.
         int limit = maxHeightPx;
-        if (getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) {
+        if (shortScreenSideways()) {
             int half = Math.round(getResources().getDisplayMetrics().heightPixels * LANDSCAPE_MAX_SCREEN_FRACTION);
             limit = limit > 0 ? Math.min(limit, half) : half;
         }
@@ -1461,15 +1463,21 @@ public class BlackBerryKeyboardView extends View {
         return 50f * density * scale - landscapeGapCutPx();
     }
 
-    /** On its side the screen is short, so the gap between key rows shrinks (from about 11dp to
+    /** On a phone-sized screen held sideways the gap between key rows shrinks (from about 11dp to
      *  4dp on the default shape) while the keys keep their height, as LatinIME and Gboard do. */
     private static final float LANDSCAPE_GAP_CUT_DP = 7f;
 
     private float landscapeGapCutPx() {
         // The bkey style's keys fill their rows with no gap between them, so it has nothing to cut.
         if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
-        return getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
-                ? LANDSCAPE_GAP_CUT_DP * density : 0f;
+        return shortScreenSideways() ? LANDSCAPE_GAP_CUT_DP * density : 0f;
+    }
+
+    /** A phone-sized screen (a phone, or a foldable's outer screen) held sideways. A large screen
+     *  (a tablet, or a foldable opened) has room to spare on its side and keeps its usual layout. */
+    private boolean shortScreenSideways() {
+        android.content.res.Configuration c = getResources().getConfiguration();
+        return c.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE && c.smallestScreenWidthDp < 600;
     }
 
     private float extraBottomRowGapPx() {
