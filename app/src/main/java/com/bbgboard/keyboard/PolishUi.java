@@ -53,7 +53,7 @@ final class PolishUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Przytrzymaj swoją naklejkę, aby ją usunąć");
         TEXT.put("New sticker", "Nowa naklejka");
         TEXT.put("Type your sticker's words...", "Wpisz słowa naklejki...");
-        TEXT.put("Tap the sticker to change its color", "Dotknij naklejki, aby zmienić jej kolor");
+        TEXT.put("Tap to change color", "Dotknij, aby zmienić kolor");
         TEXT.put("My sticker", "Moja naklejka");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Przytrzymaj naklejkę, aby ją usunąć");
         TEXT.put("All stickers", "Wszystkie naklejki");

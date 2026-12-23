@@ -55,7 +55,7 @@ final class BanglaUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  মুছতে আপনার স্টিকারে দীর্ঘক্ষণ চাপুন");
         TEXT.put("New sticker", "নতুন স্টিকার");
         TEXT.put("Type your sticker's words...", "স্টিকারের কথা লিখুন...");
-        TEXT.put("Tap the sticker to change its color", "রং বদলাতে স্টিকারে ট্যাপ করুন");
+        TEXT.put("Tap to change color", "রং বদলাতে ট্যাপ করুন");
         TEXT.put("My sticker", "আমার স্টিকার");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  যেকোনো স্টিকার মুছতে দীর্ঘক্ষণ চাপুন");
         TEXT.put("All stickers", "সব স্টিকার");

@@ -71,7 +71,7 @@ final class SwahiliUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Bonyeza kibandiko chako kwa muda kukifuta");
         TEXT.put("New sticker", "Kibandiko kipya");
         TEXT.put("Type your sticker's words...", "Andika maneno ya kibandiko...");
-        TEXT.put("Tap the sticker to change its color", "Gusa kibandiko kubadilisha rangi yake");
+        TEXT.put("Tap to change color", "Gusa kubadilisha rangi");
         TEXT.put("My sticker", "Kibandiko changu");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Bonyeza kibandiko kwa muda kukifuta");
         TEXT.put("All stickers", "Vibandiko vyote");

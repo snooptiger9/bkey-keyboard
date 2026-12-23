@@ -55,7 +55,7 @@ final class HindiUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  हटाने के लिए अपने स्टिकर को देर तक दबाएँ");
         TEXT.put("New sticker", "नया स्टिकर");
         TEXT.put("Type your sticker's words...", "स्टिकर के शब्द लिखें...");
-        TEXT.put("Tap the sticker to change its color", "रंग बदलने के लिए स्टिकर पर टैप करें");
+        TEXT.put("Tap to change color", "रंग बदलने के लिए टैप करें");
         TEXT.put("My sticker", "मेरा स्टिकर");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  किसी भी स्टिकर को हटाने के लिए देर तक दबाएँ");
         TEXT.put("All stickers", "सभी स्टिकर");

@@ -71,7 +71,7 @@ final class GreekUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Πατήστε παρατεταμένα το αυτοκόλλητό σας για να το διαγράψετε");
         TEXT.put("New sticker", "Νέο αυτοκόλλητο");
         TEXT.put("Type your sticker's words...", "Γράψτε τις λέξεις του αυτοκόλλητου...");
-        TEXT.put("Tap the sticker to change its color", "Πατήστε το αυτοκόλλητο για να αλλάξετε το χρώμα του");
+        TEXT.put("Tap to change color", "Πατήστε για αλλαγή χρώματος");
         TEXT.put("My sticker", "Το αυτοκόλλητό μου");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Πατήστε παρατεταμένα ένα αυτοκόλλητο για να το διαγράψετε");
         TEXT.put("All stickers", "Όλα τα αυτοκόλλητα");

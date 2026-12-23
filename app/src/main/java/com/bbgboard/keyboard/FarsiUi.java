@@ -54,7 +54,7 @@ final class FarsiUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  برای حذف استیکر خود، آن را لمس کنید و نگه دارید");
         TEXT.put("New sticker", "استیکر جدید");
         TEXT.put("Type your sticker's words...", "متن استیکر را بنویسید...");
-        TEXT.put("Tap the sticker to change its color", "برای تغییر رنگ، روی استیکر بزنید");
+        TEXT.put("Tap to change color", "برای تغییر رنگ بزنید");
         TEXT.put("My sticker", "استیکر من");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  برای حذف هر استیکر، آن را لمس کنید و نگه دارید");
         TEXT.put("All stickers", "همه استیکرها");

@@ -249,7 +249,9 @@ public class KeyboardPreferences {
     }
 
     /** The longest text a sticker the user makes can have (in characters). */
-    public static final int MY_STICKER_MAX_CHARS = 30;
+    public static final int MY_STICKER_MAX_CHARS = 25;
+    /** Stickers made while the limit was 30 characters are kept. */
+    private static final int MY_STICKER_KEPT_MAX_CHARS = 30;
     private static final int MY_STICKERS_MAX = 60;
 
     /** Stickers the user wrote, newest first, as {words, color index}. Only the text is kept. */
@@ -262,7 +264,7 @@ public class KeyboardPreferences {
                 for (int i = 0; i < arr.length(); i++) {
                     JSONObject o = arr.optJSONObject(i);
                     if (o == null) continue;
-                    String t = cleanMyStickerText(o.optString("t", ""));
+                    String t = cleanMyStickerText(o.optString("t", ""), MY_STICKER_KEPT_MAX_CHARS);
                     if (t != null) list.add(new String[]{t, String.valueOf(o.optInt("i", 0))});
                 }
             }
@@ -274,7 +276,7 @@ public class KeyboardPreferences {
 
     /** Adds a sticker the user wrote at the top; false if the text is empty or too long. */
     public boolean addMySticker(String words, int color) {
-        String t = cleanMyStickerText(words);
+        String t = cleanMyStickerText(words, MY_STICKER_MAX_CHARS);
         if (t == null) return false;
         List<String[]> current = getMyStickers();
         removeSticker(current, t, color);
@@ -290,11 +292,11 @@ public class KeyboardPreferences {
         saveStickers("my_stickers_v1", current);
     }
 
-    /** One line of text, trimmed, 1 to MY_STICKER_MAX_CHARS characters; null if it isn't. */
-    static String cleanMyStickerText(String words) {
+    /** One line of text, trimmed, 1 to max characters; null if it isn't. */
+    static String cleanMyStickerText(String words, int max) {
         if (words == null) return null;
         String t = words.replace('\n', ' ').replace('\r', ' ').trim();
-        if (t.isEmpty() || t.codePointCount(0, t.length()) > MY_STICKER_MAX_CHARS) return null;
+        if (t.isEmpty() || t.codePointCount(0, t.length()) > max) return null;
         return t;
     }
 

@@ -54,7 +54,7 @@ final class UrduUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  حذف کرنے کے لیے اپنے اسٹیکر کو دیر تک دبائیں");
         TEXT.put("New sticker", "نیا اسٹیکر");
         TEXT.put("Type your sticker's words...", "اسٹیکر کے الفاظ لکھیں...");
-        TEXT.put("Tap the sticker to change its color", "رنگ بدلنے کے لیے اسٹیکر پر ٹیپ کریں");
+        TEXT.put("Tap to change color", "رنگ بدلنے کے لیے ٹیپ کریں");
         TEXT.put("My sticker", "میرا اسٹیکر");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  کسی بھی اسٹیکر کو حذف کرنے کے لیے دیر تک دبائیں");
         TEXT.put("All stickers", "تمام اسٹیکرز");

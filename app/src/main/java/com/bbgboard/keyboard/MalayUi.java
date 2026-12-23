@@ -53,7 +53,7 @@ final class MalayUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Tekan lama pelekat anda untuk memadamnya");
         TEXT.put("New sticker", "Pelekat baharu");
         TEXT.put("Type your sticker's words...", "Taip perkataan pelekat...");
-        TEXT.put("Tap the sticker to change its color", "Ketik pelekat untuk menukar warnanya");
+        TEXT.put("Tap to change color", "Ketik untuk tukar warna");
         TEXT.put("My sticker", "Pelekat saya");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Tekan lama mana-mana pelekat untuk memadamnya");
         TEXT.put("All stickers", "Semua pelekat");

@@ -53,7 +53,7 @@ final class RussianUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Нажмите и удерживайте свой стикер, чтобы удалить его");
         TEXT.put("New sticker", "Новый стикер");
         TEXT.put("Type your sticker's words...", "Введите слова для стикера...");
-        TEXT.put("Tap the sticker to change its color", "Нажмите на стикер, чтобы сменить цвет");
+        TEXT.put("Tap to change color", "Нажмите, чтобы сменить цвет");
         TEXT.put("My sticker", "Мой стикер");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Нажмите и удерживайте стикер, чтобы удалить его");
         TEXT.put("All stickers", "Все стикеры");

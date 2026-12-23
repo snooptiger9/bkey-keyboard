@@ -53,7 +53,7 @@ final class FilipinoUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Pindutin nang matagal ang sticker mo para burahin");
         TEXT.put("New sticker", "Bagong sticker");
         TEXT.put("Type your sticker's words...", "I-type ang mga salita ng sticker...");
-        TEXT.put("Tap the sticker to change its color", "I-tap ang sticker para palitan ang kulay");
+        TEXT.put("Tap to change color", "I-tap para palitan ang kulay");
         TEXT.put("My sticker", "Sticker ko");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Pindutin nang matagal ang sticker para burahin");
         TEXT.put("All stickers", "Lahat ng sticker");

@@ -53,7 +53,7 @@ final class RomanianUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Ține apăsat autocolantul tău pentru a-l șterge");
         TEXT.put("New sticker", "Autocolant nou");
         TEXT.put("Type your sticker's words...", "Scrie cuvintele autocolantului...");
-        TEXT.put("Tap the sticker to change its color", "Atinge autocolantul pentru a-i schimba culoarea");
+        TEXT.put("Tap to change color", "Atinge pentru a schimba culoarea");
         TEXT.put("My sticker", "Autocolantul meu");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Ține apăsat un autocolant pentru a-l șterge");
         TEXT.put("All stickers", "Toate autocolantele");

@@ -331,7 +331,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private ModernIconView stickerSaveBtn;
     private int stickerMakeColor;
     private int stickerMakeGen;
-    private static final int STICKER_MAKE_ROW_DP = 74;
+    private static final int STICKER_MAKE_ROW_DP = 62;
+    private FrameLayout stickerMakeStage;
     /** The preview's height, and the share of the drawn sticker it is shown at: one word shows
      *  as large as each of two lines did in the old, larger preview, and longer words shrink to fit. */
     private static final int STICKER_PREVIEW_DP = 42;
@@ -1119,20 +1120,23 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // X's left edge to the field's right edge. The sticker is drawn without its clear margin,
         // so it fills the preview's height.
         stickerMakeRow.setBackground(gifFloatingPillBg());
-        LinearLayout.LayoutParams lpPreview = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_PREVIEW_DP));
-        lpPreview.topMargin = dp(5);
-        stickerMakeRow.addView(stickerMakePreview, lpPreview);
+        // The sticker in the middle, the short hint beside it at the start (left, or right in
+        // Arabic, Persian and Urdu), so the hint takes no row of its own.
+        stickerMakeStage = new FrameLayout(this);
+        stickerMakeStage.addView(stickerMakePreview, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         stickerMakeHint = new TextView(this);
-        stickerMakeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
+        stickerMakeHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f);
         stickerMakeHint.setMaxLines(1);
         stickerMakeHint.setEllipsize(android.text.TextUtils.TruncateAt.END);
         stickerMakeHint.setIncludeFontPadding(false);
-        // At the field's left, inside it. The full width keeps Arabic text from running past the edge.
-        stickerMakeHint.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
-        stickerMakeHint.setPadding(dp(10), 0, dp(10), 0);
-        LinearLayout.LayoutParams lpHint = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lpHint.topMargin = dp(3);
-        stickerMakeRow.addView(stickerMakeHint, lpHint);
+        FrameLayout.LayoutParams lpHint = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.START | Gravity.CENTER_VERTICAL);
+        lpHint.setMarginStart(dp(10));
+        stickerMakeStage.addView(stickerMakeHint, lpHint);
+        LinearLayout.LayoutParams lpStage = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_PREVIEW_DP));
+        lpStage.topMargin = dp(5);
+        stickerMakeRow.addView(stickerMakeStage, lpStage);
         LinearLayout.LayoutParams lpMakeRow = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_MAKE_ROW_DP - 10));
         // Its left edge lines up with the X's square under it.
         lpMakeRow.setMargins(dp(6) + (dp(40) - dp(33)) / 2, dp(8), dp(10), dp(2));
@@ -2174,11 +2178,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         ViewGroup.LayoutParams lr = stickerMakeRow.getLayoutParams();
         lr.height = row - dp(10);
         stickerMakeRow.setLayoutParams(lr);
-        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) stickerMakePreview.getLayoutParams();
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) stickerMakeStage.getLayoutParams();
         lp.height = full ? dp(STICKER_PREVIEW_DP) : row - dp(10) - dp(8);
         lp.topMargin = full ? dp(5) : dp(4);
-        stickerMakePreview.setLayoutParams(lp);
-        if (stickerMakeHint != null) stickerMakeHint.setVisibility(full ? View.VISIBLE : View.GONE);
+        stickerMakeStage.setLayoutParams(lp);
     }
 
     /** The window's background: clear, except the navigation bar's strip at the bottom. */
@@ -8092,8 +8095,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final int gen = ++stickerMakeGen;
         // In the keyboard's current language, which can change while the field is open.
         if (stickerMakeHint != null) {
-            stickerMakeHint.setText(uiText("اضغط على الملصق لتغيير لونه",
-                    "Tap the sticker to change its color", "Toca el sticker para cambiar su color"));
+            stickerMakeHint.setText(uiText("اضغط لتغيير اللون", "Tap to change color", "Toca para cambiar el color"));
+            stickerMakeStage.setLayoutDirection(keyboardView != null && keyboardView.isRtlScript()
+                    ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         }
         stickerMakePreview.setAlpha(sample ? 0.35f : 1f);
         if (stickerSaveBtn != null) {
@@ -8125,6 +8129,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         m.setScale(sc, sc);
         m.postTranslate(Math.round((vw - bw * sc) / 2f), Math.round((vh - bh * sc) / 2f));
         stickerMakePreview.setImageMatrix(m);
+        // The hint keeps to the space beside the sticker, so the two never overlap.
+        if (stickerMakeHint != null) {
+            int room = Math.round((vw - bw * sc) / 2f) - dp(16);
+            stickerMakeHint.setMaxWidth(Math.max(dp(40), room));
+            stickerMakeHint.setVisibility(room >= dp(40) ? View.VISIBLE : View.INVISIBLE);
+        }
     }
 
     /** Arabic and English are always searched, plus the language being typed. */

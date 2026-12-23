@@ -53,7 +53,7 @@ final class CzechUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Nálepku smažete dlouhým stisknutím");
         TEXT.put("New sticker", "Nová nálepka");
         TEXT.put("Type your sticker's words...", "Napište slova nálepky...");
-        TEXT.put("Tap the sticker to change its color", "Klepnutím na nálepku změníte barvu");
+        TEXT.put("Tap to change color", "Klepnutím změníte barvu");
         TEXT.put("My sticker", "Moje nálepka");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Nálepku smažete dlouhým stisknutím");
         TEXT.put("All stickers", "Všechny nálepky");

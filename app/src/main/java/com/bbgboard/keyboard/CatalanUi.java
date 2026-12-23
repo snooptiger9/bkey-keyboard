@@ -53,7 +53,7 @@ final class CatalanUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Mantén premut el teu adhesiu per suprimir-lo");
         TEXT.put("New sticker", "Adhesiu nou");
         TEXT.put("Type your sticker's words...", "Escriu les paraules de l'adhesiu...");
-        TEXT.put("Tap the sticker to change its color", "Toca l'adhesiu per canviar-ne el color");
+        TEXT.put("Tap to change color", "Toca per canviar el color");
         TEXT.put("My sticker", "El meu adhesiu");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Mantén premut un adhesiu per suprimir-lo");
         TEXT.put("All stickers", "Tots els adhesius");

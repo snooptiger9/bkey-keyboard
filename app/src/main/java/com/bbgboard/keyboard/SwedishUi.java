@@ -53,7 +53,7 @@ final class SwedishUi {
         TEXT.put("  •  Long-press your sticker to delete it", "  •  Håll ned ditt klistermärke för att radera det");
         TEXT.put("New sticker", "Nytt klistermärke");
         TEXT.put("Type your sticker's words...", "Skriv orden för klistermärket...");
-        TEXT.put("Tap the sticker to change its color", "Tryck på klistermärket för att byta färg");
+        TEXT.put("Tap to change color", "Tryck för att byta färg");
         TEXT.put("My sticker", "Mitt klistermärke");
         TEXT.put("  •  Long-press any sticker to delete it", "  •  Håll ned ett klistermärke för att radera det");
         TEXT.put("All stickers", "Alla klistermärken");
