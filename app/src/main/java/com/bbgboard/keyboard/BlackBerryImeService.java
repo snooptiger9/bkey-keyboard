@@ -321,6 +321,26 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private static final int STICKER_MAKE_ROW_DP = 92;
     private HorizontalScrollView emojiSearchResultsScroll;
     private LinearLayout emojiSearchResultsRow;
+    // Translation (bkey Plus), as on Gboard: the search bar's field takes the words, its first row
+    // holds the two languages, and the translation goes straight into the app's field. Only the
+    // field's text is sent, to MyMemory, and only while the bar is open.
+    private boolean translateMode = false;
+    private LinearLayout translateLangRow;
+    private TextView translateFromChip;
+    private TextView translateToChip;
+    private ModernIconView translateSwapBtn;
+    private ModernIconView translateFieldIcon;
+    /** The text the bar last put in the app's field this time (a leading space included), so the
+     *  next translation replaces it; null when none. */
+    private String translateShown;
+    /** The words translateShown was translated from. */
+    private String translateShownFor;
+    private int translateGen;
+    private boolean translateSendWhenReady;
+    private long translateErrorToastAt;
+    private final Runnable translateRunnable = this::runTranslation;
+    /** The consent card and the language list, in the place of the keys. */
+    private LinearLayout translateSheet;
     private final java.util.Map<String, EmojiSearch.Index> emojiSearchIndexes = new java.util.HashMap<>();
     private long lastSpaceTapTime = 0L;
     private boolean numericFieldActive = false;
@@ -1063,6 +1083,33 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiSearchResultsScroll.setVisibility(View.GONE);
         searchCol.addView(emojiSearchResultsScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SEARCH_ROW_DP)));
 
+        // Translating: the language typed in, a swap, and the language translated into.
+        translateLangRow = new LinearLayout(this);
+        translateLangRow.setOrientation(LinearLayout.HORIZONTAL);
+        translateLangRow.setGravity(Gravity.CENTER_VERTICAL);
+        translateLangRow.setPadding(dp(6), 0, dp(10), 0);
+        translateLangRow.setVisibility(View.GONE);
+        translateFromChip = translateChip();
+        translateFromChip.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            switchTranslateSource();
+        });
+        translateLangRow.addView(translateFromChip, new LinearLayout.LayoutParams(0, dp(36), 1f));
+        translateSwapBtn = new ModernIconView(this, ModernIconView.ICON_SWAP, labelC(), Color.TRANSPARENT);
+        translateSwapBtn.setContentDescription("Swap languages");
+        translateSwapBtn.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            swapTranslateLanguages();
+        });
+        translateLangRow.addView(translateSwapBtn, new LinearLayout.LayoutParams(dp(44), dp(30)));
+        translateToChip = translateChip();
+        translateToChip.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            showTranslateLanguages();
+        });
+        translateLangRow.addView(translateToChip, new LinearLayout.LayoutParams(0, dp(36), 1f));
+        searchCol.addView(translateLangRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SEARCH_ROW_DP)));
+
         // Writing a sticker: a live preview above the field; a tap on it changes the color.
         stickerMakeRow = new LinearLayout(this);
         stickerMakeRow.setOrientation(LinearLayout.VERTICAL);
@@ -1141,6 +1188,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout.LayoutParams lpMag = new LinearLayout.LayoutParams(dp(29), dp(29));
         lpMag.rightMargin = dp(10);
         gifBarRow.addView(searchFieldIcon, lpMag);
+
+        translateFieldIcon = new ModernIconView(this, ModernIconView.ICON_TRANSLATE, labelC(), Color.TRANSPARENT);
+        translateFieldIcon.setStyle(0.9f, 1.7f);
+        translateFieldIcon.setVisibility(View.GONE);
+        LinearLayout.LayoutParams lpTr = new LinearLayout.LayoutParams(dp(29), dp(29));
+        lpTr.rightMargin = dp(10);
+        gifBarRow.addView(translateFieldIcon, lpTr);
 
         // Writing a sticker: a check at the field's end saves it (Enter does too).
         stickerSaveBtn = new ModernIconView(this, ModernIconView.ICON_CHECK, labelC(), Color.TRANSPARENT);
@@ -1256,10 +1310,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.exitSymbolsIfActive();
         }
 
+        hideTranslateSheet();
         if (gifSearchFocused) {
             gifSearchFocused = false;
             emojiSearchMode = false;
             stickerMakeMode = false;
+            if (translateMode) {
+                // A new field: what was translated stays in the old one.
+                endTranslateSession();
+                gifQueryBuilder.setLength(0);
+            }
             applySearchBarMode();
             if (gifSearchBar != null) gifSearchBar.setVisibility(View.GONE);
             if (keyboardView != null) {
@@ -2023,7 +2083,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** Height of the search bar: one row for GIF, two (emoji results above the field) for emoji. */
     private int searchBarHeightPx() {
         if (stickerMakeMode) return dp(SEARCH_ROW_DP + STICKER_MAKE_ROW_DP);
-        return dp(emojiSearchMode ? SEARCH_ROW_DP * 2 - 4 : SEARCH_ROW_DP);
+        return dp(emojiSearchMode || translateMode ? SEARCH_ROW_DP * 2 - 4 : SEARCH_ROW_DP);
     }
 
     private void applyNavigationBarColor() {
@@ -2353,6 +2413,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         try {
             dismissClipMenu();
             if (gifSearchFocused) closeGifSearchKeyboard(false);
+            hideTranslateSheet();
             if (gifPanelShown) hideGifPanel();
             hideKaomojiPanel();
             boolean wasDrawer = drawerOrGifShowing();
@@ -2460,6 +2521,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             case StripTools.SHARE: return uiText("مشاركة", "Share", "Compartir");
             case StripTools.GIF: return "GIF";
             case StripTools.STICKERS: return uiText("ملصقات", "Stickers", "Stickers");
+            case StripTools.TRANSLATE: return uiText("ترجمة", "Translate", "Traducir");
             default: return uiText("تحرير النص", "Text editing", "Edición de texto");
         }
     }
@@ -2471,12 +2533,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (StripTools.EMOJI.equals(id)) return !passwordFieldActive && !numericFieldActive;
         // Stickers are images: only where the app takes them, like the sticker tab.
         if (StripTools.STICKERS.equals(id)) return stickerMime() != null;
+        if (StripTools.TRANSLATE.equals(id)) return translateUnavailableReason() == null;
         return !StripTools.GIF.equals(id) || editorAcceptsGif();
     }
 
-    /** GIF and stickers stay pressable while grey, to say why they can't be used here. */
+    /** GIF, stickers and translation stay pressable while grey, to say why they can't be used here. */
     private static boolean explainsWhenGrey(String id) {
-        return StripTools.GIF.equals(id) || StripTools.STICKERS.equals(id);
+        return StripTools.GIF.equals(id) || StripTools.STICKERS.equals(id) || StripTools.TRANSLATE.equals(id);
     }
 
     private boolean toolSwitchedOn(String id) {
@@ -2566,6 +2629,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     onToggleEmoji();
                     showGifPanel();
                     break;
+                case StripTools.TRANSLATE: toggleTranslate(); break;
                 default: break;
             }
         } catch (Exception e) {
@@ -4170,6 +4234,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         justLearnedWord = null;   // typing on: the word learned last was kept
         if (gifSearchFocused) {
             gifQueryBuilder.append(text);
+            if (translateMode && !TranslateClient.fitsOneRequest(gifQueryBuilder.toString())) {
+                // One translation takes a few sentences at most: letters past it aren't taken.
+                gifQueryBuilder.setLength(gifQueryBuilder.length() - text.length());
+                return;
+            }
             if (stickerMakeMode) {
                 // A sticker holds a short line: letters past the limit aren't taken.
                 int max = KeyboardPreferences.MY_STICKER_MAX_CHARS;
@@ -4941,6 +5010,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (voiceController != null && voiceController.isListening()) voiceController.cancel();
         finishRomanComposing();
         if (gifSearchFocused) {
+            if (translateMode) {
+                translateEnter();
+                return;
+            }
             closeGifSearchKeyboard(true);
             return;
         }
@@ -4956,7 +5029,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (ctx[0].indexOf('@') > 0) lastLearnedEmail = ctx[0];
         }
         langSwitchWord = null;
+        performEnterAction(ic);
+        refreshPredictions();
+    }
 
+    /** What Enter does in the app's field: the app's own action (send, search...), a new line in
+     *  a multi-line field, or the Enter key itself. */
+    private void performEnterAction(InputConnection ic) {
         EditorInfo info = getCurrentInputEditorInfo();
         int actionId = info != null ? (info.imeOptions & EditorInfo.IME_MASK_ACTION) : EditorInfo.IME_ACTION_NONE;
         boolean noEnterAction = info != null && (info.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) != 0;
@@ -4974,7 +5053,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             ic.sendKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER));
             ic.sendKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER));
         }
-        refreshPredictions();
     }
 
     /** A text field that takes several lines (chats, notes, mail bodies). Terminals (no input
@@ -7241,6 +7319,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifBarRowView != null) gifBarRowView.setBackground(gifFloatingPillBg());
         if (searchFieldIcon != null) searchFieldIcon.setColors(labelC(), Color.TRANSPARENT);
         if (stickerSaveBtn != null) stickerSaveBtn.setColors(labelC(), Color.TRANSPARENT);
+        if (translateFieldIcon != null) translateFieldIcon.setColors(labelC(), Color.TRANSPARENT);
+        if (translateSwapBtn != null) translateSwapBtn.setColors(labelC(), Color.TRANSPARENT);
+        for (TextView chip : new TextView[]{translateFromChip, translateToChip}) {
+            if (chip == null) continue;
+            chip.setTextColor(labelC());
+            chip.setBackground(gifFloatingPillBg());
+        }
         if (stickerMakeHint != null) stickerMakeHint.setTextColor(subC());
         if (stickerMakeRow != null) stickerMakeRow.setBackground(gifFloatingPillBg());
         if (gifCancelBtnView != null) {
@@ -7255,7 +7340,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchFocused = true;
         refreshGifSearchBarColors();
         gifQueryBuilder.setLength(0);
-        if (!emojiSearchMode && !stickerMakeMode && gifLastQuery != null) gifQueryBuilder.append(gifLastQuery);
+        if (!emojiSearchMode && !stickerMakeMode && !translateMode && gifLastQuery != null) gifQueryBuilder.append(gifLastQuery);
         updateGifQueryDisplay();
 
         keyboardView.exitSymbolsIfActive();
@@ -7292,8 +7377,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchFocused = false;
         final boolean wasEmojiSearch = emojiSearchMode;
         final boolean wasStickerMake = stickerMakeMode;
+        final boolean wasTranslate = translateMode;
         emojiSearchMode = false;
         stickerMakeMode = false;
+        if (wasTranslate) endTranslateSession();
         applySearchBarMode();
         applyNavigationBarColor();
         String typed = gifQueryBuilder.toString().trim();
@@ -7304,11 +7391,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 ((FrameLayout.LayoutParams) lp).topMargin = 0;
                 keyboardView.setLayoutParams(lp);
             }
-            keyboardView.setVisibility(View.GONE);
+            // Translating was opened over the keys, so they stay; the other fields go back to
+            // the emoji window they came from.
+            if (!wasTranslate) keyboardView.setVisibility(View.GONE);
         }
-        if (emojiDrawerView != null) emojiDrawerView.setVisibility(View.VISIBLE);
+        if (emojiDrawerView != null && !wasTranslate) emojiDrawerView.setVisibility(View.VISIBLE);
         applyNavigationBarColor();
-        if (wasStickerMake) {
+        if (wasTranslate) {
+            // What was translated stays in the app's field.
+            gifQueryBuilder.setLength(0);
+            refreshPredictions();
+        } else if (wasStickerMake) {
             // Enter or the check saves the words as a sticker; X (which empties them) doesn't.
             if (runSearch && keyboardPrefs.addMySticker(typed, stickerMakeColor)) fillStickerGrid();
             gifQueryBuilder.setLength(0);
@@ -7332,7 +7425,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifQueryDisplay == null) return;
         String q = gifQueryBuilder.toString();
         if (q.isEmpty()) {
-            gifQueryDisplay.setText(stickerMakeMode
+            gifQueryDisplay.setText(translateMode
+                    ? uiText("اكتب للترجمة...", "Type to translate...", "Escribe para traducir...")
+                    : stickerMakeMode
                     ? uiText("اكتب كلمات الملصق...", "Type your sticker's words...", "Escribe las palabras del sticker...")
                     : emojiSearchMode
                     ? uiText("ابحث عن إيموجي...", "Search emoji...", "Buscar emoji...")
@@ -7344,6 +7439,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         if (emojiSearchMode) refreshEmojiSearchResults();
         if (stickerMakeMode) refreshStickerMakePreview();
+        if (translateMode) {
+            refreshTranslateChips();
+            scheduleTranslation();
+        }
     }
 
     private void openEmojiSearchKeyboard() {
@@ -7367,8 +7466,410 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         if (!emojiSearchMode && emojiSearchResultsRow != null) emojiSearchResultsRow.removeAllViews();
         if (stickerMakeRow != null) stickerMakeRow.setVisibility(stickerMakeMode ? View.VISIBLE : View.GONE);
-        if (searchFieldIcon != null) searchFieldIcon.setVisibility(stickerMakeMode ? View.GONE : View.VISIBLE);
+        if (translateLangRow != null) translateLangRow.setVisibility(translateMode ? View.VISIBLE : View.GONE);
+        if (translateFieldIcon != null) translateFieldIcon.setVisibility(translateMode ? View.VISIBLE : View.GONE);
+        if (searchFieldIcon != null) searchFieldIcon.setVisibility(stickerMakeMode || translateMode ? View.GONE : View.VISIBLE);
         if (stickerSaveBtn != null) stickerSaveBtn.setVisibility(stickerMakeMode ? View.VISIBLE : View.GONE);
+    }
+
+    // ---- Translation (bkey Plus) ----
+
+    /** Every language the bar translates between: all of the keyboard's languages. */
+    private static final String[] TRANSLATE_LANGS = {
+            KeyboardPreferences.LANG_AR, KeyboardPreferences.LANG_EN, KeyboardPreferences.LANG_ES,
+            KeyboardPreferences.LANG_FR, KeyboardPreferences.LANG_DE, KeyboardPreferences.LANG_IT,
+            KeyboardPreferences.LANG_PT, KeyboardPreferences.LANG_PT_BR, KeyboardPreferences.LANG_RU,
+            KeyboardPreferences.LANG_UK, KeyboardPreferences.LANG_TR, KeyboardPreferences.LANG_FA,
+            KeyboardPreferences.LANG_UR, KeyboardPreferences.LANG_HI, KeyboardPreferences.LANG_BN,
+            KeyboardPreferences.LANG_ID, KeyboardPreferences.LANG_MS, KeyboardPreferences.LANG_FIL,
+            KeyboardPreferences.LANG_NL, KeyboardPreferences.LANG_PL, KeyboardPreferences.LANG_RO,
+            KeyboardPreferences.LANG_CS, KeyboardPreferences.LANG_CA, KeyboardPreferences.LANG_SV,
+            KeyboardPreferences.LANG_SW, KeyboardPreferences.LANG_EL};
+
+    /** Why translation can't be used in this field right now, or null when it can. */
+    private String translateUnavailableReason() {
+        if (passwordFieldActive) {
+            return uiText("الترجمة غير متاحة في حقول كلمات المرور",
+                    "Translation isn't available in password fields",
+                    "La traducción no está disponible en campos de contraseña");
+        }
+        if (numericFieldActive) {
+            return uiText("الترجمة غير متاحة في حقول الأرقام",
+                    "Translation isn't available in number fields",
+                    "La traducción no está disponible en campos numéricos");
+        }
+        if (keyboardPrefs.isIncognitoMode()) {
+            return uiText("الترجمة متوقفة في وضع الخصوصية",
+                    "Translation is off in incognito mode",
+                    "La traducción está desactivada en modo incógnito");
+        }
+        return null;
+    }
+
+    /** The translate tool: opens the bar over the keys (asking once first), or closes it. */
+    private void toggleTranslate() {
+        if (!BuildConfig.OTP_FEATURES_ENABLED || keyboardView == null || gifSearchBar == null) return;
+        if (translateMode) {
+            closeGifSearchKeyboard(false);
+            return;
+        }
+        String reason = translateUnavailableReason();
+        if (reason != null) {
+            showKbToast(reason);
+            return;
+        }
+        if (!keyboardPrefs.isTranslateConsented()) {
+            showTranslateConsent();
+            return;
+        }
+        showKeyboardMain();
+        // Words being put together in the app's field are finished first, so the translation
+        // never lands inside one.
+        finishRomanComposing();
+        finishBanglaComposing();
+        InputConnection ic = getCurrentInputConnection();
+        if (ic != null) ic.finishComposingText();
+        emojiSearchMode = false;
+        stickerMakeMode = false;
+        translateMode = true;
+        translateShown = null;
+        translateShownFor = null;
+        translateSendWhenReady = false;
+        applySearchBarMode();
+        openGifSearchKeyboard();
+    }
+
+    /** Leaves translating: nothing more is sent, and what was translated stays in the app's field. */
+    private void endTranslateSession() {
+        translateMode = false;
+        uiHandler.removeCallbacks(translateRunnable);
+        translateGen++;
+        translateSendWhenReady = false;
+        translateShown = null;
+        translateShownFor = null;
+        hideTranslateSheet();
+    }
+
+    private String translateFrom() {
+        return keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
+    }
+
+    /** The language chosen last; else the keyboard's other language; else English (Arabic from English). */
+    private String translateTo() {
+        String from = translateFrom();
+        String saved = keyboardPrefs.getTranslateTarget();
+        if (!saved.isEmpty() && !saved.equals(from) && Arrays.asList(TRANSLATE_LANGS).contains(saved)) return saved;
+        String partner = keyboardPrefs.multilingualPartner(from);
+        for (String c : keyboardPrefs.getEnabledLanguages()) {
+            if (!c.equals(from) && !c.equals(partner)) return c;
+        }
+        return KeyboardPreferences.LANG_EN.equals(from) ? KeyboardPreferences.LANG_AR : KeyboardPreferences.LANG_EN;
+    }
+
+    /** The words and the two languages a translation is for. */
+    private String translateKey(String words) {
+        return words + '\u0000' + translateFrom() + '|' + translateTo();
+    }
+
+    private TextView translateChip() {
+        TextView t = new TextView(this);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        t.setTextColor(labelC());
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(true);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        t.setIncludeFontPadding(false);
+        t.setPadding(dp(10), 0, dp(10), 0);
+        t.setBackground(gifFloatingPillBg());
+        return t;
+    }
+
+    private void refreshTranslateChips() {
+        if (translateFromChip == null || translateToChip == null) return;
+        translateFromChip.setText(BlackBerryKeyboardView.languageDisplayName(translateFrom()));
+        translateToChip.setText(BlackBerryKeyboardView.languageDisplayName(translateTo()));
+    }
+
+    /** Waits for a short pause in the typing, then translates; an answer to older words is dropped. */
+    private void scheduleTranslation() {
+        uiHandler.removeCallbacks(translateRunnable);
+        String words = gifQueryBuilder.toString().trim();
+        if (words.isEmpty()) {
+            translateGen++;
+            applyTranslation("", null);
+            return;
+        }
+        if (translateKey(words).equals(translateShownFor)) return;
+        translateGen++;
+        uiHandler.postDelayed(translateRunnable, 400);
+    }
+
+    private void runTranslation() {
+        final String words = gifQueryBuilder.toString().trim();
+        if (!translateMode || words.isEmpty()) return;
+        final String key = translateKey(words);
+        final int gen = translateGen;
+        TranslateClient.translate(words, translateFrom(), translateTo(), (out, error) -> {
+            if (gen != translateGen || !translateMode) return;
+            if (error != TranslateClient.OK) {
+                translateSendWhenReady = false;
+                showTranslateError(error);
+                return;
+            }
+            applyTranslation(out, key);
+            if (translateSendWhenReady) {
+                translateSendWhenReady = false;
+                sendTranslation();
+            }
+        });
+    }
+
+    /** Puts the translation in the app's field, in place of the one shown before. If the field
+     *  changed around it since (the user moved or typed there), that one is left as it is and
+     *  the new one starts again after it. */
+    private void applyTranslation(String text, String key) {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        ic.beginBatchEdit();
+        try {
+            if (translateShown != null) {
+                CharSequence before = ic.getTextBeforeCursor(translateShown.length(), 0);
+                if (before != null && before.toString().equals(translateShown)) {
+                    ic.deleteSurroundingText(translateShown.length(), 0);
+                }
+                translateShown = null;
+            }
+            String out = text;
+            if (!out.isEmpty()) {
+                // Separated from the text already there by a space.
+                CharSequence prev = ic.getTextBeforeCursor(1, 0);
+                if (prev != null && prev.length() == 1 && !Character.isWhitespace(prev.charAt(0))) out = " " + out;
+                ic.commitText(out, 1);
+                translateShown = out;
+            }
+            translateShownFor = key;
+        } finally {
+            ic.endBatchEdit();
+        }
+        invalidateTextCache();
+    }
+
+    /** Enter while translating: sends the translation as the app's Enter would, then clears the
+     *  field for the next message. Words not translated yet are translated first. */
+    private void translateEnter() {
+        String words = gifQueryBuilder.toString().trim();
+        if (words.isEmpty()) {
+            InputConnection ic = getCurrentInputConnection();
+            if (ic != null) performEnterAction(ic);
+            return;
+        }
+        if (translateKey(words).equals(translateShownFor)) {
+            sendTranslation();
+            return;
+        }
+        translateSendWhenReady = true;
+        uiHandler.removeCallbacks(translateRunnable);
+        translateGen++;
+        runTranslation();
+    }
+
+    private void sendTranslation() {
+        InputConnection ic = getCurrentInputConnection();
+        if (ic == null) return;
+        performEnterAction(ic);
+        startNewTranslation();
+    }
+
+    /** Keeps what was translated in the app's field and empties the bar's field for new words. */
+    private void startNewTranslation() {
+        uiHandler.removeCallbacks(translateRunnable);
+        translateGen++;
+        translateSendWhenReady = false;
+        translateShown = null;
+        translateShownFor = null;
+        gifQueryBuilder.setLength(0);
+        updateGifQueryDisplay();
+    }
+
+    /** The language typed in follows the keyboard: a tap moves to its next language. */
+    private void switchTranslateSource() {
+        String from = translateFrom();
+        String partner = keyboardPrefs.multilingualPartner(from);
+        int others = 0;
+        for (String c : keyboardPrefs.getEnabledLanguages()) if (!c.equals(from) && !c.equals(partner)) others++;
+        if (others == 0) {
+            showKbToast(uiText("أضف لغات أخرى من إعدادات اللغات لتكتب بها",
+                    "Add more languages in the language settings to type in them",
+                    "Añade más idiomas en los ajustes de idioma para escribir en ellos"));
+            return;
+        }
+        startNewTranslation();
+        keyboardView.switchToNextLanguage();
+    }
+
+    /** Swaps the two languages: the keyboard switches to the one translated into. */
+    private void swapTranslateLanguages() {
+        String from = translateFrom();
+        String to = translateTo();
+        if (!keyboardPrefs.getEnabledLanguages().contains(to) || to.equals(keyboardPrefs.multilingualPartner(from))) {
+            String name = BlackBerryKeyboardView.languageDisplayName(to);
+            showKbToast(uiText("أضف " + name + " إلى لغات الكيبورد لتكتب بها",
+                    "Add " + name + " to the keyboard's languages to type in it",
+                    "Añade " + name + " a los idiomas del teclado para escribir en él"));
+            return;
+        }
+        startNewTranslation();
+        keyboardPrefs.setTranslateTarget(from);
+        keyboardView.switchToLanguage(to);
+        refreshTranslateChips();
+    }
+
+    private void showTranslateError(int error) {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - translateErrorToastAt < 3000) return;
+        translateErrorToastAt = now;
+        if (error == TranslateClient.ERROR_NETWORK) {
+            showKbToast(uiText("لا يوجد اتصال بالإنترنت للترجمة",
+                    "No internet connection for translation", "Sin conexión a internet para traducir"));
+        } else if (error == TranslateClient.ERROR_LIMIT) {
+            showKbToast(uiText("انتهى حد الترجمة المجاني لهذا اليوم",
+                    "Today's free translation limit is used up", "Se agotó el límite gratuito de traducción de hoy"));
+        } else {
+            showKbToast(uiText("تعذّرت الترجمة، حاول مرة أخرى",
+                    "Couldn't translate, try again", "No se pudo traducir, inténtalo de nuevo"));
+        }
+    }
+
+    /** Opens the consent card or the language list in the place of the keys, below the bar if it is open. */
+    private LinearLayout openTranslateSheet() {
+        if (rootContainer == null || keyboardView == null) return null;
+        if (translateSheet == null) {
+            translateSheet = new LinearLayout(this);
+            translateSheet.setOrientation(LinearLayout.VERTICAL);
+            translateSheet.setClickable(true);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(260));
+            lp.gravity = Gravity.TOP;
+            rootContainer.addView(translateSheet, lp);
+        }
+        translateSheet.removeAllViews();
+        setShellBackground(translateSheet);
+        matchDrawerHeightToKeyboard(translateSheet);
+        ViewGroup.LayoutParams lp = translateSheet.getLayoutParams();
+        if (lp instanceof FrameLayout.LayoutParams) {
+            ((FrameLayout.LayoutParams) lp).topMargin = translateMode ? searchBarHeightPx() : 0;
+            translateSheet.setLayoutParams(lp);
+        }
+        keyboardView.setVisibility(View.GONE);
+        translateSheet.setVisibility(View.VISIBLE);
+        translateSheet.bringToFront();
+        return translateSheet;
+    }
+
+    private void hideTranslateSheet() {
+        if (translateSheet == null || translateSheet.getVisibility() != View.VISIBLE) return;
+        translateSheet.setVisibility(View.GONE);
+        translateSheet.removeAllViews();
+        if (keyboardView != null) keyboardView.setVisibility(View.VISIBLE);
+    }
+
+    /** Asked once, before anything is sent: what goes where. */
+    private void showTranslateConsent() {
+        showKeyboardMain();
+        LinearLayout sheet = openTranslateSheet();
+        if (sheet == null) return;
+        sheet.setGravity(Gravity.CENTER);
+        sheet.setPadding(dp(24), dp(12), dp(24), dp(12));
+        ModernIconView icon = new ModernIconView(this, ModernIconView.ICON_TRANSLATE, labelC(), Color.TRANSPARENT);
+        sheet.addView(icon, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        TextView title = new TextView(this);
+        title.setText(uiText("الترجمة", "Translate", "Traducir"));
+        title.setTextColor(labelC());
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams lpTitle = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpTitle.topMargin = dp(8);
+        sheet.addView(title, lpTitle);
+        TextView body = new TextView(this);
+        body.setText(uiText(
+                "للترجمة، يُرسَل النص الذي تكتبه في خانة الترجمة فقط إلى خدمة MyMemory (mymemory.translated.net). لا يُرسَل أي شيء آخر تكتبه، ولا شيء أبداً والخانة مغلقة.",
+                "To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.",
+                "Para traducir, solo el texto que escribes en el campo de traducción se envía a MyMemory (mymemory.translated.net). No se envía nada más de lo que escribes, ni nada mientras el campo está cerrado."));
+        body.setTextColor(subC());
+        body.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        body.setGravity(Gravity.CENTER);
+        body.setLineSpacing(dp(2), 1f);
+        LinearLayout.LayoutParams lpBody = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpBody.topMargin = dp(8);
+        sheet.addView(body, lpBody);
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams lpButtons = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44));
+        lpButtons.topMargin = dp(18);
+        sheet.addView(buttons, lpButtons);
+        TextView cancel = translateChip();
+        cancel.setText(uiText("إلغاء", "Cancel", "Cancelar"));
+        cancel.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            hideTranslateSheet();
+        });
+        TextView agree = translateChip();
+        agree.setText(uiText("موافق", "Agree", "Aceptar"));
+        agree.setTypeface(Typeface.DEFAULT_BOLD);
+        agree.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            keyboardPrefs.setTranslateConsented(true);
+            hideTranslateSheet();
+            toggleTranslate();
+        });
+        LinearLayout.LayoutParams lpCancel = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+        lpCancel.setMarginEnd(dp(6));
+        LinearLayout.LayoutParams lpAgree = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+        lpAgree.setMarginStart(dp(6));
+        buttons.addView(cancel, lpCancel);
+        buttons.addView(agree, lpAgree);
+    }
+
+    /** The languages to translate into, in the place of the keys; the keyboard's own come first. */
+    private void showTranslateLanguages() {
+        LinearLayout sheet = openTranslateSheet();
+        if (sheet == null) return;
+        sheet.setGravity(Gravity.TOP);
+        sheet.setPadding(dp(6), dp(6), dp(6), dp(6));
+        final String from = translateFrom();
+        final String current = translateTo();
+        List<String> order = new ArrayList<>();
+        for (String c : keyboardPrefs.getEnabledLanguages()) {
+            if (!c.equals(from) && Arrays.asList(TRANSLATE_LANGS).contains(c) && !order.contains(c)) order.add(c);
+        }
+        for (String c : TRANSLATE_LANGS) if (!c.equals(from) && !order.contains(c)) order.add(c);
+        ScrollView scroll = new ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        GridLayout grid = new GridLayout(this);
+        grid.setColumnCount(3);
+        for (final String code : order) {
+            TextView chip = translateChip();
+            chip.setText(BlackBerryKeyboardView.languageDisplayName(code));
+            if (code.equals(current)) {
+                chip.setBackground(roundedBg(pressedC(), 12));
+                chip.setTypeface(Typeface.DEFAULT_BOLD);
+            }
+            chip.setOnClickListener(v -> {
+                soundController.playKeyClick();
+                startNewTranslation();
+                keyboardPrefs.setTranslateTarget(code);
+                hideTranslateSheet();
+                refreshTranslateChips();
+            });
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = 0;
+            lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+            lp.height = dp(40);
+            lp.setMargins(dp(4), dp(4), dp(4), dp(4));
+            grid.addView(chip, lp);
+        }
+        scroll.addView(grid, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        sheet.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     /** Opens the field for writing a new sticker, over the keys like the emoji search. */
