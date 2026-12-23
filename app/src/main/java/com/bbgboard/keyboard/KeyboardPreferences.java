@@ -504,15 +504,6 @@ public class KeyboardPreferences {
         }
     }
 
-    /** Whether the stickers tab opens on KLIPY's stickers (true) or the user's own. */
-    public boolean isStickerKlipySection() {
-        return prefs.getBoolean("sticker_section_klipy", true);
-    }
-
-    public void setStickerKlipySection(boolean klipy) {
-        prefs.edit().putBoolean("sticker_section_klipy", klipy).apply();
-    }
-
     public int getSuggestionTextLevel() {
         return Math.max(0, Math.min(5, prefs.getInt("suggestion_text_level", 2)));
     }

@@ -328,7 +328,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private ModernIconView stickerSaveBtn;
     private int stickerMakeColor;
     private int stickerMakeGen;
-    private static final int STICKER_MAKE_ROW_DP = 92;
+    private static final int STICKER_MAKE_ROW_DP = 74;
+    /** The preview's height, and the share of the drawn sticker it is shown at: one word shows
+     *  as large as each of two lines did in the old, larger preview, and longer words shrink to fit. */
+    private static final int STICKER_PREVIEW_DP = 42;
+    private static final float STICKER_PREVIEW_SCALE = 0.65f;
     private HorizontalScrollView emojiSearchResultsScroll;
     private LinearLayout emojiSearchResultsRow;
     // Translation (bkey Plus), as on Gboard: the search bar's field takes the words, its first row
@@ -1145,7 +1149,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerMakeRow.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         stickerMakeRow.setVisibility(View.GONE);
         stickerMakePreview = new android.widget.ImageView(this);
-        stickerMakePreview.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        stickerMakePreview.setScaleType(android.widget.ImageView.ScaleType.MATRIX);
+        // Laid out again (one-handed mode, a new height on its side): the sticker is placed again.
+        stickerMakePreview.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (r - l != or - ol || b - t != ob - ot) placeStickerPreview();
+        });
         stickerMakePreview.setOnClickListener(v -> {
             soundController.playKeyClick();
             stickerMakeColor = (stickerMakeColor + 1) % StickerRenderer.colorCount();
@@ -1155,7 +1163,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // X's left edge to the field's right edge. The sticker is drawn without its clear margin,
         // so it fills the preview's height.
         stickerMakeRow.setBackground(gifFloatingPillBg());
-        LinearLayout.LayoutParams lpPreview = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(60));
+        LinearLayout.LayoutParams lpPreview = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_PREVIEW_DP));
         lpPreview.topMargin = dp(5);
         stickerMakeRow.addView(stickerMakePreview, lpPreview);
         stickerMakeHint = new TextView(this);
@@ -1283,6 +1291,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // noted here, before the views are rebuilt for the new screen, and reopened when the
         // field comes back (onStartInputView).
         panelBeforeRotation = rotated ? openEmojiWindowPanel() : PANEL_NONE;
+        klipySectionBeforeRotation = stickerKlipySection;
         super.onConfigurationChanged(newConfig);
         if (rotated) {
             orientationJustChanged = true;
@@ -1585,6 +1594,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private static final int PANEL_NONE = 0, PANEL_EMOJI = 1, PANEL_GIF = 2, PANEL_STICKER = 3, PANEL_KAOMOJI = 4;
     private int panelBeforeRotation = PANEL_NONE;
+    private boolean klipySectionBeforeRotation = true;
 
     /** Which page of the emoji window is open, or PANEL_NONE when the window is closed. */
     private int openEmojiWindowPanel() {
@@ -1599,7 +1609,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (keyboardView == null || keyboardView.getVisibility() != View.VISIBLE) return;
         onToggleEmoji();
         if (panel == PANEL_GIF && gifToolAvailable() && editorAcceptsGif()) showGifPanel();
-        else if (panel == PANEL_STICKER && stickerMime() != null) showStickerPanel();
+        else if (panel == PANEL_STICKER && stickerMime() != null) {
+            // The same section of the stickers tab as before the turn.
+            stickerKlipySection = klipySectionBeforeRotation;
+            showStickerPanel();
+        }
         else if (panel == PANEL_KAOMOJI) showKaomojiPanel();
     }
 
@@ -2042,6 +2056,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaomojiShown = false;
         if (kaomojiPanel != null) kaomojiPanel.setVisibility(View.GONE);
         stickerShown = false;
+        stickerKlipySection = true;
         if (stickerPanel != null) stickerPanel.setVisibility(View.GONE);
         if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.VISIBLE);
         if (emojiContentFrameView != null) emojiContentFrameView.setVisibility(View.VISIBLE);
@@ -2180,7 +2195,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         lr.height = row - dp(10);
         stickerMakeRow.setLayoutParams(lr);
         LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) stickerMakePreview.getLayoutParams();
-        lp.height = full ? dp(60) : row - dp(10) - dp(8);
+        lp.height = full ? dp(STICKER_PREVIEW_DP) : row - dp(10) - dp(8);
         lp.topMargin = full ? dp(5) : dp(4);
         stickerMakePreview.setLayoutParams(lp);
         if (stickerMakeHint != null) stickerMakeHint.setVisibility(full ? View.VISIBLE : View.GONE);
@@ -7331,7 +7346,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (klipyStickerSearchIcon != null) klipyStickerSearchIcon.setColors(labelC(), Color.TRANSPARENT);
             if (klipyStickerClearBtn != null) klipyStickerClearBtn.setTextColor(labelC());
             if (klipyStickerStatus != null) klipyStickerStatus.setTextColor(subC());
-            setStickerSection(keyboardPrefs.isStickerKlipySection());
+            setStickerSection(stickerKlipySection);
         }
     }
 
@@ -7368,10 +7383,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return tab;
     }
 
-    /** Shows KLIPY's stickers or the user's own, and remembers the choice for next time. */
+    /** KLIPY's stickers show first each time the keyboard opens; the user's own stay one tap away. */
+    private boolean stickerKlipySection = true;
+
+    /** Shows KLIPY's stickers or the user's own, until the keyboard closes. */
     private void setStickerSection(boolean klipy) {
         if (!BuildConfig.GIF_ENABLED || klipyStickerSection == null) return;
-        keyboardPrefs.setStickerKlipySection(klipy);
+        stickerKlipySection = klipy;
         stickerTabKlipy.setText("KLIPY");
         stickerTabMine.setText(uiText("ملصقاتي", "My stickers", "Mis stickers"));
         for (TextView tab : new TextView[]{stickerTabKlipy, stickerTabMine}) {
@@ -8512,9 +8530,27 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (gen != stickerMakeGen) return;
             Bitmap b = StickerRenderer.trimmed(StickerRenderer.render(this, text, color, size));
             uiHandler.post(() -> {
-                if (gen == stickerMakeGen && stickerMakePreview != null) stickerMakePreview.setImageBitmap(b);
+                if (gen == stickerMakeGen && stickerMakePreview != null) {
+                    stickerMakePreview.setImageBitmap(b);
+                    placeStickerPreview();
+                }
             });
         });
+    }
+
+    /** Shows the sticker at a fixed share of its drawn size, centered; smaller only when it
+     *  wouldn't fit the preview (long words), so one word no longer fills the whole preview. */
+    private void placeStickerPreview() {
+        if (stickerMakePreview == null) return;
+        android.graphics.drawable.Drawable d = stickerMakePreview.getDrawable();
+        int vw = stickerMakePreview.getWidth(), vh = stickerMakePreview.getHeight();
+        if (d == null || vw <= 0 || vh <= 0 || d.getIntrinsicWidth() <= 0 || d.getIntrinsicHeight() <= 0) return;
+        float bw = d.getIntrinsicWidth(), bh = d.getIntrinsicHeight();
+        float sc = Math.min(STICKER_PREVIEW_SCALE, Math.min(vw / bw, vh / bh));
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        m.setScale(sc, sc);
+        m.postTranslate(Math.round((vw - bw * sc) / 2f), Math.round((vh - bh * sc) / 2f));
+        stickerMakePreview.setImageMatrix(m);
     }
 
     /** Arabic and English are always searched, plus the language being typed. */
