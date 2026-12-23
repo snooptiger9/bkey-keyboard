@@ -1964,6 +1964,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private void resetEmojiAndGifToFirstTab() {
+        // Translating ends with the keyboard: its bar and window go, and the keys come back.
+        if (translateMode) closeGifSearchKeyboard(false);
+        hideTranslateSheet();
         activeEmojiCategory = 0;
         gifPanelShown = false;
         gifSearchFocused = false;
