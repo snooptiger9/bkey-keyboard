@@ -2500,7 +2500,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
-    /** The emoji (and GIF) panel opens 18% taller than the keyboard, as on Gboard. */
+    /** How much taller than the keyboard the emoji, sticker and GIF panel opens: 25% at the
+     *  default keyboard height, easing to 20% toward the shortest and the tallest keyboard. */
+    private float emojiDrawerRatio() {
+        float p = keyboardPrefs.getKeyboardScale() / KeyboardPreferences.DEFAULT_KEYBOARD_SCALE;
+        float t = p <= 1f ? (1f - p) / 0.38f : (p - 1f) / 0.27f;
+        return 1.25f - 0.05f * Math.max(0f, Math.min(1f, t));
+    }
+
+    /** The emoji (and GIF) panel opens taller than the keyboard, as on Gboard (see emojiDrawerRatio). */
     private void matchEmojiDrawerHeight() {
         matchDrawerHeightToKeyboard(emojiDrawerView);
         if (emojiDrawerView == null || keyboardView == null) return;
@@ -2508,7 +2516,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (h <= 0) h = keyboardView.getMeasuredHeight();
         if (h <= 0) return;
         ViewGroup.LayoutParams lp = emojiDrawerView.getLayoutParams();
-        int tall = Math.round(h * 1.20f);
+        int tall = Math.round(h * emojiDrawerRatio());
         if (lp != null && lp.height != tall) {
             lp.height = tall;
             emojiDrawerView.setLayoutParams(lp);
