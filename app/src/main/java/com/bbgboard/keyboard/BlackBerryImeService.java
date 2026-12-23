@@ -390,9 +390,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
      */
     private Object[] waitingChip(InputConnection ic, String prefix) {
         if (prefix == null) return null;
-        if (prefix.isEmpty() && otpChipWins(ic) && fieldIsEmpty(ic)) return new Object[]{currentOtpCode(), 3, false};
+        // While the keyboard's own field is open, only copied text can go there: a code or a
+        // screenshot is for the app's field, so it waits until that field is back.
+        if (!gifSearchFocused && prefix.isEmpty() && otpChipWins(ic) && fieldIsEmpty(ic)) return new Object[]{currentOtpCode(), 3, false};
         if (!chipPrefixOk(prefix)) return null;
-        if (!numericFieldActive && hasValidShotChip() && chipFieldOk(ic)) {
+        if (!gifSearchFocused && !numericFieldActive && hasValidShotChip() && chipFieldOk(ic)) {
             return new Object[]{uiText("لصق", "Paste", "Pegar"), 2, !editorAcceptsScreenshot()};
         }
         if (!noPasteField && !numericFieldActive && hasValidClipChip() && chipFieldOk(ic)
@@ -3996,7 +3998,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 return;
             }
         }
-        if (otpChipWins(chipIc) && ctx[0].isEmpty() && fieldIsEmpty(chipIc)) {
+        if (!gifSearchFocused && otpChipWins(chipIc) && ctx[0].isEmpty() && fieldIsEmpty(chipIc)) {
 
             keyboardView.setToolbarIdleMode(false);
             keyboardView.setSuggestions(Arrays.asList("", currentOtpCode(), ""), 3);
@@ -4004,7 +4006,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.clearKeyWords();
             return;
         }
-        if (!numericFieldActive && hasValidShotChip() && chipPrefixOk(ctx[0]) && chipFieldOk(chipIc)) {
+        if (!gifSearchFocused && !numericFieldActive && hasValidShotChip() && chipPrefixOk(ctx[0]) && chipFieldOk(chipIc)) {
             ensureShotThumb();
             keyboardView.setToolbarIdleMode(false);
             keyboardView.setMiddleBlocked(!editorAcceptsScreenshot());
@@ -4013,7 +4015,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             keyboardView.clearKeyWords();
             return;
         }
-        if (!noPasteField && !numericFieldActive && hasValidClipChip() && chipPrefixOk(ctx[0]) && chipFieldOk(chipIc)) {
+        if (!noPasteField && !numericFieldActive && hasValidClipChip() && chipPrefixOk(ctx[0]) && chipFieldOk(chipIc)
+                && !(gifSearchFocused && clipChipSensitive)) {
             keyboardView.setToolbarIdleMode(false);
             keyboardView.setSuggestions(Arrays.asList("", clipChipDisplay(clipChipText), ""), 4);
             keyboardView.setEmojiKeySuggestion(null);
@@ -7389,6 +7392,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         applyNavigationBarColor();
         updateOneHandedSwitchButton();
         forceWindowRepaintAfterResize();
+        // The bar's cards now follow the open field (a code or screenshot waits for the app's).
+        refreshPredictions();
     }
 
     /** The search bar sits over the keys at their width and side, one-handed mode included. */
