@@ -5428,11 +5428,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (emojiHeaderRow != null) {
             emojiHeaderRow.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
         }
-        // On a large screen the GIF, sticker and text-face pages keep the same distance from the
-        // edges as the emoji page; on a phone they keep their own.
+        // On a large screen the GIF, sticker, text-face and text-editing pages keep the same
+        // distance from the edges as the emoji page; on a phone they keep their own.
         int pageSide = tablet ? contentSidePad : dp(6);
         for (View grid : new View[]{kaomojiGrid, stickerGrid, klipyStickerList}) {
             if (grid != null) grid.setPadding(pageSide, grid.getPaddingTop(), pageSide, grid.getPaddingBottom());
+        }
+        if (textEditPanel != null) {
+            // Its buttons keep a 3dp margin of their own, so their edges line up with the clips.
+            int side = tablet ? contentSidePad - dp(3) : dp(5);
+            textEditPanel.setPadding(side, dp(5), side, dp(8));
         }
         if (kaomojiHeader != null) kaomojiHeader.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
         if (stickerHeader != null) stickerHeader.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
