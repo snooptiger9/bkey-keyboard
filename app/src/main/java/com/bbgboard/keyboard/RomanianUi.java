@@ -12,21 +12,6 @@ final class RomanianUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
-        TEXT.put("From", "Din");
-        TEXT.put("To", "În");
-        TEXT.put("Translate", "Traduce");
-        TEXT.put("Type to translate...", "Scrie pentru a traduce...");
-        TEXT.put("Translation isn't available in password fields", "Traducerea nu este disponibilă în câmpurile de parolă");
-        TEXT.put("Translation isn't available in number fields", "Traducerea nu este disponibilă în câmpurile numerice");
-        TEXT.put("Translation is off in incognito mode", "Traducerea este dezactivată în modul incognito");
-        TEXT.put("Add %s to the keyboard's languages to type in it", "Adaugă %s la limbile tastaturii ca să scrii în ea");
-        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Adaugă pe tastatură o limbă cu litere latine ca să scrii în %s");
-        TEXT.put("No internet connection for translation", "Nu există conexiune la internet pentru traducere");
-        TEXT.put("Today's free translation limit is used up", "Limita gratuită de traduceri pentru azi s-a terminat");
-        TEXT.put("Couldn't translate, try again", "Traducerea nu a reușit, încearcă din nou");
-        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Pentru traducere, doar textul pe care îl scrii în câmpul de traducere este trimis la MyMemory (mymemory.translated.net). Nimic altceva din ce scrii nu este trimis și nimic deloc cât timp câmpul este închis.");
-        TEXT.put("Cancel", "Anulează");
-        TEXT.put("Agree", "Accept");
         TEXT.put("Screenshot copied — paste it here", "Captură de ecran copiată — lipește-o aici");
         TEXT.put("Delete", "Șterge");
         TEXT.put("Screenshot", "Captură de ecran");

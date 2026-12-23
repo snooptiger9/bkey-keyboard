@@ -25,20 +25,18 @@ final class StripTools {
     static final String INCOGNITO = "incognito";
     static final String SHARE = "share";
     static final String STICKERS = "stickers";
-    static final String TRANSLATE = "translate";
 
     /** How many tools the bar holds at most. */
     static final int MAX_IN_BAR = 5;
     static final List<String> DEFAULT_BAR = Arrays.asList(CLIPBOARD, SETTINGS);
 
-    /** Every tool, in the order of the panel's tiles. GIF and translation need the internet:
-     *  GIF is in bkey Plus and the Google Play build, translation in bkey Plus only. */
+    /** Every tool, in the order of the panel's tiles. GIF needs the internet: it is in bkey
+     *  Plus and the Google Play build. */
     static List<String> all(boolean gifAvailable) {
         List<String> out = new ArrayList<>(Arrays.asList(
                 ONE_HAND, RESIZE, SETTINGS, PREFERENCES, EMOJI, STICKERS, CLIPBOARD, THEMES, LANGUAGES, TEXT_EDIT, SHORTCUTS,
                 INCOGNITO, SHARE));
         if (gifAvailable) out.add(GIF);
-        if (BuildConfig.OTP_FEATURES_ENABLED) out.add(TRANSLATE);
         return out;
     }
 
@@ -77,7 +75,6 @@ final class StripTools {
             case THEMES: return ModernIconView.ICON_PALETTE_BRUSH; // same icon as the Theme row in settings
             case LANGUAGES: return ModernIconView.ICON_GLOBE_LANG;
             case GIF: return ModernIconView.ICON_GIF_BOX;
-            case TRANSLATE: return ModernIconView.ICON_TRANSLATE;
             case PREFERENCES: return ModernIconView.ICON_SLIDERS_PREFS; // same sliders as the Preferences row in settings
             case SHORTCUTS: return ModernIconView.ICON_BOLT; // same bolt as the Word shortcuts row in settings
             case INCOGNITO: return ModernIconView.ICON_SHIELD_CHECK;

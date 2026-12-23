@@ -12,21 +12,6 @@ final class FilipinoUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
-        TEXT.put("From", "Mula");
-        TEXT.put("To", "Patungo");
-        TEXT.put("Translate", "Isalin");
-        TEXT.put("Type to translate...", "Mag-type para isalin...");
-        TEXT.put("Translation isn't available in password fields", "Hindi available ang pagsasalin sa mga password field");
-        TEXT.put("Translation isn't available in number fields", "Hindi available ang pagsasalin sa mga number field");
-        TEXT.put("Translation is off in incognito mode", "Naka-off ang pagsasalin sa incognito mode");
-        TEXT.put("Add %s to the keyboard's languages to type in it", "Idagdag ang %s sa mga wika ng keyboard para makapag-type dito");
-        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Magdagdag ng wikang may Latin na titik sa keyboard para makapag-type ng %s");
-        TEXT.put("No internet connection for translation", "Walang koneksyon sa internet para sa pagsasalin");
-        TEXT.put("Today's free translation limit is used up", "Naubos na ang libreng limit ng pagsasalin para ngayong araw");
-        TEXT.put("Couldn't translate, try again", "Hindi maisalin, subukan ulit");
-        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Para makapagsalin, ang text lang na tina-type mo sa translate field ang ipinapadala sa MyMemory (mymemory.translated.net). Walang ibang tina-type mo ang ipinapadala, at walang anumang ipinapadala habang nakasara ang field.");
-        TEXT.put("Cancel", "Kanselahin");
-        TEXT.put("Agree", "Sang-ayon");
         TEXT.put("Screenshot copied — paste it here", "Nakopya ang screenshot — i-paste dito");
         TEXT.put("Delete", "Burahin");
         TEXT.put("Screenshot", "Screenshot");

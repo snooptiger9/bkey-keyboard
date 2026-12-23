@@ -1038,34 +1038,6 @@ public class KeyboardPreferences {
         prefs.edit().putBoolean("arabic_indic_digits", enabled).apply();
     }
 
-    /** Translation (bkey Plus): the user agreed that the text typed into the translate field
-     *  is sent to MyMemory to be translated. Asked once, before the first translation. */
-    public boolean isTranslateConsented() {
-        return prefs.getBoolean("translate_consented", false);
-    }
-
-    public void setTranslateConsented(boolean agreed) {
-        prefs.edit().putBoolean("translate_consented", agreed).apply();
-    }
-
-    /** The language last translated into, or "" for none yet. */
-    public String getTranslateTarget() {
-        return prefs.getString("translate_target", "");
-    }
-
-    public void setTranslateTarget(String code) {
-        prefs.edit().putString("translate_target", code == null ? "" : code).apply();
-    }
-
-    /** A Latin-letter language chosen to translate from, or "" to follow the keyboard. */
-    public String getTranslateSource() {
-        return prefs.getString("translate_source", "");
-    }
-
-    public void setTranslateSource(String code) {
-        prefs.edit().putString("translate_source", code == null ? "" : code).apply();
-    }
-
     public boolean isScreenshotClipEnabled() {
         // bkey (lite) build never requests photos/storage access, so this
         // stays off there even if the pref was left on from before an update

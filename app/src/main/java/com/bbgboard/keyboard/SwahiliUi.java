@@ -12,21 +12,6 @@ final class SwahiliUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
-        TEXT.put("From", "Kutoka");
-        TEXT.put("To", "Kwenda");
-        TEXT.put("Translate", "Tafsiri");
-        TEXT.put("Type to translate...", "Andika ili kutafsiri...");
-        TEXT.put("Translation isn't available in password fields", "Tafsiri haipatikani kwenye sehemu za nenosiri");
-        TEXT.put("Translation isn't available in number fields", "Tafsiri haipatikani kwenye sehemu za namba");
-        TEXT.put("Translation is off in incognito mode", "Tafsiri imezimwa katika hali fiche");
-        TEXT.put("Add %s to the keyboard's languages to type in it", "Ongeza %s kwenye lugha za kibodi ili uandike kwa lugha hiyo");
-        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Ongeza lugha ya herufi za Kilatini kwenye kibodi ili uandike %s");
-        TEXT.put("No internet connection for translation", "Hakuna muunganisho wa intaneti kwa kutafsiri");
-        TEXT.put("Today's free translation limit is used up", "Kikomo cha tafsiri za bure cha leo kimeisha");
-        TEXT.put("Couldn't translate, try again", "Imeshindwa kutafsiri, jaribu tena");
-        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Ili kutafsiri, maandishi unayoandika kwenye sehemu ya tafsiri pekee ndiyo hutumwa kwa MyMemory (mymemory.translated.net). Hakuna kingine unachoandika kinachotumwa, na hakuna chochote kinachotumwa wakati sehemu imefungwa.");
-        TEXT.put("Cancel", "Ghairi");
-        TEXT.put("Agree", "Kubali");
         TEXT.put("Screenshot copied — paste it here", "Picha ya skrini imenakiliwa — ibandike hapa");
         TEXT.put("Delete", "Futa");
         TEXT.put("Screenshot", "Picha ya skrini");

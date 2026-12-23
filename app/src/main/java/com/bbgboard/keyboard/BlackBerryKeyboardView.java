@@ -1422,7 +1422,7 @@ public class BlackBerryKeyboardView extends View {
         return keys <= 0f ? scale : scale * (1f - (1f - ONE_HANDED_HEIGHT) * total / keys);
     }
 
-    /** The keyboard's greatest height while a field (search, sticker, translation) is open above
+    /** The keyboard's greatest height while a field (search or sticker) is open above
      *  it on a screen too short for both; 0 for none. */
     private int maxHeightPx = 0;
 
@@ -4968,7 +4968,7 @@ public class BlackBerryKeyboardView extends View {
         return currentLangCode;
     }
 
-    static String languageDisplayName(String code) {
+    private String languageDisplayName(String code) {
         if (KeyboardPreferences.LANG_AR.equals(code)) return "العربية";
         if (KeyboardPreferences.LANG_ES.equals(code)) return "Español";
         if (KeyboardPreferences.LANG_FR.equals(code)) return "Français";

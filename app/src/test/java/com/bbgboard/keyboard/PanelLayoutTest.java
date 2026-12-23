@@ -57,7 +57,6 @@ public class PanelLayoutTest {
 
     private void checkAll(boolean arabic, int cutoutDp) throws Exception {
         ime = Robolectric.buildService(BlackBerryImeService.class).create().get();
-        new KeyboardPreferences(ime).setTranslateConsented(true);
         frame = ime.onCreateInputView();
         if (arabic) {
             Object kv = get("keyboardView");
@@ -119,11 +118,6 @@ public class PanelLayoutTest {
             check("GIF");
             call("openGifSearchKeyboard");
             check("GIF search");
-            call("showKeyboardMain");
-        }
-        if (BuildConfig.OTP_FEATURES_ENABLED) {
-            call("toggleTranslate");
-            check("translate");
             call("showKeyboardMain");
         }
         assertTrue(String.join("\n", problems), problems.isEmpty());

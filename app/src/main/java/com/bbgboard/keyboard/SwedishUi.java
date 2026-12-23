@@ -12,21 +12,6 @@ final class SwedishUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
-        TEXT.put("From", "Från");
-        TEXT.put("To", "Till");
-        TEXT.put("Translate", "Översätt");
-        TEXT.put("Type to translate...", "Skriv för att översätta...");
-        TEXT.put("Translation isn't available in password fields", "Översättning är inte tillgänglig i lösenordsfält");
-        TEXT.put("Translation isn't available in number fields", "Översättning är inte tillgänglig i sifferfält");
-        TEXT.put("Translation is off in incognito mode", "Översättning är avstängd i inkognitoläget");
-        TEXT.put("Add %s to the keyboard's languages to type in it", "Lägg till %s bland tangentbordets språk för att skriva på det");
-        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Lägg till ett språk med latinska bokstäver på tangentbordet för att skriva %s");
-        TEXT.put("No internet connection for translation", "Ingen internetanslutning för översättning");
-        TEXT.put("Today's free translation limit is used up", "Dagens kostnadsfria översättningsgräns är förbrukad");
-        TEXT.put("Couldn't translate, try again", "Kunde inte översätta, försök igen");
-        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "För att översätta skickas bara texten du skriver i översättningsfältet till MyMemory (mymemory.translated.net). Inget annat du skriver skickas, och inget alls medan fältet är stängt.");
-        TEXT.put("Cancel", "Avbryt");
-        TEXT.put("Agree", "Godkänn");
         TEXT.put("Screenshot copied — paste it here", "Skärmbild kopierad — klistra in den här");
         TEXT.put("Delete", "Radera");
         TEXT.put("Screenshot", "Skärmbild");

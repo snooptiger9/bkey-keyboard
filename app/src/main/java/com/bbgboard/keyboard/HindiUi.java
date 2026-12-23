@@ -13,21 +13,6 @@ final class HindiUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
-        TEXT.put("From", "से");
-        TEXT.put("To", "में");
-        TEXT.put("Translate", "अनुवाद करें");
-        TEXT.put("Type to translate...", "अनुवाद के लिए लिखें...");
-        TEXT.put("Translation isn't available in password fields", "पासवर्ड फ़ील्ड में अनुवाद उपलब्ध नहीं है");
-        TEXT.put("Translation isn't available in number fields", "नंबर फ़ील्ड में अनुवाद उपलब्ध नहीं है");
-        TEXT.put("Translation is off in incognito mode", "इनकॉग्निटो मोड में अनुवाद बंद है");
-        TEXT.put("Add %s to the keyboard's languages to type in it", "%s में लिखने के लिए इसे कीबोर्ड की भाषाओं में जोड़ें");
-        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "%s लिखने के लिए कीबोर्ड में लैटिन अक्षरों वाली कोई भाषा जोड़ें");
-        TEXT.put("No internet connection for translation", "अनुवाद के लिए इंटरनेट कनेक्शन नहीं है");
-        TEXT.put("Today's free translation limit is used up", "आज की मुफ़्त अनुवाद सीमा खत्म हो गई है");
-        TEXT.put("Couldn't translate, try again", "अनुवाद नहीं हो सका, फिर से कोशिश करें");
-        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "अनुवाद के लिए, केवल वही टेक्स्ट MyMemory (mymemory.translated.net) को भेजा जाता है जो आप अनुवाद फ़ील्ड में लिखते हैं। आपके द्वारा लिखा गया और कुछ भी नहीं भेजा जाता, और फ़ील्ड बंद होने पर कुछ भी नहीं भेजा जाता।");
-        TEXT.put("Cancel", "रद्द करें");
-        TEXT.put("Agree", "सहमत हूँ");
         TEXT.put("Screenshot copied — paste it here", "स्क्रीनशॉट कॉपी हो गया — यहाँ पेस्ट करें");
         TEXT.put("Delete", "हटाएँ");
         TEXT.put("Screenshot", "स्क्रीनशॉट");

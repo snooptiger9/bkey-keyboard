@@ -12,21 +12,6 @@ final class FarsiUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
-        TEXT.put("From", "از");
-        TEXT.put("To", "به");
-        TEXT.put("Translate", "ترجمه");
-        TEXT.put("Type to translate...", "برای ترجمه بنویسید...");
-        TEXT.put("Translation isn't available in password fields", "ترجمه در فیلدهای رمز عبور در دسترس نیست");
-        TEXT.put("Translation isn't available in number fields", "ترجمه در فیلدهای عددی در دسترس نیست");
-        TEXT.put("Translation is off in incognito mode", "ترجمه در حالت ناشناس خاموش است");
-        TEXT.put("Add %s to the keyboard's languages to type in it", "برای نوشتن به %s، آن را به زبان‌های صفحه‌کلید اضافه کنید");
-        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "برای نوشتن %s، یک زبان با حروف لاتین به صفحه‌کلید اضافه کنید");
-        TEXT.put("No internet connection for translation", "برای ترجمه اتصال اینترنت وجود ندارد");
-        TEXT.put("Today's free translation limit is used up", "سقف ترجمهٔ رایگان امروز تمام شده است");
-        TEXT.put("Couldn't translate, try again", "ترجمه انجام نشد، دوباره امتحان کنید");
-        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "برای ترجمه، فقط متنی که در کادر ترجمه می‌نویسید به MyMemory (mymemory.translated.net) فرستاده می‌شود. هیچ چیز دیگری از آنچه می‌نویسید فرستاده نمی‌شود، و تا وقتی کادر بسته است هیچ چیزی فرستاده نمی‌شود.");
-        TEXT.put("Cancel", "لغو");
-        TEXT.put("Agree", "موافقم");
         TEXT.put("Screenshot copied — paste it here", "اسکرین‌شات کپی شد — اینجا جای‌گذاری کنید");
         TEXT.put("Delete", "حذف");
         TEXT.put("Screenshot", "اسکرین‌شات");

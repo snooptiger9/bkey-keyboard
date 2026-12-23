@@ -12,21 +12,6 @@ final class GermanUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
-        TEXT.put("From", "Von");
-        TEXT.put("To", "Nach");
-        TEXT.put("Translate", "Übersetzen");
-        TEXT.put("Type to translate...", "Zum Übersetzen tippen...");
-        TEXT.put("Translation isn't available in password fields", "Übersetzen ist in Passwortfeldern nicht verfügbar");
-        TEXT.put("Translation isn't available in number fields", "Übersetzen ist in Zahlenfeldern nicht verfügbar");
-        TEXT.put("Translation is off in incognito mode", "Übersetzen ist im Inkognitomodus aus");
-        TEXT.put("Add %s to the keyboard's languages to type in it", "Füge %s zu den Tastatursprachen hinzu, um darin zu schreiben");
-        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Füge der Tastatur eine Sprache mit lateinischen Buchstaben hinzu, um %s zu schreiben");
-        TEXT.put("No internet connection for translation", "Keine Internetverbindung zum Übersetzen");
-        TEXT.put("Today's free translation limit is used up", "Das kostenlose Übersetzungslimit für heute ist aufgebraucht");
-        TEXT.put("Couldn't translate, try again", "Übersetzen fehlgeschlagen, versuch es noch einmal");
-        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Zum Übersetzen wird nur der Text, den du in das Übersetzungsfeld tippst, an MyMemory (mymemory.translated.net) gesendet. Nichts anderes, was du tippst, wird gesendet, und gar nichts, solange das Feld geschlossen ist.");
-        TEXT.put("Cancel", "Abbrechen");
-        TEXT.put("Agree", "Zustimmen");
         TEXT.put("Screenshot copied — paste it here", "Screenshot kopiert – hier einfügen");
         TEXT.put("Delete", "Löschen");
         TEXT.put("Screenshot", "Screenshot");

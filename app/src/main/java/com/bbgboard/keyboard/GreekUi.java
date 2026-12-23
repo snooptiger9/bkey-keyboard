@@ -12,21 +12,6 @@ final class GreekUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
-        TEXT.put("From", "Από");
-        TEXT.put("To", "Σε");
-        TEXT.put("Translate", "Μετάφραση");
-        TEXT.put("Type to translate...", "Πληκτρολογήστε για μετάφραση...");
-        TEXT.put("Translation isn't available in password fields", "Η μετάφραση δεν είναι διαθέσιμη σε πεδία κωδικού πρόσβασης");
-        TEXT.put("Translation isn't available in number fields", "Η μετάφραση δεν είναι διαθέσιμη σε αριθμητικά πεδία");
-        TEXT.put("Translation is off in incognito mode", "Η μετάφραση είναι απενεργοποιημένη στη λειτουργία ανώνυμης περιήγησης");
-        TEXT.put("Add %s to the keyboard's languages to type in it", "Προσθέστε τη γλώσσα %s στο πληκτρολόγιο για να γράφετε σε αυτή");
-        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Προσθέστε στο πληκτρολόγιο μια γλώσσα με λατινικούς χαρακτήρες για να γράψετε στη γλώσσα %s");
-        TEXT.put("No internet connection for translation", "Δεν υπάρχει σύνδεση στο διαδίκτυο για μετάφραση");
-        TEXT.put("Today's free translation limit is used up", "Το δωρεάν όριο μεταφράσεων για σήμερα εξαντλήθηκε");
-        TEXT.put("Couldn't translate, try again", "Η μετάφραση απέτυχε, δοκιμάστε ξανά");
-        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Για τη μετάφραση, αποστέλλεται στο MyMemory (mymemory.translated.net) μόνο το κείμενο που πληκτρολογείτε στο πεδίο μετάφρασης. Τίποτα άλλο από όσα πληκτρολογείτε δεν αποστέλλεται, και τίποτα απολύτως όσο το πεδίο είναι κλειστό.");
-        TEXT.put("Cancel", "Ακύρωση");
-        TEXT.put("Agree", "Αποδοχή");
         TEXT.put("Screenshot copied — paste it here", "Το στιγμιότυπο αντιγράφηκε — επικολλήστε το εδώ");
         TEXT.put("Delete", "Διαγραφή");
         TEXT.put("Screenshot", "Στιγμιότυπο οθόνης");
