@@ -12,6 +12,8 @@ final class CzechUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Z");
+        TEXT.put("To", "Do");
         TEXT.put("Screenshot copied — paste it here", "Snímek obrazovky zkopírován — vložte ho sem");
         TEXT.put("Delete", "Smazat");
         TEXT.put("Screenshot", "Snímek obrazovky");

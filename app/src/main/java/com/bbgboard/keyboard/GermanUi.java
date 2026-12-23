@@ -12,6 +12,8 @@ final class GermanUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Von");
+        TEXT.put("To", "Nach");
         TEXT.put("Screenshot copied — paste it here", "Screenshot kopiert – hier einfügen");
         TEXT.put("Delete", "Löschen");
         TEXT.put("Screenshot", "Screenshot");

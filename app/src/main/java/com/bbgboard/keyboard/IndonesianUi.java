@@ -12,6 +12,8 @@ final class IndonesianUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Dari");
+        TEXT.put("To", "Ke");
         TEXT.put("Screenshot copied — paste it here", "Tangkapan layar disalin — tempel di sini");
         TEXT.put("Delete", "Hapus");
         TEXT.put("Screenshot", "Tangkapan layar");

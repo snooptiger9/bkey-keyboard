@@ -12,6 +12,8 @@ final class RomanianUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Din");
+        TEXT.put("To", "În");
         TEXT.put("Screenshot copied — paste it here", "Captură de ecran copiată — lipește-o aici");
         TEXT.put("Delete", "Șterge");
         TEXT.put("Screenshot", "Captură de ecran");

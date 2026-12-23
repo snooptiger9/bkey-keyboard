@@ -7674,8 +7674,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private void refreshTranslateChips() {
         if (translateFromChip == null || translateToChip == null) return;
-        translateFromChip.setText(BlackBerryKeyboardView.languageDisplayName(translateFrom()));
-        translateToChip.setText(BlackBerryKeyboardView.languageDisplayName(translateTo()));
+        translateFromChip.setText(translateChipText(uiText("من", "From", "De"), translateFrom()));
+        translateToChip.setText(translateChipText(uiText("إلى", "To", "A"), translateTo()));
+    }
+
+    /** A small, softer "From"/"To" before the language's name, so each side says what it is. */
+    private CharSequence translateChipText(String label, String code) {
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(label);
+        sb.setSpan(new android.text.style.RelativeSizeSpan(0.78f), 0, label.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new android.text.style.ForegroundColorSpan(subC()), 0, label.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.append("  ").append(BlackBerryKeyboardView.languageDisplayName(code));
+        return sb;
     }
 
     /** Waits for a short pause in the typing, then translates; an answer to older words is dropped. */

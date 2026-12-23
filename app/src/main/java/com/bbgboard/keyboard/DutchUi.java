@@ -12,6 +12,8 @@ final class DutchUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Van");
+        TEXT.put("To", "Naar");
         TEXT.put("Screenshot copied — paste it here", "Schermafbeelding gekopieerd — plak hem hier");
         TEXT.put("Delete", "Verwijderen");
         TEXT.put("Screenshot", "Schermafbeelding");

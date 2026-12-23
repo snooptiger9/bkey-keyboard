@@ -15,6 +15,8 @@ final class PortugueseUi {
     private static final Map<String, String> TEXT = new HashMap<>();
     private static final Map<String, String> BRAZIL = new HashMap<>();
     static {
+        TEXT.put("From", "De");
+        TEXT.put("To", "Para");
         TEXT.put("Screenshot copied — paste it here", "Captura de ecrã copiada — cole-a aqui");
         TEXT.put("Delete", "Eliminar");
         TEXT.put("Screenshot", "Captura de ecrã");

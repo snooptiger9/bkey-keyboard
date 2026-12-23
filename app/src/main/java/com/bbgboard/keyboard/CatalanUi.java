@@ -12,6 +12,8 @@ final class CatalanUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "De");
+        TEXT.put("To", "A");
         TEXT.put("Screenshot copied — paste it here", "Captura de pantalla copiada — enganxa-la aquí");
         TEXT.put("Delete", "Suprimeix");
         TEXT.put("Screenshot", "Captura de pantalla");

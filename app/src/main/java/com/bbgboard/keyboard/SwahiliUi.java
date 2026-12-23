@@ -12,6 +12,8 @@ final class SwahiliUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Kutoka");
+        TEXT.put("To", "Kwenda");
         TEXT.put("Screenshot copied — paste it here", "Picha ya skrini imenakiliwa — ibandike hapa");
         TEXT.put("Delete", "Futa");
         TEXT.put("Screenshot", "Picha ya skrini");

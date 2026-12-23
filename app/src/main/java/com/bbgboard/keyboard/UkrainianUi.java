@@ -12,6 +12,8 @@ final class UkrainianUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "З");
+        TEXT.put("To", "На");
         TEXT.put("Screenshot copied — paste it here", "Знімок екрана скопійовано — вставте його сюди");
         TEXT.put("Delete", "Видалити");
         TEXT.put("Screenshot", "Знімок екрана");

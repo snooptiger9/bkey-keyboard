@@ -13,6 +13,8 @@ final class HindiUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "से");
+        TEXT.put("To", "में");
         TEXT.put("Screenshot copied — paste it here", "स्क्रीनशॉट कॉपी हो गया — यहाँ पेस्ट करें");
         TEXT.put("Delete", "हटाएँ");
         TEXT.put("Screenshot", "स्क्रीनशॉट");

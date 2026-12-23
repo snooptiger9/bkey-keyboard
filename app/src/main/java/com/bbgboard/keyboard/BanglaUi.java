@@ -13,6 +13,8 @@ final class BanglaUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "থেকে");
+        TEXT.put("To", "ভাষায়");
         TEXT.put("Screenshot copied — paste it here", "স্ক্রিনশট কপি হয়েছে — এখানে পেস্ট করুন");
         TEXT.put("Delete", "মুছুন");
         TEXT.put("Screenshot", "স্ক্রিনশট");

@@ -12,6 +12,8 @@ final class GreekUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Από");
+        TEXT.put("To", "Σε");
         TEXT.put("Screenshot copied — paste it here", "Το στιγμιότυπο αντιγράφηκε — επικολλήστε το εδώ");
         TEXT.put("Delete", "Διαγραφή");
         TEXT.put("Screenshot", "Στιγμιότυπο οθόνης");

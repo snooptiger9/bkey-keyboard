@@ -12,6 +12,8 @@ final class RussianUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "С");
+        TEXT.put("To", "На");
         TEXT.put("Screenshot copied — paste it here", "Скриншот скопирован — вставьте его сюда");
         TEXT.put("Delete", "Удалить");
         TEXT.put("Screenshot", "Скриншот");

@@ -12,6 +12,8 @@ final class SwedishUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Från");
+        TEXT.put("To", "Till");
         TEXT.put("Screenshot copied — paste it here", "Skärmbild kopierad — klistra in den här");
         TEXT.put("Delete", "Radera");
         TEXT.put("Screenshot", "Skärmbild");

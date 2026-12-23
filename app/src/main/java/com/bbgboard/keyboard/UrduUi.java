@@ -12,6 +12,8 @@ final class UrduUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "سے");
+        TEXT.put("To", "میں");
         TEXT.put("Screenshot copied — paste it here", "اسکرین شاٹ کاپی ہو گیا — یہاں پیسٹ کریں");
         TEXT.put("Delete", "حذف کریں");
         TEXT.put("Screenshot", "اسکرین شاٹ");

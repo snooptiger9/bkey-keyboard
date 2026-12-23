@@ -12,6 +12,8 @@ final class FilipinoUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Mula");
+        TEXT.put("To", "Patungo");
         TEXT.put("Screenshot copied — paste it here", "Nakopya ang screenshot — i-paste dito");
         TEXT.put("Delete", "Burahin");
         TEXT.put("Screenshot", "Screenshot");

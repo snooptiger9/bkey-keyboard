@@ -12,6 +12,8 @@ final class TurkishUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Kaynak");
+        TEXT.put("To", "Hedef");
         TEXT.put("Screenshot copied — paste it here", "Ekran görüntüsü kopyalandı — buraya yapıştırın");
         TEXT.put("Delete", "Sil");
         TEXT.put("Screenshot", "Ekran görüntüsü");

@@ -12,6 +12,8 @@ final class ItalianUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "Da");
+        TEXT.put("To", "A");
         TEXT.put("Screenshot copied — paste it here", "Screenshot copiato — incollalo qui");
         TEXT.put("Delete", "Elimina");
         TEXT.put("Screenshot", "Screenshot");

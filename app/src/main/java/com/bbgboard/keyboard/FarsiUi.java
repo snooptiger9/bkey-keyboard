@@ -12,6 +12,8 @@ final class FarsiUi {
 
     private static final Map<String, String> TEXT = new HashMap<>();
     static {
+        TEXT.put("From", "از");
+        TEXT.put("To", "به");
         TEXT.put("Screenshot copied — paste it here", "اسکرین‌شات کپی شد — اینجا جای‌گذاری کنید");
         TEXT.put("Delete", "حذف");
         TEXT.put("Screenshot", "اسکرین‌شات");
