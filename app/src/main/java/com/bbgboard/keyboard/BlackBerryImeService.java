@@ -395,7 +395,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (!numericFieldActive && hasValidShotChip() && chipFieldOk(ic)) {
             return new Object[]{uiText("لصق", "Paste", "Pegar"), 2, !editorAcceptsScreenshot()};
         }
-        if (!noPasteField && !numericFieldActive && hasValidClipChip() && chipFieldOk(ic)) {
+        if (!noPasteField && !numericFieldActive && hasValidClipChip() && chipFieldOk(ic)
+                && !(gifSearchFocused && clipChipSensitive)) {
             return new Object[]{clipChipDisplay(clipChipText), 4, false};
         }
         return null;
@@ -4231,25 +4232,44 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return keyboardView == null ? null : tapTrace.snapshot(word, keyboardView.keyGeometry());
     }
 
+    /** Adds text to the keyboard's own field (search, sticker or translate), within that
+     *  field's limit. False when none of it fits. */
+    private boolean appendToSearchField(String text) {
+        gifQueryBuilder.append(text);
+        if (translateMode && !TranslateClient.fitsOneRequest(gifQueryBuilder.toString())) {
+            // One translation takes a few sentences at most: letters past it aren't taken.
+            gifQueryBuilder.setLength(gifQueryBuilder.length() - text.length());
+            return false;
+        }
+        if (stickerMakeMode) {
+            // A sticker holds a short line: letters past the limit aren't taken.
+            int max = KeyboardPreferences.MY_STICKER_MAX_CHARS;
+            if (gifQueryBuilder.codePointCount(0, gifQueryBuilder.length()) > max) {
+                gifQueryBuilder.setLength(gifQueryBuilder.offsetByCodePoints(0, max));
+            }
+        }
+        return true;
+    }
+
+    /** The copied-text card while the keyboard's own field is open: the text goes into that
+     *  field, as typed, on one line and up to the field's limit. */
+    private void pasteIntoSearchField(String text) {
+        String line = text.replaceAll("\\s+", " ").trim();
+        int before = gifQueryBuilder.length();
+        for (int i = 0; i < line.length(); ) {
+            int end = line.offsetByCodePoints(i, 1);
+            if (!appendToSearchField(line.substring(i, end))) break;
+            i = end;
+        }
+        if (gifQueryBuilder.length() != before) updateGifQueryDisplay();
+    }
+
     @Override
     public void onCharacterTyped(String text) {
         tapTrace.add(text, keyboardView != null ? keyboardView.tapPoint() : null);
         justLearnedWord = null;   // typing on: the word learned last was kept
         if (gifSearchFocused) {
-            gifQueryBuilder.append(text);
-            if (translateMode && !TranslateClient.fitsOneRequest(gifQueryBuilder.toString())) {
-                // One translation takes a few sentences at most: letters past it aren't taken.
-                gifQueryBuilder.setLength(gifQueryBuilder.length() - text.length());
-                return;
-            }
-            if (stickerMakeMode) {
-                // A sticker holds a short line: letters past the limit aren't taken.
-                int max = KeyboardPreferences.MY_STICKER_MAX_CHARS;
-                if (gifQueryBuilder.codePointCount(0, gifQueryBuilder.length()) > max) {
-                    gifQueryBuilder.setLength(gifQueryBuilder.offsetByCodePoints(0, max));
-                }
-            }
-            updateGifQueryDisplay();
+            if (appendToSearchField(text)) updateGifQueryDisplay();
             return;
         }
         clearUndo();
@@ -4779,8 +4799,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onSwipeUpSuggestion(int zoneIndex) {
-        // Typing into the keyboard's own search or sticker field: this doesn't reach the app.
-        if (gifSearchFocused) return;
+        // Typing into the keyboard's own search or sticker field: this doesn't reach the app,
+        // but the copied-text card pastes into that field.
+        if (gifSearchFocused) {
+            InputConnection fic = getCurrentInputConnection();
+            Object[] chip = fic != null ? waitingChip(fic, getTypingContext()[0]) : null;
+            if (zoneIndex == 1 && chip != null && (Integer) chip[1] == 4) {
+                pasteIntoSearchField(clipChipText);
+                clearClipChip();
+                refreshPredictions();
+            }
+            return;
+        }
         composer().finish();
         InputConnection ic = getCurrentInputConnection();
         if (ic == null) return;
