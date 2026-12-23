@@ -24,38 +24,101 @@ import org.robolectric.shadows.ShadowLooper;
  * Every window of the keyboard (the keys, tools, clipboard, emoji, GIF, stickers, text faces and
  * the fields that open over the keys) fits the screen: upright, held sideways, on a large screen
  * and beside a camera cutout, in English and Arabic. Nothing is cut at the screen's or a panel's
- * edge, nothing reaches into the side padding, and on its side the keyboard takes at most
+ * edge, nothing reaches into the side padding, and on a phone-sized screen held sideways the
+ * keyboard takes at most
  * half the screen.
  */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34)
 public class PanelLayoutTest {
 
+    // A screen's height here is what the keyboard can use: the status bar and the navigation
+    // bar are taken off, as on a real phone ("WithBars").
+
     @Test
     @Config(qualifiers = "w411dp-h891dp-port")
-    public void phoneUpright() throws Exception { checkAll(false, 0); }
+    public void phoneUpright() throws Exception { checkAll(false, 0, 100, 0, -1); }
+
+    @Test
+    @Config(qualifiers = "w411dp-h843dp-port")
+    public void phoneUprightWithBarsTallestKeyboard() throws Exception { checkAll(false, 0, 127, 0, -1); }
+
+    @Test
+    @Config(qualifiers = "w411dp-h843dp-port")
+    public void phoneUprightShortestKeyboardMaterial() throws Exception {
+        checkAll(false, 0, 62, 0, KeyboardPreferences.STYLE_GBOARD_MATERIAL);
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h843dp-port")
+    public void phoneUprightOneHanded() throws Exception { checkAll(true, 0, 100, 1, -1); }
 
     @Test
     @Config(qualifiers = "w891dp-h411dp-land")
-    public void phoneSideways() throws Exception { checkAll(false, 0); }
+    public void phoneSideways() throws Exception { checkAll(false, 0, 100, 0, -1); }
 
     @Test
     @Config(qualifiers = "w891dp-h411dp-land")
-    public void phoneSidewaysArabicBesideCutout() throws Exception { checkAll(true, 35); }
+    public void phoneSidewaysArabicBesideCutout() throws Exception { checkAll(true, 35, 100, 0, -1); }
+
+    @Test
+    @Config(qualifiers = "w891dp-h363dp-land")
+    public void phoneSidewaysWithBarsTallestKeyboard() throws Exception {
+        checkAll(false, 35, 127, 0, KeyboardPreferences.STYLE_GBOARD_MATERIAL);
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h592dp-port")
+    public void smallPhoneUprightWithBarsTallestKeyboard() throws Exception { checkAll(true, 0, 127, 0, -1); }
+
+    @Test
+    @Config(qualifiers = "w640dp-h312dp-land")
+    public void smallPhoneSidewaysWithBarsTallestKeyboard() throws Exception { checkAll(false, 24, 127, 0, -1); }
+
+    @Test
+    @Config(qualifiers = "w411dp-h864dp-port")
+    public void coverScreenUprightWithBars() throws Exception { checkAll(true, 0, 100, 0, KeyboardPreferences.STYLE_GBOARD_MATERIAL); }
+
+    @Test
+    @Config(qualifiers = "w960dp-h367dp-land")
+    public void coverScreenSidewaysWithBarsBesideCutout() throws Exception {
+        checkAll(true, 35, 100, 0, KeyboardPreferences.STYLE_GBOARD_MATERIAL);
+    }
+
+    @Test
+    @Config(qualifiers = "w960dp-h367dp-land")
+    public void coverScreenSidewaysWithBarsTallestKeyboard() throws Exception { checkAll(false, 35, 127, 0, -1); }
 
     @Test
     @Config(qualifiers = "w673dp-h841dp-port")
-    public void foldableUpright() throws Exception { checkAll(true, 0); }
+    public void foldableUpright() throws Exception { checkAll(true, 0, 100, 0, -1); }
+
+    @Test
+    @Config(qualifiers = "w673dp-h793dp-port")
+    public void foldableUprightWithBarsTallestKeyboard() throws Exception { checkAll(false, 0, 127, 0, -1); }
 
     @Test
     @Config(qualifiers = "w900dp-h673dp-land")
-    public void foldableSidewaysBesideCutout() throws Exception { checkAll(true, 35); }
+    public void foldableSidewaysBesideCutout() throws Exception { checkAll(true, 35, 100, 0, -1); }
+
+    @Test
+    @Config(qualifiers = "w900dp-h625dp-land")
+    public void foldableSidewaysWithBarsTallestKeyboard() throws Exception {
+        checkAll(false, 35, 127, 0, KeyboardPreferences.STYLE_GBOARD_MATERIAL);
+    }
 
     private BlackBerryImeService ime;
     private View frame;
     private final List<String> problems = new ArrayList<>();
 
-    private void checkAll(boolean arabic, int cutoutDp) throws Exception {
+    /** heightPct: the keyboard height setting (62 to 127%); oneHanded: 0 off, 1 or 2 a side;
+     *  style: a key style, or -1 for the default. */
+    private void checkAll(boolean arabic, int cutoutDp, int heightPct, int oneHanded, int style) throws Exception {
+        BlackBerryImeService first = Robolectric.buildService(BlackBerryImeService.class).create().get();
+        KeyboardPreferences prefs = new KeyboardPreferences(first);
+        prefs.setKeyboardScale(heightPct / 100f * KeyboardPreferences.DEFAULT_KEYBOARD_SCALE);
+        prefs.setOneHandedMode(oneHanded);
+        if (style >= 0) prefs.setKeyboardStyle(style);
         ime = Robolectric.buildService(BlackBerryImeService.class).create().get();
         frame = ime.onCreateInputView();
         if (arabic) {
@@ -69,13 +132,17 @@ public class PanelLayoutTest {
             View root = (View) get("rootContainer");
             int pad = Math.round(cutoutDp * root.getResources().getDisplayMetrics().density);
             root.setPadding(pad, root.getPaddingTop(), pad, root.getPaddingBottom());
+            // As the window's insets do on a phone: the keys are laid out again inside it.
+            call("applyOneHandedMode");
         }
         settle();
 
         check("keys");
         View kv = (View) get("keyboardView");
         android.util.DisplayMetrics dm = kv.getResources().getDisplayMetrics();
-        if (dm.widthPixels > dm.heightPixels && kv.getHeight() > dm.heightPixels / 2 + 1) {
+        boolean phoneSideways = dm.widthPixels > dm.heightPixels
+                && kv.getResources().getConfiguration().smallestScreenWidthDp < 600;
+        if (phoneSideways && kv.getHeight() > dm.heightPixels / 2 + 1) {
             problems.add("keys: the keyboard takes " + kv.getHeight() + "px of a " + dm.heightPixels
                     + "px screen on its side (at most half)");
         }
@@ -151,9 +218,17 @@ public class PanelLayoutTest {
             boolean cutX = !inHScroll && (seen.left > r.left + slack || seen.right < r.right - slack);
             boolean cutY = !inVScroll && (seen.top > r.top + slack || seen.bottom < r.bottom - slack);
             boolean inPadding = !inHScroll && (r.left < contentLeft - slack || r.right > contentRight + slack);
-            if (cutX || cutY || inPadding) {
-                problems.add(String.format("%s: %s at %s, shown %s%s", panel, name(v), r.toShortString(),
-                        seen.toShortString(), inPadding ? " (in the side padding)" : ""));
+            // Sticking out of a parent that doesn't clip is a cut too: it runs under its neighbors.
+            boolean overflow = false;
+            if (!inHScroll && v.getParent() instanceof ViewGroup && v.getParent() != root) {
+                View p = (View) v.getParent();
+                float[] po = offset(p);
+                overflow = r.left < po[0] - slack || r.right > po[0] + p.getWidth() + slack;
+            }
+            if (cutX || cutY || inPadding || overflow) {
+                problems.add(String.format("%s: %s at %s, shown %s%s%s", panel, name(v), r.toShortString(),
+                        seen.toShortString(), inPadding ? " (in the side padding)" : "",
+                        overflow ? " (outside its row)" : ""));
                 return;   // its children would only repeat it
             }
         }

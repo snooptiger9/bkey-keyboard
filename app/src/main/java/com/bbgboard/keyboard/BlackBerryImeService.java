@@ -1216,7 +1216,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         imeFrame.setClipToPadding(false);
         FrameLayout.LayoutParams lpRoot = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
-        lpRoot.topMargin = dp(FLY_SPACE_DP);
+        lpRoot.topMargin = flySpacePx();
         imeFrame.addView(rootContainer, lpRoot);
         imeFrame.addView(keyboardView.flyingWordLayer(), new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -2133,23 +2133,28 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
      *  bar, less the space kept free above for flying words and the padding at the bottom. (The
      *  keyboard's own window is only as tall as what it shows, so it can't be asked.) */
     private int roomAboveKeysPx() {
-        int window = getResources().getDisplayMetrics().heightPixels;
+        return usableScreenHeightPx() - flySpacePx() - (rootContainer != null ? rootContainer.getPaddingTop() : 0);
+    }
+
+    /** The screen's height between the status bar and the navigation bar. */
+    private int usableScreenHeightPx() {
         if (Build.VERSION.SDK_INT >= 30) {
             try {
-                android.view.WindowManager wm = getSystemService(android.view.WindowManager.class);
-                android.view.WindowMetrics m = wm.getCurrentWindowMetrics();
+                android.view.WindowMetrics m = getSystemService(android.view.WindowManager.class).getCurrentWindowMetrics();
                 android.view.WindowInsets in = m.getWindowInsets();
-                // Between the status bar and the navigation bar (the keyboard's padding over the
-                // navigation bar on Android 15+ is part of that bar).
-                window = m.getBounds().height() - in.getInsets(android.view.WindowInsets.Type.statusBars()).top
+                return m.getBounds().height() - in.getInsets(android.view.WindowInsets.Type.statusBars()).top
                         - in.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom;
-                return window - dp(FLY_SPACE_DP) - (rootContainer != null ? rootContainer.getPaddingTop() : 0);
             } catch (Exception e) {
-                AppLogger.log("BlackBerryImeService", "roomAboveKeysPx()", e);
+                AppLogger.log("BlackBerryImeService", "usableScreenHeightPx()", e);
             }
         }
-        int pads = rootContainer != null ? rootContainer.getPaddingTop() + rootContainer.getPaddingBottom() : 0;
-        return window - dp(FLY_SPACE_DP) - pads;
+        return getResources().getDisplayMetrics().heightPixels;
+    }
+
+    /** The free space kept above the keys for picked words to fly through: 110dp, or a quarter
+     *  of a short screen (a small phone on its side), which needs the room for the keyboard. */
+    private int flySpacePx() {
+        return Math.min(dp(FLY_SPACE_DP), usableScreenHeightPx() / 4);
     }
 
     /** With a field open over the keys, the keys give up room on a screen too short for both
@@ -2580,6 +2585,55 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
+    /** Each button's own height in the emoji window's bottom bar, before any fitting. */
+    private final java.util.Map<View, Integer> emojiBarButtonHeights = new java.util.HashMap<>();
+
+    /** The bar is as tall as the keys' bottom row, which is short on a short keyboard: its
+     *  buttons then shrink to the bar, a little inside it, instead of being cut. */
+    private void fitEmojiBarButtons(View v, int barH) {
+        if (!(v instanceof ViewGroup)) return;
+        ViewGroup g = (ViewGroup) v;
+        int room = Math.max(dp(24), barH - dp(2));
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View c = g.getChildAt(i);
+            ViewGroup.LayoutParams lp = c.getLayoutParams();
+            if (lp == null) continue;
+            Integer own = emojiBarButtonHeights.get(c);
+            if (own == null && lp.height > 0) emojiBarButtonHeights.put(c, own = lp.height);
+            if (own != null) {
+                int h = Math.min(own, room);
+                if (lp.height != h) {
+                    lp.height = h;
+                    c.setLayoutParams(lp);
+                }
+            } else {
+                fitEmojiBarButtons(c, barH);
+            }
+        }
+    }
+
+    /** The tabs between ABC and delete are 64dp each, narrower when the bar is (one-handed mode,
+     *  a small screen), so they never run under ABC or delete. */
+    private void fitEmojiBarTabs() {
+        if (!(emojiBarView instanceof ViewGroup) || ((ViewGroup) emojiBarView).getChildCount() < 3) return;
+        ViewGroup bar = (ViewGroup) emojiBarView;
+        if (!(bar.getChildAt(1) instanceof ViewGroup)) return;
+        ViewGroup tabs = (ViewGroup) bar.getChildAt(1);
+        int shown = 0;
+        for (int i = 0; i < tabs.getChildCount(); i++) if (tabs.getChildAt(i).getVisibility() != View.GONE) shown++;
+        if (shown == 0) return;
+        int sides = bar.getChildAt(0).getLayoutParams().width + bar.getChildAt(2).getLayoutParams().width;
+        int room = keyboardLayoutWidth() - bar.getPaddingLeft() - bar.getPaddingRight() - sides;
+        int w = Math.max(dp(36), Math.min(dp(64), room / shown - dp(8)));
+        for (int i = 0; i < tabs.getChildCount(); i++) {
+            ViewGroup.LayoutParams lp = tabs.getChildAt(i).getLayoutParams();
+            if (lp != null && lp.width != w) {
+                lp.width = w;
+                tabs.getChildAt(i).setLayoutParams(lp);
+            }
+        }
+    }
+
     /** How much taller than the keyboard the emoji, sticker and GIF panel opens: 25% at the
      *  default keyboard height, easing to 20% toward the shortest and the tallest keyboard. */
     private float emojiDrawerRatio() {
@@ -2608,6 +2662,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             FrameLayout.LayoutParams bar = (FrameLayout.LayoutParams) emojiBarView.getLayoutParams();
             int barH = Math.round(keyboardView.getBottomRowHeightPx());
             int below = Math.round(keyboardView.getBelowBottomRowPx());
+            if (barH > 0) fitEmojiBarButtons(emojiBarView, barH);
+            fitEmojiBarTabs();
             // The bar's color fills the gap under it too (and the navigation area below), so the
             // bottom of the window is one piece, as on Gboard.
             if (barH > 0 && (bar.height != barH + below || emojiBarView.getPaddingBottom() != below)) {
@@ -2930,9 +2986,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         toolTileViews.clear();
         final boolean wide = keyboardView.isLargeScreenLandscape(kbW)
                 || getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
-        final int cols = wide ? 4 : 2, rows = wide ? 2 : 3;
-        final int perPage = cols * rows;
-        final int pages = Math.max(1, (tiles.size() + perPage - 1) / perPage);
+        final int cols = wide ? 4 : 2;
+        int rows = wide ? 2 : 3;
         // The width the panel is about to get, not the one it had last time: one-handed mode
         // narrows it, and leaving that mode widens it again before it is laid out.
         int pageW = keyboardLayoutWidth() - toolsGrid.getPaddingLeft() - toolsGrid.getPaddingRight();
@@ -2942,10 +2997,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int kbH = keyboardView != null ? keyboardView.getHeight() : 0;
         if (kbH > 0) {
             int barH = Math.round(keyboardView.getSuggestionBarHeightPx());
-            int avail = kbH - barH - toolsGrid.getPaddingTop() - toolsGrid.getPaddingBottom()
-                    - bottomRowH - dp(8) - (rows - 1) * rowGap;
-            rowH = Math.max(dp(40), Math.min(rowH, avail / rows));
+            int space = kbH - barH - toolsGrid.getPaddingTop() - toolsGrid.getPaddingBottom() - bottomRowH - dp(8);
+            // A short keyboard (a phone on its side, the lowest height) holds fewer rows of 40dp
+            // or more a page, and the rest move to the next pages, so no tile is ever cut.
+            rows = Math.max(1, Math.min(rows, (space + rowGap) / (dp(40) + rowGap)));
+            rowH = Math.max(dp(40), Math.min(rowH, (space - (rows - 1) * rowGap) / rows));
         }
+        final int perPage = cols * rows;
+        final int pages = Math.max(1, (tiles.size() + perPage - 1) / perPage);
 
         final ToolsPager pager = new ToolsPager(this);
         toolsPager = pager;
@@ -3616,6 +3675,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
         if (gifTabView != null) gifTabView.setVisibility(keyboardPrefs.isGifTabEnabled() ? View.VISIBLE : View.GONE);
         if (stickerTabView != null) stickerTabView.setVisibility(keyboardPrefs.isStickerTabEnabled() ? View.VISIBLE : View.GONE);
+        fitEmojiBarTabs();
         emojiDrawerView.setVisibility(View.VISIBLE);
         for (ModernIconView b : panelBackBtns) {
             b.setColors(labelC(), Color.TRANSPARENT);
