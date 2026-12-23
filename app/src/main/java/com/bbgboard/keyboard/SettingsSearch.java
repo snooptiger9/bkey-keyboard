@@ -208,7 +208,7 @@ final class SettingsSearch {
             if (e.build == PLUS && !plus) continue;
             if (e.build == PLAY && !play) continue;
             if (e.build == NOT_PLAY && play) continue;
-            if (e.build == WITH_GIF && !BuildConfig.GIF_ENABLED) continue;
+            if (e.build == WITH_GIF && !plus && !play) continue;
             String title = norm(shownTitle(t.tr(e.ar, e.en)));
             boolean all = true;
             for (String w : words) {
