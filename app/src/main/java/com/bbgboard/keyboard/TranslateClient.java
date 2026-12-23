@@ -116,7 +116,23 @@ final class TranslateClient {
             post(cb, null, ERROR_FAILED);
             return;
         }
-        post(cb, decode(out).trim(), OK);
+        String mt = machineMatch(root);
+        post(cb, decode(mt != null ? mt : out).trim(), OK);
+    }
+
+    /** The machine translation among the matches. MyMemory puts its shared translation memory
+     *  first, and people's entries there can be wrong or unrelated (كيفك → "how do you mean in
+     *  english"); its machine translation is the dependable one, so it is used when it is there. */
+    static String machineMatch(JSONObject root) {
+        org.json.JSONArray matches = root.optJSONArray("matches");
+        if (matches == null) return null;
+        for (int i = 0; i < matches.length(); i++) {
+            JSONObject m = matches.optJSONObject(i);
+            if (m == null || !"MT!".equals(m.optString("created-by", ""))) continue;
+            String t = m.optString("translation", "").trim();
+            if (!t.isEmpty()) return t;
+        }
+        return null;
     }
 
     /** MyMemory sends some characters as HTML entities (&#39; &quot; &amp;). */
