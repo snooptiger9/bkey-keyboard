@@ -2155,14 +2155,22 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return usableScreenHeightPx() - flySpacePx() - (rootContainer != null ? rootContainer.getPaddingTop() : 0);
     }
 
-    /** The screen's height between the status bar and the navigation bar. */
+    /** The screen's height between the status bar and the navigation bar, on the screen the
+     *  keyboard is on: asked of the keyboard's own window, so a foldable's outer screen isn't
+     *  measured as its larger inner one. */
     private int usableScreenHeightPx() {
         if (Build.VERSION.SDK_INT >= 30) {
             try {
-                android.view.WindowMetrics m = getSystemService(android.view.WindowManager.class).getCurrentWindowMetrics();
+                android.view.Window w = getWindow() != null ? getWindow().getWindow() : null;
+                android.view.WindowManager wm = w != null ? w.getWindowManager() : getSystemService(android.view.WindowManager.class);
+                android.view.WindowMetrics m = wm.getCurrentWindowMetrics();
                 android.view.WindowInsets in = m.getWindowInsets();
-                return m.getBounds().height() - in.getInsets(android.view.WindowInsets.Type.statusBars()).top
-                        - in.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom;
+                // The bars count even while an app hides them: the keyboard's window stays clear
+                // of them, so the room is never counted larger than it is.
+                int h = m.getBounds().height()
+                        - in.getInsetsIgnoringVisibility(android.view.WindowInsets.Type.statusBars()).top
+                        - in.getInsetsIgnoringVisibility(android.view.WindowInsets.Type.navigationBars()).bottom;
+                return Math.min(h, getResources().getDisplayMetrics().heightPixels);
             } catch (Exception e) {
                 AppLogger.log("BlackBerryImeService", "usableScreenHeightPx()", e);
             }
