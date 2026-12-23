@@ -2349,7 +2349,7 @@ public class MainActivity extends Activity {
             root.addView(orderHint);
         }
 
-        // "+ Add keyboard" on its own, under the list.
+        // "+ Add language" on its own, under the list.
         boolean anyLeft = enabled.size() < KeyboardPreferences.ALL_LANGUAGES.length;
         if (anyLeft) {
             LinearLayout add = new LinearLayout(this);
@@ -2364,7 +2364,7 @@ public class MainActivity extends Activity {
             plus.setIncludeFontPadding(false);
             add.addView(plus);
             TextView addTv = new TextView(this);
-            addTv.setText(tr("إضافة لغة", "Add keyboard"));
+            addTv.setText(tr("إضافة لغة", "Add language"));
             addTv.setTextColor(Color.parseColor(dm("#374151")));
             addTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
             LinearLayout.LayoutParams lpAt = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -2582,9 +2582,9 @@ public class MainActivity extends Activity {
         };
     }
 
-    /** "Add keyboard": a search field and every language not added yet (suggested ones first). */
+    /** "Add language": a search field and every language not added yet (suggested ones first). */
     private void openAddLanguageScreen() {
-        final LinearLayout root = createSubScreenTemplate(tr("إضافة لغة", "Add keyboard"), this::openLanguagesScreen);
+        final LinearLayout root = createSubScreenTemplate(tr("إضافة لغة", "Add language"), this::openLanguagesScreen);
         final List<String> enabled = prefs.getEnabledLanguages();
         final List<String> suggested = suggestedLanguages(enabled);
         final List<String> rest = new ArrayList<>();
@@ -2775,7 +2775,7 @@ public class MainActivity extends Activity {
                     else prefs.setMultilingualPair(null, null);
                 }
                 pendingPair = null;
-                // Back to the list, past the "Add keyboard" page.
+                // Back to the list, past the "Add language" page.
                 if (!scrollStack.isEmpty()) scrollStack.pop();
             }
             goBack(this::openLanguagesScreen);

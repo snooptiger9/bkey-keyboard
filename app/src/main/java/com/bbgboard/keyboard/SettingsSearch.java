@@ -77,7 +77,7 @@ final class SettingsSearch {
         page(ABOUT, "حول التطبيق والنسخ الاحتياطي", "About & backup", ALL);
         page(SUPPORT, "ادعم bkey", "Support bkey", PLAY);
 
-        opt(LANGUAGE, "إضافة لغة", "Add keyboard");
+        opt(LANGUAGE, "إضافة لغة", "Add language");
         opt(LANGUAGE, "التبديل بسحب زر المسافة", "Switch by swiping the space bar");
 
         opt(THEME, "خط الحروف", "Letter font");
