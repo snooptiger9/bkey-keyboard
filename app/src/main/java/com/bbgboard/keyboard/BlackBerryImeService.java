@@ -302,8 +302,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private FrameLayout gifSearchBar;
     private TextView gifAttributionLabel;
     /** Every "Powered by KLIPY" credit (the GIF tab's and KLIPY's stickers'), for language and theme changes. */
-    private final List<TextView> klipyCreditLabels = new ArrayList<>();
-    private final List<ImageView> klipyCreditLogos = new ArrayList<>();
+    private final List<LinearLayout> klipyCredits = new ArrayList<>();
     private LinearLayout gifAttributionBar;
     private TextView gifQueryDisplay;
     private LinearLayout gifBarRowView;
@@ -6634,47 +6633,73 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         setKlipyCreditPrefix();
     }
 
-    /** KLIPY's credit as their logo lays it out: a small prefix on the baseline of the logo. */
+    /** KLIPY's credit as their logo lays it out: the words in small type on the baseline of the
+     *  logo, before or after it as the language puts them ("POWERED BY KLIPY", "KLIPY द्वारा संचालित"). */
     private View buildKlipyCredit() {
-        TextView label = new TextView(this);
-        label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        label.setLetterSpacing(0.04f);
-        label.setIncludeFontPadding(false);
-        label.setSingleLine(true);
+        LinearLayout credit = new LinearLayout(this);
+        credit.setOrientation(LinearLayout.HORIZONTAL);
+        credit.setBaselineAligned(true);
+        credit.setGravity(Gravity.CENTER_VERTICAL);
+        TextView before = klipyCreditWords();
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.ic_klipy_logo);
         logo.setAdjustViewBounds(true);
         logo.setBaselineAlignBottom(true);
-        LinearLayout credit = new LinearLayout(this);
-        credit.setOrientation(LinearLayout.HORIZONTAL);
-        credit.setBaselineAligned(true);
-        credit.addView(label);
-        LinearLayout.LayoutParams lpLogo = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(13));
-        lpLogo.leftMargin = dp(3);
-        credit.addView(logo, lpLogo);
-        klipyCreditLabels.add(label);
-        klipyCreditLogos.add(logo);
+        TextView after = klipyCreditWords();
+        credit.addView(before);
+        credit.addView(logo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(13)));
+        credit.addView(after);
+        klipyCredits.add(credit);
         setKlipyCreditPrefix();
         tintKlipyCredit();
         return credit;
     }
 
-    /** The words before KLIPY's logo: small capitals like "POWERED BY", a bit larger in other scripts. */
+    private TextView klipyCreditWords() {
+        TextView t = new TextView(this);
+        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        t.setSingleLine(true);
+        return t;
+    }
+
+    /** Puts the credit's words in the language shown: capitals in Latin letters, a bit larger in
+     *  other scripts, and right to left for Arabic, Persian and Urdu. */
     private void setKlipyCreditPrefix() {
         String full = uiText("مقدَّم من KLIPY", "Powered by KLIPY", "Ofrecido por KLIPY");
-        int k = full.lastIndexOf("KLIPY");
-        String prefix = (k > 0 ? full.substring(0, k) : full).trim();
-        boolean latin = prefix.matches("[\\p{IsLatin}\\s.'-]+");
-        for (TextView label : klipyCreditLabels) {
-            label.setText(latin ? prefix.toUpperCase(java.util.Locale.ROOT) : prefix);
-            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, latin ? 6.5f : 8.5f);
+        int k = full.indexOf("KLIPY");
+        String before = k >= 0 ? full.substring(0, k).trim() : full.trim();
+        String after = k >= 0 ? full.substring(k + 5).trim() : "";
+        String words = before + after;
+        boolean latin = words.matches("[\\p{IsLatin}\\s.'-]*");
+        boolean rtl = words.matches(".*[\\u0590-\\u08FF].*");
+        java.util.Locale loc = keyboardView != null
+                ? java.util.Locale.forLanguageTag(keyboardView.getActiveLanguageCode().replace('_', '-'))
+                : java.util.Locale.ROOT;
+        for (LinearLayout credit : klipyCredits) {
+            credit.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+            String[] parts = {before, after};
+            for (int n = 0; n < 2; n++) {
+                TextView t = (TextView) credit.getChildAt(n == 0 ? 0 : 2);
+                String text = latin ? parts[n].toUpperCase(loc) : parts[n];
+                t.setText(text);
+                t.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
+                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, latin ? 6.5f : 8.5f);
+                t.setLetterSpacing(latin ? 0.04f : 0f);
+                // Letters in other scripts reach above and below the font's line (Arabic and Urdu
+                // marks, Hindi and Bangla vowel signs), so those keep the font's padding.
+                t.setIncludeFontPadding(!latin);
+                t.setPaddingRelative(n == 1 ? dp(3) : 0, 0, n == 0 ? dp(3) : 0, 0);
+            }
         }
     }
 
     private void tintKlipyCredit() {
         int c = (labelC() & 0x00FFFFFF) | 0xE6000000;
-        for (TextView label : klipyCreditLabels) label.setTextColor(c);
-        for (ImageView logo : klipyCreditLogos) logo.setColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN);
+        for (LinearLayout credit : klipyCredits) {
+            ((TextView) credit.getChildAt(0)).setTextColor(c);
+            ((ImageView) credit.getChildAt(1)).setColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN);
+            ((TextView) credit.getChildAt(2)).setTextColor(c);
+        }
     }
 
     private View emojiBarView;
