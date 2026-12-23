@@ -80,7 +80,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 int caption = edgeToEdge ? insets.getInsets(android.view.WindowInsets.Type.captionBar()).bottom : 0;
                 // Otherwise 75% of the bar's height, which matches where it sits on Android 14.
                 int bottom = Math.max(Math.round(nav.bottom * 0.75f), caption);
-                int left = Math.max(nav.left, cut.left), right = Math.max(nav.right, cut.right);
+                // The same margin on both sides, as Gboard does, so the keys stay centered on the
+                // screen when only one side has the camera or the navigation bar.
+                int side = Math.max(Math.max(nav.left, cut.left), Math.max(nav.right, cut.right));
+                int left = side, right = side;
                 if (v.getPaddingLeft() != left || v.getPaddingRight() != right || v.getPaddingBottom() != bottom) {
                     v.setPadding(left, v.getPaddingTop(), right, bottom);
                 }
@@ -1222,6 +1225,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         searchFieldIcon = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
         searchFieldIcon.setStyle(0.9f, 1.7f);
+        // In the GIF and sticker search the magnifier searches, like Enter (the emoji search
+        // shows its results while typing, so there it is only a sign).
+        searchFieldIcon.setContentDescription("Search");
+        searchFieldIcon.setOnClickListener(v -> {
+            if (emojiSearchMode || stickerMakeMode || translateMode) return;
+            soundController.playKeyClick();
+            closeGifSearchKeyboard(true);
+        });
         LinearLayout.LayoutParams lpMag = new LinearLayout.LayoutParams(dp(29), dp(29));
         lpMag.rightMargin = dp(10);
         gifBarRow.addView(searchFieldIcon, lpMag);
@@ -1358,6 +1369,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         hideTranslateSheet();
         if (gifSearchFocused) {
             gifSearchFocused = false;
+            fitKeysUnderSearchBar(false);
             emojiSearchMode = false;
             stickerMakeMode = false;
             klipyStickerSearchMode = false;
@@ -2043,6 +2055,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         activeEmojiCategory = 0;
         gifPanelShown = false;
         gifSearchFocused = false;
+        fitKeysUnderSearchBar(false);
         emojiSearchMode = false;
         stickerMakeMode = false;
         klipyStickerSearchMode = false;
@@ -2170,19 +2183,44 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private int stickerMakeRowPx() {
         int full = dp(STICKER_MAKE_ROW_DP);
         if (rootContainer == null || keyboardView == null) return full;
-        int kb = keyboardView.getHeight();
+        int kb = keyboardView.naturalHeightPx();
         if (kb <= 0) return full;
-        // The keyboard's window, less the space kept free above the keys for flying words.
-        View top = imeFrame != null ? imeFrame.getRootView() : null;
-        int window = top != null && top != imeFrame && top.getHeight() > 0 ? top.getHeight()
-                : getResources().getDisplayMetrics().heightPixels;
-        int room = window - dp(FLY_SPACE_DP) - kb - rootContainer.getPaddingTop() - rootContainer.getPaddingBottom()
-                - dp(SEARCH_ROW_DP);
+        int room = roomAboveKeysPx() - kb - dp(SEARCH_ROW_DP);
         // Too little room for even a small preview: the field alone, over the keys.
         return room < dp(STICKER_MAKE_ROW_MIN_DP) ? 0 : Math.min(full, room);
     }
 
     private static final int STICKER_MAKE_ROW_MIN_DP = 52;
+
+    /** The height the screen gives the keys and anything over them: the screen below the status
+     *  bar, less the space kept free above for flying words and the padding at the bottom. (The
+     *  keyboard's own window is only as tall as what it shows, so it can't be asked.) */
+    private int roomAboveKeysPx() {
+        int window = getResources().getDisplayMetrics().heightPixels;
+        if (Build.VERSION.SDK_INT >= 30) {
+            try {
+                android.view.WindowManager wm = getSystemService(android.view.WindowManager.class);
+                android.view.WindowMetrics m = wm.getCurrentWindowMetrics();
+                android.view.WindowInsets in = m.getWindowInsets();
+                // Between the status bar and the navigation bar (the keyboard's padding over the
+                // navigation bar on Android 15+ is part of that bar).
+                window = m.getBounds().height() - in.getInsets(android.view.WindowInsets.Type.statusBars()).top
+                        - in.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom;
+                return window - dp(FLY_SPACE_DP) - (rootContainer != null ? rootContainer.getPaddingTop() : 0);
+            } catch (Exception e) {
+                AppLogger.log("BlackBerryImeService", "roomAboveKeysPx()", e);
+            }
+        }
+        int pads = rootContainer != null ? rootContainer.getPaddingTop() + rootContainer.getPaddingBottom() : 0;
+        return window - dp(FLY_SPACE_DP) - pads;
+    }
+
+    /** With a field open over the keys, the keys give up room on a screen too short for both
+     *  (a phone on its side), so nothing is pushed off the bottom; 0 lifts the limit. */
+    private void fitKeysUnderSearchBar(boolean open) {
+        if (keyboardView == null) return;
+        keyboardView.setMaxHeightPx(open ? Math.max(1, roomAboveKeysPx() - searchBarHeightPx()) : 0);
+    }
 
     /** Fits the preview into its row: the hint under it only when the row has its full height. */
     private void fitStickerMakeRow() {
@@ -2506,8 +2544,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private int keyboardLayoutWidth() {
         ViewGroup.LayoutParams lp = keyboardView != null ? keyboardView.getLayoutParams() : null;
         if (lp != null && lp.width > 0) return lp.width;
-        if (rootContainer != null && rootContainer.getWidth() > 0) return rootContainer.getWidth();
-        return getResources().getDisplayMetrics().widthPixels;
+        return rootContentWidth();
+    }
+
+    /** The width inside the keyboard's side padding (a camera cutout or navigation bar at the
+     *  side of a phone held sideways), where the keys and every panel are laid out. */
+    private int rootContentWidth() {
+        int w = rootContainer != null && rootContainer.getWidth() > 0 ? rootContainer.getWidth()
+                : getResources().getDisplayMetrics().widthPixels;
+        if (rootContainer != null) w -= rootContainer.getPaddingLeft() + rootContainer.getPaddingRight();
+        return w;
     }
 
     private void matchDrawerHeightToKeyboard(View drawer) {
@@ -2614,7 +2660,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (h <= 0) h = keyboardView.getMeasuredHeight();
         if (h <= 0) return;
         ViewGroup.LayoutParams lp = emojiDrawerView.getLayoutParams();
-        int tall = Math.round(h * emojiDrawerRatio());
+        // Taller than the keys, but never past the screen's room (a phone on its side), where
+        // its bottom bar would be pushed out of sight.
+        int tall = Math.min(Math.round(h * emojiDrawerRatio()), Math.max(h, roomAboveKeysPx()));
         if (lp != null && lp.height != tall) {
             lp.height = tall;
             emojiDrawerView.setLayoutParams(lp);
@@ -6183,7 +6231,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // resolve to a different height than the content actually needs, which is what made the
         // keyboard window's own height flicker (quickly resize then snap back) right as the menu
         // appeared. A fixed, already-known size never changes what rootContainer resolves to.
-        int rootW = rootContainer.getWidth();
+        int rootW = rootContentWidth();
         int rootH0 = rootContainer.getHeight();
         final FrameLayout overlay = new FrameLayout(this);
         overlay.setLayoutParams(new FrameLayout.LayoutParams(rootW, rootH0));
@@ -6193,10 +6241,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int[] anchorOff = offsetWithinRoot(anchor);
         final int anchorTop = anchorOff[1];
         final int anchorBottom = anchorTop + anchor.getHeight();
-        int anchorLeft = anchorOff[0];
+        // The menu's layer sits inside the keyboard's side padding, so it is measured from there.
+        int anchorLeft = anchorOff[0] - rootContainer.getPaddingLeft();
 
         int menuWidth = dp(176);
-        int maxLeft = Math.max(dp(6), rootContainer.getWidth() - menuWidth - dp(6));
+        int maxLeft = Math.max(dp(6), rootContentWidth() - menuWidth - dp(6));
         int clampedLeft = Math.max(dp(6), Math.min(anchorLeft, maxLeft));
 
         FrameLayout.LayoutParams menuLp = new FrameLayout.LayoutParams(menuWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -7915,6 +7964,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (emojiDrawerView != null) emojiDrawerView.setVisibility(View.GONE);
         keyboardView.setVisibility(View.VISIBLE);
         if (stickerMakeMode) fitStickerMakeRow();
+        fitKeysUnderSearchBar(true);
         ViewGroup.LayoutParams lp = keyboardView.getLayoutParams();
         if (lp instanceof FrameLayout.LayoutParams) {
             ((FrameLayout.LayoutParams) lp).topMargin = searchBarHeightPx();
@@ -7946,6 +7996,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void closeGifSearchKeyboard(boolean runSearch) {
         if (!gifSearchFocused) return;
         gifSearchFocused = false;
+        fitKeysUnderSearchBar(false);
         final boolean wasEmojiSearch = emojiSearchMode;
         final boolean wasStickerMake = stickerMakeMode;
         final boolean wasKlipySticker = klipyStickerSearchMode;
@@ -8047,7 +8098,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (stickerMakeRow != null) stickerMakeRow.setVisibility(stickerMakeMode && stickerMakeRowPx() > 0 ? View.VISIBLE : View.GONE);
         if (translateLangRow != null) translateLangRow.setVisibility(translateMode ? View.VISIBLE : View.GONE);
         if (translateFieldIcon != null) translateFieldIcon.setVisibility(translateMode ? View.VISIBLE : View.GONE);
-        if (searchFieldIcon != null) searchFieldIcon.setVisibility(stickerMakeMode || translateMode ? View.GONE : View.VISIBLE);
+        if (searchFieldIcon != null) {
+            searchFieldIcon.setVisibility(stickerMakeMode || translateMode ? View.GONE : View.VISIBLE);
+            boolean searches = !emojiSearchMode && !stickerMakeMode && !translateMode;
+            searchFieldIcon.setClickable(searches);
+            android.graphics.drawable.StateListDrawable press = new android.graphics.drawable.StateListDrawable();
+            if (searches) press.addState(new int[]{android.R.attr.state_pressed}, roundedBg(pressedC(), 10));
+            searchFieldIcon.setBackground(press);
+        }
         if (stickerSaveBtn != null) stickerSaveBtn.setVisibility(stickerMakeMode ? View.VISIBLE : View.GONE);
     }
 
@@ -8734,7 +8792,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         grid.setColumnCount(GIF_GRID_COLUMNS);
         grid.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         int panelW = (gifPanel != null && gifPanel.getWidth() > 0) ? gifPanel.getWidth()
-                : (rootContainer != null && rootContainer.getWidth() > 0 ? rootContainer.getWidth() : getResources().getDisplayMetrics().widthPixels);
+                : rootContentWidth();
         // Square tiles, three across, inside the same side margins as the emoji grid.
         int gap = dp(GIF_GAP_DP);
         int availW = panelW - gifGrid.getPaddingLeft() - gifGrid.getPaddingRight();

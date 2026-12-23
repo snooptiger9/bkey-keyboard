@@ -1388,6 +1388,8 @@ public class BlackBerryKeyboardView extends View {
 
     /** The keys never take more than this part of the screen's height (LatinIME and BlackBerry: 46%). */
     private static final float MAX_KEYS_SCREEN_FRACTION = 0.46f;
+    /** On its side, the whole keyboard (toolbar, keys, the gap under them) at most half the screen. */
+    private static final float LANDSCAPE_MAX_SCREEN_FRACTION = 0.5f;
 
     /**
      * The chosen keyboard size, made smaller only when the keys would take more than 46% of the
@@ -1400,11 +1402,45 @@ public class BlackBerryKeyboardView extends View {
         float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
         float scale = perScale <= 0f || maxKeys <= 0f ? keyboardScale
                 : Math.min(keyboardScale, Math.max(0.5f, (maxKeys - keysAtZero) / perScale));
+        // On its side the whole keyboard takes at most half the screen, as on Gboard, so the
+        // app keeps the other half; a field open over the keys on a short screen lowers that.
+        int limit = maxHeightPx;
+        if (getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) {
+            int half = Math.round(getResources().getDisplayMetrics().heightPixels * LANDSCAPE_MAX_SCREEN_FRACTION);
+            limit = limit > 0 ? Math.min(limit, half) : half;
+        }
+        if (limit > 0) {
+            float extra = bottomSafeDp * density + KEYS_LIFT_DP * density;
+            float atZero = contentHeightForScale(0f) + extra;
+            float per = contentHeightForScale(1f) + extra - atZero;
+            if (per > 0f) scale = Math.min(scale, Math.max(0.5f, (limit - atZero) / per));
+        }
         if (!oneHandedLayout) return scale;
         // Only the key rows give up the room, so the whole keyboard ends up 5% shorter.
         float keys = keyAreaHeightForScale(scale) + bottomRowHeightForScale(scale);
         float total = contentHeightForScale(scale) + bottomSafeDp * density;
         return keys <= 0f ? scale : scale * (1f - (1f - ONE_HANDED_HEIGHT) * total / keys);
+    }
+
+    /** The keyboard's greatest height while a field (search, sticker, translation) is open above
+     *  it on a screen too short for both; 0 for none. */
+    private int maxHeightPx = 0;
+
+    /** The keyboard's height without that limit. */
+    public int naturalHeightPx() {
+        int saved = maxHeightPx;
+        maxHeightPx = 0;
+        int h = (int) contentHeightForScale(fittedScale()) + Math.round(bottomSafeDp * density)
+                + Math.round(KEYS_LIFT_DP * density);
+        maxHeightPx = saved;
+        return h;
+    }
+
+    public void setMaxHeightPx(int px) {
+        if (maxHeightPx == px) return;
+        maxHeightPx = px;
+        requestLayout();
+        invalidate();
     }
 
     /** One-handed mode makes the narrower keyboard 5% shorter, so its keys keep their shape. */
