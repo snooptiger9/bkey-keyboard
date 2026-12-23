@@ -4770,6 +4770,12 @@ public class MainActivity extends Activity {
                     checked -> prefs.setGifTabEnabled(checked)
             ));
         }
+        root.addView(createSwitchTile(
+                tr("إظهار تبويب الملصقات في نافذة الإيموجي", "Show the stickers tab in the emoji panel"),
+                tr("يخفي تبويب الملصقات عند الإيقاف", "Hides the stickers tab when off"),
+                prefs.isStickerTabEnabled(),
+                checked -> prefs.setStickerTabEnabled(checked)
+        ));
         // The old "Floating capsules color" picker (Black / Light gray) used to live here.
         // Its default (black) was nearly invisible on the Matte Black and Midnight Slate
         // themes' own dark background, so the floating ABC/Delete capsules now use a fixed

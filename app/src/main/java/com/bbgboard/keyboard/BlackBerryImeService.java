@@ -3524,6 +3524,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         clipboardDrawerView.setVisibility(View.GONE);
         if (toolsPanelView != null) toolsPanelView.setVisibility(View.GONE);
         if (gifTabView != null) gifTabView.setVisibility(keyboardPrefs.isGifTabEnabled() ? View.VISIBLE : View.GONE);
+        if (stickerTabView != null) stickerTabView.setVisibility(keyboardPrefs.isStickerTabEnabled() ? View.VISIBLE : View.GONE);
         emojiDrawerView.setVisibility(View.VISIBLE);
         for (ModernIconView b : panelBackBtns) {
             b.setColors(labelC(), Color.TRANSPARENT);
@@ -6770,6 +6771,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         lpSticker.leftMargin = dp(4);
         lpSticker.rightMargin = dp(4);
         tabs.addView(stickerTab, lpSticker);
+        if (!keyboardPrefs.isStickerTabEnabled()) stickerTab.setVisibility(View.GONE);
 
         // Text faces work offline, so every build has this tab.
         TextView kaoTab = new TextView(this);

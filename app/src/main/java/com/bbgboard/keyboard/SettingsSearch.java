@@ -142,6 +142,7 @@ final class SettingsSearch {
         opt(EMOJI, "حجم الإيموجي في القائمة", "Emoji size in the list");
         opt(EMOJI, "مسح قسم «مستخدم حديثاً»", "Clear \"Recently used\" section");
         opt(EMOJI, "إظهار تبويب GIF في نافذة الإيموجي", "Show the GIF tab in the emoji panel", WITH_GIF);
+        opt(EMOJI, "إظهار تبويب الملصقات في نافذة الإيموجي", "Show the stickers tab in the emoji panel");
 
         opt(CLIPBOARD, "حفظ آخر لقطة شاشة في الحافظة", "Save last screenshot to clipboard", PLUS);
         opt(CLIPBOARD, "إظهار آخر نص منسوخ في الاقتراحات", "Show last copied text in suggestions");
