@@ -910,6 +910,7 @@ public class BlackBerryKeyboardView extends View {
         this.themeMode = prefs.getThemeMode();
         this.keyboardStyle = prefs.getKeyboardStyle();
         mainTextPaint.setTypeface(loadKeyTypeface(getContext(), prefs.getKeyFont()));
+        modeLabelScales.clear();
         sugTextPaint.setTypeface(mainTextPaint.getTypeface());
         popupTextPaint.setTypeface(popupTypefaceFor(prefs.getKeyFont()));
         applyLanguageMode();
@@ -4243,8 +4244,10 @@ public class BlackBerryKeyboardView extends View {
         } else {
             float prevSize = mainTextPaint.getTextSize();
             if (k.type == KeyType.SYMBOLS || k.type == KeyType.SYMBOLS_PAGE) {
-                // ?123 / ABC / أبجد ...: 16sp, a little smaller only if a label would not fit its key.
-                mainTextPaint.setTextSize(16f * scaledDensity);
+                // ?123 / ABC / أبجد ...: 16sp, as tall on the key as the English ?123 (Arabic and
+                // other digits draw smaller at the same size), a little smaller only if a label
+                // would not fit its key.
+                mainTextPaint.setTextSize(16f * scaledDensity * modeLabelScale(k.main));
                 float fitW = k.rect.width() * 0.78f;
                 float tw = mainTextPaint.measureText(k.main);
                 if (tw > fitW && tw > 0f) mainTextPaint.setTextSize(16f * scaledDensity * fitW / tw);
@@ -5528,6 +5531,31 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
+    private final android.graphics.Rect modeLabelBounds = new android.graphics.Rect();
+    private final java.util.HashMap<String, Float> modeLabelScales = new java.util.HashMap<>();
+
+    /** How much larger a mode key's label is drawn so its letters stand as tall as the English
+     *  ?123 (at most a quarter larger, never smaller). Measured once per label. */
+    private float modeLabelScale(String label) {
+        Float cached = modeLabelScales.get(label);
+        if (cached != null) return cached;
+        android.graphics.Paint p = new android.graphics.Paint(mainTextPaint);
+        p.setTextSize(100f);
+        // A label with digits is matched on its digits alone (the question mark is taller than
+        // Arabic digits and would hide how small they draw); any other label as a whole.
+        StringBuilder digits = new StringBuilder();
+        for (int i = 0; i < label.length(); i++) if (Character.isDigit(label.charAt(i))) digits.append(label.charAt(i));
+        String ref = digits.length() > 0 ? "123" : "?123";
+        String measured = digits.length() > 0 ? digits.toString() : label;
+        p.getTextBounds(ref, 0, ref.length(), modeLabelBounds);
+        float refH = modeLabelBounds.height();
+        p.getTextBounds(measured, 0, measured.length(), modeLabelBounds);
+        float h = modeLabelBounds.height();
+        float scale = h > 0f && refH > 0f ? Math.max(1f, Math.min(1.25f, refH / h)) : 1f;
+        modeLabelScales.put(label, scale);
+        return scale;
+    }
+
     private void drawLargeEnterIcon(Canvas canvas, RectF rect, float cy) {
         // One step larger than the other key icons, centred on the drawn key.
         int color = enterArrowPaint.getColor();
@@ -5545,7 +5573,7 @@ public class BlackBerryKeyboardView extends View {
             default:
                 break;
         }
-        msEnter.draw(canvas, cx, cy, 31f * density, color, false);
+        msEnter.draw(canvas, cx, cy, 33f * density, color, false);
     }
 
     // Letters that can follow the word being typed (folded), and how to fold a key's letter the
