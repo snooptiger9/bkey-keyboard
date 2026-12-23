@@ -7479,6 +7479,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private String klipyStickerResultsFor;
     private int klipyStickerGen = 0;
     private static final int KLIPY_STICKER_COLUMNS = 4;
+    /** About the width of a sticker cell on a phone (four across). */
+    private static final int KLIPY_STICKER_PHONE_CELL_DP = 100;
+
+    private int klipyStickerColumns() {
+        int width = emojiDrawerView != null && emojiDrawerView.getWidth() > 0
+                ? emojiDrawerView.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        width -= klipyStickerList.getPaddingLeft() + klipyStickerList.getPaddingRight();
+        return movingGridColumns(width, KLIPY_STICKER_COLUMNS, KLIPY_STICKER_PHONE_CELL_DP);
+    }
 
     private TextView stickerSectionTab(boolean klipy) {
         TextView tab = new TextView(this);
@@ -7628,7 +7637,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         List<KlipyClient.StickerResult> recents = new ArrayList<>();
         if (!search) {
             for (String[] r : keyboardPrefs.getRecentKlipyStickers()) {
-                if (recents.size() >= KLIPY_STICKER_COLUMNS * 2) break;
+                if (recents.size() >= klipyStickerColumns() * 2) break;
                 recents.add(new KlipyClient.StickerResult(r[0], emptyToNull(r[1]), emptyToNull(r[2]), emptyToNull(r[3])));
             }
         }
@@ -7670,10 +7679,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private GridLayout buildKlipyStickerGrid(List<KlipyClient.StickerResult> stickers, boolean isRecent) {
         GridLayout grid = new GridLayout(this);
-        grid.setColumnCount(KLIPY_STICKER_COLUMNS);
+        int cols = klipyStickerColumns();
+        grid.setColumnCount(cols);
         int width = emojiDrawerView != null && emojiDrawerView.getWidth() > 0
                 ? emojiDrawerView.getWidth() : getResources().getDisplayMetrics().widthPixels;
-        int cell = (width - klipyStickerList.getPaddingLeft() - klipyStickerList.getPaddingRight()) / KLIPY_STICKER_COLUMNS;
+        int cell = (width - klipyStickerList.getPaddingLeft() - klipyStickerList.getPaddingRight()) / cols;
         for (final KlipyClient.StickerResult st : stickers) {
             ImageView iv = new ImageView(this);
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -8331,7 +8341,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (showRecents) {
                 List<String[]> recentPairs = keyboardPrefs.getRecentGifs();
 
-                int recentLimit = GIF_GRID_COLUMNS * 3;
+                int recentLimit = movingGridColumns(gifGridWidth(), GIF_GRID_COLUMNS, GIF_PHONE_CELL_DP) * 3;
                 for (int i = 0; i < recentPairs.size() && i < recentLimit; i++) {
                     String[] g = recentPairs.get(i);
                     recents.add(new KlipyClient.GifResult(g[0], g[1]));
@@ -8363,6 +8373,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private static final int GIF_GRID_COLUMNS = 3;
+    /** About the width of a GIF tile on a phone (three across). */
+    private static final int GIF_PHONE_CELL_DP = 135;
     private static final int GIF_GAP_DP = 4;
 
     private void fillGifSections(List<KlipyClient.GifResult> recents, List<KlipyClient.GifResult> main, boolean isSearch) {
@@ -8394,17 +8406,29 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return title;
     }
 
+    /** The GIF grid's width inside its side margins. */
+    private int gifGridWidth() {
+        int panelW = (gifPanel != null && gifPanel.getWidth() > 0) ? gifPanel.getWidth() : rootContentWidth();
+        return panelW - gifGrid.getPaddingLeft() - gifGrid.getPaddingRight();
+    }
+
+    /** Columns of a grid of moving pictures: as many as keep each about its size on a phone
+     *  (three GIFs, four stickers across a phone), so a wide screen shows more of them instead
+     *  of larger ones, which are slower to draw while they play. */
+    private int movingGridColumns(int width, int phoneColumns, int phoneCellDp) {
+        return Math.max(phoneColumns, Math.round(width / (float) dp(phoneCellDp)));
+    }
+
     private GridLayout buildGifRow(List<KlipyClient.GifResult> results, boolean isRecent) {
         GridLayout grid = new GridLayout(this);
-        grid.setColumnCount(GIF_GRID_COLUMNS);
         grid.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        int panelW = (gifPanel != null && gifPanel.getWidth() > 0) ? gifPanel.getWidth()
-                : rootContentWidth();
-        // Square tiles, three across, inside the same side margins as the emoji grid.
+        // Square tiles inside the same side margins as the emoji grid.
         int gap = dp(GIF_GAP_DP);
-        int availW = panelW - gifGrid.getPaddingLeft() - gifGrid.getPaddingRight();
-        int cellW = Math.max(dp(64), (availW - gap * (GIF_GRID_COLUMNS - 1)) / GIF_GRID_COLUMNS);
-        int rest = availW - cellW * GIF_GRID_COLUMNS - gap * (GIF_GRID_COLUMNS - 1);
+        int availW = gifGridWidth();
+        final int cols = movingGridColumns(availW, GIF_GRID_COLUMNS, GIF_PHONE_CELL_DP);
+        grid.setColumnCount(cols);
+        int cellW = Math.max(dp(64), (availW - gap * (cols - 1)) / cols);
+        int rest = availW - cellW * cols - gap * (cols - 1);
         if (rest > 0) grid.setPadding(rest / 2, 0, rest - rest / 2, 0); // equal edges after rounding
         int i = 0;
         for (final KlipyClient.GifResult gif : results) {
@@ -8414,7 +8438,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp.width = cellW;
             lp.height = cellW;
             // The same gap across and down, only between tiles.
-            lp.setMargins(i % GIF_GRID_COLUMNS == 0 ? 0 : gap, i < GIF_GRID_COLUMNS ? 0 : gap, 0, 0);
+            lp.setMargins(i % cols == 0 ? 0 : gap, i < cols ? 0 : gap, 0, 0);
             i++;
             iv.setLayoutParams(lp);
             iv.setBackground(roundedBg(sugBarC(), 6));
