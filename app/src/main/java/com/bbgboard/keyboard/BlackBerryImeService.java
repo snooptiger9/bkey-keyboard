@@ -1228,12 +1228,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         refreshPredictions();
         applyNavigationBarColor();
         applyOneHandedMode();
-        imeFrame = new FrameLayout(this);
+        imeFrame = new KeyboardFrame(this, flySpacePx());
         imeFrame.setClipChildren(false);
         imeFrame.setClipToPadding(false);
         FrameLayout.LayoutParams lpRoot = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
-        lpRoot.topMargin = flySpacePx();
         imeFrame.addView(rootContainer, lpRoot);
         imeFrame.addView(keyboardView.flyingWordLayer(), new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -2148,11 +2147,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private static final int STICKER_MAKE_ROW_MIN_DP = 52;
 
-    /** The height the screen gives the keys and anything over them: the screen below the status
-     *  bar, less the space kept free above for flying words and the padding at the bottom. (The
-     *  keyboard's own window is only as tall as what it shows, so it can't be asked.) */
+    /** The height the keyboard and anything over it can take: the screen below the status bar
+     *  (the free space above for flying words gives way, see KeyboardFrame). The keyboard's own
+     *  window is only as tall as what it shows, so it can't be asked. */
     private int roomAboveKeysPx() {
-        return usableScreenHeightPx() - flySpacePx() - (rootContainer != null ? rootContainer.getPaddingTop() : 0);
+        return usableScreenHeightPx() - (rootContainer != null ? rootContainer.getPaddingTop() : 0);
     }
 
     /** The screen's height between the status bar and the navigation bar, on the screen the
@@ -2211,6 +2210,32 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         lp.height = Math.min(dp(STICKER_PREVIEW_DP), box - dp(10));
         lp.topMargin = 0;
         stickerMakeStage.setLayoutParams(lp);
+    }
+
+    /**
+     * The keyboard's window: the keyboard at the bottom, and above it free space for picked words
+     * to fly through. That space gives way when the keyboard needs the room (a field open over the
+     * keys on a short screen), so the window grows up into it and nothing is cut at the bottom.
+     */
+    private static final class KeyboardFrame extends FrameLayout {
+        private final int flySpace;
+
+        KeyboardFrame(Context c, int flySpace) {
+            super(c);
+            this.flySpace = flySpace;
+        }
+
+        @Override
+        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+            if (getChildCount() > 0 && MeasureSpec.getMode(heightMeasureSpec) != MeasureSpec.UNSPECIFIED) {
+                View keyboard = getChildAt(0);
+                LayoutParams lp = (LayoutParams) keyboard.getLayoutParams();
+                int room = MeasureSpec.getSize(heightMeasureSpec);
+                keyboard.measure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(room, MeasureSpec.AT_MOST));
+                lp.topMargin = Math.max(0, Math.min(flySpace, room - keyboard.getMeasuredHeight()));
+            }
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        }
     }
 
     /** The window's background: clear, except the navigation bar's strip at the bottom. */
