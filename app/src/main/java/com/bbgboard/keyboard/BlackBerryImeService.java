@@ -318,7 +318,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private ModernIconView searchFieldIcon;
     private static final int SEARCH_ROW_DP = 48;
     /** The emoji search's results above its field. */
-    private static final int EMOJI_RESULTS_ROW_DP = 42;
+    /** The box above the fields is at least this tall (its margins included). */
+    private static final int SEARCH_TOP_BOX_MIN_DP = 50;
+    private FrameLayout searchBoxCredit;
     private TextView gifCancelBtnView;
     // Emoji search reuses the GIF search bar above the keyboard: the typed words sit at the
     // start of the bar and the matching emoji scroll beside them, so the emoji grid loses no space.
@@ -1097,19 +1099,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiSearchResultsRow = new LinearLayout(this);
         emojiSearchResultsRow.setOrientation(LinearLayout.HORIZONTAL);
         emojiSearchResultsRow.setGravity(Gravity.CENTER_VERTICAL);
-        // The emoji sit as far below the bar's top as above the field (whose box starts 6dp into
-        // its row), so the row is 6dp shorter and its emoji start 6dp lower.
-        emojiSearchResultsRow.setPadding(dp(6), dp(6), dp(6), 0);
+        emojiSearchResultsRow.setPadding(dp(6), 0, dp(6), 0);
         emojiSearchResultsScroll.addView(emojiSearchResultsRow, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
         emojiSearchResultsScroll.setVisibility(View.GONE);
-        searchCol.addView(emojiSearchResultsScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(EMOJI_RESULTS_ROW_DP)));
 
-        // Writing a sticker: a live preview above the field; a tap on it changes the color.
+        // Above every field, a box like the field: the sticker's live preview (a tap changes its
+        // color), the emoji found, or KLIPY's credit over its GIF and sticker search.
         stickerMakeRow = new LinearLayout(this);
         stickerMakeRow.setOrientation(LinearLayout.VERTICAL);
-        stickerMakeRow.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        stickerMakeRow.setVisibility(View.GONE);
+        stickerMakeRow.setGravity(Gravity.CENTER);
         stickerMakePreview = new android.widget.ImageView(this);
         stickerMakePreview.setScaleType(android.widget.ImageView.ScaleType.MATRIX);
         // Laid out again (one-handed mode, a new height on its side): the sticker is placed again.
@@ -1142,6 +1141,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout.LayoutParams lpStage = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_PREVIEW_DP));
         lpStage.topMargin = dp(5);
         stickerMakeRow.addView(stickerMakeStage, lpStage);
+        stickerMakeRow.addView(emojiSearchResultsScroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        if (BuildConfig.GIF_ENABLED) {
+            searchBoxCredit = new FrameLayout(this);
+            searchBoxCredit.addView(buildKlipyCredit(), new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+            stickerMakeRow.addView(searchBoxCredit, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
         LinearLayout.LayoutParams lpMakeRow = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(STICKER_MAKE_ROW_DP - 10));
         // Its left edge lines up with the X's square under it.
         lpMakeRow.setMargins(dp(6) + (dp(40) - dp(33)) / 2, dp(8), dp(10), dp(2));
@@ -2122,7 +2130,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // Every field (emoji, GIF and sticker search, a new sticker) opens at the same height,
         // the sticker field's, so moving between them never changes the window's size. The field
         // sits on the keys; what a field has above it (results, the preview) fills up from there.
-        return dp(SEARCH_ROW_DP) + Math.max(stickerMakeRowPx(), dp(EMOJI_RESULTS_ROW_DP));
+        return dp(SEARCH_ROW_DP) + searchTopBoxPx();
     }
 
     /** The sticker preview's row: full height when the screen has room for it above the keys;
@@ -2176,18 +2184,24 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     /** Fits the preview into its row: the hint under it only when the row has its full height. */
-    private void fitStickerMakeRow() {
-        if (stickerMakeRow == null || stickerMakePreview == null) return;
-        int row = stickerMakeRowPx();
-        stickerMakeRow.setVisibility(row > 0 ? View.VISIBLE : View.GONE);
-        if (row == 0) return;
-        boolean full = row >= dp(STICKER_MAKE_ROW_DP);
+    /** The box above the fields with its margins: the sticker preview's full row where the
+     *  screen has room, smaller on a short screen, never less than SEARCH_TOP_BOX_MIN_DP. */
+    private int searchTopBoxPx() {
+        return Math.max(stickerMakeRowPx(), dp(SEARCH_TOP_BOX_MIN_DP));
+    }
+
+    /** Sizes the box above the fields, and the sticker preview inside it, to the bar. */
+    private void fitSearchTopBox() {
+        if (stickerMakeRow == null || stickerMakeStage == null) return;
+        int box = searchTopBoxPx() - dp(10);   // less its 8dp margin above and 2dp below
         ViewGroup.LayoutParams lr = stickerMakeRow.getLayoutParams();
-        lr.height = row - dp(10);
-        stickerMakeRow.setLayoutParams(lr);
+        if (lr.height != box) {
+            lr.height = box;
+            stickerMakeRow.setLayoutParams(lr);
+        }
         LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) stickerMakeStage.getLayoutParams();
-        lp.height = full ? dp(STICKER_PREVIEW_DP) : row - dp(10) - dp(8);
-        lp.topMargin = full ? dp(5) : dp(4);
+        lp.height = Math.min(dp(STICKER_PREVIEW_DP), box - dp(10));
+        lp.topMargin = 0;
         stickerMakeStage.setLayoutParams(lp);
     }
 
@@ -7946,7 +7960,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         keyboardView.exitSymbolsIfActive();
         if (emojiDrawerView != null) emojiDrawerView.setVisibility(View.GONE);
         keyboardView.setVisibility(View.VISIBLE);
-        if (stickerMakeMode) fitStickerMakeRow();
+        fitSearchTopBox();
         fitKeysUnderSearchBar(true);
         ViewGroup.LayoutParams lp = keyboardView.getLayoutParams();
         if (lp instanceof FrameLayout.LayoutParams) {
@@ -7955,6 +7969,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         matchSearchBarToKeyboard();
         gifSearchBar.setVisibility(View.VISIBLE);
+        // The fields slide up into place over the keys.
+        fadeIn(gifSearchBar, 16, 180);
         applyNavigationBarColor();
         updateOneHandedSwitchButton();
         forceWindowRepaintAfterResize();
@@ -8064,7 +8080,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             emojiSearchResultsScroll.setVisibility(emojiSearchMode ? View.VISIBLE : View.GONE);
         }
         if (!emojiSearchMode && emojiSearchResultsRow != null) emojiSearchResultsRow.removeAllViews();
-        if (stickerMakeRow != null) stickerMakeRow.setVisibility(stickerMakeMode && stickerMakeRowPx() > 0 ? View.VISIBLE : View.GONE);
+        if (stickerMakeStage != null) stickerMakeStage.setVisibility(stickerMakeMode ? View.VISIBLE : View.GONE);
+        if (searchBoxCredit != null) searchBoxCredit.setVisibility(!stickerMakeMode && !emojiSearchMode ? View.VISIBLE : View.GONE);
         if (searchFieldIcon != null) {
             searchFieldIcon.setVisibility(stickerMakeMode ? View.GONE : View.VISIBLE);
             boolean searches = !emojiSearchMode && !stickerMakeMode;
