@@ -42,6 +42,9 @@ public class PredictionEngine {
 
     private final java.util.TreeMap<String, List<String>> baseArByFold = new java.util.TreeMap<>();
     private final java.util.TreeMap<String, List<String>> baseEnByFold = new java.util.TreeMap<>();
+    // English words with an apostrophe, keyed on the word without it ("dont" -> "don't"), so the
+    // bar can offer the right form of a contraction typed without its apostrophe.
+    private final Map<String, List<String>> baseEnByNoApostrophe = new HashMap<>();
     private final java.util.TreeMap<String, List<String>> baseEsByFold = new java.util.TreeMap<>();
     private final java.util.TreeMap<String, List<String>> baseFrByFold = new java.util.TreeMap<>();
     private final java.util.TreeMap<String, List<String>> baseHiByFold = new java.util.TreeMap<>();
@@ -690,8 +693,24 @@ public class PredictionEngine {
                     l.addAll(e.getValue());
                 }
             }
+            Map<String, List<String>> tmpNoApos = new HashMap<>();
+            if (KeyboardPreferences.LANG_EN.equals(lang)) {
+                for (Map.Entry<String, List<String>> e : tmpIdx.entrySet()) {
+                    String k = e.getKey();
+                    if (k.indexOf('\'') < 0 && k.indexOf('\u2019') < 0) continue;
+                    String bare = k.replace("'", "").replace("\u2019", "");
+                    if (bare.isEmpty()) continue;
+                    List<String> l = tmpNoApos.get(bare);
+                    if (l == null) { l = new ArrayList<>(); tmpNoApos.put(bare, l); }
+                    l.addAll(e.getValue());
+                }
+            }
             LengthIndex tmpLen = new LengthIndex(tmpIdx.keySet());
             synchronized (this) {
+                if (KeyboardPreferences.LANG_EN.equals(lang)) {
+                    baseEnByNoApostrophe.clear();
+                    baseEnByNoApostrophe.putAll(tmpNoApos);
+                }
                 words.putAll(copy);
                 idx.clear();
                 idx.putAll(tmpIdx);
@@ -2548,6 +2567,21 @@ public class PredictionEngine {
                     ordered.add(Math.min(at < 0 ? 1 : at + 1, ordered.size()), split);
                 }
             }
+            if (!isArabic && currentLatinWords() == baseEnWords) {
+                // A contraction typed without its apostrophe: "dont" -> "don't" goes in the middle
+                // when the fix is a certain one (the same list space corrects with). A word that
+                // can be meant as typed ("ill", "well", "its") keeps its place and the contraction
+                // sits beside it ("I'll", "we'll"), and so does a top word the user taught.
+                // Only the bar changes: space still corrects exactly as before.
+                String contraction = contractionFor(prefixLower);
+                if (contraction != null && !ordered.contains(contraction)) {
+                    boolean certain = !EN_NOT_SURE.contains(prefixLower)
+                            && contraction.equalsIgnoreCase(COMMON_EN_TYPOS.get(prefixLower));
+                    boolean learnedTop = !ordered.isEmpty() && learnedWords.containsKey(ordered.get(0));
+                    boolean keepTop = learnedTop || (!certain && isTrustedWord(prefix));
+                    ordered.add(keepTop ? Math.min(1, ordered.size()) : 0, contraction);
+                }
+            }
             // A shortcut from the phone's dictionary offers its word next to the top one. It's
             // only a suggestion: findAutoCorrection never picks it, so space keeps what was typed.
             String target = phoneShortcutTarget(prefix);
@@ -3527,6 +3561,24 @@ public class PredictionEngine {
         for (int i = 0; i + 1 < ar.length; i += 2) {
             COMMON_AR_TYPOS.put(foldUncached(ar[i]), ar[i + 1]);
         }
+    }
+
+    /** The English contraction typed without its apostrophe ("dont" -> "don't"), or null. */
+    private String contractionFor(String typedLower) {
+        if (typedLower == null || typedLower.length() < 2) return null;
+        for (int i = 0; i < typedLower.length(); i++) {
+            if (!Character.isLetter(typedLower.charAt(i))) return null;
+        }
+        List<String> forms = baseEnByNoApostrophe.get(typedLower);
+        if (forms == null || forms.isEmpty()) return null;
+        String best = null;
+        int bestCnt = -1;
+        for (String w : forms) {
+            Integer c = baseEnWords.get(w);
+            int n = c == null ? 0 : c;
+            if (n > bestCnt) { bestCnt = n; best = w; }
+        }
+        return best;
     }
 
     private String findInlineFix(String prefix, String prefixLower, boolean isArabic) {
