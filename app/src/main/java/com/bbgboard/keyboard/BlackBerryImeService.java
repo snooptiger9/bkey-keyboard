@@ -249,6 +249,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     // Mic in the clipboard header: shown only when the suggestion-bar mic is turned off.
     private View clipListFrame;
     private View textEditPanel;
+    /** The tools panel's margin at each side, inside its pages. */
+    private int toolsSidePad;
     private boolean textEditShowing = false;
     private boolean textEditSelecting = false;
     private TextView textEditSelectBtn;
@@ -2945,7 +2947,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         toolsGrid = new LinearLayout(this);
         toolsGrid.setOrientation(LinearLayout.VERTICAL);
-        toolsGrid.setPadding(edge + dp(27), dp(16), edge + dp(27), dp(10));
+        // The side margin goes inside each page and the bottom row, not around the pager, so a
+        // page being swiped slides out to the screen's edge with a gap before the next one,
+        // instead of being cut at the margin.
+        toolsSidePad = edge + dp(27);
+        toolsGrid.setPadding(0, dp(16), 0, dp(10));
         panel.addView(toolsGrid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         return panel;
     }
@@ -3051,7 +3057,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int rows = wide ? 2 : 3;
         // The width the panel is about to get, not the one it had last time: one-handed mode
         // narrows it, and leaving that mode widens it again before it is laid out.
-        int pageW = keyboardLayoutWidth() - toolsGrid.getPaddingLeft() - toolsGrid.getPaddingRight();
+        int pageW = keyboardLayoutWidth() - 2 * toolsSidePad;
         // Rows are 52dp, or less on a short keyboard so all rows always fit above the edit button.
         final int colGap = dp(14), rowGap = dp(8), bottomRowH = dp(31);
         int rowH = dp(52);
@@ -3078,7 +3084,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             LinearLayout page = new LinearLayout(this);
             page.setOrientation(LinearLayout.VERTICAL);
             page.setGravity(Gravity.CENTER);
-            strip.addView(page, new LinearLayout.LayoutParams(pageW, ViewGroup.LayoutParams.MATCH_PARENT));
+            page.setPadding(toolsSidePad, 0, toolsSidePad, 0);
+            strip.addView(page, new LinearLayout.LayoutParams(pageW + 2 * toolsSidePad, ViewGroup.LayoutParams.MATCH_PARENT));
             int from = p * perPage, to = Math.min(tiles.size(), from + perPage);
             for (int i = from; i < to; i += cols) {
                 LinearLayout row = new LinearLayout(this);
@@ -3100,6 +3107,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
 
         FrameLayout bottom = new FrameLayout(this);
+        bottom.setPadding(toolsSidePad, 0, toolsSidePad, 0);
         LinearLayout.LayoutParams bottomLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, bottomRowH);
         bottomLp.topMargin = dp(8);
         toolsGrid.addView(bottom, bottomLp);
@@ -5504,7 +5512,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         ModernIconView backIconBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW,
                 labelC(), pillC());
-        backIconBtn.setPillBackground(true);
+        // Same box as the other back buttons (12dp corners), at the size it had as a pill.
+        backIconBtn.setBackgroundCornerRadius(dp(12));
         backIconBtn.setStyle(0.85f, 2.3f);
         LinearLayout.LayoutParams lpBackClip = new LinearLayout.LayoutParams(dp(58), dp(42));
 
