@@ -4989,11 +4989,6 @@ public class BlackBerryKeyboardView extends View {
         if (listener != null) listener.onLanguageChanged(isArabic);
     }
 
-    /** The next enabled language, as the space bar's swipe does (the translate bar's language). */
-    public void switchToNextLanguage() {
-        toggleLanguage(1);
-    }
-
     /** Switches to an enabled language picked outside the keyboard (Android's keyboard picker). */
     public void switchToLanguage(String code) {
         if (code == null || code.equals(currentLangCode) || code.equals(prefs.multilingualPartner(currentLangCode))

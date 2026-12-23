@@ -1095,7 +1095,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         translateFromChip = translateChip();
         translateFromChip.setOnClickListener(v -> {
             soundController.playKeyClick();
-            switchTranslateSource();
+            showTranslateLanguages(true);
         });
         translateLangRow.addView(translateFromChip, new LinearLayout.LayoutParams(0, dp(36), 1f));
         translateSwapBtn = new ModernIconView(this, ModernIconView.ICON_SWAP, labelC(), Color.TRANSPARENT);
@@ -1108,7 +1108,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         translateToChip = translateChip();
         translateToChip.setOnClickListener(v -> {
             soundController.playKeyClick();
-            showTranslateLanguages();
+            showTranslateLanguages(false);
         });
         translateLangRow.addView(translateToChip, new LinearLayout.LayoutParams(0, dp(36), 1f));
         searchCol.addView(translateLangRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SEARCH_ROW_DP)));
@@ -3517,6 +3517,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onLanguageChanged(boolean isArabic) {
+        // A language picked on the keyboard is the one typed in again, in the translate bar too.
+        keyboardPrefs.setTranslateSource("");
+        if (translateMode) refreshTranslateChips();
         if (keyboardView != null) ImeSubtypes.select(this, keyboardView.getActiveLanguageCode());
         finishRomanComposing();
         // A word half-typed in the old language is not learned or auto-corrected in the new one.
@@ -7588,8 +7591,55 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         hideTranslateSheet();
     }
 
+    /** Languages with their own letters: they are typed only on their own keyboard. */
+    private static final List<String> TRANSLATE_OWN_LETTERS = Arrays.asList(
+            KeyboardPreferences.LANG_AR, KeyboardPreferences.LANG_RU, KeyboardPreferences.LANG_UK,
+            KeyboardPreferences.LANG_FA, KeyboardPreferences.LANG_UR, KeyboardPreferences.LANG_HI,
+            KeyboardPreferences.LANG_BN, KeyboardPreferences.LANG_EL);
+
+    /** The language typed in. A keyboard with its own letters says it; on a Latin-letter
+     *  keyboard, any Latin-letter language can be chosen (French typed on English keys). */
     private String translateFrom() {
-        return keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
+        String kb = keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
+        if (TRANSLATE_OWN_LETTERS.contains(kb)) return kb;
+        String chosen = keyboardPrefs.getTranslateSource();
+        if (!chosen.isEmpty() && !TRANSLATE_OWN_LETTERS.contains(chosen)
+                && Arrays.asList(TRANSLATE_LANGS).contains(chosen)) return chosen;
+        return kb;
+    }
+
+    /** Makes code the language typed in: its own keyboard for a language with its own letters,
+     *  else a Latin-letter keyboard (its own if added). False, with a note, when none is there. */
+    private boolean setTranslateFrom(String code) {
+        List<String> enabled = keyboardPrefs.getEnabledLanguages();
+        String name = BlackBerryKeyboardView.languageDisplayName(code);
+        if (TRANSLATE_OWN_LETTERS.contains(code)) {
+            if (!enabled.contains(code)) {
+                showKbToast(uiText("أضف " + name + " إلى لغات الكيبورد لتكتب بها",
+                        "Add " + name + " to the keyboard's languages to type in it",
+                        "Añade " + name + " a los idiomas del teclado para escribir en él"));
+                return false;
+            }
+            keyboardView.switchToLanguage(code);
+            return true;
+        }
+        String kb = keyboardView.getActiveLanguageCode();
+        if (TRANSLATE_OWN_LETTERS.contains(kb)) {
+            String latin = enabled.contains(code) ? code : null;
+            if (latin == null) {
+                for (String c : enabled) if (!TRANSLATE_OWN_LETTERS.contains(c)) { latin = c; break; }
+            }
+            if (latin == null) {
+                showKbToast(uiText("أضف لغة بحروف لاتينية إلى الكيبورد لتكتب " + name,
+                        "Add a Latin-letter language to the keyboard to type " + name,
+                        "Añade un idioma con letras latinas al teclado para escribir " + name));
+                return false;
+            }
+            keyboardView.switchToLanguage(latin);
+        }
+        // Saved after the switch: a language change made by the user goes back to following the keyboard.
+        keyboardPrefs.setTranslateSource(code);
+        return true;
     }
 
     /** The language chosen last; else the keyboard's other language; else English (Arabic from English). */
@@ -7729,36 +7779,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         updateGifQueryDisplay();
     }
 
-    /** The language typed in follows the keyboard: a tap moves to its next language. */
-    private void switchTranslateSource() {
-        String from = translateFrom();
-        String partner = keyboardPrefs.multilingualPartner(from);
-        int others = 0;
-        for (String c : keyboardPrefs.getEnabledLanguages()) if (!c.equals(from) && !c.equals(partner)) others++;
-        if (others == 0) {
-            showKbToast(uiText("أضف لغات أخرى من إعدادات اللغات لتكتب بها",
-                    "Add more languages in the language settings to type in them",
-                    "Añade más idiomas en los ajustes de idioma para escribir en ellos"));
-            return;
-        }
-        startNewTranslation();
-        keyboardView.switchToNextLanguage();
-    }
-
-    /** Swaps the two languages: the keyboard switches to the one translated into. */
+    /** Swaps the two languages. */
     private void swapTranslateLanguages() {
         String from = translateFrom();
         String to = translateTo();
-        if (!keyboardPrefs.getEnabledLanguages().contains(to) || to.equals(keyboardPrefs.multilingualPartner(from))) {
-            String name = BlackBerryKeyboardView.languageDisplayName(to);
-            showKbToast(uiText("أضف " + name + " إلى لغات الكيبورد لتكتب بها",
-                    "Add " + name + " to the keyboard's languages to type in it",
-                    "Añade " + name + " a los idiomas del teclado para escribir en él"));
-            return;
-        }
         startNewTranslation();
+        if (!setTranslateFrom(to)) return;
         keyboardPrefs.setTranslateTarget(from);
-        keyboardView.switchToLanguage(to);
         refreshTranslateChips();
     }
 
@@ -7868,19 +7895,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         buttons.addView(agree, lpAgree);
     }
 
-    /** The languages to translate into, in the place of the keys; the keyboard's own come first. */
-    private void showTranslateLanguages() {
+    /** The languages to translate from or into, in the place of the keys; the keyboard's own
+     *  come first. Picking the other side's language swaps the two. */
+    private void showTranslateLanguages(final boolean source) {
         LinearLayout sheet = openTranslateSheet();
         if (sheet == null) return;
         sheet.setGravity(Gravity.TOP);
         sheet.setPadding(dp(6), dp(6), dp(6), dp(6));
-        final String from = translateFrom();
-        final String current = translateTo();
+        final String current = source ? translateFrom() : translateTo();
         List<String> order = new ArrayList<>();
         for (String c : keyboardPrefs.getEnabledLanguages()) {
-            if (!c.equals(from) && Arrays.asList(TRANSLATE_LANGS).contains(c) && !order.contains(c)) order.add(c);
+            if (Arrays.asList(TRANSLATE_LANGS).contains(c) && !order.contains(c)) order.add(c);
         }
-        for (String c : TRANSLATE_LANGS) if (!c.equals(from) && !order.contains(c)) order.add(c);
+        for (String c : TRANSLATE_LANGS) if (!order.contains(c)) order.add(c);
         ScrollView scroll = new ScrollView(this);
         scroll.setVerticalScrollBarEnabled(false);
         GridLayout grid = new GridLayout(this);
@@ -7894,9 +7921,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             }
             chip.setOnClickListener(v -> {
                 soundController.playKeyClick();
-                startNewTranslation();
-                keyboardPrefs.setTranslateTarget(code);
                 hideTranslateSheet();
+                if (code.equals(current)) return;
+                String other = source ? translateTo() : translateFrom();
+                if (code.equals(other)) {
+                    swapTranslateLanguages();
+                    return;
+                }
+                startNewTranslation();
+                if (source) setTranslateFrom(code);
+                else keyboardPrefs.setTranslateTarget(code);
                 refreshTranslateChips();
             });
             GridLayout.LayoutParams lp = new GridLayout.LayoutParams();

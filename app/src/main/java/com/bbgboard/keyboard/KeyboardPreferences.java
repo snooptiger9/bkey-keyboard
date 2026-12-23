@@ -1002,6 +1002,15 @@ public class KeyboardPreferences {
         prefs.edit().putString("translate_target", code == null ? "" : code).apply();
     }
 
+    /** A Latin-letter language chosen to translate from, or "" to follow the keyboard. */
+    public String getTranslateSource() {
+        return prefs.getString("translate_source", "");
+    }
+
+    public void setTranslateSource(String code) {
+        prefs.edit().putString("translate_source", code == null ? "" : code).apply();
+    }
+
     public boolean isScreenshotClipEnabled() {
         // bkey (lite) build never requests photos/storage access, so this
         // stays off there even if the pref was left on from before an update
