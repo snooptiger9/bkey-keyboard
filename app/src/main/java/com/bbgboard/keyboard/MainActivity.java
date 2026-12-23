@@ -5226,7 +5226,8 @@ public class MainActivity extends Activity {
                     tr("سياسة الخصوصية", "Privacy policy"),
                     null,
                     false,
-                    () -> openLink("https://github.com/snooptiger9/bkey-keyboard/blob/main/PRIVACY.md")
+                    () -> openLink("https://github.com/snooptiger9/bkey-keyboard/blob/main/"
+                            + (BuildConfig.OTP_FEATURES_ENABLED ? "PRIVACY-PLUS.md" : "PRIVACY.md"))
             ));
         }
         if (playBuild) {
