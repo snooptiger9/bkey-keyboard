@@ -1088,6 +1088,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchBar.setVisibility(View.GONE);
         LinearLayout searchCol = new LinearLayout(this);
         searchCol.setOrientation(LinearLayout.VERTICAL);
+        searchCol.setGravity(Gravity.BOTTOM);
         gifSearchBar.addView(searchCol, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         emojiSearchResultsScroll = new HorizontalScrollView(this);
@@ -2116,10 +2117,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return d;
     }
 
-    /** Height of the search bar: one row for GIF, two (emoji results above the field) for emoji. */
+    /** Height of the bar of fields over the keys, the same for all of them. */
     private int searchBarHeightPx() {
-        if (stickerMakeMode) return dp(SEARCH_ROW_DP) + stickerMakeRowPx();
-        return dp(emojiSearchMode ? EMOJI_RESULTS_ROW_DP + SEARCH_ROW_DP - 4 : SEARCH_ROW_DP);
+        // Every field (emoji, GIF and sticker search, a new sticker) opens at the same height,
+        // the sticker field's, so moving between them never changes the window's size. The field
+        // sits on the keys; what a field has above it (results, the preview) fills up from there.
+        return dp(SEARCH_ROW_DP) + Math.max(stickerMakeRowPx(), dp(EMOJI_RESULTS_ROW_DP));
     }
 
     /** The sticker preview's row: full height when the screen has room for it above the keys;
