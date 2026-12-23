@@ -59,6 +59,10 @@ public class PanelLayoutTest {
 
     @Test
     @Config(qualifiers = "w891dp-h411dp-land")
+    public void phoneSidewaysOneHandedSetIsFullWidth() throws Exception { checkAll(false, 0, 100, 1, -1); }
+
+    @Test
+    @Config(qualifiers = "w891dp-h411dp-land")
     public void phoneSidewaysArabicBesideCutout() throws Exception { checkAll(true, 35, 100, 0, -1); }
 
     @Test
@@ -145,6 +149,12 @@ public class PanelLayoutTest {
         if (phoneSideways && kv.getHeight() > dm.heightPixels / 2 + 1) {
             problems.add("keys: the keyboard takes " + kv.getHeight() + "px of a " + dm.heightPixels
                     + "px screen on its side (at most half)");
+        }
+        // One-handed mode is for a phone held upright: on its side the keys use the full width.
+        View rootView = (View) get("rootContainer");
+        int contentW = rootView.getWidth() - rootView.getPaddingLeft() - rootView.getPaddingRight();
+        if (phoneSideways && Math.abs(kv.getWidth() - contentW) > 1) {
+            problems.add("keys: " + kv.getWidth() + "px wide of " + contentW + "px on its side (one-handed mode is upright only)");
         }
         call("showToolsPanel");
         check("tools");

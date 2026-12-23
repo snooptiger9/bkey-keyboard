@@ -2730,8 +2730,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     /** One-handed mode is for phone-sized screens; an unfolded foldable or a tablet keeps the full keyboard. */
+    /** One-handed mode is for a phone-sized screen held upright, as on Gboard: held sideways
+     *  the keys are already within reach, so the keyboard is full width and the tool is grey.
+     *  The chosen side comes back when the phone is upright again. */
     private boolean oneHandedAvailable() {
-        return getResources().getConfiguration().smallestScreenWidthDp < 600;
+        Configuration c = getResources().getConfiguration();
+        return c.smallestScreenWidthDp < 600 && c.orientation != Configuration.ORIENTATION_LANDSCAPE;
     }
 
     /** The saved one-handed side, or full width where one-handed mode isn't offered. */
