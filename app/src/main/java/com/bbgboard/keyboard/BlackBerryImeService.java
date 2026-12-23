@@ -66,17 +66,23 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** API 30+ code kept in its own class so older phones never load it. */
     private static final class NavBarSpace {
-        static void reserve(View root, java.util.function.IntConsumer navHeight) {
+        /** edgeToEdge: Android 15+ with a build that targets it, which draws the keyboard under
+         *  the navigation bar. Either way the keys keep clear of a camera cutout at the side
+         *  (a phone on its side), whose strip takes the keyboard's own color, as on Gboard. */
+        static void reserve(View root, boolean edgeToEdge, java.util.function.IntConsumer navHeight) {
             root.setOnApplyWindowInsetsListener((v, insets) -> {
-                android.graphics.Insets nav = insets.getInsets(android.view.WindowInsets.Type.navigationBars());
-                navHeight.accept(nav.bottom);
+                android.graphics.Insets nav = edgeToEdge
+                        ? insets.getInsets(android.view.WindowInsets.Type.navigationBars()) : android.graphics.Insets.NONE;
+                android.graphics.Insets cut = insets.getInsets(android.view.WindowInsets.Type.displayCutout());
+                if (edgeToEdge) navHeight.accept(nav.bottom);
                 // The IME's own bar (back / hide-keyboard buttons) is reported as a caption bar:
                 // the keyboard clears it fully while those buttons show, and drops when they don't.
-                int caption = insets.getInsets(android.view.WindowInsets.Type.captionBar()).bottom;
+                int caption = edgeToEdge ? insets.getInsets(android.view.WindowInsets.Type.captionBar()).bottom : 0;
                 // Otherwise 75% of the bar's height, which matches where it sits on Android 14.
                 int bottom = Math.max(Math.round(nav.bottom * 0.75f), caption);
-                if (v.getPaddingLeft() != nav.left || v.getPaddingRight() != nav.right || v.getPaddingBottom() != bottom) {
-                    v.setPadding(nav.left, v.getPaddingTop(), nav.right, bottom);
+                int left = Math.max(nav.left, cut.left), right = Math.max(nav.right, cut.right);
+                if (v.getPaddingLeft() != left || v.getPaddingRight() != right || v.getPaddingBottom() != bottom) {
+                    v.setPadding(left, v.getPaddingTop(), right, bottom);
                 }
                 // Not consumed: the keyboard view still gets the same insets for its own gap.
                 return insets;
@@ -1010,8 +1016,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // bar. Older setups keep the keyboard above that bar, so the same space is reserved
         // here and the keyboard sits exactly where it does there; its own bottom gap is
         // computed from the same numbers as before. Nothing changes on other setups.
-        if (android.os.Build.VERSION.SDK_INT >= 35 && getApplicationInfo().targetSdkVersion >= 35) {
-            NavBarSpace.reserve(rootContainer, h -> {
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            boolean edgeToEdge = android.os.Build.VERSION.SDK_INT >= 35 && getApplicationInfo().targetSdkVersion >= 35;
+            // The window reaches into a camera cutout at the side, so its strip there is painted
+            // in the keyboard's color instead of showing the app behind (white).
+            android.view.Window w = getWindow() != null ? getWindow().getWindow() : null;
+            if (w != null) {
+                android.view.WindowManager.LayoutParams a = w.getAttributes();
+                if (a.layoutInDisplayCutoutMode != android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS) {
+                    a.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+                    w.setAttributes(a);
+                }
+            }
+            NavBarSpace.reserve(rootContainer, edgeToEdge, h -> {
                 if (navAreaBackground.height != h) {
                     navAreaBackground.height = h;
                     navAreaBackground.invalidateSelf();
@@ -1261,8 +1278,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
+        boolean rotated = lastOrientation != -1 && lastOrientation != newConfig.orientation;
+        // Turning the phone keeps the emoji, GIF, sticker or text-face window open, as on Gboard:
+        // noted here, before the views are rebuilt for the new screen, and reopened when the
+        // field comes back (onStartInputView).
+        panelBeforeRotation = rotated ? openEmojiWindowPanel() : PANEL_NONE;
         super.onConfigurationChanged(newConfig);
-        if (lastOrientation != -1 && lastOrientation != newConfig.orientation) {
+        if (rotated) {
             orientationJustChanged = true;
         }
         lastOrientation = newConfig.orientation;
@@ -1314,6 +1336,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (banglaComposer != null) banglaComposer.finish();
         if (hindiComposer != null) hindiComposer.finish();
 
+        final int reopenPanel = orientationJustChanged ? panelBeforeRotation : PANEL_NONE;
+        panelBeforeRotation = PANEL_NONE;
         if (orientationJustChanged) {
             // Just a screen rotation, not a real close/reopen or field switch -- keep
             // whatever layout (symbols vs. alphabet) was already showing.
@@ -1384,6 +1408,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             AppLogger.log("BlackBerryImeService", "onStartInputView() applyOneHandedMode()", e);
         }
         showKeyboardMain();
+        // After the keys are laid out for the new screen, so the window takes its new height.
+        if (reopenPanel != PANEL_NONE && keyboardView != null) keyboardView.post(() -> reopenEmojiWindowPanel(reopenPanel));
         try {
             // Reported separately from the resize-corner bug: after closing the keyboard and
             // reopening it in a different app, it has sometimes come back fully black with no
@@ -1556,6 +1582,26 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     // stay put on the latter, like other keyboards do.
     private int lastOrientation = -1;
     private boolean orientationJustChanged = false;
+
+    private static final int PANEL_NONE = 0, PANEL_EMOJI = 1, PANEL_GIF = 2, PANEL_STICKER = 3, PANEL_KAOMOJI = 4;
+    private int panelBeforeRotation = PANEL_NONE;
+
+    /** Which page of the emoji window is open, or PANEL_NONE when the window is closed. */
+    private int openEmojiWindowPanel() {
+        if (emojiDrawerView == null || emojiDrawerView.getVisibility() != View.VISIBLE) return PANEL_NONE;
+        if (gifPanelShown) return PANEL_GIF;
+        if (stickerShown) return PANEL_STICKER;
+        if (kaomojiShown) return PANEL_KAOMOJI;
+        return PANEL_EMOJI;
+    }
+
+    private void reopenEmojiWindowPanel(int panel) {
+        if (keyboardView == null || keyboardView.getVisibility() != View.VISIBLE) return;
+        onToggleEmoji();
+        if (panel == PANEL_GIF && gifToolAvailable() && editorAcceptsGif()) showGifPanel();
+        else if (panel == PANEL_STICKER && stickerMime() != null) showStickerPanel();
+        else if (panel == PANEL_KAOMOJI) showKaomojiPanel();
+    }
 
     private static final long CURSOR_SESSION_MS = 600L;
     private int curSelStart = -1;
@@ -2099,8 +2145,45 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** Height of the search bar: one row for GIF, two (emoji results above the field) for emoji. */
     private int searchBarHeightPx() {
-        if (stickerMakeMode) return dp(SEARCH_ROW_DP + STICKER_MAKE_ROW_DP);
+        if (stickerMakeMode) return dp(SEARCH_ROW_DP) + stickerMakeRowPx();
         return dp(emojiSearchMode || translateMode ? SEARCH_ROW_DP * 2 - 4 : SEARCH_ROW_DP);
+    }
+
+    /** The sticker preview's row: full height when the screen has room for it above the keys;
+     *  shorter on a short screen (a foldable on its side), and left out where even a small one
+     *  doesn't fit (a phone on its side), so the keys under the field are never pushed off the bottom. */
+    private int stickerMakeRowPx() {
+        int full = dp(STICKER_MAKE_ROW_DP);
+        if (rootContainer == null || keyboardView == null) return full;
+        int kb = keyboardView.getHeight();
+        if (kb <= 0) return full;
+        // The keyboard's window, less the space kept free above the keys for flying words.
+        View top = imeFrame != null ? imeFrame.getRootView() : null;
+        int window = top != null && top != imeFrame && top.getHeight() > 0 ? top.getHeight()
+                : getResources().getDisplayMetrics().heightPixels;
+        int room = window - dp(FLY_SPACE_DP) - kb - rootContainer.getPaddingTop() - rootContainer.getPaddingBottom()
+                - dp(SEARCH_ROW_DP);
+        // Too little room for even a small preview: the field alone, over the keys.
+        return room < dp(STICKER_MAKE_ROW_MIN_DP) ? 0 : Math.min(full, room);
+    }
+
+    private static final int STICKER_MAKE_ROW_MIN_DP = 52;
+
+    /** Fits the preview into its row: the hint under it only when the row has its full height. */
+    private void fitStickerMakeRow() {
+        if (stickerMakeRow == null || stickerMakePreview == null) return;
+        int row = stickerMakeRowPx();
+        stickerMakeRow.setVisibility(row > 0 ? View.VISIBLE : View.GONE);
+        if (row == 0) return;
+        boolean full = row >= dp(STICKER_MAKE_ROW_DP);
+        ViewGroup.LayoutParams lr = stickerMakeRow.getLayoutParams();
+        lr.height = row - dp(10);
+        stickerMakeRow.setLayoutParams(lr);
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) stickerMakePreview.getLayoutParams();
+        lp.height = full ? dp(60) : row - dp(10) - dp(8);
+        lp.topMargin = full ? dp(5) : dp(4);
+        stickerMakePreview.setLayoutParams(lp);
+        if (stickerMakeHint != null) stickerMakeHint.setVisibility(full ? View.VISIBLE : View.GONE);
     }
 
     /** The window's background: clear, except the navigation bar's strip at the bottom. */
@@ -7812,6 +7895,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         keyboardView.exitSymbolsIfActive();
         if (emojiDrawerView != null) emojiDrawerView.setVisibility(View.GONE);
         keyboardView.setVisibility(View.VISIBLE);
+        if (stickerMakeMode) fitStickerMakeRow();
         ViewGroup.LayoutParams lp = keyboardView.getLayoutParams();
         if (lp instanceof FrameLayout.LayoutParams) {
             ((FrameLayout.LayoutParams) lp).topMargin = searchBarHeightPx();
@@ -7941,7 +8025,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             emojiSearchResultsScroll.setVisibility(emojiSearchMode ? View.VISIBLE : View.GONE);
         }
         if (!emojiSearchMode && emojiSearchResultsRow != null) emojiSearchResultsRow.removeAllViews();
-        if (stickerMakeRow != null) stickerMakeRow.setVisibility(stickerMakeMode ? View.VISIBLE : View.GONE);
+        if (stickerMakeRow != null) stickerMakeRow.setVisibility(stickerMakeMode && stickerMakeRowPx() > 0 ? View.VISIBLE : View.GONE);
         if (translateLangRow != null) translateLangRow.setVisibility(translateMode ? View.VISIBLE : View.GONE);
         if (translateFieldIcon != null) translateFieldIcon.setVisibility(translateMode ? View.VISIBLE : View.GONE);
         if (searchFieldIcon != null) searchFieldIcon.setVisibility(stickerMakeMode || translateMode ? View.GONE : View.VISIBLE);
