@@ -1394,10 +1394,12 @@ public class BlackBerryKeyboardView extends View {
      * screen's height (landscape, small screens), as LatinIME and the BlackBerry keyboard do.
      */
     private float fittedScale() {
-        float keysAtOne = keyAreaHeightForScale(1f) + bottomRowHeightForScale(1f);
+        // The keys' height grows in a straight line with the scale (less a fixed gap cut on its side).
+        float keysAtZero = keyAreaHeightForScale(0f) + bottomRowHeightForScale(0f);
+        float perScale = keyAreaHeightForScale(1f) + bottomRowHeightForScale(1f) - keysAtZero;
         float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
-        float scale = keysAtOne <= 0f || maxKeys <= 0f ? keyboardScale
-                : Math.min(keyboardScale, Math.max(0.5f, maxKeys / keysAtOne));
+        float scale = perScale <= 0f || maxKeys <= 0f ? keyboardScale
+                : Math.min(keyboardScale, Math.max(0.5f, (maxKeys - keysAtZero) / perScale));
         if (!oneHandedLayout) return scale;
         // Only the key rows give up the room, so the whole keyboard ends up 5% shorter.
         float keys = keyAreaHeightForScale(scale) + bottomRowHeightForScale(scale);
@@ -1416,11 +1418,22 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private float keyRowHeightForScale(float scale) {
-        return 52f * density * scale;
+        return 52f * density * scale - landscapeGapCutPx();
     }
 
     private float bottomRowHeightForScale(float scale) {
-        return 50f * density * scale;
+        return 50f * density * scale - landscapeGapCutPx();
+    }
+
+    /** On its side the screen is short, so the gap between key rows shrinks (from about 11dp to
+     *  4dp on the default shape) while the keys keep their height, as LatinIME and Gboard do. */
+    private static final float LANDSCAPE_GAP_CUT_DP = 7f;
+
+    private float landscapeGapCutPx() {
+        // The bkey style's keys fill their rows with no gap between them, so it has nothing to cut.
+        if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
+        return getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+                ? LANDSCAPE_GAP_CUT_DP * density : 0f;
     }
 
     private float extraBottomRowGapPx() {
@@ -3434,7 +3447,8 @@ public class BlackBerryKeyboardView extends View {
 
         boolean splitActive = isSplitKeyboardActive(w);
         tabletKeyGapX = splitActive ? 2.2f * density : 0f;
-        tabletKeyGapY = splitActive ? 0.8f * density : 0f;
+        // Half of the landscape cut comes off the space above each key, half off the space below.
+        tabletKeyGapY = (splitActive ? 0.8f * density : 0f) - landscapeGapCutPx() / 2f;
         splitDuplicateKeys.clear();
 
         // Landscape (a wide screen): a wide gap between the two halves. Portrait (an unfolded
