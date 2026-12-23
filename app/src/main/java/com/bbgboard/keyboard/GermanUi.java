@@ -53,6 +53,7 @@ final class GermanUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Diese App erlaubt hier keine GIFs");
         TEXT.put("This app doesn't allow sending screenshots here", "Diese App erlaubt hier keine Screenshots");
         TEXT.put("Couldn't load GIF", "GIF konnte nicht geladen werden");
+        TEXT.put("Couldn't load the sticker", "Sticker konnte nicht geladen werden");
         TEXT.put("Microphone permission is needed", "Mikrofonberechtigung erforderlich");
         TEXT.put("No internet connection for voice typing", "Keine Internetverbindung für die Spracheingabe");
         TEXT.put("Voice typing failed", "Spracheingabe fehlgeschlagen");

@@ -53,6 +53,7 @@ final class UkrainianUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Цей додаток не дозволяє надсилати сюди GIF");
         TEXT.put("This app doesn't allow sending screenshots here", "Цей додаток не дозволяє надсилати сюди знімки екрана");
         TEXT.put("Couldn't load GIF", "Не вдалося завантажити GIF");
+        TEXT.put("Couldn't load the sticker", "Не вдалося завантажити стікер");
         TEXT.put("Microphone permission is needed", "Потрібен дозвіл на мікрофон");
         TEXT.put("No internet connection for voice typing", "Немає підключення до інтернету для голосового введення");
         TEXT.put("Voice typing failed", "Не вдалося виконати голосове введення");

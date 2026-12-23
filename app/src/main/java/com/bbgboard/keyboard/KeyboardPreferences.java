@@ -449,6 +449,70 @@ public class KeyboardPreferences {
         }
     }
 
+    /** KLIPY stickers sent lately, newest first: {preview, webp, png, gif} (a missing file is ""). */
+    public List<String[]> getRecentKlipyStickers() {
+        List<String[]> list = new ArrayList<>();
+        try {
+            String raw = prefs.getString("recent_klipy_stickers_v1", null);
+            if (raw != null && !raw.isEmpty()) {
+                JSONArray arr = new JSONArray(raw);
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject o = arr.optJSONObject(i);
+                    if (o == null || o.optString("p", "").isEmpty()) continue;
+                    list.add(new String[]{o.optString("p", ""), o.optString("w", ""), o.optString("n", ""), o.optString("g", "")});
+                }
+            }
+        } catch (Exception e) {
+            AppLogger.log("KeyboardPreferences", "getRecentKlipyStickers()", e);
+        }
+        return list;
+    }
+
+    public void recordUsedKlipySticker(String preview, String webp, String png, String gif) {
+        if (preview == null || preview.isEmpty()) return;
+        List<String[]> current = new ArrayList<>(getRecentKlipyStickers());
+        for (int i = current.size() - 1; i >= 0; i--) {
+            if (preview.equals(current.get(i)[0])) current.remove(i);
+        }
+        current.add(0, new String[]{preview, webp == null ? "" : webp, png == null ? "" : png, gif == null ? "" : gif});
+        while (current.size() > 16) current.remove(current.size() - 1);
+        saveRecentKlipyStickers(current);
+    }
+
+    public void removeRecentKlipySticker(String preview) {
+        List<String[]> current = new ArrayList<>(getRecentKlipyStickers());
+        for (int i = current.size() - 1; i >= 0; i--) {
+            if (current.get(i)[0].equals(preview)) current.remove(i);
+        }
+        saveRecentKlipyStickers(current);
+    }
+
+    private void saveRecentKlipyStickers(List<String[]> list) {
+        try {
+            JSONArray arr = new JSONArray();
+            for (String[] s : list) {
+                JSONObject o = new JSONObject();
+                o.put("p", s[0]);
+                o.put("w", s[1]);
+                o.put("n", s[2]);
+                o.put("g", s[3]);
+                arr.put(o);
+            }
+            prefs.edit().putString("recent_klipy_stickers_v1", arr.toString()).apply();
+        } catch (Exception e) {
+            AppLogger.log("KeyboardPreferences", "saveRecentKlipyStickers()", e);
+        }
+    }
+
+    /** Whether the stickers tab opens on KLIPY's stickers (true) or the user's own. */
+    public boolean isStickerKlipySection() {
+        return prefs.getBoolean("sticker_section_klipy", true);
+    }
+
+    public void setStickerKlipySection(boolean klipy) {
+        prefs.edit().putBoolean("sticker_section_klipy", klipy).apply();
+    }
+
     public int getSuggestionTextLevel() {
         return Math.max(0, Math.min(5, prefs.getInt("suggestion_text_level", 2)));
     }

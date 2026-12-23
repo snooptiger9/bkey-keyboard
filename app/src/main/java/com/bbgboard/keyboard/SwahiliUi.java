@@ -53,6 +53,7 @@ final class SwahiliUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Programu hii hairuhusu kutuma GIF hapa");
         TEXT.put("This app doesn't allow sending screenshots here", "Programu hii hairuhusu kutuma picha za skrini hapa");
         TEXT.put("Couldn't load GIF", "Imeshindwa kupakia GIF");
+        TEXT.put("Couldn't load the sticker", "Imeshindwa kupakia kibandiko");
         TEXT.put("Microphone permission is needed", "Ruhusa ya maikrofoni inahitajika");
         TEXT.put("No internet connection for voice typing", "Hakuna intaneti kwa kuandika kwa sauti");
         TEXT.put("Voice typing failed", "Kuandika kwa sauti kumeshindikana");

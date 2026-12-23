@@ -54,6 +54,7 @@ final class TurkishUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Bu uygulama buradan GIF gönderilmesine izin vermiyor");
         TEXT.put("This app doesn't allow sending screenshots here", "Bu uygulama buradan ekran görüntüsü gönderilmesine izin vermiyor");
         TEXT.put("Couldn't load GIF", "GIF yüklenemedi");
+        TEXT.put("Couldn't load the sticker", "Çıkartma yüklenemedi");
         TEXT.put("Microphone permission is needed", "Mikrofon izni gerekiyor");
         TEXT.put("No internet connection for voice typing", "Sesle yazma için internet bağlantısı yok");
         TEXT.put("Voice typing failed", "Sesle yazma başarısız oldu");

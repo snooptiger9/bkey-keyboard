@@ -54,6 +54,7 @@ final class FarsiUi {
         TEXT.put("This app doesn't allow sending GIFs here", "این برنامه اجازهٔ ارسال GIF را در اینجا نمی‌دهد");
         TEXT.put("This app doesn't allow sending screenshots here", "این برنامه اجازهٔ ارسال اسکرین‌شات را در اینجا نمی‌دهد");
         TEXT.put("Couldn't load GIF", "GIF بارگذاری نشد");
+        TEXT.put("Couldn't load the sticker", "استیکر بارگذاری نشد");
         TEXT.put("Microphone permission is needed", "اجازهٔ دسترسی به میکروفون لازم است");
         TEXT.put("No internet connection for voice typing", "برای تایپ صوتی اتصال اینترنت وجود ندارد");
         TEXT.put("Voice typing failed", "تایپ صوتی انجام نشد");

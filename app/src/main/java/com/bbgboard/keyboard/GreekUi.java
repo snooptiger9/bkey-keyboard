@@ -53,6 +53,7 @@ final class GreekUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Αυτή η εφαρμογή δεν επιτρέπει την αποστολή GIF εδώ");
         TEXT.put("This app doesn't allow sending screenshots here", "Αυτή η εφαρμογή δεν επιτρέπει την αποστολή στιγμιότυπων εδώ");
         TEXT.put("Couldn't load GIF", "Δεν ήταν δυνατή η φόρτωση του GIF");
+        TEXT.put("Couldn't load the sticker", "Δεν ήταν δυνατή η φόρτωση του αυτοκόλλητου");
         TEXT.put("Microphone permission is needed", "Απαιτείται άδεια για το μικρόφωνο");
         TEXT.put("No internet connection for voice typing", "Δεν υπάρχει σύνδεση στο διαδίκτυο για φωνητική πληκτρολόγηση");
         TEXT.put("Voice typing failed", "Η φωνητική πληκτρολόγηση απέτυχε");

@@ -53,6 +53,7 @@ final class RussianUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Это приложение не позволяет отправлять сюда GIF");
         TEXT.put("This app doesn't allow sending screenshots here", "Это приложение не позволяет отправлять сюда скриншоты");
         TEXT.put("Couldn't load GIF", "Не удалось загрузить GIF");
+        TEXT.put("Couldn't load the sticker", "Не удалось загрузить стикер");
         TEXT.put("Microphone permission is needed", "Нужно разрешение на микрофон");
         TEXT.put("No internet connection for voice typing", "Нет подключения к интернету для голосового ввода");
         TEXT.put("Voice typing failed", "Не удалось выполнить голосовой ввод");

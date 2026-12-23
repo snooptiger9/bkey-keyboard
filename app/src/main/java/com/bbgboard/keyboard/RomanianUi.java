@@ -53,6 +53,7 @@ final class RomanianUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Această aplicație nu permite trimiterea de GIF-uri aici");
         TEXT.put("This app doesn't allow sending screenshots here", "Această aplicație nu permite trimiterea de capturi de ecran aici");
         TEXT.put("Couldn't load GIF", "Nu s-a putut încărca GIF-ul");
+        TEXT.put("Couldn't load the sticker", "Nu s-a putut încărca autocolantul");
         TEXT.put("Microphone permission is needed", "Este necesară permisiunea pentru microfon");
         TEXT.put("No internet connection for voice typing", "Nu există conexiune la internet pentru dictare");
         TEXT.put("Voice typing failed", "Dictarea a eșuat");

@@ -55,6 +55,7 @@ final class BanglaUi {
         TEXT.put("This app doesn't allow sending GIFs here", "এই অ্যাপ এখানে GIF পাঠানোর অনুমতি দেয় না");
         TEXT.put("This app doesn't allow sending screenshots here", "এই অ্যাপ এখানে স্ক্রিনশট পাঠানোর অনুমতি দেয় না");
         TEXT.put("Couldn't load GIF", "GIF লোড করা যায়নি");
+        TEXT.put("Couldn't load the sticker", "স্টিকার লোড করা যায়নি");
         TEXT.put("Microphone permission is needed", "মাইক্রোফোনের অনুমতি প্রয়োজন");
         TEXT.put("No internet connection for voice typing", "ভয়েস টাইপিংয়ের জন্য ইন্টারনেট সংযোগ নেই");
         TEXT.put("Voice typing failed", "ভয়েস টাইপিং ব্যর্থ হয়েছে");

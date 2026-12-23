@@ -53,6 +53,7 @@ final class DutchUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Deze app staat het versturen van GIF's hier niet toe");
         TEXT.put("This app doesn't allow sending screenshots here", "Deze app staat het versturen van schermafbeeldingen hier niet toe");
         TEXT.put("Couldn't load GIF", "Kan GIF niet laden");
+        TEXT.put("Couldn't load the sticker", "Kan sticker niet laden");
         TEXT.put("Microphone permission is needed", "Toestemming voor de microfoon is nodig");
         TEXT.put("No internet connection for voice typing", "Geen internetverbinding voor spraakinvoer");
         TEXT.put("Voice typing failed", "Spraakinvoer is mislukt");

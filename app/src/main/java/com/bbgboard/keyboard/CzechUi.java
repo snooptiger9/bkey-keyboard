@@ -53,6 +53,7 @@ final class CzechUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Tato aplikace sem nedovoluje posílat GIFy");
         TEXT.put("This app doesn't allow sending screenshots here", "Tato aplikace sem nedovoluje posílat snímky obrazovky");
         TEXT.put("Couldn't load GIF", "GIF nelze načíst");
+        TEXT.put("Couldn't load the sticker", "Nálepku nelze načíst");
         TEXT.put("Microphone permission is needed", "Je potřeba oprávnění k mikrofonu");
         TEXT.put("No internet connection for voice typing", "Pro hlasové zadávání chybí připojení k internetu");
         TEXT.put("Voice typing failed", "Hlasové zadávání selhalo");

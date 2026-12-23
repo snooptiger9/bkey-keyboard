@@ -56,6 +56,7 @@ final class PortugueseUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Esta aplicação não permite enviar GIFs aqui");
         TEXT.put("This app doesn't allow sending screenshots here", "Esta aplicação não permite enviar capturas de ecrã aqui");
         TEXT.put("Couldn't load GIF", "Não foi possível carregar o GIF");
+        TEXT.put("Couldn't load the sticker", "Não foi possível carregar o sticker");
         TEXT.put("Microphone permission is needed", "É necessária autorização para o microfone");
         TEXT.put("No internet connection for voice typing", "Sem ligação à Internet para a escrita por voz");
         TEXT.put("Voice typing failed", "A escrita por voz falhou");

@@ -40,6 +40,7 @@ final class KlipyClient {
     });
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final String BASE = "https://api.klipy.com/api/v1/" + API_KEY + "/gifs/";
+    private static final String STICKERS = "https://api.klipy.com/api/v1/" + API_KEY + "/stickers/";
 
     static final class GifResult {
         final String previewUrl;
@@ -62,6 +63,36 @@ final class KlipyClient {
         fetch(BASE + "search?per_page=60&q=" + enc(query), cb);
     }
 
+    /** A KLIPY sticker: an animated preview for the grid, and the files it can be sent as. */
+    static final class StickerResult {
+        final String previewUrl;
+        final String webpUrl;
+        final String pngUrl;
+        final String gifUrl;
+        StickerResult(String previewUrl, String webpUrl, String pngUrl, String gifUrl) {
+            this.previewUrl = previewUrl;
+            this.webpUrl = webpUrl;
+            this.pngUrl = pngUrl;
+            this.gifUrl = gifUrl;
+        }
+        /** The same sticker, whatever file is used to send it. */
+        String key() {
+            return previewUrl;
+        }
+    }
+
+    interface StickerCallback {
+        void onResult(List<StickerResult> results, String error);
+    }
+
+    static void trendingStickers(StickerCallback cb) {
+        fetchJson(STICKERS + "trending?per_page=60", json -> parseStickers(json), cb::onResult);
+    }
+
+    static void searchStickers(String query, StickerCallback cb) {
+        fetchJson(STICKERS + "search?per_page=60&q=" + enc(query), json -> parseStickers(json), cb::onResult);
+    }
+
     private static String enc(String s) {
         try {
             return URLEncoder.encode(s == null ? "" : s, "UTF-8");
@@ -71,6 +102,18 @@ final class KlipyClient {
     }
 
     private static void fetch(String urlStr, Callback cb) {
+        fetchJson(urlStr, KlipyClient::parse, cb::onResult);
+    }
+
+    private interface Parser<T> {
+        List<T> parse(String json);
+    }
+
+    private interface Done<T> {
+        void onResult(List<T> results, String error);
+    }
+
+    private static <T> void fetchJson(String urlStr, Parser<T> parser, Done<T> cb) {
         EXECUTOR.execute(() -> {
             HttpURLConnection conn = null;
             try {
@@ -88,7 +131,7 @@ final class KlipyClient {
                     postError(cb, "HTTP " + code);
                     return;
                 }
-                List<GifResult> out = parse(sb.toString());
+                List<T> out = parser.parse(sb.toString());
                 MAIN.post(() -> cb.onResult(out, null));
             } catch (Exception e) {
                 postError(cb, e.getMessage() == null ? "network error" : e.getMessage());
@@ -98,7 +141,7 @@ final class KlipyClient {
         });
     }
 
-    private static void postError(Callback cb, String msg) {
+    private static <T> void postError(Done<T> cb, String msg) {
         MAIN.post(() -> cb.onResult(new ArrayList<>(), msg));
     }
 
@@ -137,9 +180,52 @@ final class KlipyClient {
     }
 
     private static String gifUrl(JSONObject file, String size) {
+        return formatUrl(file, size, "gif");
+    }
+
+    private static String formatUrl(JSONObject file, String size, String format) {
         JSONObject tier = file.optJSONObject(size);
         if (tier == null) return null;
-        JSONObject gif = tier.optJSONObject("gif");
-        return gif != null ? gif.optString("url", null) : null;
+        JSONObject f = tier.optJSONObject(format);
+        String url = f != null ? f.optString("url", "") : "";
+        return url.isEmpty() ? null : url;
+    }
+
+    /** The first of these sizes that has the format, or null. */
+    private static String firstUrl(JSONObject file, String format, String... sizes) {
+        for (String size : sizes) {
+            String url = formatUrl(file, size, format);
+            if (url != null) return url;
+        }
+        return null;
+    }
+
+    // Stickers come in the same shape as GIFs, with transparent files.
+    static List<StickerResult> parseStickers(String json) {
+        List<StickerResult> list = new ArrayList<>();
+        try {
+            JSONObject root = new JSONObject(json);
+            if (!root.optBoolean("result", false)) return list;
+            JSONObject dataWrap = root.optJSONObject("data");
+            JSONArray data = dataWrap != null ? dataWrap.optJSONArray("data") : null;
+            if (data == null) return list;
+            for (int i = 0; i < data.length(); i++) {
+                JSONObject item = data.optJSONObject(i);
+                JSONObject file = item != null ? item.optJSONObject("file") : null;
+                if (file == null) continue;
+                String gif = firstUrl(file, "gif", "md", "hd", "sm");
+                String webp = firstUrl(file, "webp", "md", "hd", "sm");
+                String png = firstUrl(file, "png", "md", "hd", "sm");
+                String preview = firstUrl(file, "gif", "sm", "xs", "md", "hd");
+                if (preview == null) preview = firstUrl(file, "webp", "sm", "xs", "md", "hd");
+                if (preview == null) preview = png;
+                if (preview != null && (gif != null || webp != null || png != null)) {
+                    list.add(new StickerResult(preview, webp, png, gif));
+                }
+            }
+        } catch (Exception e) {
+            AppLogger.log("KlipyClient", "parseStickers()", e);
+        }
+        return list;
     }
 }

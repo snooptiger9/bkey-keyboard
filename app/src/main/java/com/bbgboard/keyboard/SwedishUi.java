@@ -53,6 +53,7 @@ final class SwedishUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Den här appen tillåter inte att GIF:ar skickas här");
         TEXT.put("This app doesn't allow sending screenshots here", "Den här appen tillåter inte att skärmbilder skickas här");
         TEXT.put("Couldn't load GIF", "Kunde inte läsa in GIF:en");
+        TEXT.put("Couldn't load the sticker", "Kunde inte läsa in klistermärket");
         TEXT.put("Microphone permission is needed", "Behörighet till mikrofonen krävs");
         TEXT.put("No internet connection for voice typing", "Ingen internetanslutning för röstinmatning");
         TEXT.put("Voice typing failed", "Röstinmatningen misslyckades");

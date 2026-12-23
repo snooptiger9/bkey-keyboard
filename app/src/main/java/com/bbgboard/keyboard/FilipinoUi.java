@@ -53,6 +53,7 @@ final class FilipinoUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Hindi pinapayagan ng app na ito ang pagpapadala ng GIF dito");
         TEXT.put("This app doesn't allow sending screenshots here", "Hindi pinapayagan ng app na ito ang pagpapadala ng screenshot dito");
         TEXT.put("Couldn't load GIF", "Hindi ma-load ang GIF");
+        TEXT.put("Couldn't load the sticker", "Hindi ma-load ang sticker");
         TEXT.put("Microphone permission is needed", "Kailangan ang pahintulot sa mikropono");
         TEXT.put("No internet connection for voice typing", "Walang koneksyon sa internet para sa voice typing");
         TEXT.put("Voice typing failed", "Hindi gumana ang voice typing");

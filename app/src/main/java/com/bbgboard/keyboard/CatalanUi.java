@@ -53,6 +53,7 @@ final class CatalanUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Aquesta aplicació no permet enviar GIF aquí");
         TEXT.put("This app doesn't allow sending screenshots here", "Aquesta aplicació no permet enviar captures de pantalla aquí");
         TEXT.put("Couldn't load GIF", "No s'ha pogut carregar el GIF");
+        TEXT.put("Couldn't load the sticker", "No s'ha pogut carregar l'adhesiu");
         TEXT.put("Microphone permission is needed", "Cal el permís del micròfon");
         TEXT.put("No internet connection for voice typing", "No hi ha connexió a internet per a l'escriptura per veu");
         TEXT.put("Voice typing failed", "L'escriptura per veu ha fallat");

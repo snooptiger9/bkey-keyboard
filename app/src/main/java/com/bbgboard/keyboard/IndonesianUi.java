@@ -53,6 +53,7 @@ final class IndonesianUi {
         TEXT.put("This app doesn't allow sending GIFs here", "Aplikasi ini tidak mengizinkan pengiriman GIF di sini");
         TEXT.put("This app doesn't allow sending screenshots here", "Aplikasi ini tidak mengizinkan pengiriman tangkapan layar di sini");
         TEXT.put("Couldn't load GIF", "Gagal memuat GIF");
+        TEXT.put("Couldn't load the sticker", "Gagal memuat stiker");
         TEXT.put("Microphone permission is needed", "Izin mikrofon diperlukan");
         TEXT.put("No internet connection for voice typing", "Tidak ada koneksi internet untuk mengetik dengan suara");
         TEXT.put("Voice typing failed", "Pengetikan suara gagal");

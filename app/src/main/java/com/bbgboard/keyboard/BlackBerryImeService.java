@@ -315,6 +315,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private boolean emojiSearchMode = false;
     /** The search bar is being used to write a new sticker (its words go in the same field). */
     private boolean stickerMakeMode = false;
+    /** The field is searching KLIPY's stickers (the stickers tab, bkey Plus and Google Play). */
+    private boolean klipyStickerSearchMode = false;
     private LinearLayout stickerMakeRow;
     private android.widget.ImageView stickerMakePreview;
     private TextView stickerMakeHint;
@@ -1326,6 +1328,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             gifSearchFocused = false;
             emojiSearchMode = false;
             stickerMakeMode = false;
+            klipyStickerSearchMode = false;
             if (translateMode) {
                 // A new field: what was translated stays in the old one.
                 endTranslateSession();
@@ -1983,6 +1986,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchFocused = false;
         emojiSearchMode = false;
         stickerMakeMode = false;
+        klipyStickerSearchMode = false;
         applySearchBarMode();
         applyNavigationBarColor();
         gifQueryBuilder.setLength(0);
@@ -6281,6 +6285,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             soundController.playKeyClick();
             emojiSearchMode = false;
             stickerMakeMode = false;
+            klipyStickerSearchMode = false;
             applySearchBarMode();
             openGifSearchKeyboard();
         });
@@ -7155,7 +7160,21 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerTitle.setTypeface(Typeface.DEFAULT_BOLD);
         stickerTitle.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
         header.addView(stickerTitle, new LinearLayout.LayoutParams(0, dp(34), 1f));
+        if (BuildConfig.GIF_ENABLED) {
+            // Two sections, switched from the header: KLIPY's stickers on the left, the user's own on the right.
+            stickerTitleIcon.setVisibility(View.GONE);
+            stickerTitle.setVisibility(View.GONE);
+            stickerSegment = new LinearLayout(this);
+            stickerSegment.setOrientation(LinearLayout.HORIZONTAL);
+            stickerSegment.setPadding(dp(3), dp(3), dp(3), dp(3));
+            stickerTabKlipy = stickerSectionTab(true);
+            stickerTabMine = stickerSectionTab(false);
+            stickerSegment.addView(stickerTabKlipy, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+            stickerSegment.addView(stickerTabMine, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+            header.addView(stickerSegment, new LinearLayout.LayoutParams(0, dp(34), 1f));
+        }
         panel.addView(header);
+        if (BuildConfig.GIF_ENABLED) panel.addView(buildKlipyStickerSection(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         stickerScroll = new ScrollView(this);
         stickerScroll.setVerticalScrollBarEnabled(false);
@@ -7188,6 +7207,307 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerTitleIcon.setColors((labelC() & 0x00FFFFFF) | 0xCC000000, Color.TRANSPARENT);
         stickerTitle.setText(uiText("ملصقات", "Stickers", "Stickers"));
         fillStickerGrid();
+        if (BuildConfig.GIF_ENABLED) {
+            stickerSegment.setBackground(roundedBg(keyBgC(), 12));
+            if (klipyStickerTopBar != null) klipyStickerTopBar.setBackgroundColor(sugBarC());
+            if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(keyBgC(), 12));
+            if (klipyStickerSearchIcon != null) klipyStickerSearchIcon.setColors(labelC(), Color.TRANSPARENT);
+            if (klipyStickerClearBtn != null) klipyStickerClearBtn.setTextColor(labelC());
+            if (klipyStickerStatus != null) klipyStickerStatus.setTextColor(subC());
+            setStickerSection(keyboardPrefs.isStickerKlipySection());
+        }
+    }
+
+    // ---- KLIPY's stickers (bkey Plus and Google Play) ----
+
+    private LinearLayout stickerSegment;
+    private TextView stickerTabKlipy;
+    private TextView stickerTabMine;
+    private LinearLayout klipyStickerSection;
+    private LinearLayout klipyStickerTopBar;
+    private LinearLayout klipyStickerSearchPill;
+    private ModernIconView klipyStickerSearchIcon;
+    private TextView klipyStickerClearBtn;
+    private TextView klipyStickerStatus;
+    private ScrollView klipyStickerScroll;
+    private LinearLayout klipyStickerList;
+    private String klipyStickerLastQuery = "";
+    /** The last results shown, so reopening the tab shows them again (with fresh recents) without a new request. */
+    private List<KlipyClient.StickerResult> klipyStickerResults;
+    private String klipyStickerResultsFor;
+    private int klipyStickerGen = 0;
+    private static final int KLIPY_STICKER_COLUMNS = 4;
+
+    private TextView stickerSectionTab(boolean klipy) {
+        TextView tab = new TextView(this);
+        tab.setGravity(Gravity.CENTER);
+        tab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        tab.setTypeface(Typeface.DEFAULT_BOLD);
+        tab.setSingleLine(true);
+        tab.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            setStickerSection(klipy);
+        });
+        return tab;
+    }
+
+    /** Shows KLIPY's stickers or the user's own, and remembers the choice for next time. */
+    private void setStickerSection(boolean klipy) {
+        if (!BuildConfig.GIF_ENABLED || klipyStickerSection == null) return;
+        keyboardPrefs.setStickerKlipySection(klipy);
+        stickerTabKlipy.setText("KLIPY");
+        stickerTabMine.setText(uiText("ملصقاتي", "My stickers", "Mis stickers"));
+        for (TextView tab : new TextView[]{stickerTabKlipy, stickerTabMine}) {
+            boolean on = (tab == stickerTabKlipy) == klipy;
+            tab.setTextColor(labelC());
+            tab.setBackground(on ? roundedBg(pressedC(), 10) : null);
+            tab.setAlpha(on ? 1f : 0.7f);
+        }
+        klipyStickerSection.setVisibility(klipy ? View.VISIBLE : View.GONE);
+        stickerScroll.setVisibility(klipy ? View.GONE : View.VISIBLE);
+        if (klipy) {
+            updateKlipyStickerSearchPill();
+            if (klipyStickerResults != null && klipyStickerLastQuery.equals(klipyStickerResultsFor)) {
+                fillKlipyStickers(klipyStickerResults);
+            } else {
+                loadKlipyStickers();
+            }
+        }
+        showEmojiBar();
+    }
+
+    /** Laid out like the GIF tab: the search button on the left, KLIPY's credit on the right, then the stickers. */
+    private View buildKlipyStickerSection() {
+        LinearLayout section = new LinearLayout(this);
+        section.setOrientation(LinearLayout.VERTICAL);
+        section.setVisibility(View.GONE);
+        klipyStickerSection = section;
+
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        top.setPadding(dp(8), dp(5), dp(12), dp(5));
+        klipyStickerTopBar = top;
+        LinearLayout pill = new LinearLayout(this);
+        pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER);
+        pill.setMinimumWidth(dp(56));
+        klipyStickerSearchPill = pill;
+        klipyStickerSearchIcon = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
+        klipyStickerSearchIcon.setStyle(0.9f, 2.1f);
+        LinearLayout.LayoutParams lpIc = new LinearLayout.LayoutParams(dp(28), dp(28));
+        lpIc.setMargins(dp(14), 0, dp(14), 0);
+        pill.addView(klipyStickerSearchIcon, lpIc);
+        klipyStickerClearBtn = new TextView(this);
+        klipyStickerClearBtn.setText("✕");
+        klipyStickerClearBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        klipyStickerClearBtn.setGravity(Gravity.CENTER);
+        klipyStickerClearBtn.setPadding(dp(4), 0, dp(12), 0);
+        klipyStickerClearBtn.setVisibility(View.GONE);
+        klipyStickerClearBtn.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            klipyStickerLastQuery = "";
+            updateKlipyStickerSearchPill();
+            loadKlipyStickers();
+        });
+        pill.addView(klipyStickerClearBtn);
+        pill.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            emojiSearchMode = false;
+            stickerMakeMode = false;
+            klipyStickerSearchMode = true;
+            applySearchBarMode();
+            openGifSearchKeyboard();
+        });
+        top.addView(pill, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
+        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
+        top.addView(buildKlipyCredit());
+        section.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+
+        klipyStickerStatus = new TextView(this);
+        klipyStickerStatus.setGravity(Gravity.CENTER);
+        klipyStickerStatus.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        klipyStickerStatus.setPadding(dp(16), dp(24), dp(16), dp(16));
+        klipyStickerStatus.setVisibility(View.GONE);
+        section.addView(klipyStickerStatus);
+
+        klipyStickerScroll = new ScrollView(this);
+        klipyStickerScroll.setVerticalScrollBarEnabled(false);
+        klipyStickerScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
+        klipyStickerList = new LinearLayout(this);
+        klipyStickerList.setOrientation(LinearLayout.VERTICAL);
+        klipyStickerList.setPadding(dp(6), dp(2), dp(6), dp(56));
+        klipyStickerScroll.addView(klipyStickerList);
+        section.addView(klipyStickerScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        return section;
+    }
+
+    /** The search button shows an X to clear the search while one is shown. */
+    private void updateKlipyStickerSearchPill() {
+        if (klipyStickerClearBtn != null) {
+            klipyStickerClearBtn.setVisibility(klipyStickerLastQuery.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+    }
+
+    /** Trending stickers, or the results for the last search. */
+    private void loadKlipyStickers() {
+        if (klipyStickerList == null) return;
+        final int gen = ++klipyStickerGen;
+        final String query = klipyStickerLastQuery;
+        updateKlipyStickerSearchPill();
+        klipyStickerList.removeAllViews();
+        klipyStickerStatus.setText(uiText("جاري التحميل...", "Loading...", "Cargando..."));
+        klipyStickerStatus.setVisibility(View.VISIBLE);
+        KlipyClient.StickerCallback cb = (results, error) -> {
+            if (gen != klipyStickerGen || klipyStickerList == null) return;
+            if (error != null) {
+                klipyStickerStatus.setText(uiText("تعذّر التحميل: ", "Couldn't load: ", "No se pudo cargar: ") + error);
+                klipyStickerStatus.setVisibility(View.VISIBLE);
+                return;
+            }
+            klipyStickerResults = results;
+            klipyStickerResultsFor = query;
+            fillKlipyStickers(results);
+        };
+        if (query.isEmpty()) {
+            KlipyClient.trendingStickers(cb);
+        } else {
+            KlipyClient.searchStickers(query, cb);
+        }
+    }
+
+    private void fillKlipyStickers(List<KlipyClient.StickerResult> results) {
+        klipyStickerList.removeAllViews();
+        boolean search = !klipyStickerLastQuery.isEmpty();
+        List<KlipyClient.StickerResult> recents = new ArrayList<>();
+        if (!search) {
+            for (String[] r : keyboardPrefs.getRecentKlipyStickers()) {
+                if (recents.size() >= KLIPY_STICKER_COLUMNS * 2) break;
+                recents.add(new KlipyClient.StickerResult(r[0], emptyToNull(r[1]), emptyToNull(r[2]), emptyToNull(r[3])));
+            }
+        }
+        List<KlipyClient.StickerResult> main = new ArrayList<>();
+        for (KlipyClient.StickerResult st : results) {
+            boolean dup = false;
+            for (KlipyClient.StickerResult r : recents) {
+                if (r.key().equals(st.key())) { dup = true; break; }
+            }
+            if (!dup) main.add(st);
+        }
+        if (recents.isEmpty() && main.isEmpty()) {
+            klipyStickerStatus.setText(uiText("ما فيه نتائج", "No results", "Sin resultados"));
+            klipyStickerStatus.setVisibility(View.VISIBLE);
+            return;
+        }
+        klipyStickerStatus.setVisibility(View.GONE);
+        if (!recents.isEmpty()) {
+            TextView h = gifSectionHeader(uiText("آخر ما استخدمته", "Recently used", "Usados recientemente"));
+            h.append(uiText("  •  اضغط مطولاً على أي ملصق لحذفه",
+                    "  •  Long-press any sticker to delete it",
+                    "  •  Mantén pulsado un sticker para eliminarlo"));
+            klipyStickerList.addView(h);
+            klipyStickerList.addView(buildKlipyStickerGrid(recents, true));
+        }
+        if (!main.isEmpty()) {
+            klipyStickerList.addView(gifSectionHeader(search
+                    ? uiText("نتائج البحث", "Search results", "Resultados de búsqueda")
+                    : uiText("شائع الآن", "Trending now", "Tendencias")));
+            klipyStickerList.addView(buildKlipyStickerGrid(main, false));
+        }
+        klipyStickerScroll.scrollTo(0, 0);
+        showEmojiBar();
+    }
+
+    private static String emptyToNull(String s) {
+        return s == null || s.isEmpty() ? null : s;
+    }
+
+    private GridLayout buildKlipyStickerGrid(List<KlipyClient.StickerResult> stickers, boolean isRecent) {
+        GridLayout grid = new GridLayout(this);
+        grid.setColumnCount(KLIPY_STICKER_COLUMNS);
+        int width = emojiDrawerView != null && emojiDrawerView.getWidth() > 0
+                ? emojiDrawerView.getWidth() : getResources().getDisplayMetrics().widthPixels;
+        int cell = (width - klipyStickerList.getPaddingLeft() - klipyStickerList.getPaddingRight()) / KLIPY_STICKER_COLUMNS;
+        for (final KlipyClient.StickerResult st : stickers) {
+            ImageView iv = new ImageView(this);
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            iv.setPadding(dp(6), dp(6), dp(6), dp(6));
+            android.graphics.drawable.StateListDrawable press = new android.graphics.drawable.StateListDrawable();
+            press.addState(new int[]{android.R.attr.state_pressed}, roundedBg(pressedC(), 14));
+            iv.setBackground(press);
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = cell;
+            lp.height = cell;
+            iv.setLayoutParams(lp);
+            try {
+                Glide.with(this).load(st.previewUrl)
+                        .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(160))
+                        .into(iv);
+            } catch (Exception e) {
+                AppLogger.log("BlackBerryImeService", "buildKlipyStickerGrid()", e);
+            }
+            iv.setOnClickListener(v -> sendKlipySticker(st));
+            if (isRecent) {
+                iv.setOnLongClickListener(v -> {
+                    soundController.playKeyClick();
+                    keyboardPrefs.removeRecentKlipySticker(st.previewUrl);
+                    if (klipyStickerResults != null) fillKlipyStickers(klipyStickerResults);
+                    return true;
+                });
+            }
+            grid.addView(iv);
+        }
+        return grid;
+    }
+
+    /** Sends a KLIPY sticker in the first file type the app takes: WebP, then PNG, then GIF. */
+    private void sendKlipySticker(KlipyClient.StickerResult st) {
+        soundController.playKeyClick();
+        EditorInfo info = getCurrentInputEditorInfo();
+        boolean webp = false, png = false, gif = false;
+        if (info != null && info.contentMimeTypes != null && Build.VERSION.SDK_INT >= 25) {
+            for (String mime : info.contentMimeTypes) {
+                if (mime == null) continue;
+                boolean any = mime.equalsIgnoreCase("image/*");
+                webp |= any || mime.equalsIgnoreCase("image/webp");
+                png |= any || mime.equalsIgnoreCase("image/png");
+                gif |= any || mime.equalsIgnoreCase("image/gif");
+            }
+        }
+        final String url, mime, ext;
+        if (webp && st.webpUrl != null) { url = st.webpUrl; mime = "image/webp"; ext = ".webp"; }
+        else if (png && st.pngUrl != null) { url = st.pngUrl; mime = "image/png"; ext = ".png"; }
+        else if (gif && st.gifUrl != null) { url = st.gifUrl; mime = "image/gif"; ext = ".gif"; }
+        else {
+            showKbToast(uiText("هذا التطبيق لا يتيح إرسال الملصقات هنا",
+                    "This app doesn't allow sending stickers here",
+                    "Esta aplicación no permite enviar stickers aquí"));
+            return;
+        }
+        ioExecutor.execute(() -> {
+            String fileName = GifDownloadCache.downloadBlocking(this, url, ext);
+            uiHandler.post(() -> {
+                if (fileName == null) {
+                    showKbToast(uiText("تعذّر تحميل الملصق", "Couldn't load the sticker", "No se pudo cargar el sticker"));
+                    return;
+                }
+                EditorInfo ei = getCurrentInputEditorInfo();
+                InputConnection ic = getCurrentInputConnection();
+                if (ic == null || ei == null) return;
+                try {
+                    Uri uri = Uri.parse("content://" + GifCacheProvider.AUTHORITY + "/" + fileName);
+                    finishBanglaComposing();
+                    grantUriPermission(ei.packageName, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    InputContentInfo ici = new InputContentInfo(uri, new ClipDescription("Sticker", new String[]{mime}), null);
+                    if (ic.commitContent(ici, InputConnection.INPUT_CONTENT_GRANT_READ_URI_PERMISSION, null)) {
+                        keyboardPrefs.recordUsedKlipySticker(st.previewUrl, st.webpUrl, st.pngUrl, st.gifUrl);
+                    }
+                } catch (Exception e) {
+                    AppLogger.log("BlackBerryImeService", "sendKlipySticker()", e);
+                }
+            });
+        });
     }
 
     private void hideStickerPanel() {
@@ -7449,7 +7769,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchFocused = true;
         refreshGifSearchBarColors();
         gifQueryBuilder.setLength(0);
-        if (!emojiSearchMode && !stickerMakeMode && !translateMode && gifLastQuery != null) gifQueryBuilder.append(gifLastQuery);
+        if (klipyStickerSearchMode) {
+            gifQueryBuilder.append(klipyStickerLastQuery);
+        } else if (!emojiSearchMode && !stickerMakeMode && !translateMode && gifLastQuery != null) {
+            gifQueryBuilder.append(gifLastQuery);
+        }
         updateGifQueryDisplay();
 
         keyboardView.exitSymbolsIfActive();
@@ -7488,9 +7812,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchFocused = false;
         final boolean wasEmojiSearch = emojiSearchMode;
         final boolean wasStickerMake = stickerMakeMode;
+        final boolean wasKlipySticker = klipyStickerSearchMode;
         final boolean wasTranslate = translateMode;
         emojiSearchMode = false;
         stickerMakeMode = false;
+        klipyStickerSearchMode = false;
         if (wasTranslate) endTranslateSession();
         applySearchBarMode();
         applyNavigationBarColor();
@@ -7523,6 +7849,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 fillEmojiGrid(emojiRecentGrid, keyboardPrefs.getRecentEmojis(), true);
                 applyRecentEmojiVisibility();
             }
+        } else if (wasKlipySticker) {
+            if (runSearch) {
+                klipyStickerLastQuery = typed;
+                loadKlipyStickers();
+            }
+            gifQueryBuilder.setLength(0);
         } else if (runSearch) {
             gifLastQuery = typed;
             loadGifResults(typed.isEmpty(), typed);
@@ -7642,6 +7974,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (ic != null) ic.finishComposingText();
         emojiSearchMode = false;
         stickerMakeMode = false;
+        klipyStickerSearchMode = false;
         translateMode = true;
         translateShown = null;
         translateShownFor = null;
