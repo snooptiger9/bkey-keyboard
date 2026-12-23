@@ -1714,7 +1714,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     /** Half the gap between two Material keys. */
-    private static final float MATERIAL_KEY_INSET_X_DP = 2.85f;
+    private static final float MATERIAL_KEY_INSET_X_DP = 2.8f;
     /** Screen edge to the first key's visible edge, the same for every key style. */
     private static final float SCREEN_EDGE_TO_KEY_DP = 4.6f;
     private static final float BKEY_SIDE_MARGIN_DP = 1.7f;
