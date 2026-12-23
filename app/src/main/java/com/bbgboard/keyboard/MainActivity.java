@@ -6083,7 +6083,7 @@ public class MainActivity extends Activity {
         setVibrationSliderEnabled(vibCard, prefs.isVibrationEnabled());
 
         // Each tone list folds into a card showing the current tone; tap it to choose and preview.
-        final int[] soundOrder = {10, 0, 1, 2, 3, 11, 4, 5};
+        final int[] soundOrder = {10, 0, 1, 2, 3, 11, 12, 4, 5};
         String[] keySoundOptions = new String[soundOrder.length];
         int keySel = 0;
         for (int i = 0; i < soundOrder.length; i++) {

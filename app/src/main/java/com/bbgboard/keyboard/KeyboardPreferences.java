@@ -48,6 +48,7 @@ public class KeyboardPreferences {
     public static final int SOUND_PROFILE_IOS_TICK = 4;
     public static final int SOUND_PROFILE_SYSTEM = 5;
     public static final int SOUND_PROFILE_CLICKY = 11;
+    public static final int SOUND_PROFILE_CLICKY_DEEP = 12;
 
     // Kept only so getEnabledLanguages() can migrate anyone still on the old binary setting.
     private static final int LANGUAGE_MODE_BOTH = 0;

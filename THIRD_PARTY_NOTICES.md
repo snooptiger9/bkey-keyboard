@@ -101,3 +101,9 @@ tint, so bkey can color them for each theme.
 `app/src/main/res/raw/tap_clicky.wav` is one key press cut from "Typing on a keyboard" by
 samsterbirdies (https://freesound.org/people/samsterbirdies/sounds/489424/), released under
 CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Trimmed, filtered and leveled.
+
+## Deep clicky key sound (CC0-1.0)
+
+`app/src/main/res/raw/tap_clicky_deep.wav` is one key press and its key-up cut from "Computer
+Keyboard - typing sounds.wav" by yottasounds (https://freesound.org/s/380135/), released under
+CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Trimmed and leveled, otherwise unchanged.
