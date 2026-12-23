@@ -301,7 +301,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private final StringBuilder gifQueryBuilder = new StringBuilder();
     private FrameLayout gifSearchBar;
     private TextView gifAttributionLabel;
-    private TextView gifKlipyPillLabel;
+    /** Every "Powered by KLIPY" credit (the GIF tab's and KLIPY's stickers'), for language and theme changes. */
+    private final List<TextView> klipyCreditLabels = new ArrayList<>();
+    private final List<ImageView> klipyCreditLogos = new ArrayList<>();
     private LinearLayout gifAttributionBar;
     private TextView gifQueryDisplay;
     private LinearLayout gifBarRowView;
@@ -6272,13 +6274,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout.LayoutParams lpIc = new LinearLayout.LayoutParams(dp(28), dp(28));
         lpIc.setMargins(dp(14), 0, dp(14), 0);
         gifSearchIconView.setLayoutParams(lpIc);
-        gifKlipyPillLabel = new TextView(this);
-        gifKlipyPillLabel.setText(uiText("مقدَّم من KLIPY", "Powered by KLIPY", "Ofrecido por KLIPY"));
-        gifKlipyPillLabel.setTextColor((labelC() & 0x00FFFFFF) | 0xE6000000);
-        gifKlipyPillLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
-        gifKlipyPillLabel.setSingleLine(true);
-        LinearLayout.LayoutParams lpKl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        gifKlipyPillLabel.setLayoutParams(lpKl);
+        View gifKlipyCredit = buildKlipyCredit();
         gifSearchRow.addView(gifSearchIconView);
         gifSearchRow.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -6307,7 +6303,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifTopBar.addView(panelBackButton(), lpGifBack);
         gifTopBar.addView(gifSearchRow);
         gifTopBar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        gifTopBar.addView(gifKlipyPillLabel);
+        gifTopBar.addView(gifKlipyCredit);
         gifCol.addView(gifTopBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
 
         gifStatusText = new TextView(this);
@@ -6629,7 +6625,50 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         boolean arabic = keyboardView == null || keyboardView.isRtlScript();
         gifAttributionBar.setGravity(Gravity.CENTER_VERTICAL | (arabic ? Gravity.RIGHT : Gravity.LEFT));
         gifAttributionLabel.setText(uiText("مقدَّم من KLIPY", "Powered by KLIPY", "Ofrecido por KLIPY"));
-        if (gifKlipyPillLabel != null) gifKlipyPillLabel.setText(gifAttributionLabel.getText());
+        setKlipyCreditPrefix();
+    }
+
+    /** KLIPY's credit as their logo lays it out: a small prefix on the baseline of the logo. */
+    private View buildKlipyCredit() {
+        TextView label = new TextView(this);
+        label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        label.setLetterSpacing(0.04f);
+        label.setIncludeFontPadding(false);
+        label.setSingleLine(true);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.ic_klipy_logo);
+        logo.setAdjustViewBounds(true);
+        logo.setBaselineAlignBottom(true);
+        LinearLayout credit = new LinearLayout(this);
+        credit.setOrientation(LinearLayout.HORIZONTAL);
+        credit.setBaselineAligned(true);
+        credit.addView(label);
+        LinearLayout.LayoutParams lpLogo = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(13));
+        lpLogo.leftMargin = dp(3);
+        credit.addView(logo, lpLogo);
+        klipyCreditLabels.add(label);
+        klipyCreditLogos.add(logo);
+        setKlipyCreditPrefix();
+        tintKlipyCredit();
+        return credit;
+    }
+
+    /** The words before KLIPY's logo: small capitals like "POWERED BY", a bit larger in other scripts. */
+    private void setKlipyCreditPrefix() {
+        String full = uiText("مقدَّم من KLIPY", "Powered by KLIPY", "Ofrecido por KLIPY");
+        int k = full.lastIndexOf("KLIPY");
+        String prefix = (k > 0 ? full.substring(0, k) : full).trim();
+        boolean latin = prefix.matches("[\\p{IsLatin}\\s.'-]+");
+        for (TextView label : klipyCreditLabels) {
+            label.setText(latin ? prefix.toUpperCase(java.util.Locale.ROOT) : prefix);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, latin ? 6.5f : 8.5f);
+        }
+    }
+
+    private void tintKlipyCredit() {
+        int c = (labelC() & 0x00FFFFFF) | 0xE6000000;
+        for (TextView label : klipyCreditLabels) label.setTextColor(c);
+        for (ImageView logo : klipyCreditLogos) logo.setColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN);
     }
 
     private View emojiBarView;
@@ -7379,7 +7418,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifTopBarView != null) gifTopBarView.setBackgroundColor(sugBarC());
         if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(keyBgC(), 12));
         if (gifSearchIconView != null) gifSearchIconView.setColors(labelC(), Color.TRANSPARENT);
-        if (gifKlipyPillLabel != null) gifKlipyPillLabel.setTextColor((labelC() & 0x00FFFFFF) | 0xE6000000);
+        tintKlipyCredit();
         if (gifSearchClearBtn != null) gifSearchClearBtn.setTextColor(labelC());
         // The full-width strip behind the rounded search pill had no background of its own, so it
         // showed the window's old color (black) until the keyboard was closed and reopened.
@@ -8170,7 +8209,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private static final int GIF_GRID_COLUMNS = 3;
-    private static final int GIF_GAP_DP = 3;
+    private static final int GIF_GAP_DP = 4;
 
     private void fillGifSections(List<KlipyClient.GifResult> recents, List<KlipyClient.GifResult> main, boolean isSearch) {
         gifGrid.removeAllViews();
@@ -8224,7 +8263,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp.setMargins(i % GIF_GRID_COLUMNS == 0 ? 0 : gap, i < GIF_GRID_COLUMNS ? 0 : gap, 0, 0);
             i++;
             iv.setLayoutParams(lp);
-            iv.setBackground(roundedBg(sugBarC(), 4));
+            iv.setBackground(roundedBg(sugBarC(), 6));
             iv.setClipToOutline(true);
             try {
                 Glide.with(this).load(gif.previewUrl)
