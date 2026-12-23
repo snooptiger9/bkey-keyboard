@@ -17,6 +17,19 @@ final class PortugueseUi {
     static {
         TEXT.put("From", "De");
         TEXT.put("To", "Para");
+        TEXT.put("Translate", "Traduzir");
+        TEXT.put("Type to translate...", "Escreva para traduzir...");
+        TEXT.put("Translation isn't available in password fields", "A tradução não está disponível em campos de palavra-passe");
+        TEXT.put("Translation isn't available in number fields", "A tradução não está disponível em campos numéricos");
+        TEXT.put("Translation is off in incognito mode", "A tradução está desativada no modo de navegação anónima");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "Adicione %s aos idiomas do teclado para escrever nesse idioma");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Adicione ao teclado um idioma com letras latinas para escrever em %s");
+        TEXT.put("No internet connection for translation", "Sem ligação à Internet para traduzir");
+        TEXT.put("Today's free translation limit is used up", "O limite gratuito de traduções de hoje foi atingido");
+        TEXT.put("Couldn't translate, try again", "Não foi possível traduzir, tente novamente");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Para traduzir, apenas o texto que escreve no campo de tradução é enviado para o MyMemory (mymemory.translated.net). Nada mais do que escreve é enviado, e nada é enviado enquanto o campo estiver fechado.");
+        TEXT.put("Cancel", "Cancelar");
+        TEXT.put("Agree", "Aceitar");
         TEXT.put("Screenshot copied — paste it here", "Captura de ecrã copiada — cole-a aqui");
         TEXT.put("Delete", "Eliminar");
         TEXT.put("Screenshot", "Captura de ecrã");
@@ -86,6 +99,26 @@ final class PortugueseUi {
         TEXT.put("Select all", "Selecionar tudo");
         TEXT.put("Copy", "Copiar");
         TEXT.put("Paste", "Colar");
+
+        BRAZIL.put("Translate", "Traduzir");
+
+        BRAZIL.put("Type to translate...", "Digite para traduzir...");
+
+        BRAZIL.put("Translation isn't available in password fields", "A tradução não está disponível em campos de senha");
+
+        BRAZIL.put("Translation is off in incognito mode", "A tradução fica desativada no modo anônimo");
+
+        BRAZIL.put("Add %s to the keyboard's languages to type in it", "Adicione %s aos idiomas do teclado para digitar nele");
+
+        BRAZIL.put("Add a Latin-letter language to the keyboard to type %s", "Adicione ao teclado um idioma com letras latinas para digitar em %s");
+
+        BRAZIL.put("No internet connection for translation", "Sem conexão com a internet para traduzir");
+
+        BRAZIL.put("Today's free translation limit is used up", "O limite gratuito de traduções de hoje acabou");
+
+        BRAZIL.put("Couldn't translate, try again", "Não foi possível traduzir, tente de novo");
+
+        BRAZIL.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Para traduzir, só o texto que você digita no campo de tradução é enviado ao MyMemory (mymemory.translated.net). Nada mais do que você digita é enviado, e nada é enviado enquanto o campo estiver fechado.");
 
         BRAZIL.put("Incognito mode", "Modo anônimo");
         BRAZIL.put("Share", "Compartilhar");

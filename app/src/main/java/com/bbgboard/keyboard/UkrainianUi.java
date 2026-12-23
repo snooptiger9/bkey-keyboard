@@ -14,6 +14,19 @@ final class UkrainianUi {
     static {
         TEXT.put("From", "З");
         TEXT.put("To", "На");
+        TEXT.put("Translate", "Перекласти");
+        TEXT.put("Type to translate...", "Введіть текст для перекладу...");
+        TEXT.put("Translation isn't available in password fields", "Переклад недоступний у полях для паролів");
+        TEXT.put("Translation isn't available in number fields", "Переклад недоступний у числових полях");
+        TEXT.put("Translation is off in incognito mode", "Переклад вимкнено в режимі інкогніто");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "Додайте %s до мов клавіатури, щоб друкувати цією мовою");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Додайте до клавіатури мову з латинськими літерами, щоб друкувати мовою «%s»");
+        TEXT.put("No internet connection for translation", "Немає підключення до інтернету для перекладу");
+        TEXT.put("Today's free translation limit is used up", "Безкоштовний ліміт перекладів на сьогодні вичерпано");
+        TEXT.put("Couldn't translate, try again", "Не вдалося перекласти, спробуйте ще раз");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Для перекладу до MyMemory (mymemory.translated.net) надсилається лише текст, який ви вводите в поле перекладу. Нічого іншого з того, що ви друкуєте, не надсилається, а поки поле закрите, не надсилається нічого.");
+        TEXT.put("Cancel", "Скасувати");
+        TEXT.put("Agree", "Прийняти");
         TEXT.put("Screenshot copied — paste it here", "Знімок екрана скопійовано — вставте його сюди");
         TEXT.put("Delete", "Видалити");
         TEXT.put("Screenshot", "Знімок екрана");

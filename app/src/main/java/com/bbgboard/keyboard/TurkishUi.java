@@ -14,6 +14,19 @@ final class TurkishUi {
     static {
         TEXT.put("From", "Kaynak");
         TEXT.put("To", "Hedef");
+        TEXT.put("Translate", "Çevir");
+        TEXT.put("Type to translate...", "Çevirmek için yazın...");
+        TEXT.put("Translation isn't available in password fields", "Çeviri şifre alanlarında kullanılamaz");
+        TEXT.put("Translation isn't available in number fields", "Çeviri sayı alanlarında kullanılamaz");
+        TEXT.put("Translation is off in incognito mode", "Çeviri gizli modda kapalı");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "%s dilinde yazmak için onu klavye dillerine ekleyin");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "%s dilinde yazmak için klavyeye Latin harfli bir dil ekleyin");
+        TEXT.put("No internet connection for translation", "Çeviri için internet bağlantısı yok");
+        TEXT.put("Today's free translation limit is used up", "Bugünkü ücretsiz çeviri sınırı doldu");
+        TEXT.put("Couldn't translate, try again", "Çevrilemedi, tekrar deneyin");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Çeviri için yalnızca çeviri alanına yazdığınız metin MyMemory'ye (mymemory.translated.net) gönderilir. Yazdığınız başka hiçbir şey gönderilmez; alan kapalıyken de hiçbir şey gönderilmez.");
+        TEXT.put("Cancel", "İptal");
+        TEXT.put("Agree", "Kabul et");
         TEXT.put("Screenshot copied — paste it here", "Ekran görüntüsü kopyalandı — buraya yapıştırın");
         TEXT.put("Delete", "Sil");
         TEXT.put("Screenshot", "Ekran görüntüsü");

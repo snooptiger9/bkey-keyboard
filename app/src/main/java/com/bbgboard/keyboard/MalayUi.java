@@ -14,6 +14,19 @@ final class MalayUi {
     static {
         TEXT.put("From", "Dari");
         TEXT.put("To", "Ke");
+        TEXT.put("Translate", "Terjemah");
+        TEXT.put("Type to translate...", "Taip untuk menterjemah...");
+        TEXT.put("Translation isn't available in password fields", "Terjemahan tidak tersedia dalam medan kata laluan");
+        TEXT.put("Translation isn't available in number fields", "Terjemahan tidak tersedia dalam medan nombor");
+        TEXT.put("Translation is off in incognito mode", "Terjemahan dimatikan dalam mod inkognito");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "Tambah %s pada bahasa papan kekunci untuk menaip dalam bahasa itu");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Tambah bahasa berhuruf Latin pada papan kekunci untuk menaip %s");
+        TEXT.put("No internet connection for translation", "Tiada sambungan internet untuk terjemahan");
+        TEXT.put("Today's free translation limit is used up", "Had terjemahan percuma hari ini telah habis");
+        TEXT.put("Couldn't translate, try again", "Tidak dapat menterjemah, cuba lagi");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Untuk menterjemah, hanya teks yang anda taip dalam medan terjemahan dihantar ke MyMemory (mymemory.translated.net). Tiada apa-apa lagi yang anda taip dihantar, dan tiada apa-apa langsung semasa medan ditutup.");
+        TEXT.put("Cancel", "Batal");
+        TEXT.put("Agree", "Setuju");
         TEXT.put("Screenshot copied — paste it here", "Tangkapan skrin disalin — tampalkannya di sini");
         TEXT.put("Delete", "Padam");
         TEXT.put("Screenshot", "Tangkapan skrin");

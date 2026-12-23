@@ -7615,9 +7615,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         String name = BlackBerryKeyboardView.languageDisplayName(code);
         if (TRANSLATE_OWN_LETTERS.contains(code)) {
             if (!enabled.contains(code)) {
-                showKbToast(uiText("أضف " + name + " إلى لغات الكيبورد لتكتب بها",
-                        "Add " + name + " to the keyboard's languages to type in it",
-                        "Añade " + name + " a los idiomas del teclado para escribir en él"));
+                showKbToast(uiText("أضف %s إلى لغات الكيبورد لتكتب بها",
+                        "Add %s to the keyboard's languages to type in it",
+                        "Añade %s a los idiomas del teclado para escribir en él").replace("%s", name));
                 return false;
             }
             keyboardView.switchToLanguage(code);
@@ -7630,9 +7630,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 for (String c : enabled) if (!TRANSLATE_OWN_LETTERS.contains(c)) { latin = c; break; }
             }
             if (latin == null) {
-                showKbToast(uiText("أضف لغة بحروف لاتينية إلى الكيبورد لتكتب " + name,
-                        "Add a Latin-letter language to the keyboard to type " + name,
-                        "Añade un idioma con letras latinas al teclado para escribir " + name));
+                showKbToast(uiText("أضف لغة بحروف لاتينية إلى الكيبورد لتكتب %s",
+                        "Add a Latin-letter language to the keyboard to type %s",
+                        "Añade un idioma con letras latinas al teclado para escribir %s").replace("%s", name));
                 return false;
             }
             keyboardView.switchToLanguage(latin);

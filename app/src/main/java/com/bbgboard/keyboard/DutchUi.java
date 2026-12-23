@@ -14,6 +14,19 @@ final class DutchUi {
     static {
         TEXT.put("From", "Van");
         TEXT.put("To", "Naar");
+        TEXT.put("Translate", "Vertalen");
+        TEXT.put("Type to translate...", "Typ om te vertalen...");
+        TEXT.put("Translation isn't available in password fields", "Vertalen is niet beschikbaar in wachtwoordvelden");
+        TEXT.put("Translation isn't available in number fields", "Vertalen is niet beschikbaar in nummervelden");
+        TEXT.put("Translation is off in incognito mode", "Vertalen staat uit in incognitomodus");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "Voeg %s toe aan de toetsenbordtalen om erin te typen");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Voeg een taal met Latijnse letters toe aan het toetsenbord om %s te typen");
+        TEXT.put("No internet connection for translation", "Geen internetverbinding om te vertalen");
+        TEXT.put("Today's free translation limit is used up", "De gratis vertaallimiet voor vandaag is op");
+        TEXT.put("Couldn't translate, try again", "Vertalen mislukt, probeer het opnieuw");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Om te vertalen wordt alleen de tekst die je in het vertaalveld typt naar MyMemory (mymemory.translated.net) gestuurd. Niets anders dat je typt wordt verstuurd, en helemaal niets zolang het veld gesloten is.");
+        TEXT.put("Cancel", "Annuleren");
+        TEXT.put("Agree", "Akkoord");
         TEXT.put("Screenshot copied — paste it here", "Schermafbeelding gekopieerd — plak hem hier");
         TEXT.put("Delete", "Verwijderen");
         TEXT.put("Screenshot", "Schermafbeelding");

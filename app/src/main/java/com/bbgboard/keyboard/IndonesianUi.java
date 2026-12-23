@@ -14,6 +14,19 @@ final class IndonesianUi {
     static {
         TEXT.put("From", "Dari");
         TEXT.put("To", "Ke");
+        TEXT.put("Translate", "Terjemahkan");
+        TEXT.put("Type to translate...", "Ketik untuk menerjemahkan...");
+        TEXT.put("Translation isn't available in password fields", "Terjemahan tidak tersedia di kolom kata sandi");
+        TEXT.put("Translation isn't available in number fields", "Terjemahan tidak tersedia di kolom angka");
+        TEXT.put("Translation is off in incognito mode", "Terjemahan nonaktif dalam mode penyamaran");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "Tambahkan %s ke bahasa keyboard untuk mengetik dalam bahasa itu");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Tambahkan bahasa berhuruf Latin ke keyboard untuk mengetik %s");
+        TEXT.put("No internet connection for translation", "Tidak ada koneksi internet untuk menerjemahkan");
+        TEXT.put("Today's free translation limit is used up", "Batas terjemahan gratis hari ini sudah habis");
+        TEXT.put("Couldn't translate, try again", "Gagal menerjemahkan, coba lagi");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Untuk menerjemahkan, hanya teks yang Anda ketik di kolom terjemahan yang dikirim ke MyMemory (mymemory.translated.net). Tidak ada hal lain yang Anda ketik yang dikirim, dan tidak ada apa pun yang dikirim saat kolom ditutup.");
+        TEXT.put("Cancel", "Batal");
+        TEXT.put("Agree", "Setuju");
         TEXT.put("Screenshot copied — paste it here", "Tangkapan layar disalin — tempel di sini");
         TEXT.put("Delete", "Hapus");
         TEXT.put("Screenshot", "Tangkapan layar");

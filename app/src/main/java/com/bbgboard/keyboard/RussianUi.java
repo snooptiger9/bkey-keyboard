@@ -14,6 +14,19 @@ final class RussianUi {
     static {
         TEXT.put("From", "С");
         TEXT.put("To", "На");
+        TEXT.put("Translate", "Перевести");
+        TEXT.put("Type to translate...", "Введите текст для перевода...");
+        TEXT.put("Translation isn't available in password fields", "Перевод недоступен в полях для паролей");
+        TEXT.put("Translation isn't available in number fields", "Перевод недоступен в числовых полях");
+        TEXT.put("Translation is off in incognito mode", "Перевод отключён в режиме инкогнито");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "Добавьте %s в языки клавиатуры, чтобы печатать на этом языке");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Добавьте на клавиатуру язык с латинскими буквами, чтобы печатать на языке «%s»");
+        TEXT.put("No internet connection for translation", "Нет подключения к интернету для перевода");
+        TEXT.put("Today's free translation limit is used up", "Бесплатный лимит переводов на сегодня исчерпан");
+        TEXT.put("Couldn't translate, try again", "Не удалось перевести, попробуйте ещё раз");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Для перевода в MyMemory (mymemory.translated.net) отправляется только текст, который вы вводите в поле перевода. Ничего другого из того, что вы печатаете, не отправляется, а пока поле закрыто, не отправляется ничего.");
+        TEXT.put("Cancel", "Отмена");
+        TEXT.put("Agree", "Принять");
         TEXT.put("Screenshot copied — paste it here", "Скриншот скопирован — вставьте его сюда");
         TEXT.put("Delete", "Удалить");
         TEXT.put("Screenshot", "Скриншот");

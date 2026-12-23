@@ -14,6 +14,19 @@ final class ItalianUi {
     static {
         TEXT.put("From", "Da");
         TEXT.put("To", "A");
+        TEXT.put("Translate", "Traduci");
+        TEXT.put("Type to translate...", "Scrivi per tradurre...");
+        TEXT.put("Translation isn't available in password fields", "La traduzione non è disponibile nei campi password");
+        TEXT.put("Translation isn't available in number fields", "La traduzione non è disponibile nei campi numerici");
+        TEXT.put("Translation is off in incognito mode", "La traduzione è disattivata in modalità in incognito");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "Aggiungi %s alle lingue della tastiera per scriverci");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Aggiungi alla tastiera una lingua con lettere latine per scrivere in %s");
+        TEXT.put("No internet connection for translation", "Nessuna connessione Internet per tradurre");
+        TEXT.put("Today's free translation limit is used up", "Il limite gratuito di traduzioni di oggi è esaurito");
+        TEXT.put("Couldn't translate, try again", "Impossibile tradurre, riprova");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Per tradurre, viene inviato a MyMemory (mymemory.translated.net) solo il testo che scrivi nel campo di traduzione. Nient’altro di ciò che scrivi viene inviato, e nulla del tutto mentre il campo è chiuso.");
+        TEXT.put("Cancel", "Annulla");
+        TEXT.put("Agree", "Accetto");
         TEXT.put("Screenshot copied — paste it here", "Screenshot copiato — incollalo qui");
         TEXT.put("Delete", "Elimina");
         TEXT.put("Screenshot", "Screenshot");

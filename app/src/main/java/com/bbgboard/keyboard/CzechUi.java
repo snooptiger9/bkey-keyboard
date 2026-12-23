@@ -14,6 +14,19 @@ final class CzechUi {
     static {
         TEXT.put("From", "Z");
         TEXT.put("To", "Do");
+        TEXT.put("Translate", "Přeložit");
+        TEXT.put("Type to translate...", "Pište pro překlad...");
+        TEXT.put("Translation isn't available in password fields", "Překlad není k dispozici v polích pro hesla");
+        TEXT.put("Translation isn't available in number fields", "Překlad není k dispozici v číselných polích");
+        TEXT.put("Translation is off in incognito mode", "Překlad je v anonymním režimu vypnutý");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "Přidejte %s mezi jazyky klávesnice, abyste v něm mohli psát");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "Přidejte do klávesnice jazyk s latinkou, abyste mohli psát %s");
+        TEXT.put("No internet connection for translation", "Pro překlad chybí připojení k internetu");
+        TEXT.put("Today's free translation limit is used up", "Dnešní bezplatný limit překladů je vyčerpán");
+        TEXT.put("Couldn't translate, try again", "Překlad se nezdařil, zkuste to znovu");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "Pro překlad se do MyMemory (mymemory.translated.net) odesílá pouze text, který napíšete do pole pro překlad. Nic jiného, co píšete, se neodesílá, a když je pole zavřené, neodesílá se vůbec nic.");
+        TEXT.put("Cancel", "Zrušit");
+        TEXT.put("Agree", "Souhlasím");
         TEXT.put("Screenshot copied — paste it here", "Snímek obrazovky zkopírován — vložte ho sem");
         TEXT.put("Delete", "Smazat");
         TEXT.put("Screenshot", "Snímek obrazovky");

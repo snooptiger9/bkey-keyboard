@@ -15,6 +15,19 @@ final class BanglaUi {
     static {
         TEXT.put("From", "থেকে");
         TEXT.put("To", "ভাষায়");
+        TEXT.put("Translate", "অনুবাদ করুন");
+        TEXT.put("Type to translate...", "অনুবাদের জন্য লিখুন...");
+        TEXT.put("Translation isn't available in password fields", "পাসওয়ার্ড ফিল্ডে অনুবাদ পাওয়া যায় না");
+        TEXT.put("Translation isn't available in number fields", "সংখ্যার ফিল্ডে অনুবাদ পাওয়া যায় না");
+        TEXT.put("Translation is off in incognito mode", "ইনকগনিটো মোডে অনুবাদ বন্ধ থাকে");
+        TEXT.put("Add %s to the keyboard's languages to type in it", "%s-এ লিখতে এটিকে কীবোর্ডের ভাষায় যোগ করুন");
+        TEXT.put("Add a Latin-letter language to the keyboard to type %s", "%s লিখতে কীবোর্ডে লাতিন অক্ষরের একটি ভাষা যোগ করুন");
+        TEXT.put("No internet connection for translation", "অনুবাদের জন্য ইন্টারনেট সংযোগ নেই");
+        TEXT.put("Today's free translation limit is used up", "আজকের বিনামূল্যের অনুবাদ সীমা শেষ হয়ে গেছে");
+        TEXT.put("Couldn't translate, try again", "অনুবাদ করা যায়নি, আবার চেষ্টা করুন");
+        TEXT.put("To translate, only the text you type in the translate field is sent to MyMemory (mymemory.translated.net). Nothing else you type is sent, and nothing at all while the field is closed.", "অনুবাদের জন্য শুধু অনুবাদের ঘরে আপনি যা লেখেন সেই লেখাই MyMemory (mymemory.translated.net)-এ পাঠানো হয়। আপনার লেখা অন্য কিছুই পাঠানো হয় না, আর ঘরটি বন্ধ থাকলে কিছুই পাঠানো হয় না।");
+        TEXT.put("Cancel", "বাতিল করুন");
+        TEXT.put("Agree", "সম্মত");
         TEXT.put("Screenshot copied — paste it here", "স্ক্রিনশট কপি হয়েছে — এখানে পেস্ট করুন");
         TEXT.put("Delete", "মুছুন");
         TEXT.put("Screenshot", "স্ক্রিনশট");
