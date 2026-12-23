@@ -67,23 +67,26 @@ android {
         lite {
             dimension "features"
             buildConfigField "boolean", "OTP_FEATURES_ENABLED", "false"
+            buildConfigField "boolean", "GIF_ENABLED", "false"
             // The lite build has no INTERNET permission, so it never gets the GIF API key.
             // This keeps its APK identical for anyone who rebuilds it from source.
             buildConfigField "String", "KLIPY_API_KEY", "\"\""
         }
-        // Google Play build: the lite build plus the "Support me" purchases (Play Billing).
-        // Only this flavor contains the billing library, so GitHub / IzzyOnDroid / APKPure
-        // builds (lite and full) stay free of it.
+        // Google Play build: the lite build plus the "Support me" purchases (Play Billing) and
+        // GIF search. Only this flavor contains the billing library, so GitHub / IzzyOnDroid /
+        // APKPure builds (lite and full) stay free of it.
         play {
             dimension "features"
             buildConfigField "boolean", "OTP_FEATURES_ENABLED", "false"
-            buildConfigField "String", "KLIPY_API_KEY", "\"\""
+            buildConfigField "boolean", "GIF_ENABLED", "true"
+            buildConfigField "String", "KLIPY_API_KEY", "\"${klipyProps.getProperty('KLIPY_API_KEY', '')}\""
         }
         full {
             dimension "features"
             targetSdk 34
             versionNameSuffix "-full"
             buildConfigField "boolean", "OTP_FEATURES_ENABLED", "true"
+            buildConfigField "boolean", "GIF_ENABLED", "true"
             buildConfigField "String", "KLIPY_API_KEY", "\"${klipyProps.getProperty('KLIPY_API_KEY', '')}\""
         }
     }
@@ -100,9 +103,9 @@ android {
     }
 
     sourceSets {
-        // Play uses the same manifest overlay and strings as lite (no INTERNET, no photo access).
+        // Play uses the same strings as lite and its own manifest overlay: lite's, but keeping
+        // INTERNET for GIF search (still no photo access).
         play {
-            manifest.srcFile 'src/lite/AndroidManifest.xml'
             res.srcDirs += 'src/lite/res'
         }
         // lite and full get a no-op SupportBilling; play has the real one.

@@ -20,7 +20,7 @@ final class SettingsSearch {
 
     /** Which builds show an option: all, bkey Plus only, the Google Play build only, or every
      *  build but Google Play. */
-    static final int ALL = 0, PLUS = 1, PLAY = 2, NOT_PLAY = 3;
+    static final int ALL = 0, PLUS = 1, PLAY = 2, NOT_PLAY = 3, WITH_GIF = 4;
 
     interface Tr { String tr(String ar, String en); }
 
@@ -141,7 +141,7 @@ final class SettingsSearch {
 
         opt(EMOJI, "حجم الإيموجي في القائمة", "Emoji size in the list");
         opt(EMOJI, "مسح قسم «مستخدم حديثاً»", "Clear \"Recently used\" section");
-        opt(EMOJI, "إظهار تبويب GIF في نافذة الإيموجي", "Show the GIF tab in the emoji panel", PLUS);
+        opt(EMOJI, "إظهار تبويب GIF في نافذة الإيموجي", "Show the GIF tab in the emoji panel", WITH_GIF);
 
         opt(CLIPBOARD, "حفظ آخر لقطة شاشة في الحافظة", "Save last screenshot to clipboard", PLUS);
         opt(CLIPBOARD, "إظهار آخر نص منسوخ في الاقتراحات", "Show last copied text in suggestions");
@@ -208,6 +208,7 @@ final class SettingsSearch {
             if (e.build == PLUS && !plus) continue;
             if (e.build == PLAY && !play) continue;
             if (e.build == NOT_PLAY && play) continue;
+            if (e.build == WITH_GIF && !BuildConfig.GIF_ENABLED) continue;
             String title = norm(shownTitle(t.tr(e.ar, e.en)));
             boolean all = true;
             for (String w : words) {

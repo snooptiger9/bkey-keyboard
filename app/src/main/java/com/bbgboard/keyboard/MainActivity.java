@@ -4761,8 +4761,8 @@ public class MainActivity extends Activity {
                 });
         clearCard.setPadding(dp(14), dp(10), dp(14), dp(10));
         root.addView(clearCard);
-        // GIF search only exists in bkey Plus, so its tab switch does too.
-        if (BuildConfig.OTP_FEATURES_ENABLED) {
+        // GIF search exists in bkey Plus and the Google Play build, so its tab switch does too.
+        if (BuildConfig.GIF_ENABLED) {
             root.addView(createSwitchTile(
                     tr("إظهار تبويب GIF في نافذة الإيموجي", "Show the GIF tab in the emoji panel"),
                     tr("يخفي تبويب GIF عند الإيقاف", "Hides the GIF tab when off"),

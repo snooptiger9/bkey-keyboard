@@ -6,7 +6,7 @@ bkey is a keyboard, so it handles what you type. This page explains what it does
 
 ## What bkey collects
 
-Nothing. bkey does not collect, store on any server, share or sell any personal data. It has no accounts, no analytics, no ads and no tracking.
+Nothing. bkey does not collect, store on any server, share or sell any personal data. It has no accounts, no analytics, no ads and no tracking. The developer receives no data from it. The only thing that can leave your device is GIF search in the Google Play build, described below.
 
 ## Data kept on your device
 
@@ -16,14 +16,17 @@ Nothing. bkey does not collect, store on any server, share or sell any personal 
 
 ## Permissions
 
-- **Internet:** none. bkey cannot connect to the internet, so nothing you type can leave your device through it.
+- **Internet:** none in bkey from GitHub and IzzyOnDroid. It cannot connect to the internet, so nothing you type can leave your device through it. The Google Play build has internet access for GIF search only (see below).
 - **Microphone (`RECORD_AUDIO`):** used only by the optional voice-typing button, and only after you allow it and tap the mic. Speech recognition is done by Android's own speech-recognition service. bkey itself never records, stores or sends audio.
 - **Vibration (`VIBRATE`):** for the optional key haptics.
 - bkey does not request access to SMS, contacts, photos, storage, location or notifications.
 
 ## Google Play build
 
-The Google Play build is the same keyboard with an optional **Support bkey** purchase. Payment is handled entirely by Google Play under Google's privacy policy; bkey never sees your payment details. For this, Google's billing library adds the `BILLING` and `ACCESS_NETWORK_STATE` permissions. The Play build still has no internet permission of its own.
+The Google Play build is the same keyboard with two additions:
+
+- **GIF search (KLIPY):** opening the GIF panel loads trending GIFs, and the words you type in the GIF search are sent to KLIPY (klipy.com) to find GIFs. The GIFs themselves are loaded from KLIPY. This is the only thing the Play build uses the internet (`INTERNET`) for: what you type in the app's own text fields is never sent. KLIPY's own privacy policy applies.
+- **Support bkey:** an optional purchase. Payment is handled entirely by Google Play under Google's privacy policy; bkey never sees your payment details. For this, Google's billing library adds the `BILLING` and `ACCESS_NETWORK_STATE` permissions.
 
 ## Children
 

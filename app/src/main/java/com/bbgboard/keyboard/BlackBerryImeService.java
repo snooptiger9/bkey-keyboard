@@ -2531,7 +2531,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private boolean gifToolAvailable() {
-        return BuildConfig.OTP_FEATURES_ENABLED;
+        return BuildConfig.GIF_ENABLED;
     }
 
     private void updateStripTools() {
@@ -6681,8 +6681,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         lpTab.rightMargin = dp(4);
         tabs.addView(emojiTab, lpTab);
 
-        // GIF needs the internet, which only bkey Plus has, so the tab exists only there.
-        if (BuildConfig.OTP_FEATURES_ENABLED) {
+        // GIF needs the internet, which bkey Plus and the Google Play build have, so the tab
+        // exists only there.
+        if (BuildConfig.GIF_ENABLED) {
             TextView gifTab = new TextView(this);
             gifTab.setText("GIF");
             gifTab.setGravity(Gravity.CENTER);

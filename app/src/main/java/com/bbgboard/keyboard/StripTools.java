@@ -31,16 +31,14 @@ final class StripTools {
     static final int MAX_IN_BAR = 5;
     static final List<String> DEFAULT_BAR = Arrays.asList(CLIPBOARD, SETTINGS);
 
-    /** Every tool, in the order of the panel's tiles. GIF and translation need the internet,
-     *  so they exist only in bkey Plus. */
+    /** Every tool, in the order of the panel's tiles. GIF and translation need the internet:
+     *  GIF is in bkey Plus and the Google Play build, translation in bkey Plus only. */
     static List<String> all(boolean gifAvailable) {
         List<String> out = new ArrayList<>(Arrays.asList(
                 ONE_HAND, RESIZE, SETTINGS, PREFERENCES, EMOJI, STICKERS, CLIPBOARD, THEMES, LANGUAGES, TEXT_EDIT, SHORTCUTS,
                 INCOGNITO, SHARE));
-        if (gifAvailable) {
-            out.add(GIF);
-            out.add(TRANSLATE);
-        }
+        if (gifAvailable) out.add(GIF);
+        if (BuildConfig.OTP_FEATURES_ENABLED) out.add(TRANSLATE);
         return out;
     }
 
