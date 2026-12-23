@@ -20,7 +20,7 @@
 ![Last Commit](https://img.shields.io/github/last-commit/snooptiger9/bkey-keyboard?color=0891B2)
 [![Google Play](https://img.shields.io/badge/Google%20Play-v343.0-01875F?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.snooptiger9.bkey)
 [![APKPure](https://img.shields.io/badge/APKPure-v342.0-orange)](https://apkpure.com/p/com.snooptiger9.bkey)
-[![IzzyOnDroid](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapt.izzysoft.de%2Ffdroid%2Fapi%2Fv1%2Fshield%2Fcom.snooptiger9.bkey&query=%24.message&prefix=v&label=IzzyOnDroid&color=64748B)](https://apt.izzysoft.de/packages/com.snooptiger9.bkey)
+[![IzzyOnDroid](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapt.izzysoft.de%2Ffdroid%2Fapi%2Fv1%2Fshield%2Fcom.snooptiger9.bkey&query=%24.message&prefix=v&label=IzzyOnDroid&color=64748B)](https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
 <p align="center"><b>bkey</b> (الموصى به)<br><sub>نفس التطبيق من Google Play أو IzzyOnDroid أو GitHub</sub></p>
@@ -28,7 +28,7 @@
 <p align="center">
 <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="احصل على bkey من Google Play" height="56"></a>
 &nbsp;
-<a href="https://apt.izzysoft.de/packages/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="احصل على bkey من IzzyOnDroid" height="56"></a>
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="احصل على bkey من IzzyOnDroid" height="56"></a>
 <br>
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v343.apk"><img src="docs/images/badges/gh_bkey_ar.png" alt="تحميل bkey (APK)" height="56"></a>
 </p>
@@ -214,7 +214,7 @@
 &nbsp;
 <a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_ar.png" alt="احصل على bkey من APKPure" width="300"></a>
 &nbsp;
-<a href="https://apt.izzysoft.de/packages/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_ar.png" alt="احصل على bkey من IzzyOnDroid" width="300"></a>
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_ar.png" alt="احصل على bkey من IzzyOnDroid" width="300"></a>
 </p>
 
 #### <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> نسخة bkey Plus
