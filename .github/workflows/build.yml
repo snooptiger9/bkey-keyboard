@@ -206,6 +206,10 @@ jobs:
           if [ -f RELEASE_NOTES.md ] && [ "$(head -n 1 RELEASE_NOTES.md)" = "<!-- versionCode: ${{ steps.verdiff.outputs.new }} -->" ]; then
             LOG="$(tail -n +2 RELEASE_NOTES.md)"$'\n'
           fi
+          # The support note sits on top of every release, the same each time.
+          if [ -f .github/RELEASE_SUPPORT.md ]; then
+            LOG="$(cat .github/RELEASE_SUPPORT.md)"$'\n\n'"$LOG"
+          fi
           {
             echo "body<<CHANGELOG_EOF"
             printf '%s' "$LOG"
