@@ -66,9 +66,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** API 30+ code kept in its own class so older phones never load it. */
     private static final class NavBarSpace {
-        static void reserve(View root) {
+        static void reserve(View root, java.util.function.IntConsumer navHeight) {
             root.setOnApplyWindowInsetsListener((v, insets) -> {
                 android.graphics.Insets nav = insets.getInsets(android.view.WindowInsets.Type.navigationBars());
+                navHeight.accept(nav.bottom);
                 // The IME's own bar (back / hide-keyboard buttons) is reported as a caption bar:
                 // the keyboard clears it fully while those buttons show, and drops when they don't.
                 int caption = insets.getInsets(android.view.WindowInsets.Type.captionBar()).bottom;
@@ -1007,7 +1008,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // here and the keyboard sits exactly where it does there; its own bottom gap is
         // computed from the same numbers as before. Nothing changes on other setups.
         if (android.os.Build.VERSION.SDK_INT >= 35 && getApplicationInfo().targetSdkVersion >= 35) {
-            NavBarSpace.reserve(rootContainer);
+            NavBarSpace.reserve(rootContainer, h -> {
+                if (navAreaBackground.height != h) {
+                    navAreaBackground.height = h;
+                    navAreaBackground.invalidateSelf();
+                }
+            });
         }
 
         keyboardView = new BlackBerryKeyboardView(this, keyboardPrefs, soundController);
@@ -2092,6 +2098,23 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return dp(emojiSearchMode || translateMode ? SEARCH_ROW_DP * 2 - 4 : SEARCH_ROW_DP);
     }
 
+    /** The window's background: clear, except the navigation bar's strip at the bottom. */
+    private static final class NavAreaDrawable extends android.graphics.drawable.Drawable {
+        final android.graphics.Paint paint = new android.graphics.Paint();
+        int height;
+
+        @Override public void draw(android.graphics.Canvas canvas) {
+            if (height <= 0) return;
+            android.graphics.Rect b = getBounds();
+            canvas.drawRect(b.left, b.bottom - height, b.right, b.bottom, paint);
+        }
+        @Override public void setAlpha(int alpha) { }
+        @Override public void setColorFilter(android.graphics.ColorFilter cf) { }
+        @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
+    }
+
+    private final NavAreaDrawable navAreaBackground = new NavAreaDrawable();
+
     private void applyNavigationBarColor() {
         if (keyboardView == null) return;
         try {
@@ -2111,8 +2134,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (w == null) return;
             w.setNavigationBarColor(color);
             // The keyboard paints its own colour; the window itself stays see-through, so the
-            // space above the keyboard where picked words fly shows the app.
-            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            // space above the keyboard where picked words fly shows the app. Only the navigation
+            // bar's strip at the bottom gets the bar's colour: Android 15+ no longer paints it for
+            // a keyboard that targets it, and on some phones (Samsung) its rounded corners then
+            // showed the app behind.
+            navAreaBackground.paint.setColor(color);
+            if (w.getDecorView().getBackground() != navAreaBackground) w.setBackgroundDrawable(navAreaBackground);
+            else navAreaBackground.invalidateSelf();
             View decor = w.getDecorView();
             int flags = decor.getSystemUiVisibility();
             // Silver is light at the top and slate at the bottom: the bar's own color decides.
