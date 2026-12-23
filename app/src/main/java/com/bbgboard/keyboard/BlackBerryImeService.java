@@ -317,6 +317,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private LinearLayout gifBarRowView;
     private ModernIconView searchFieldIcon;
     private static final int SEARCH_ROW_DP = 48;
+    /** The emoji search's results above its field. */
+    private static final int EMOJI_RESULTS_ROW_DP = 42;
     private TextView gifCancelBtnView;
     // Emoji search reuses the GIF search bar above the keyboard: the typed words sit at the
     // start of the bar and the matching emoji scroll beside them, so the emoji grid loses no space.
@@ -1094,11 +1096,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiSearchResultsRow = new LinearLayout(this);
         emojiSearchResultsRow.setOrientation(LinearLayout.HORIZONTAL);
         emojiSearchResultsRow.setGravity(Gravity.CENTER_VERTICAL);
-        emojiSearchResultsRow.setPadding(dp(6), 0, dp(6), 0);
+        // The emoji sit as far below the bar's top as above the field (whose box starts 6dp into
+        // its row), so the row is 6dp shorter and its emoji start 6dp lower.
+        emojiSearchResultsRow.setPadding(dp(6), dp(6), dp(6), 0);
         emojiSearchResultsScroll.addView(emojiSearchResultsRow, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
         emojiSearchResultsScroll.setVisibility(View.GONE);
-        searchCol.addView(emojiSearchResultsScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(SEARCH_ROW_DP)));
+        searchCol.addView(emojiSearchResultsScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(EMOJI_RESULTS_ROW_DP)));
 
         // Writing a sticker: a live preview above the field; a tap on it changes the color.
         stickerMakeRow = new LinearLayout(this);
@@ -2115,7 +2119,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** Height of the search bar: one row for GIF, two (emoji results above the field) for emoji. */
     private int searchBarHeightPx() {
         if (stickerMakeMode) return dp(SEARCH_ROW_DP) + stickerMakeRowPx();
-        return dp(emojiSearchMode ? SEARCH_ROW_DP * 2 - 4 : SEARCH_ROW_DP);
+        return dp(emojiSearchMode ? EMOJI_RESULTS_ROW_DP + SEARCH_ROW_DP - 4 : SEARCH_ROW_DP);
     }
 
     /** The sticker preview's row: full height when the screen has room for it above the keys;
