@@ -2926,13 +2926,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
 
         // Tiles hold only what isn't already on the bar: six to a page (two columns, three rows),
-        // or eight (four columns, two rows) on a large screen held sideways, as Gboard does there.
+        // or eight (four columns, two rows) on any screen held sideways, as on a large screen.
         toolsGrid.removeAllViews();
         List<String> tiles = keyboardPrefs.getToolsOrder(gifToolAvailable());
         tiles.removeAll(bar);
         toolTileIds.clear();
         toolTileViews.clear();
-        final boolean wide = keyboardView.isLargeScreenLandscape(kbW);
+        final boolean wide = keyboardView.isLargeScreenLandscape(kbW)
+                || getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         final int cols = wide ? 4 : 2, rows = wide ? 2 : 3;
         final int perPage = cols * rows;
         final int pages = Math.max(1, (tiles.size() + perPage - 1) / perPage);
