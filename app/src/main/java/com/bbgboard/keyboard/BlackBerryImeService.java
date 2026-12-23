@@ -5428,6 +5428,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (emojiHeaderRow != null) {
             emojiHeaderRow.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
         }
+        // On a large screen the GIF, sticker and text-face pages keep the same distance from the
+        // edges as the emoji page; on a phone they keep their own.
+        int pageSide = tablet ? contentSidePad : dp(6);
+        for (View grid : new View[]{kaomojiGrid, stickerGrid, klipyStickerList}) {
+            if (grid != null) grid.setPadding(pageSide, grid.getPaddingTop(), pageSide, grid.getPaddingBottom());
+        }
+        if (kaomojiHeader != null) kaomojiHeader.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
+        if (stickerHeader != null) stickerHeader.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
+        if (gifTopBarView != null) gifTopBarView.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(12), dp(5));
+        if (klipyStickerTopBar != null) klipyStickerTopBar.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(12), dp(5));
         if (clipHeaderRow != null) {
             clipHeaderRow.setPadding(tablet ? edgeGap : dp(8), dp(6),
                     tablet ? edgeGap + dp(6) : dp(12), dp(6));
@@ -7288,7 +7298,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaomojiGrid.removeAllViews();
         int width = emojiDrawerView != null && emojiDrawerView.getWidth() > 0
                 ? emojiDrawerView.getWidth() : getResources().getDisplayMetrics().widthPixels;
-        int cellW = (width - dp(12)) / 4;
+        int cellW = (width - kaomojiGrid.getPaddingLeft() - kaomojiGrid.getPaddingRight()) / 4;
         float maxSp = 15f, minSp = 9f;
         for (final String face : faces) {
             TextView tv = new TextView(this);
@@ -7755,7 +7765,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final String[] phrases = StickerPhrases.forLanguage(lang);
         int width = emojiDrawerView != null && emojiDrawerView.getWidth() > 0
                 ? emojiDrawerView.getWidth() : getResources().getDisplayMetrics().widthPixels;
-        final int cell = (width - dp(12)) / 3;
+        final int cell = (width - stickerGrid.getPaddingLeft() - stickerGrid.getPaddingRight()) / 3;
         String key = lang + ":" + cell;
         if (!key.equals(stickerPreviewKey)) {
             stickerPreviews.clear();
