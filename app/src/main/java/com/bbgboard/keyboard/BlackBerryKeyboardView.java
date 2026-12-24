@@ -281,6 +281,8 @@ public class BlackBerryKeyboardView extends View {
     private final Rect scratchSubBounds = new Rect();
     private final Paint sugTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint sugPrimaryTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** Outline width of the best word, as a share of its size. */
+    private static final float TOP_SUGGESTION_STROKE = 0.018f;
     private final Paint flyingWordPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint flyingBadgeBgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint flyingBadgeBorderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -775,18 +777,14 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    /** The best word in the bar: the key font at weight 600 (bold before Android 9). A font
-     *  heavier than regular has no heavier face in its file, so it is drawn a little bolder. */
+    /** The best word in the bar: the key font drawn about one weight step heavier (as 500 is
+     *  to 400). Most key fonts come as a single weight, so this is done with a thin outline
+     *  rather than a heavier face, the same for every font. */
     private void setTopSuggestionTypeface(Typeface base) {
-        int weight = android.os.Build.VERSION.SDK_INT >= 28 && base != null ? base.getWeight() : 400;
-        if (weight > 400) {
-            sugPrimaryTextPaint.setTypeface(base);
-            sugPrimaryTextPaint.setFakeBoldText(true);
-        } else {
-            sugPrimaryTextPaint.setTypeface(android.os.Build.VERSION.SDK_INT >= 28
-                    ? Typeface.create(base, 600, false) : Typeface.create(base, Typeface.BOLD));
-            sugPrimaryTextPaint.setFakeBoldText(false);
-        }
+        sugPrimaryTextPaint.setTypeface(base);
+        sugPrimaryTextPaint.setFakeBoldText(false);
+        sugPrimaryTextPaint.setStyle(Paint.Style.FILL_AND_STROKE);
+        sugPrimaryTextPaint.setStrokeJoin(Paint.Join.ROUND);
     }
 
     private Typeface popupTypefaceFor(int fontId) {
@@ -3838,6 +3836,7 @@ public class BlackBerryKeyboardView extends View {
         // The best word (always the middle slot) is drawn bolder in the same size and colour,
         // as LatinIME marks its top suggestion.
         sugPrimaryTextPaint.setTextSize(14.5f * scaledDensity * sugTextScale);
+        sugPrimaryTextPaint.setStrokeWidth(sugPrimaryTextPaint.getTextSize() * TOP_SUGGESTION_STROKE);
         sugPrimaryTextPaint.setColor(sugTextPaint.getColor());
 
         float sugTop = 0f;
