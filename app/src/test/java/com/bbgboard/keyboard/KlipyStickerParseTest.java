@@ -17,13 +17,13 @@ public class KlipyStickerParseTest {
     @Test
     public void readsPreviewAndSendFiles() {
         String json = "{\"result\":true,\"data\":{\"data\":["
-                + "{\"file\":{\"sm\":{\"gif\":{\"url\":\"sm.gif\"},\"webp\":{\"url\":\"sm.webp\"}},"
+                + "{\"file\":{\"xs\":{\"gif\":{\"url\":\"xs.gif\"}},\"sm\":{\"gif\":{\"url\":\"sm.gif\"},\"webp\":{\"url\":\"sm.webp\"}},"
                 + "\"md\":{\"gif\":{\"url\":\"md.gif\"},\"webp\":{\"url\":\"md.webp\"},\"png\":{\"url\":\"md.png\"}}}},"
                 + "{\"file\":{\"hd\":{\"gif\":{\"url\":\"hd.gif\"}}}},"
                 + "{\"file\":{}}]}}";
         List<KlipyClient.StickerResult> r = KlipyClient.parseStickers(json);
         assertEquals(2, r.size());
-        assertEquals("sm.gif", r.get(0).previewUrl);
+        assertEquals("xs.gif", r.get(0).previewUrl);
         assertEquals("md.webp", r.get(0).webpUrl);
         assertEquals("md.png", r.get(0).pngUrl);
         assertEquals("md.gif", r.get(0).gifUrl);
