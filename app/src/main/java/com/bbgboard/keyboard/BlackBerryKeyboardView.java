@@ -258,6 +258,8 @@ public class BlackBerryKeyboardView extends View {
     private final float density;
     private final float scaledDensity;
     private float keyboardScale = 1.0f;
+    /** Which saved size keyboardScale holds (see scaleMode()); null to read it again. */
+    private String keyboardScaleMode = null;
     private float keyFontScale = 1.12f;
     private float suggestionBarScale = 0.85f;
     private float sugTextScale = 1f;
@@ -584,7 +586,8 @@ public class BlackBerryKeyboardView extends View {
         // totalPreviewHeightPx -- safe to call on every single ACTION_MOVE of a drag.
         void computeOverlayRects(int w, float scale) {
             float barH = 36f * density;
-            float boundaryTopY = Math.max(0f, totalPreviewHeightPx - contentHeightForScale(scale));
+            // The handle sits where the keyboard's top would be at this size.
+            float boundaryTopY = Math.max(0f, totalPreviewHeightPx - heightForScale(scale));
 
             resizeHandleBarRect.set(0f, boundaryTopY, w, boundaryTopY + barH);
 
@@ -671,7 +674,7 @@ public class BlackBerryKeyboardView extends View {
                     if (isResizingDrag) {
                         float dyMove = y - dragStartY;
                         float deltaScale = -dyMove / (220f * density);
-                        float updatedScale = Math.max(0.70f, Math.min(RESIZE_DRAG_MAX_SCALE, resizeStartScale + deltaScale));
+                        float updatedScale = Math.max(smallestResizeScale(), Math.min(largestScaleHere(), resizeStartScale + deltaScale));
                         if (Math.abs(updatedScale - previewScale) > 0.004f) {
                             // Nothing here ever touches the real keyboard's window or
                             // key bounds -- only this popup's own previewScale and the
@@ -709,7 +712,8 @@ public class BlackBerryKeyboardView extends View {
                         // the reference video's "Reset" pill -- but stays open so the
                         // new size is only actually applied once Done is pressed, like
                         // every other change made while this popup is open.
-                        previewScale = KeyboardPreferences.DEFAULT_KEYBOARD_SCALE;
+                        previewScale = Math.max(smallestResizeScale(),
+                                Math.min(largestScaleHere(), KeyboardPreferences.DEFAULT_KEYBOARD_SCALE));
                         computeOverlayRects(getWidth(), previewScale);
                         soundController.playKeyClick();
                         invalidate();
@@ -903,7 +907,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     public void reloadAppearanceFromPrefs() {
-        this.keyboardScale = prefs.getKeyboardScale();
+        this.keyboardScaleMode = null;
         this.keyFontScale = prefs.getKeyFontScale();
         this.suggestionBarScale = prefs.getSuggestionBarScale();
         this.sugTextScale = 1f + 0.08f * prefs.getSuggestionTextLevel();
@@ -1397,26 +1401,9 @@ public class BlackBerryKeyboardView extends View {
      * screen's height (landscape, small screens), as LatinIME and the BlackBerry keyboard do.
      */
     private float fittedScale() {
-        // The keys' height grows in a straight line with the scale (less a fixed gap cut on its side).
-        float keysAtZero = keyAreaHeightForScale(0f) + bottomRowHeightForScale(0f);
-        float perScale = keyAreaHeightForScale(1f) + bottomRowHeightForScale(1f) - keysAtZero;
-        float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
-        float scale = perScale <= 0f || maxKeys <= 0f ? keyboardScale
-                : Math.min(keyboardScale, Math.max(0.5f, (maxKeys - keysAtZero) / perScale));
-        // On a phone-sized screen held sideways the whole keyboard takes at most half the screen,
-        // as on Gboard, so the app keeps the other half; a field open over the keys on a short
-        // screen lowers that.
-        int limit = maxHeightPx;
-        if (shortScreenSideways()) {
-            int half = Math.round(getResources().getDisplayMetrics().heightPixels * LANDSCAPE_MAX_SCREEN_FRACTION);
-            limit = limit > 0 ? Math.min(limit, half) : half;
-        }
-        if (limit > 0) {
-            float extra = bottomSafeDp * density + KEYS_LIFT_DP * density;
-            float atZero = contentHeightForScale(0f) + extra;
-            float per = contentHeightForScale(1f) + extra - atZero;
-            if (per > 0f) scale = Math.min(scale, Math.max(0.5f, (limit - atZero) / per));
-        }
+        float scale = Math.min(userScale(), largestScaleHere());
+        // A field open over the keys on a short screen lowers it further.
+        if (maxHeightPx > 0) scale = Math.min(scale, scaleForHeight(maxHeightPx));
         if (!oneHandedLayout) return scale;
         // Only the key rows give up the room, so the whole keyboard ends up 5% shorter.
         float keys = keyAreaHeightForScale(scale) + bottomRowHeightForScale(scale);
@@ -1424,11 +1411,71 @@ public class BlackBerryKeyboardView extends View {
         return keys <= 0f ? scale : scale * (1f - (1f - ONE_HANDED_HEIGHT) * total / keys);
     }
 
+    /** The scale at which the whole keyboard (toolbar, keys, the gap under them) is this tall. */
+    private float scaleForHeight(int height) {
+        float extra = bottomSafeDp * density + KEYS_LIFT_DP * density;
+        float atZero = contentHeightForScale(0f) + extra;
+        float per = contentHeightForScale(1f) + extra - atZero;
+        return per > 0f ? Math.max(MIN_SCALE, (height - atZero) / per) : Float.MAX_VALUE;
+    }
+
+    /** The saved size for this screen and way of holding it: the phone upright (""), sideways,
+     *  and a large screen each keep their own, so resizing in one leaves the others alone. */
+    private String scaleMode() {
+        android.content.res.Configuration c = getResources().getConfiguration();
+        return (c.smallestScreenWidthDp >= 600 ? "_wide" : "")
+                + (c.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE ? "_land" : "");
+    }
+
+    /** The size picked for this screen, before the screen's own limits. */
+    float userScale() {
+        String mode = scaleMode();
+        if (!mode.equals(keyboardScaleMode)) {
+            keyboardScale = prefs.getKeyboardScale(mode);
+            keyboardScaleMode = mode;
+        }
+        return keyboardScale;
+    }
+
+    /** The smallest size the resize offers here: the upright minimum, or a fifth below the
+     *  largest where that is less, never so small the keys crowd together. */
+    private static final float MIN_RESIZE_SCALE = 0.64f;
+    float smallestResizeScale() {
+        float largest = largestScaleHere();
+        return Math.max(MIN_RESIZE_SCALE, Math.min(0.70f, largest * 0.8f));
+    }
+
+    /** The smallest size the keyboard is ever drawn at. */
+    private static final float MIN_SCALE = 0.5f;
+
+    /** The largest size this screen allows: the keys at most 46% of its height, and on a
+     *  phone-sized screen held sideways the whole keyboard at most half of it, as on Gboard,
+     *  so the app keeps the other half. */
+    float largestScaleHere() {
+        // The keys' height grows in a straight line with the scale (less a fixed gap cut on its side).
+        float keysAtZero = keyAreaHeightForScale(0f) + bottomRowHeightForScale(0f);
+        float perScale = keyAreaHeightForScale(1f) + bottomRowHeightForScale(1f) - keysAtZero;
+        float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
+        float scale = perScale <= 0f || maxKeys <= 0f ? RESIZE_DRAG_MAX_SCALE
+                : Math.max(MIN_SCALE, (maxKeys - keysAtZero) / perScale);
+        if (shortScreenSideways()) {
+            scale = Math.min(scale, scaleForHeight(Math.round(
+                    getResources().getDisplayMetrics().heightPixels * LANDSCAPE_MAX_SCREEN_FRACTION)));
+        }
+        return Math.min(RESIZE_DRAG_MAX_SCALE, scale);
+    }
+
     /** The keyboard's greatest height while a field (search or sticker) is open above
      *  it on a screen too short for both; 0 for none. */
     private int maxHeightPx = 0;
 
     /** The keyboard's height without that limit. */
+    /** The whole keyboard's height at this scale: the content and the gap under the keys. */
+    private int heightForScale(float scale) {
+        return (int) contentHeightForScale(scale) + Math.round(bottomSafeDp * density)
+                + Math.round(KEYS_LIFT_DP * density);
+    }
+
     public int naturalHeightPx() {
         int saved = maxHeightPx;
         maxHeightPx = 0;
@@ -1742,10 +1789,32 @@ public class BlackBerryKeyboardView extends View {
         // real keyboard without it (or the real IME window behind it) ever resizing.
         // The real content stays exactly as it was: still fully visible, still its own
         // real size -- only now something else floats above it while this is open.
+        // The window grows to hold the tallest size first (see resizeRoomAbovePx()), and the
+        // handle opens once it has, so it is never placed above the window and cut off.
+        getRootView().requestLayout();
         if (enabled) {
-            showResizePreviewPopup();
+            showResizePreviewWhenRoom(0);
         } else {
             dismissResizePreviewPopup();
+        }
+    }
+
+    /** How much room the resize needs above the keyboard for its tallest size; 0 when not resizing. */
+    public int resizeRoomAbovePx() {
+        if (!isResizeDragMode) return 0;
+        return Math.max(0, heightForScale(largestScaleHere()) - getHeight());
+    }
+
+    /** Opens the handle once the window has the room for it, checking each frame for a short while. */
+    private void showResizePreviewWhenRoom(int tries) {
+        if (!isResizeDragMode) return;
+        int[] loc = new int[2];
+        getLocationInWindow(loc);
+        boolean room = loc[1] + getHeight() >= heightForScale(largestScaleHere());
+        if (room || tries >= 20) {
+            showResizePreviewPopup();
+        } else {
+            postOnAnimation(() -> showResizePreviewWhenRoom(tries + 1));
         }
     }
 
@@ -1757,8 +1826,10 @@ public class BlackBerryKeyboardView extends View {
     // actually resizes in this whole feature, called only when "Done" is pressed in the
     // resize-preview popup.
     void commitResizePreview(float finalScale) {
-        keyboardScale = Math.max(0.70f, Math.min(RESIZE_DRAG_MAX_SCALE, finalScale));
-        prefs.setKeyboardScale(keyboardScale);
+        // Saved for this screen and way of holding it only, within what it allows.
+        keyboardScale = Math.max(smallestResizeScale(), Math.min(largestScaleHere(), finalScale));
+        keyboardScaleMode = scaleMode();
+        prefs.setKeyboardScale(keyboardScaleMode, keyboardScale);
         isResizeDragMode = false;
         dismissResizePreviewPopup();
         requestLayout();
@@ -1770,17 +1841,19 @@ public class BlackBerryKeyboardView extends View {
     private void showResizePreviewPopup() {
         try {
             int w = Math.max(getWidth(), getResources().getDisplayMetrics().widthPixels);
-            int maxPreviewHeight = (int) contentHeightForScale(RESIZE_DRAG_MAX_SCALE);
+            int maxPreviewHeight = heightForScale(largestScaleHere());
+            // It starts at the size shown, which is never above what this screen allows.
+            float shown = Math.max(smallestResizeScale(), Math.min(largestScaleHere(), userScale()));
             if (resizePreviewView == null) {
                 resizePreviewView = new ResizePreviewOverlayView(getContext());
             }
             resizePreviewView.totalPreviewHeightPx = maxPreviewHeight;
-            resizePreviewView.previewScale = keyboardScale;
-            resizePreviewView.resizeStartScale = keyboardScale;
+            resizePreviewView.previewScale = shown;
+            resizePreviewView.resizeStartScale = shown;
             resizePreviewView.isResizingDrag = false;
             resizePreviewView.resizeDoneButtonPressed = false;
             resizePreviewView.resizeResetButtonPressed = false;
-            resizePreviewView.computeOverlayRects(w, keyboardScale);
+            resizePreviewView.computeOverlayRects(w, shown);
 
             if (resizePreviewPopup == null) {
                 resizePreviewPopup = new PopupWindow(resizePreviewView, w, maxPreviewHeight, false);

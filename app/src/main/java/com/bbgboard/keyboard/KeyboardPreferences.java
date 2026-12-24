@@ -545,6 +545,22 @@ public class KeyboardPreferences {
         prefs.edit().putFloat("keyboard_scale", clamped).apply();
     }
 
+    /** The size picked with the toolbar's resize for one screen and way of holding it
+     *  ("" is the phone upright, the one settings shows), as Gboard keeps one per orientation.
+     *  Until it is resized there, the upright size. */
+    public float getKeyboardScale(String mode) {
+        if (mode.isEmpty()) return getKeyboardScale();
+        return prefs.getFloat("keyboard_scale" + mode, getKeyboardScale());
+    }
+
+    public void setKeyboardScale(String mode, float scale) {
+        if (mode.isEmpty()) {
+            setKeyboardScale(scale);
+            return;
+        }
+        prefs.edit().putFloat("keyboard_scale" + mode, Math.max(0.5f, Math.min(1.45f, scale))).apply();
+    }
+
     /** Suggestion bar height shown as 100%. */
     public static final float DEFAULT_SUGGESTION_BAR_SCALE = 1.02f;
 

@@ -2223,7 +2223,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
      * to fly through. That space gives way when the keyboard needs the room (a field open over the
      * keys on a short screen), so the window grows up into it and nothing is cut at the bottom.
      */
-    private static final class KeyboardFrame extends FrameLayout {
+    private final class KeyboardFrame extends FrameLayout {
         private final int flySpace;
 
         KeyboardFrame(Context c, int flySpace) {
@@ -2238,7 +2238,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 LayoutParams lp = (LayoutParams) keyboard.getLayoutParams();
                 int room = MeasureSpec.getSize(heightMeasureSpec);
                 keyboard.measure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(room, MeasureSpec.AT_MOST));
-                lp.topMargin = Math.max(0, Math.min(flySpace, room - keyboard.getMeasuredHeight()));
+                // While resizing, room above the keys for the tallest size the resize offers,
+                // so its handle never leaves the window.
+                int above = flySpace;
+                if (keyboardView != null && keyboardView.isResizeDragMode()) {
+                    above = Math.max(above, keyboardView.resizeRoomAbovePx());
+                }
+                lp.topMargin = Math.max(0, Math.min(above, room - keyboard.getMeasuredHeight()));
             }
             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
         }
@@ -2700,7 +2706,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** How much taller than the keyboard the emoji, sticker and GIF panel opens: 25% at the
      *  default keyboard height, easing to 20% toward the shortest and the tallest keyboard. */
     private float emojiDrawerRatio() {
-        float p = keyboardPrefs.getKeyboardScale() / KeyboardPreferences.DEFAULT_KEYBOARD_SCALE;
+        float p = (keyboardView != null ? keyboardView.userScale() : keyboardPrefs.getKeyboardScale())
+                / KeyboardPreferences.DEFAULT_KEYBOARD_SCALE;
         float t = p <= 1f ? (1f - p) / 0.38f : (p - 1f) / 0.27f;
         return 1.25f - 0.05f * Math.max(0f, Math.min(1f, t));
     }
