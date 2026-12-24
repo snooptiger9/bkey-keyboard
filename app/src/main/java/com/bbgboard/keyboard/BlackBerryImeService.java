@@ -867,11 +867,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         super.onCreate();
         AppLogger.init(this);
         // Glide's default on-disk cache is 250 MB, which GIF previews filled to ~90 MB
-        // of app cache. Cap it before Glide's first use; it can only be set once.
+        // of app cache. Cap it before Glide's first use, once per process: a second init
+        // tears the first Glide down while its writes are still landing in the same folder,
+        // and files it never recorded are then never trimmed.
         try {
-            Glide.init(this, new com.bumptech.glide.GlideBuilder().setDiskCache(
-                    new com.bumptech.glide.load.engine.cache.InternalCacheDiskCacheFactory(
-                            this, 10L * 1024 * 1024)));
+            if (!Glide.isInitialized()) {
+                Glide.init(this, new com.bumptech.glide.GlideBuilder().setDiskCache(
+                        new com.bumptech.glide.load.engine.cache.InternalCacheDiskCacheFactory(
+                                this, 10L * 1024 * 1024)));
+            }
         } catch (Exception e) {
             AppLogger.log("BlackBerryImeService", "onCreate() Glide.init", e);
         }
@@ -6540,6 +6544,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifScroll.setVerticalScrollBarEnabled(false);
         gifScroll.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         gifGrid = new LinearLayout(this);
+        // A new, empty grid (as after the screen turns): the next open loads it again.
+        gifLastQuery = null;
         gifGrid.setOrientation(LinearLayout.VERTICAL);
         gifGrid.setPadding(dp(2), dp(4), dp(2), dp(56));
         gifScroll.addView(gifGrid);
