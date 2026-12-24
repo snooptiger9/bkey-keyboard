@@ -26,7 +26,7 @@
 <p align="center"><b>bkey</b><br><sub>बिना इंटरनेट: आप जो भी टाइप करते हैं वह आपके फ़ोन से बाहर नहीं जा सकता। IzzyOnDroid और GitHub पर</sub></p>
 
 <p align="center">
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="bkey को IzzyOnDroid से पाएँ" height="56"></a>
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_top_bkey_en.png" alt="bkey को IzzyOnDroid से पाएँ" height="56"></a>
 &nbsp;
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="56"></a>
 </p>

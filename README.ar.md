@@ -26,7 +26,7 @@
 <p align="center"><b>bkey</b><br><sub>بدون إنترنت: لا شيء مما تكتبه يمكن أن يخرج من جوالك. من IzzyOnDroid أو GitHub</sub></p>
 
 <p align="center">
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="احصل على bkey من IzzyOnDroid" height="56"></a>
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_top_bkey_ar.png" alt="احصل على bkey من IzzyOnDroid" height="56"></a>
 &nbsp;
 <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/gh_bkey_ar.png" alt="تحميل bkey (APK)" height="56"></a>
 </p>
