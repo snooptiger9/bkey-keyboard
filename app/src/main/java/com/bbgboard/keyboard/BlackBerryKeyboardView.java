@@ -4419,7 +4419,7 @@ public class BlackBerryKeyboardView extends View {
         } else if (k.type == KeyType.ENTER) {
             drawLargeEnterIcon(canvas, k.rect, keyBodyCenterY(k));
         } else if (k.type == KeyType.SHIFT) {
-            drawShiftKeyIcon(canvas, k.rect, iconSizeFor(k));
+            drawShiftKeyIcon(canvas, k, iconSizeFor(k));
         } else if (k.type == KeyType.LANGUAGE) {
             drawGlobeIcon(canvas, k.rect);
         } else if (k.type == KeyType.EMOJI && emojiKeySuggestion == null) {
@@ -5314,8 +5314,20 @@ public class BlackBerryKeyboardView extends View {
      */
     /** Shift and Backspace icons: 32dp on their wide keys, 30dp where the key is one letter wide. */
     private float iconSizeFor(KeyDef k) {
-        return (k.weight <= 1f ? 30f : 32f) * density;
+        float size = (k.weight <= 1f ? 30f : 32f) * density;
+        // Where the keys are short (sideways, the number row) the icon shrinks with its key, as
+        // the letters do, instead of filling it.
+        if (k.rect.height() <= 0f) return size;
+        neoKeyShape(k, iconKeyShape);
+        return Math.min(size, iconKeyShape.height() * MAX_ICON_TO_KEY_HEIGHT);
     }
+
+    /** How far above its centre the Shift arrow reaches, as a share of the icon's size. */
+    private static final float SHIFT_ARROW_HALF_HEIGHT = 0.33f;
+
+    /** The tallest a key's icon may be, as a share of the key's visible height. */
+    private static final float MAX_ICON_TO_KEY_HEIGHT = 0.75f;
+    private final RectF iconKeyShape = new RectF();
 
     private void drawBackspaceIcon(Canvas canvas, RectF rect, float size) {
         msBackspace.draw(canvas, rect.centerX(), rect.centerY(), size, mainTextPaint.getColor(), false);
@@ -5685,17 +5697,24 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    private void drawShiftKeyIcon(Canvas canvas, RectF rect, float size) {
+    private void drawShiftKeyIcon(Canvas canvas, KeyDef key, float size) {
+        RectF rect = key.rect;
         int prevColor = mainTextPaint.getColor();
         int color = (isCapsLock || isShift) ? 0xFF3B82F6 : prevColor;
-        msShift.draw(canvas, rect.centerX(), rect.centerY() + 1f * density, size, color, false);
+        float iconY = rect.centerY() + 1f * density;
+        msShift.draw(canvas, rect.centerX(), iconY, size, color, false);
 
+        // The mark sits between the key's top and the arrow: where the key is short (sideways)
+        // it moves up with the smaller arrow instead of touching it.
+        neoKeyShape(key, iconKeyShape);
+        float arrowTop = iconY - size * SHIFT_ARROW_HALF_HEIGHT;
+        float markY = Math.min(rect.top + 8f * density, (iconKeyShape.top + arrowTop) / 2f);
         if (isCapsLock) {
             float lineHalfW = 9f * density;
-            canvas.drawLine(rect.centerX() - lineHalfW, rect.top + 8f * density, rect.centerX() + lineHalfW, rect.top + 8f * density, shiftActiveAccentPaint);
+            canvas.drawLine(rect.centerX() - lineHalfW, markY, rect.centerX() + lineHalfW, markY, shiftActiveAccentPaint);
         } else if (isShift) {
             float dotR = 2.2f * density;
-            canvas.drawCircle(rect.centerX(), rect.top + 8f * density, dotR, shiftActiveAccentPaint);
+            canvas.drawCircle(rect.centerX(), markY, dotR, shiftActiveAccentPaint);
         }
 
     }
