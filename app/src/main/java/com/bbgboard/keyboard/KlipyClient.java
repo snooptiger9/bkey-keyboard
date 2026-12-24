@@ -51,16 +51,19 @@ final class KlipyClient {
         }
     }
 
+    /** Only content rated for everyone (KLIPY's ratings: g, pg, pg-13, r), in GIFs and stickers alike. */
+    static final String RATING = "g";
+
     interface Callback {
         void onResult(List<GifResult> results, String error);
     }
 
     static void trending(Callback cb) {
-        fetch(BASE + "trending?per_page=60", cb);
+        fetch(BASE + "trending?per_page=60&rating=" + RATING, cb);
     }
 
     static void search(String query, Callback cb) {
-        fetch(BASE + "search?per_page=60&q=" + enc(query), cb);
+        fetch(BASE + "search?per_page=60&rating=" + RATING + "&q=" + enc(query), cb);
     }
 
     /** A KLIPY sticker: an animated preview for the grid, and the files it can be sent as. */
@@ -86,11 +89,11 @@ final class KlipyClient {
     }
 
     static void trendingStickers(StickerCallback cb) {
-        fetchJson(STICKERS + "trending?per_page=60", json -> parseStickers(json), cb::onResult);
+        fetchJson(STICKERS + "trending?per_page=60&rating=" + RATING, json -> parseStickers(json), cb::onResult);
     }
 
     static void searchStickers(String query, StickerCallback cb) {
-        fetchJson(STICKERS + "search?per_page=60&q=" + enc(query), json -> parseStickers(json), cb::onResult);
+        fetchJson(STICKERS + "search?per_page=60&rating=" + RATING + "&q=" + enc(query), json -> parseStickers(json), cb::onResult);
     }
 
     private static String enc(String s) {
