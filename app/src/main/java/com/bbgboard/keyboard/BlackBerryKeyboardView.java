@@ -2367,10 +2367,9 @@ public class BlackBerryKeyboardView extends View {
     public void setPasswordFieldMode(boolean enabled) {
         if (this.passwordFieldMode == enabled) return;
         this.passwordFieldMode = enabled;
-        computeKeyBounds(getWidth());
-        // The number row for passwords makes the keyboard taller: measure it again.
-        requestLayout();
-        invalidate();
+        // The number row for passwords is a row of keys of its own: build the keys again (which
+        // also measures the keyboard again when the row comes or goes).
+        rebuildKeys();
     }
 
     /** Password fields and number pads: the mic and the emoji key stay in place, greyed out. */

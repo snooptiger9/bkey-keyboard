@@ -1859,6 +1859,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             inlineHasSuggestions = false;
             updateInlineStripVisibility();
             if (list == null || list.isEmpty()) return true;
+            // The autofill service offers passwords here: treat the box as a password field
+            // even when the app shows it as plain text, so nothing typed is suggested or learned.
+            if (autofillOffersPassword(list)) {
+                EditorInfo ei = getCurrentInputEditorInfo();
+                String key = fieldKey(ei);
+                if (!key.isEmpty() && !key.equals(autofillPasswordField)) {
+                    autofillPasswordField = key;
+                    updateLearningPolicy(ei);
+                    refreshPredictions();
+                }
+            }
             // Only the password manager's pinned button (the key) is left once typing starts: it
             // must not cover the words, so the bar keeps them, as Gboard does.
             boolean anyUnpinned = false;
@@ -1891,6 +1902,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             AppLogger.log("Autofill", "onInlineSuggestionsResponse()", t);
             return false;
         }
+    }
+
+    @TargetApi(Build.VERSION_CODES.R)
+    private static boolean autofillOffersPassword(List<android.view.inputmethod.InlineSuggestion> list) {
+        for (android.view.inputmethod.InlineSuggestion s : list) {
+            android.view.inputmethod.InlineSuggestionInfo info = s.getInfo();
+            String[] hints = info == null ? null : info.getAutofillHints();
+            if (hints == null) continue;
+            for (String h : hints) {
+                if (h != null && h.toLowerCase(java.util.Locale.ROOT).contains("password")) return true;
+            }
+        }
+        return false;
     }
 
     private void ensureInlineStrip() {
@@ -2438,6 +2462,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 || (toolsPanelView != null && toolsPanelView.getVisibility() == View.VISIBLE);
     }
 
+    /** The field the autofill service last called a password field (fieldKey), or "". */
+    private String autofillPasswordField = "";
+
+    private static String fieldKey(EditorInfo info) {
+        return info == null ? "" : info.packageName + ":" + info.fieldId;
+    }
+
     private void updateLearningPolicy(EditorInfo info) {
         boolean allowed = true;
         boolean passwordField = false;
@@ -2466,6 +2497,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 numericOnly = true;
             }
             if ((info.imeOptions & 0x1000000) != 0) {
+                allowed = false;
+            }
+            // A web password box with "Show password" ticked becomes a plain text box, but the
+            // autofill service still marks it as a password: it is kept a password field.
+            if (!passwordField && !numericOnly && fieldKey(info).equals(autofillPasswordField)) {
+                passwordField = true;
                 allowed = false;
             }
         }
