@@ -1597,6 +1597,12 @@ public class BlackBerryKeyboardView extends View {
         return -under * (1f - 3f / 5.5f);
     }
 
+    /** How much higher the number row (always-on or for passwords) sits: taken from the room
+     *  under the bar's line and given to the gap above the letters (6.4dp → 7dp by default). */
+    private float numberRowRaisePx() {
+        return keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS ? 0f : 0.6f * density;
+    }
+
     // A little room between the line under the suggestion bar and the first row of keys.
     private float barKeyGapPx() {
         return 3.5f * density;
@@ -3673,7 +3679,10 @@ public class BlackBerryKeyboardView extends View {
             float slotH = (rIdx == rows.size() - 1) ? botH
                     : (rIdx == 0 && numberRowShown) ? keyH * NUMBER_ROW_HEIGHT : keyH;
             if (rIdx == rows.size() - 1) topY += extraBottomRowGapPx();
-            if (rIdx == 1 && numberRowShown) topY += numberRowGapPx();
+            // The number row sits a little higher, closer to the bar's line, so it has a bit more
+            // room above the letters; the letters and the keyboard's height stay as they are.
+            if (rIdx == 0 && numberRowShown) topY -= numberRowRaisePx();
+            if (rIdx == 1 && numberRowShown) topY += numberRowGapPx() + numberRowRaisePx();
             float rowH = slotH;
             float slotPad = 0f;
             if (stretchToGaps && rIdx != rows.size() - 1 && slotH > usualRowH + 0.5f) {
