@@ -5216,8 +5216,8 @@ public class MainActivity extends Activity {
             appCard.addView(pre);
             root.addView(appCard);
         }
-        // Source code in every build; then the privacy policy (GitHub and IzzyOnDroid builds; the
-        // Play listing links it already) or rating the app (Play build).
+        // Source code in every build; then each build's own privacy policy (bkey: PRIVACY-LITE.md,
+        // bkey Plus: PRIVACY-PLUS.md; the Play listing links PRIVACY.md) or rating the app (Play build).
         final boolean playBuild = "play".equals(BuildConfig.FLAVOR);
         LinearLayout codeCard = createGroupedWhiteCard();
         codeCard.addView(createMenuRow(
@@ -5234,7 +5234,7 @@ public class MainActivity extends Activity {
                     null,
                     false,
                     () -> openLink("https://github.com/snooptiger9/bkey-keyboard/blob/main/"
-                            + (BuildConfig.OTP_FEATURES_ENABLED ? "PRIVACY-PLUS.md" : "PRIVACY.md"))
+                            + (BuildConfig.OTP_FEATURES_ENABLED ? "PRIVACY-PLUS.md" : "PRIVACY-LITE.md"))
             ));
         }
         if (playBuild) {
