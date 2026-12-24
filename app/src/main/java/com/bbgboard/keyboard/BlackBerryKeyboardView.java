@@ -1391,6 +1391,8 @@ public class BlackBerryKeyboardView extends View {
         for (List<KeyDef> row : rows) {
             for (KeyDef k : row) {
                 if (k.type == KeyType.CHAR && k.rect.height() > 0f) {
+                    // The bkey style's keys fill their rows, lines between them.
+                    if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return k.rect.height();
                     neoKeyShape(k, letterKeyShape);
                     return letterKeyShape.height();
                 }
@@ -1528,14 +1530,29 @@ public class BlackBerryKeyboardView extends View {
         return 50f * density * scale - landscapeGapCutPx();
     }
 
-    /** On a phone-sized screen held sideways the gap between key rows shrinks (from about 11dp to
-     *  4dp on the default shape) while the keys keep their height, as LatinIME and Gboard do. */
-    private static final float LANDSCAPE_GAP_CUT_DP = 7f;
+    /** On a phone-sized screen held sideways the gap between key rows shrinks to this (from about
+     *  11dp on the default shape) while the keys keep their height, as LatinIME and Gboard do. */
+    private static final float LANDSCAPE_ROW_GAP_DP = 4f;
+    /** What the round keys' rows give up sideways (their shape has its own spacing). */
+    private static final float CIRCLES_LANDSCAPE_GAP_CUT_DP = 7f;
 
     private float landscapeGapCutPx() {
         // The bkey style's keys fill their rows with no gap between them, so it has nothing to cut.
-        if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
-        return shortScreenSideways() ? LANDSCAPE_GAP_CUT_DP * density : 0f;
+        if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS || !shortScreenSideways()) return 0f;
+        if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) return CIRCLES_LANDSCAPE_GAP_CUT_DP * density;
+        // Every shape keeps the same gap, whatever room its keys leave between rows upright.
+        return Math.max(0f, styleRowGapPx() - LANDSCAPE_ROW_GAP_DP * density);
+    }
+
+    /** The gap a letter key's shape leaves between rows upright: the room above it and under it. */
+    private float styleRowGapPx() {
+        if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
+            boolean soft = keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND;
+            return (materialTopInsetDp(KeyType.CHAR, soft) + materialBottomInsetDp(KeyType.CHAR, soft)) * density;
+        }
+        // The other shapes leave the same room above and under; the inset less the gap already applied.
+        float applied = tabletKeyGapY + (isNumericFieldMode ? -1.9f * density : 0f);
+        return 2f * (keyVisibleInsetTopRight(KeyType.CHAR)[1] - applied);
     }
 
     /** A phone-sized screen (a phone, or a foldable's outer screen) held sideways. A large screen
@@ -1558,16 +1575,10 @@ public class BlackBerryKeyboardView extends View {
 
     private float numberRowGapForStylePx() {
         if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
-        float under;
-        if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
-            // The room the key really leaves under it, less what a sideways screen already cut.
-            under = materialBottomInsetDp(KeyType.CHAR, keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) * density
-                    + tabletKeyGapY;
-        } else if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
-            under = 3f * density;
-        } else {
-            under = keyVisibleInsetTopRight(KeyType.CHAR)[1] - tabletKeyGapY;
-        }
+        // The room the key really leaves under it: its shape's, with the gap a sideways or
+        // split screen adds or takes away.
+        float under = keyboardStyle == KeyboardPreferences.STYLE_CIRCLES ? 3f * density
+                : styleRowGapPx() / 2f + tabletKeyGapY;
         return -under * (1f - 3f / 5.5f);
     }
 
