@@ -958,6 +958,15 @@ public class BlackBerryKeyboardView extends View {
     private final Paint softShadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF softShadowRect = new RectF();
 
+    /** How much darker the bottom of a raised key's face is on the silver theme. */
+    private static final float SILVER_RAISED_SHADE = 0.10f;
+
+    private static int darken(int color, float by) {
+        float k = 1f - by;
+        return Color.argb(Color.alpha(color), Math.round(Color.red(color) * k),
+                Math.round(Color.green(color) * k), Math.round(Color.blue(color) * k));
+    }
+
     public boolean isSilverTheme() {
         return themeMode == KeyboardPreferences.THEME_SILVER;
     }
@@ -4803,6 +4812,17 @@ public class BlackBerryKeyboardView extends View {
             RectF shadow = drawRectB;
             shadow.set(r.left, r.top + 1.6f * density, r.right, r.bottom + 1.6f * density);
             canvas.drawRoundRect(shadow, radius, radius, keyShadowPaint);
+            if (isSilverTheme() && !pressed) {
+                // On the silver theme's white keys a white top line does not show: the face shades
+                // a little darker toward its bottom instead, so the key still reads as raised.
+                int top = fillPaint.getColor();
+                stylePaint.setStyle(Paint.Style.FILL);
+                stylePaint.setShader(new LinearGradient(0f, r.top, 0f, r.bottom, top,
+                        darken(top, SILVER_RAISED_SHADE), Shader.TileMode.CLAMP));
+                canvas.drawRoundRect(r, radius, radius, stylePaint);
+                stylePaint.setShader(null);
+                return;
+            }
             canvas.drawRoundRect(r, radius, radius, fillPaint);
             stylePaint.setStyle(Paint.Style.STROKE);
             stylePaint.setStrokeWidth(1f * density);
