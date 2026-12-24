@@ -789,13 +789,13 @@ public class BlackBerryKeyboardView extends View {
         mainTextPaint.setTextAlign(Paint.Align.CENTER);
         mainTextPaint.setTypeface(loadKeyTypeface(context, prefs.getKeyFont()));
         sugTextPaint.setTypeface(mainTextPaint.getTypeface());
+        sugPrimaryTextPaint.setTypeface(Typeface.create(mainTextPaint.getTypeface(), Typeface.BOLD));
 
         subTextPaint.setTextAlign(Paint.Align.RIGHT);
 
         sugTextPaint.setTextAlign(Paint.Align.CENTER);
 
         sugPrimaryTextPaint.setTextAlign(Paint.Align.CENTER);
-        sugPrimaryTextPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
 
         flyingWordPaint.setTextAlign(Paint.Align.CENTER);
         flyingWordPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
@@ -916,6 +916,7 @@ public class BlackBerryKeyboardView extends View {
         mainTextPaint.setTypeface(loadKeyTypeface(getContext(), prefs.getKeyFont()));
         modeLabelScales.clear();
         sugTextPaint.setTypeface(mainTextPaint.getTypeface());
+        sugPrimaryTextPaint.setTypeface(Typeface.create(mainTextPaint.getTypeface(), Typeface.BOLD));
         popupTextPaint.setTypeface(popupTypefaceFor(prefs.getKeyFont()));
         applyLanguageMode();
 
@@ -3820,7 +3821,10 @@ public class BlackBerryKeyboardView extends View {
                 letterKeyVisibleHeight() * MAX_LABEL_TO_KEY_HEIGHT));
         subTextPaint.setTextSize(10.5f * scaledDensity * Math.min(1.25f, keyFontScale));
         sugTextPaint.setTextSize(14.5f * scaledDensity * sugTextScale);
-        sugPrimaryTextPaint.setTextSize(15.5f * scaledDensity * sugTextScale);
+        // The best word (always the middle slot) is drawn bolder in the same size and colour,
+        // as LatinIME marks its top suggestion.
+        sugPrimaryTextPaint.setTextSize(14.5f * scaledDensity * sugTextScale);
+        sugPrimaryTextPaint.setColor(sugTextPaint.getColor());
 
         float sugTop = 0f;
         float sugBottom = sugTop + getSuggestionBarHeight();
@@ -3865,7 +3869,7 @@ public class BlackBerryKeyboardView extends View {
             }
 
             String word = (!toolbarIdleMode && i < suggestions.size()) ? suggestions.get(i) : "";
-            Paint paint = sugTextPaint;
+            Paint paint = (i == 1 && middleIconType == 0) ? sugPrimaryTextPaint : sugTextPaint;
             float textY = r.centerY() - (paint.descent() + paint.ascent()) / 2f;
 
             if (isFlyingActive && i == animatingSlotIndex) {
