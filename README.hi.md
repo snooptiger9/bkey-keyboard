@@ -185,28 +185,14 @@
 | <sub>क्लिपबोर्ड में स्क्रीनशॉट</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>कॉपी किए टेक्स्ट का सुझाव</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
-#### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (अनुशंसित)
-
-<p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_en.png" alt="bkey (APK) डाउनलोड करें" width="300"></a>
-&nbsp;
-<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Google Play पर bkey पाएं" width="300"></a>
-&nbsp;
-<a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_en.png" alt="bkey को APKPure से पाएँ" width="300"></a>
-&nbsp;
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_en.png" alt="bkey को IzzyOnDroid से पाएँ" width="300"></a>
-</p>
-
-#### <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus
-
-<p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" width="300"></a>
-&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.snooptiger9.bkey%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsnooptiger9%2Fbkey-keyboard%22%2C%22author%22%3A%22snooptiger9%22%2C%22name%22%3A%22bkey%20Plus%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Ebkey-plus-v%5B0-9%5D%2B%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D"><img src="docs/images/badges/ob_plus_en.png" alt="bkey Plus को Obtainium में जोड़ें" width="300"></a>
-</p>
+| संस्करण | इसमें क्या है | डाउनलोड |
+|---|---|---|
+| <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> **bkey** | <sub>बिना इंटरनेट: आप जो भी टाइप करते हैं वह आपके फ़ोन से बाहर नहीं जा सकता</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="44"></a><br><a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_en.png" alt="bkey को IzzyOnDroid से पाएँ" height="44"></a> |
+| <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> **Google Play के लिए bkey** | <sub>GIF और स्टिकर खोज (KLIPY)</sub> | <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Google Play पर bkey पाएं" height="44"></a><br><a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_en.png" alt="bkey को APKPure से पाएँ" height="44"></a> |
+| <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> **bkey Plus** | <sub>GIF और स्टिकर खोज, सत्यापन कोड सुझाव और ऐप के अंदर अपडेट</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" height="44"></a> |
 
 > [!NOTE]
-> bkey Plus ऐप के अंदर से भी अपडेट हो सकता है (सेटिंग्स → **ऐप के बारे में और बैकअप** → **ऐप अपडेट करें**)। Obtainium में केवल एक ही संस्करण जोड़ें (दोनों का पैकेज नाम एक ही है)।
+> bkey Plus ऐप के अंदर से भी अपडेट हो सकता है (सेटिंग्स → **ऐप के बारे में और बैकअप** → **ऐप अपडेट करें**)।
 
 > [!TIP]
 > नई सुविधाएँ सबसे पहले चाहिए? टेस्ट संस्करण [रिलीज़ पेज](https://github.com/snooptiger9/bkey-keyboard/releases) पर **pre-release** के रूप में प्रकाशित होते हैं। ये आपके मौजूदा GitHub संस्करण के ऊपर इंस्टॉल होते हैं और आपकी सेटिंग्स बनी रहती हैं। bkey Plus में **ऐप के बारे में और बैकअप** → **टेस्ट संस्करण शामिल करें** चालू करें ताकि ये अपडेट के रूप में मिलें।

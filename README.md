@@ -190,28 +190,14 @@ Two builds — pick the one that fits you:
 | <sub>Screenshot-to-clipboard</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>Copied-text suggestion</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
-#### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recommended)
-
-<p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_en.png" alt="Download bkey (APK)" width="300"></a>
-&nbsp;
-<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Get bkey on Google Play" width="300"></a>
-&nbsp;
-<a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_en.png" alt="Get bkey on APKPure" width="300"></a>
-&nbsp;
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_en.png" alt="Get bkey on IzzyOnDroid" width="300"></a>
-</p>
-
-#### <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus
-
-<p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_en.png" alt="Download bkey Plus (APK)" width="300"></a>
-&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.snooptiger9.bkey%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsnooptiger9%2Fbkey-keyboard%22%2C%22author%22%3A%22snooptiger9%22%2C%22name%22%3A%22bkey%20Plus%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Ebkey-plus-v%5B0-9%5D%2B%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D"><img src="docs/images/badges/ob_plus_en.png" alt="Add bkey Plus to Obtainium" width="300"></a>
-</p>
+| Build | What it has | Download |
+|---|---|---|
+| <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> **bkey** | <sub>No internet: nothing you type can leave your phone</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_en.png" alt="Download bkey (APK)" height="44"></a><br><a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_en.png" alt="Get bkey on IzzyOnDroid" height="44"></a> |
+| <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> **bkey for Google Play** | <sub>GIF and sticker search (KLIPY)</sub> | <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Get bkey on Google Play" height="44"></a><br><a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_en.png" alt="Get bkey on APKPure" height="44"></a> |
+| <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> **bkey Plus** | <sub>GIF and sticker search, verification-code suggestions and in-app updates</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_en.png" alt="Download bkey Plus (APK)" height="44"></a> |
 
 > [!NOTE]
-> bkey Plus can also update from inside the app (Settings → **About & backup** → **Update the app**). Add only one build to Obtainium (both share the same package name).
+> bkey Plus can also update from inside the app (Settings → **About & backup** → **Update the app**).
 
 > [!TIP]
 > Want new features early? Test versions are published as **pre-releases** on the [Releases page](https://github.com/snooptiger9/bkey-keyboard/releases). They install over your current GitHub build and keep your settings. In bkey Plus, turn on **About & backup** → **Include pre-releases** to get them as updates.

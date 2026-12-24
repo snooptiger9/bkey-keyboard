@@ -186,28 +186,14 @@ Deux versions, choisissez celle qui vous convient :
 | <sub>Capture d'écran vers le presse-papiers</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>Suggestion du texte copié</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
-#### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recommandé)
-
-<p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_fr.png" alt="Télécharger bkey (APK)" width="300"></a>
-&nbsp;
-<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Obtenir bkey sur Google Play" width="300"></a>
-&nbsp;
-<a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_fr.png" alt="Obtenir bkey sur APKPure" width="300"></a>
-&nbsp;
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_fr.png" alt="Obtenir bkey sur IzzyOnDroid" width="300"></a>
-</p>
-
-#### <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus
-
-<p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_fr.png" alt="Télécharger bkey Plus (APK)" width="300"></a>
-&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.snooptiger9.bkey%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsnooptiger9%2Fbkey-keyboard%22%2C%22author%22%3A%22snooptiger9%22%2C%22name%22%3A%22bkey%20Plus%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Ebkey-plus-v%5B0-9%5D%2B%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D"><img src="docs/images/badges/ob_plus_fr.png" alt="Ajouter bkey Plus à Obtainium" width="300"></a>
-</p>
+| Version | Ce qu'elle contient | Téléchargement |
+|---|---|---|
+| <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> **bkey** | <sub>Sans internet : rien de ce que vous tapez ne peut quitter votre téléphone</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_fr.png" alt="Télécharger bkey (APK)" height="44"></a><br><a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_fr.png" alt="Obtenir bkey sur IzzyOnDroid" height="44"></a> |
+| <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> **bkey pour Google Play** | <sub>Recherche de GIF et de stickers (KLIPY)</sub> | <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Obtenir bkey sur Google Play" height="44"></a><br><a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_fr.png" alt="Obtenir bkey sur APKPure" height="44"></a> |
+| <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> **bkey Plus** | <sub>Recherche de GIF et de stickers, suggestions de codes de vérification et mises à jour depuis l'appli</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_fr.png" alt="Télécharger bkey Plus (APK)" height="44"></a> |
 
 > [!NOTE]
-> bkey Plus peut aussi se mettre à jour depuis l'application (Réglages → **À propos et sauvegarde** → **Mettre à jour l'application**). N'ajoutez qu'une seule version à Obtainium (les deux ont le même nom de paquet).
+> bkey Plus peut aussi se mettre à jour depuis l'application (Réglages → **À propos et sauvegarde** → **Mettre à jour l'application**).
 
 > [!TIP]
 > Envie des nouveautés en avance ? Les versions de test sont publiées en **pre-release** sur la [page des versions](https://github.com/snooptiger9/bkey-keyboard/releases). Elles s'installent par-dessus votre version GitHub actuelle et gardent vos réglages. Dans bkey Plus, activez **À propos et sauvegarde** → **Inclure les versions de test** pour les recevoir en mise à jour.

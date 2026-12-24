@@ -186,28 +186,14 @@ Dos versiones: elige la que mejor te venga:
 | <sub>Captura de pantalla al portapapeles</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>Sugerencia del texto copiado</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
-#### <img src="docs/icons/dot-green.svg" width="18" height="18" align="absmiddle" alt=""> bkey (recomendada)
-
-<p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_es.png" alt="Descargar bkey (APK)" width="300"></a>
-&nbsp;
-<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Consigue bkey en Google Play" width="300"></a>
-&nbsp;
-<a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_es.png" alt="Consigue bkey en APKPure" width="300"></a>
-&nbsp;
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_es.png" alt="Consigue bkey en IzzyOnDroid" width="300"></a>
-</p>
-
-#### <img src="docs/icons/dot-blue.svg" width="18" height="18" align="absmiddle" alt=""> bkey Plus
-
-<p>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_es.png" alt="Descargar bkey Plus (APK)" width="300"></a>
-&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.snooptiger9.bkey%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsnooptiger9%2Fbkey-keyboard%22%2C%22author%22%3A%22snooptiger9%22%2C%22name%22%3A%22bkey%20Plus%22%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5Ebkey-plus-v%5B0-9%5D%2B%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D"><img src="docs/images/badges/ob_plus_es.png" alt="Añadir bkey Plus a Obtainium" width="300"></a>
-</p>
+| Versión | Qué incluye | Descarga |
+|---|---|---|
+| <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> **bkey** | <sub>Sin internet: nada de lo que escribes puede salir de tu teléfono</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_es.png" alt="Descargar bkey (APK)" height="44"></a><br><a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_es.png" alt="Consigue bkey en IzzyOnDroid" height="44"></a> |
+| <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> **bkey para Google Play** | <sub>Búsqueda de GIF y stickers (KLIPY)</sub> | <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Consigue bkey en Google Play" height="44"></a><br><a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_es.png" alt="Consigue bkey en APKPure" height="44"></a> |
+| <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> **bkey Plus** | <sub>Búsqueda de GIF y stickers, sugerencias de códigos de verificación y actualizaciones desde la app</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_es.png" alt="Descargar bkey Plus (APK)" height="44"></a> |
 
 > [!NOTE]
-> bkey Plus también se actualiza desde dentro de la app (Ajustes → **Acerca de y copia de seguridad** → **Actualizar la app**). Añade solo una versión a Obtainium (ambas comparten el mismo nombre de paquete).
+> bkey Plus también se actualiza desde dentro de la app (Ajustes → **Acerca de y copia de seguridad** → **Actualizar la app**).
 
 > [!TIP]
 > ¿Quieres las novedades antes? Las versiones de prueba se publican como **pre-releases** en la [página de versiones](https://github.com/snooptiger9/bkey-keyboard/releases). Se instalan sobre tu versión actual de GitHub y conservan tus ajustes. En bkey Plus, activa **Acerca de y copia de seguridad** → **Incluir versiones de prueba** para recibirlas como actualizaciones.
