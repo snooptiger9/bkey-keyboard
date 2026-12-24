@@ -281,8 +281,6 @@ public class BlackBerryKeyboardView extends View {
     private final Rect scratchSubBounds = new Rect();
     private final Paint sugTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint sugPrimaryTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    /** Outline width of the best word, as a share of its size. */
-    private static final float TOP_SUGGESTION_STROKE = 0.018f;
     private final Paint flyingWordPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint flyingBadgeBgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint flyingBadgeBorderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -777,16 +775,6 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    /** The best word in the bar: the key font drawn about one weight step heavier (as 500 is
-     *  to 400). Most key fonts come as a single weight, so this is done with a thin outline
-     *  rather than a heavier face, the same for every font. */
-    private void setTopSuggestionTypeface(Typeface base) {
-        sugPrimaryTextPaint.setTypeface(base);
-        sugPrimaryTextPaint.setFakeBoldText(false);
-        sugPrimaryTextPaint.setStyle(Paint.Style.FILL_AND_STROKE);
-        sugPrimaryTextPaint.setStrokeJoin(Paint.Join.ROUND);
-    }
-
     private Typeface popupTypefaceFor(int fontId) {
         return loadKeyTypeface(getContext(), fontId);
     }
@@ -801,13 +789,13 @@ public class BlackBerryKeyboardView extends View {
         mainTextPaint.setTextAlign(Paint.Align.CENTER);
         mainTextPaint.setTypeface(loadKeyTypeface(context, prefs.getKeyFont()));
         sugTextPaint.setTypeface(mainTextPaint.getTypeface());
-        setTopSuggestionTypeface(mainTextPaint.getTypeface());
 
         subTextPaint.setTextAlign(Paint.Align.RIGHT);
 
         sugTextPaint.setTextAlign(Paint.Align.CENTER);
 
         sugPrimaryTextPaint.setTextAlign(Paint.Align.CENTER);
+        sugPrimaryTextPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
 
         flyingWordPaint.setTextAlign(Paint.Align.CENTER);
         flyingWordPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
@@ -928,7 +916,6 @@ public class BlackBerryKeyboardView extends View {
         mainTextPaint.setTypeface(loadKeyTypeface(getContext(), prefs.getKeyFont()));
         modeLabelScales.clear();
         sugTextPaint.setTypeface(mainTextPaint.getTypeface());
-        setTopSuggestionTypeface(mainTextPaint.getTypeface());
         popupTextPaint.setTypeface(popupTypefaceFor(prefs.getKeyFont()));
         applyLanguageMode();
 
@@ -3833,11 +3820,8 @@ public class BlackBerryKeyboardView extends View {
                 letterKeyVisibleHeight() * MAX_LABEL_TO_KEY_HEIGHT));
         subTextPaint.setTextSize(10.5f * scaledDensity * Math.min(1.25f, keyFontScale));
         sugTextPaint.setTextSize(14.5f * scaledDensity * sugTextScale);
-        // The best word (always the middle slot) is drawn bolder in the same size and colour,
-        // as LatinIME marks its top suggestion.
+        // The middle word's size: a word picked from it flies up at the size it shows in the bar.
         sugPrimaryTextPaint.setTextSize(14.5f * scaledDensity * sugTextScale);
-        sugPrimaryTextPaint.setStrokeWidth(sugPrimaryTextPaint.getTextSize() * TOP_SUGGESTION_STROKE);
-        sugPrimaryTextPaint.setColor(sugTextPaint.getColor());
 
         float sugTop = 0f;
         float sugBottom = sugTop + getSuggestionBarHeight();
@@ -3882,7 +3866,7 @@ public class BlackBerryKeyboardView extends View {
             }
 
             String word = (!toolbarIdleMode && i < suggestions.size()) ? suggestions.get(i) : "";
-            Paint paint = (i == 1 && middleIconType == 0) ? sugPrimaryTextPaint : sugTextPaint;
+            Paint paint = sugTextPaint;
             float textY = r.centerY() - (paint.descent() + paint.ascent()) / 2f;
 
             if (isFlyingActive && i == animatingSlotIndex) {
