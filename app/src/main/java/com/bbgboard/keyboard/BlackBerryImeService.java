@@ -7923,13 +7923,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             openStickerMaker();
         });
         GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
-        int m = dp(6);
+        // A little smaller than a sticker's cell, centred in it.
+        int m = dp(NEW_STICKER_TILE_MARGIN_DP);
         lp.width = cell - 2 * m;
         lp.height = cell - 2 * m;
         lp.setMargins(m, m, m, m);
         tile.setLayoutParams(lp);
         stickerGrid.addView(tile);
     }
+
+    private static final int NEW_STICKER_TILE_MARGIN_DP = 12;
 
     private void addStickerCell(final String phrase, final int index, final int cell, int kind) {
         final android.widget.ImageView iv = new android.widget.ImageView(this);
