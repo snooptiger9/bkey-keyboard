@@ -23,14 +23,18 @@
 [![IzzyOnDroid](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapt.izzysoft.de%2Ffdroid%2Fapi%2Fv1%2Fshield%2Fcom.snooptiger9.bkey&query=%24.message&prefix=v&label=IzzyOnDroid&color=64748B)](https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
-<p align="center"><b>bkey</b> (recomendado)<br><sub>La misma app en Google Play, IzzyOnDroid y GitHub</sub></p>
+<p align="center"><b>bkey</b> (recomendado)<br><sub>Sin internet: nada de lo que escribes puede salir de tu teléfono. En IzzyOnDroid y GitHub</sub></p>
+
+<p align="center">
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="Consigue bkey en IzzyOnDroid" height="56"></a>
+&nbsp;
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/gh_bkey_es.png" alt="Descargar bkey (APK)" height="56"></a>
+</p>
+
+<p align="center"><b>bkey para Google Play</b><br><sub>Añade búsqueda de GIF y stickers (KLIPY). Solo en Google Play</sub></p>
 
 <p align="center">
 <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="Consigue bkey en Google Play" height="56"></a>
-&nbsp;
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="Consigue bkey en IzzyOnDroid" height="56"></a>
-<br>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/gh_bkey_es.png" alt="Descargar bkey (APK)" height="56"></a>
 </p>
 
 <p align="center"><b>bkey Plus</b><br><sub>Añade búsqueda de GIF, pegado de stickers, sugerencias de códigos de verificación y actualizaciones desde la app. Solo en GitHub</sub></p>

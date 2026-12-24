@@ -23,14 +23,18 @@
 [![IzzyOnDroid](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapt.izzysoft.de%2Ffdroid%2Fapi%2Fv1%2Fshield%2Fcom.snooptiger9.bkey&query=%24.message&prefix=v&label=IzzyOnDroid&color=64748B)](https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
-<p align="center"><b>bkey</b> (अनुशंसित)<br><sub>Google Play, IzzyOnDroid और GitHub पर एक ही ऐप</sub></p>
+<p align="center"><b>bkey</b> (अनुशंसित)<br><sub>बिना इंटरनेट: आप जो भी टाइप करते हैं वह आपके फ़ोन से बाहर नहीं जा सकता। IzzyOnDroid और GitHub पर</sub></p>
+
+<p align="center">
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="bkey को IzzyOnDroid से पाएँ" height="56"></a>
+&nbsp;
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="56"></a>
+</p>
+
+<p align="center"><b>Google Play के लिए bkey</b><br><sub>GIF और स्टिकर खोज (KLIPY) जोड़ता है। केवल Google Play पर</sub></p>
 
 <p align="center">
 <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="Google Play पर bkey पाएं" height="56"></a>
-&nbsp;
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="bkey को IzzyOnDroid से पाएँ" height="56"></a>
-<br>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/gh_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="56"></a>
 </p>
 
 <p align="center"><b>bkey Plus</b><br><sub>GIF खोज, स्टिकर चिपकाना, सत्यापन कोड सुझाव और ऐप के अंदर अपडेट जोड़ता है। केवल GitHub पर</sub></p>
