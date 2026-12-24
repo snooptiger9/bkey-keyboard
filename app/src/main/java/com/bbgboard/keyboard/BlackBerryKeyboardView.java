@@ -4481,8 +4481,9 @@ public class BlackBerryKeyboardView extends View {
     private long deleteTagStart = 0L;
     private float deleteTagX0 = 0f, deleteTagY = 0f, deleteTagDir = 1f;
     // Their own copies of the delete icon: the key's copy keeps its tint while these change each frame.
-    private final KeyIcon msBackspaceTag = new KeyIcon(getContext(), R.drawable.ms_backspace);
-    private final KeyIcon msBackspaceHalo = new KeyIcon(getContext(), R.drawable.ms_backspace);
+    private final KeyIcon msBackspaceTagBody = new KeyIcon(getContext(), R.drawable.ms_backspace_body);
+    private final KeyIcon msBackspaceTagX = new KeyIcon(getContext(), R.drawable.ms_backspace_x);
+    private final KeyIcon msBackspaceHalo = new KeyIcon(getContext(), R.drawable.ms_backspace_body);
 
     private float keyBounceScale(long elapsedMs) {
         float t = Math.max(0f, Math.min(1f, elapsedMs / (float) KEY_BOUNCE_MS));
@@ -4540,22 +4541,25 @@ public class BlackBerryKeyboardView extends View {
         else if (t < 0.7f) alpha = 1f;
         else alpha = 1f - (t - 0.7f) / 0.3f;
 
-        // The delete key's own icon, its point leading the way it flies. Drawn in the key labels'
-        // color with a thin halo of the opposite shade, so it shows over keys and the gaps between
-        // them on every theme (the gaps are dark on the silver theme's lower rows).
+        // The delete key's icon filled in, its point leading the way it flies: black with a white
+        // X on light themes, white with a black X on dark ones, with a thin halo of the X's shade
+        // so it shows over keys and the gaps between them on every theme.
         float size = 26f * density * scale;
         boolean mirror = deleteTagDir > 0f;
-        int ink = mainTextPaint.getColor();
-        boolean darkInk = !KeyStylePreviewView.isLightColor(ink);
-        int halo = darkInk ? Color.WHITE : Color.BLACK;
-        int haloColor = Color.argb((int) (150 * alpha), Color.red(halo), Color.green(halo), Color.blue(halo));
+        boolean lightTheme = !KeyStylePreviewView.isLightColor(mainTextPaint.getColor());
+        int body = lightTheme ? Color.BLACK : Color.WHITE;
+        int mark = lightTheme ? Color.WHITE : Color.BLACK;
+        int haloColor = Color.argb((int) (150 * alpha), Color.red(mark), Color.green(mark), Color.blue(mark));
         float o = Math.max(1f, 1.2f * density * scale);
         msBackspaceHalo.draw(canvas, cx - o, deleteTagY, size, haloColor, mirror);
         msBackspaceHalo.draw(canvas, cx + o, deleteTagY, size, haloColor, mirror);
         msBackspaceHalo.draw(canvas, cx, deleteTagY - o, size, haloColor, mirror);
         msBackspaceHalo.draw(canvas, cx, deleteTagY + o, size, haloColor, mirror);
-        msBackspaceTag.draw(canvas, cx, deleteTagY,
-                size, Color.argb((int) (255 * alpha), Color.red(ink), Color.green(ink), Color.blue(ink)), mirror);
+        int a255 = (int) (255 * alpha);
+        msBackspaceTagBody.draw(canvas, cx, deleteTagY, size,
+                Color.argb(a255, Color.red(body), Color.green(body), Color.blue(body)), mirror);
+        msBackspaceTagX.draw(canvas, cx, deleteTagY, size,
+                Color.argb(a255, Color.red(mark), Color.green(mark), Color.blue(mark)), mirror);
         postInvalidateOnAnimation();
     }
 
