@@ -1615,6 +1615,9 @@ public class BlackBerryKeyboardView extends View {
      *  little over half a row, the rest of the number row's room coming from slightly shorter rows. */
     private static final float NUMBER_ROW_GROWTH = 0.6f;
 
+    /** How much of the gap between rows goes with the number row on (Gboard: about a quarter). */
+    private static final float NUMBER_ROW_GAP_SHRINK = 0.25f;
+
     /** The number row keeps its room on every page (the symbols pages included) while it is on:
      *  always, or in a password field when it is only for passwords. */
     private boolean numberRowRoomKept() {
@@ -3616,6 +3619,12 @@ public class BlackBerryKeyboardView extends View {
         tabletKeyGapX = splitActive ? 2.2f * density : 0f;
         // Half of the landscape cut comes off the space above each key, half off the space below.
         tabletKeyGapY = (splitActive ? 0.8f * density : 0f) - landscapeGapCutPx() / 2f;
+        // With the number row the gaps between rows give up a quarter, as on Gboard, so the keys
+        // keep nearly their size and the rows' shared room comes mostly from the gaps.
+        if (numberRowShown && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS
+                && keyboardStyle != KeyboardPreferences.STYLE_CIRCLES) {
+            tabletKeyGapY -= NUMBER_ROW_GAP_SHRINK * (styleRowGapPx() - landscapeGapCutPx()) / 2f;
+        }
         splitDuplicateKeys.clear();
 
         // Landscape (a wide screen): a wide gap between the two halves. Portrait (an unfolded
