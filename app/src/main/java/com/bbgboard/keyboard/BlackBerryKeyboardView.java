@@ -1581,28 +1581,6 @@ public class BlackBerryKeyboardView extends View {
         return 0f;
     }
 
-    // The number row (always-on or for passwords) sits closer to the letters below it: the
-    // room under its keys shrinks from 5.5dp to 3dp on the default shape, and by the same share
-    // (3/5.5) on every other shape. The bkey style has no gap there, so it stays as it is.
-    private float numberRowGapPx() {
-        return numberRowShown ? numberRowGapForStylePx() : 0f;
-    }
-
-    private float numberRowGapForStylePx() {
-        if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
-        // The room the key really leaves under it: its shape's, with the gap a sideways or
-        // split screen adds or takes away.
-        float under = keyboardStyle == KeyboardPreferences.STYLE_CIRCLES ? 3f * density
-                : styleRowGapPx() / 2f + tabletKeyGapY;
-        return -under * (1f - 3f / 5.5f);
-    }
-
-    /** How much higher the number row (always-on or for passwords) sits: taken from the room
-     *  under the bar's line and given to the gap above the letters (6.4dp → 7dp by default). */
-    private float numberRowRaisePx() {
-        return keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS ? 0f : 0.6f * density;
-    }
-
     // A little room between the line under the suggestion bar and the first row of keys.
     private float barKeyGapPx() {
         return 3.5f * density;
@@ -1621,8 +1599,9 @@ public class BlackBerryKeyboardView extends View {
      *  little over half a row, the rest of the number row's room coming from slightly shorter rows. */
     private static final float NUMBER_ROW_GROWTH = 0.6f;
 
-    /** How much of the gap between rows goes with the number row on (Gboard: about a quarter). */
-    private static final float NUMBER_ROW_GAP_SHRINK = 0.25f;
+    /** How much of the gap between rows goes with the number row on: the default 11dp becomes
+     *  7dp, the same under every row (the number row's included), so the rows are evenly spaced. */
+    private static final float NUMBER_ROW_GAP_SHRINK = 4f / 11f;
 
     /** The number row keeps its room on every page (the symbols pages included) while it is on:
      *  always, or in a password field when it is only for passwords. */
@@ -1645,14 +1624,14 @@ public class BlackBerryKeyboardView extends View {
 
     /** All the rows above the bottom row, the number row's share included (the area less its gap). */
     private float keyRowsHeightForScale(float scale) {
-        return keyAreaHeightForScale(scale) - numberRowGapPx();
+        return keyAreaHeightForScale(scale);
     }
 
     // Total height the real (committed) keyboard content needs at the given scale --
     // same formula onMeasure() uses, just parameterized so the resize-preview overlay
     // can ask "where would the boundary be at scale X" without touching onMeasure.
     private float contentHeightForScale(float scale) {
-        return getSuggestionBarHeight() + barKeyGapPx() + keyRowsHeightForScale(scale) + numberRowGapPx()
+        return getSuggestionBarHeight() + barKeyGapPx() + keyRowsHeightForScale(scale)
                 + bottomRowHeightForScale(scale) + extraBottomRowGapPx();
     }
 
@@ -3644,8 +3623,9 @@ public class BlackBerryKeyboardView extends View {
         tabletKeyGapX = splitActive ? 2.2f * density : 0f;
         // Half of the landscape cut comes off the space above each key, half off the space below.
         tabletKeyGapY = (splitActive ? 0.8f * density : 0f) - landscapeGapCutPx() / 2f;
-        // With the number row the gaps between rows give up a quarter, as on Gboard, so the keys
-        // keep nearly their size and the rows' shared room comes mostly from the gaps.
+        // With the number row the gaps between rows get smaller (11dp to 7dp by default), the same
+        // between every row, so the keys keep nearly their size and the rows' shared room comes
+        // mostly from the gaps.
         if (numberRowShown && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS
                 && keyboardStyle != KeyboardPreferences.STYLE_CIRCLES) {
             tabletKeyGapY -= NUMBER_ROW_GAP_SHRINK * (styleRowGapPx() - landscapeGapCutPx()) / 2f;
@@ -3679,10 +3659,6 @@ public class BlackBerryKeyboardView extends View {
             float slotH = (rIdx == rows.size() - 1) ? botH
                     : (rIdx == 0 && numberRowShown) ? keyH * NUMBER_ROW_HEIGHT : keyH;
             if (rIdx == rows.size() - 1) topY += extraBottomRowGapPx();
-            // The number row sits a little higher, closer to the bar's line, so it has a bit more
-            // room above the letters; the letters and the keyboard's height stay as they are.
-            if (rIdx == 0 && numberRowShown) topY -= numberRowRaisePx();
-            if (rIdx == 1 && numberRowShown) topY += numberRowGapPx() + numberRowRaisePx();
             float rowH = slotH;
             float slotPad = 0f;
             if (stretchToGaps && rIdx != rows.size() - 1 && slotH > usualRowH + 0.5f) {
