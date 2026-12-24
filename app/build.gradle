@@ -83,7 +83,6 @@ android {
         }
         full {
             dimension "features"
-            targetSdk 34
             versionNameSuffix "-full"
             buildConfigField "boolean", "OTP_FEATURES_ENABLED", "true"
             buildConfigField "boolean", "GIF_ENABLED", "true"
