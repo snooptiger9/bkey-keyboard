@@ -1473,14 +1473,20 @@ public class BlackBerryKeyboardView extends View {
      *  so the app keeps the other half. */
     float largestScaleHere() {
         // The keys' height grows in a straight line with the scale (less a fixed gap cut on its side).
-        float keysAtZero = keyAreaHeightForScale(0f) + bottomRowHeightForScale(0f);
-        float perScale = keyAreaHeightForScale(1f) + bottomRowHeightForScale(1f) - keysAtZero;
+        // Measured without the number row: as on Gboard, it adds its room on top of these limits.
+        float keysAtZero = keyAreaHeightForScale(0f, false) + bottomRowHeightForScale(0f);
+        float perScale = keyAreaHeightForScale(1f, false) + bottomRowHeightForScale(1f) - keysAtZero;
         float maxKeys = getResources().getDisplayMetrics().heightPixels * MAX_KEYS_SCREEN_FRACTION;
         float scale = perScale <= 0f || maxKeys <= 0f ? RESIZE_DRAG_MAX_SCALE
                 : Math.max(MIN_SCALE, (maxKeys - keysAtZero) / perScale);
         if (shortScreenSideways()) {
-            scale = Math.min(scale, scaleForHeight(Math.round(
-                    getResources().getDisplayMetrics().heightPixels * LANDSCAPE_MAX_SCREEN_FRACTION)));
+            int half = Math.round(getResources().getDisplayMetrics().heightPixels * LANDSCAPE_MAX_SCREEN_FRACTION);
+            float extra = bottomSafeDp * density + KEYS_LIFT_DP * density;
+            float atZero = getSuggestionBarHeight() + barKeyGapPx() + keyAreaHeightForScale(0f, false)
+                    + bottomRowHeightForScale(0f) + extra;
+            float per = keyAreaHeightForScale(1f, false) + bottomRowHeightForScale(1f) + getSuggestionBarHeight()
+                    + barKeyGapPx() + extra - atZero;
+            if (per > 0f) scale = Math.min(scale, Math.max(MIN_SCALE, (half - atZero) / per));
         }
         return Math.min(RESIZE_DRAG_MAX_SCALE, scale);
     }
@@ -1596,14 +1602,27 @@ public class BlackBerryKeyboardView extends View {
     private static final float NUMBER_ROW_HEIGHT = 0.94f;
     private boolean numberRowShown;
 
+    /** How much taller the keyboard gets with the number row, in letter rows: as on Gboard, a
+     *  little over half a row, the rest of the number row's room coming from slightly shorter rows. */
+    private static final float NUMBER_ROW_GROWTH = 0.6f;
+
+    /** The number row keeps its room on every page (the symbols pages included) while it is on:
+     *  always, or in a password field when it is only for passwords. */
+    private boolean numberRowRoomKept() {
+        return isNumberRowActive() && !isNumericFieldMode;
+    }
+
     /**
      * The room above the bottom row, fixed as on Gboard and LatinIME: the keyboard keeps one height
      * whatever page it shows, and the rows share it. The always-on number row (or the one for
-     * passwords) takes its share of the same room, so the keyboard stays as tall as without it
-     * and its rows are a little shorter.
+     * passwords) adds a little over half a row to it, as on Gboard.
      */
     private float keyAreaHeightForScale(float scale) {
-        return keyRowHeightForScale(scale) * letterRowCount();
+        return keyAreaHeightForScale(scale, numberRowRoomKept());
+    }
+
+    private float keyAreaHeightForScale(float scale, boolean withNumberRow) {
+        return keyRowHeightForScale(scale) * (letterRowCount() + (withNumberRow ? NUMBER_ROW_GROWTH : 0f));
     }
 
     /** All the rows above the bottom row, the number row's share included (the area less its gap). */
