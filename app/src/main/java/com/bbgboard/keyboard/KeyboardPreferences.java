@@ -414,7 +414,9 @@ public class KeyboardPreferences {
                     if (o == null) continue;
                     String preview = o.optString("p", "");
                     String full = o.optString("f", "");
-                    if (!preview.isEmpty() && !full.isEmpty()) list.add(new String[]{preview, full});
+                    // The preview's width and height ("0" for GIFs saved before sizes were kept).
+                    if (!preview.isEmpty() && !full.isEmpty()) list.add(new String[]{preview, full,
+                            String.valueOf(o.optInt("w", 0)), String.valueOf(o.optInt("h", 0))});
                 }
             }
         } catch (Exception e) {
@@ -423,13 +425,13 @@ public class KeyboardPreferences {
         return list;
     }
 
-    public void recordUsedGif(String previewUrl, String fullUrl) {
+    public void recordUsedGif(String previewUrl, String fullUrl, int width, int height) {
         if (previewUrl == null || previewUrl.isEmpty() || fullUrl == null || fullUrl.isEmpty()) return;
         List<String[]> current = new ArrayList<>(getRecentGifs());
         for (int i = current.size() - 1; i >= 0; i--) {
             if (fullUrl.equals(current.get(i)[1])) current.remove(i);
         }
-        current.add(0, new String[]{previewUrl, fullUrl});
+        current.add(0, new String[]{previewUrl, fullUrl, String.valueOf(width), String.valueOf(height)});
         while (current.size() > 16) {
             current.remove(current.size() - 1);
         }
@@ -452,6 +454,10 @@ public class KeyboardPreferences {
                 JSONObject o = new JSONObject();
                 o.put("p", g[0]);
                 o.put("f", g[1]);
+                if (g.length > 3) {
+                    o.put("w", Integer.parseInt(g[2]));
+                    o.put("h", Integer.parseInt(g[3]));
+                }
                 arr.put(o);
             }
             prefs.edit().putString("recent_gifs_v1", arr.toString()).apply();

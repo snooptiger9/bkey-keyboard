@@ -45,9 +45,14 @@ final class KlipyClient {
     static final class GifResult {
         final String previewUrl;
         final String fullUrl;
-        GifResult(String previewUrl, String fullUrl) {
+        /** The preview's size in pixels, 0 when unknown (shown square then). */
+        final int width;
+        final int height;
+        GifResult(String previewUrl, String fullUrl, int width, int height) {
             this.previewUrl = previewUrl;
             this.fullUrl = fullUrl;
+            this.width = width;
+            this.height = height;
         }
     }
 
@@ -58,12 +63,15 @@ final class KlipyClient {
         void onResult(List<GifResult> results, String error);
     }
 
-    static void trending(Callback cb) {
-        fetch(BASE + "trending?per_page=60&rating=" + RATING, cb);
+    /** KLIPY's most items in one page; further items come page by page (page starts at 1). */
+    static final int PER_PAGE = 50;
+
+    static void trending(int page, Callback cb) {
+        fetch(BASE + "trending?per_page=" + PER_PAGE + "&page=" + page + "&rating=" + RATING, cb);
     }
 
-    static void search(String query, Callback cb) {
-        fetch(BASE + "search?per_page=60&rating=" + RATING + "&q=" + enc(query), cb);
+    static void search(String query, int page, Callback cb) {
+        fetch(BASE + "search?per_page=" + PER_PAGE + "&page=" + page + "&rating=" + RATING + "&q=" + enc(query), cb);
     }
 
     /** A KLIPY sticker: an animated preview for the grid, and the files it can be sent as. */
@@ -88,12 +96,12 @@ final class KlipyClient {
         void onResult(List<StickerResult> results, String error);
     }
 
-    static void trendingStickers(StickerCallback cb) {
-        fetchJson(STICKERS + "trending?per_page=60&rating=" + RATING, json -> parseStickers(json), cb::onResult);
+    static void trendingStickers(int page, StickerCallback cb) {
+        fetchJson(STICKERS + "trending?per_page=" + PER_PAGE + "&page=" + page + "&rating=" + RATING, json -> parseStickers(json), cb::onResult);
     }
 
-    static void searchStickers(String query, StickerCallback cb) {
-        fetchJson(STICKERS + "search?per_page=60&rating=" + RATING + "&q=" + enc(query), json -> parseStickers(json), cb::onResult);
+    static void searchStickers(String query, int page, StickerCallback cb) {
+        fetchJson(STICKERS + "search?per_page=" + PER_PAGE + "&page=" + page + "&rating=" + RATING + "&q=" + enc(query), json -> parseStickers(json), cb::onResult);
     }
 
     private static String enc(String s) {
@@ -168,12 +176,20 @@ final class KlipyClient {
                 JSONObject file = item.optJSONObject("file");
                 if (file == null) continue;
                 String previewUrl = gifUrl(file, "sm");
+                String previewSize = "sm";
                 String fullUrl = gifUrl(file, "md");
                 if (fullUrl == null) fullUrl = gifUrl(file, "hd");
-                if (previewUrl == null) previewUrl = fullUrl;
+                if (previewUrl == null) {
+                    previewUrl = fullUrl;
+                    previewSize = gifUrl(file, "md") != null ? "md" : "hd";
+                }
                 if (fullUrl == null) fullUrl = previewUrl;
                 if (previewUrl != null && fullUrl != null) {
-                    list.add(new GifResult(previewUrl, fullUrl));
+                    JSONObject tier = file.optJSONObject(previewSize);
+                    JSONObject g = tier != null ? tier.optJSONObject("gif") : null;
+                    int w = g != null ? g.optInt("width", 0) : 0;
+                    int h = g != null ? g.optInt("height", 0) : 0;
+                    list.add(new GifResult(previewUrl, fullUrl, w, h));
                 }
             }
         } catch (Exception e) {

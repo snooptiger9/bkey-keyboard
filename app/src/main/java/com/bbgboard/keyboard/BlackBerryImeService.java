@@ -924,7 +924,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (!Glide.isInitialized()) {
                 Glide.init(this, new com.bumptech.glide.GlideBuilder().setDiskCache(
                         new com.bumptech.glide.load.engine.cache.InternalCacheDiskCacheFactory(
-                                this, 50L * 1024 * 1024)));
+                                this, 60L * 1024 * 1024)));
             }
         } catch (Exception e) {
             AppLogger.log("BlackBerryImeService", "onCreate() Glide.init", e);
@@ -6693,7 +6693,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiBarView = buildEmojiBottomBar();
         emojiBody.addView(emojiBarView, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 Math.round(43.5f * getResources().getDisplayMetrics().density), Gravity.BOTTOM));
-        gifScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
+        gifScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> {
+            slideEmojiBar(v, sy - oy);
+            if (nearScrollEnd(gifScroll)) loadMoreGifs();
+        });
         selectEmojiBarTab(false);
 
         rebuildEmojiSections();
@@ -7747,7 +7750,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         klipyStickerScroll = new ScrollView(this);
         klipyStickerScroll.setVerticalScrollBarEnabled(false);
-        klipyStickerScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> slideEmojiBar(v, sy - oy));
+        klipyStickerScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> {
+            slideEmojiBar(v, sy - oy);
+            if (nearScrollEnd(klipyStickerScroll)) loadMoreKlipyStickers();
+        });
         klipyStickerList = new LinearLayout(this);
         klipyStickerList.setOrientation(LinearLayout.VERTICAL);
         klipyStickerList.setPadding(dp(6), dp(2), dp(6), dp(56));
@@ -7768,6 +7774,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (klipyStickerList == null) return;
         final int gen = ++klipyStickerGen;
         final String query = klipyStickerLastQuery;
+        klipyStickerPage = 1;
+        klipyStickerHasMore = false;
+        klipyStickerLoadingMore = false;
         updateKlipyStickerSearchPill();
         klipyStickerList.removeAllViews();
         klipyStickerStatus.setText(uiText("جاري التحميل...", "Loading...", "Cargando..."));
@@ -7779,19 +7788,58 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 klipyStickerStatus.setVisibility(View.VISIBLE);
                 return;
             }
-            klipyStickerResults = results;
+            klipyStickerResults = new ArrayList<>(results);
             klipyStickerResultsFor = query;
-            fillKlipyStickers(results);
+            klipyStickerHasMore = !results.isEmpty();
+            fillKlipyStickers(klipyStickerResults);
         };
         if (query.isEmpty()) {
-            KlipyClient.trendingStickers(cb);
+            KlipyClient.trendingStickers(1, cb);
         } else {
-            KlipyClient.searchStickers(query, cb);
+            KlipyClient.searchStickers(query, 1, cb);
+        }
+    }
+
+    // ---- More stickers as the list is scrolled near its end, a page at a time. ----
+    private int klipyStickerPage = 1;
+    private boolean klipyStickerHasMore = false;
+    private boolean klipyStickerLoadingMore = false;
+    /** The trending or search grid that further pages are added to. */
+    private GridLayout klipyStickerMainGrid;
+
+    private void loadMoreKlipyStickers() {
+        if (klipyStickerLoadingMore || !klipyStickerHasMore || klipyStickerMainGrid == null
+                || klipyStickerResults == null || !stickerKlipySection) return;
+        klipyStickerLoadingMore = true;
+        final int gen = klipyStickerGen;
+        final int page = klipyStickerPage + 1;
+        KlipyClient.StickerCallback cb = (results, error) -> {
+            if (gen != klipyStickerGen || klipyStickerList == null) return;
+            klipyStickerLoadingMore = false;
+            if (error != null || results.isEmpty() || klipyStickerMainGrid == null) {
+                klipyStickerHasMore = false;
+                return;
+            }
+            klipyStickerPage = page;
+            // Not again what is already shown, in the list or in the recents above it.
+            java.util.Set<String> shown = new java.util.HashSet<>();
+            for (KlipyClient.StickerResult st : klipyStickerResults) shown.add(st.key());
+            for (String[] r : keyboardPrefs.getRecentKlipyStickers()) shown.add(r[0]);
+            List<KlipyClient.StickerResult> fresh = new ArrayList<>();
+            for (KlipyClient.StickerResult st : results) if (shown.add(st.key())) fresh.add(st);
+            klipyStickerResults.addAll(fresh);
+            addKlipyStickerTiles(klipyStickerMainGrid, fresh, false);
+        };
+        if (klipyStickerLastQuery.isEmpty()) {
+            KlipyClient.trendingStickers(page, cb);
+        } else {
+            KlipyClient.searchStickers(klipyStickerLastQuery, page, cb);
         }
     }
 
     private void fillKlipyStickers(List<KlipyClient.StickerResult> results) {
         klipyStickerList.removeAllViews();
+        klipyStickerMainGrid = null;
         boolean search = !klipyStickerLastQuery.isEmpty();
         List<KlipyClient.StickerResult> recents = new ArrayList<>();
         if (!search) {
@@ -7826,7 +7874,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             klipyStickerList.addView(gifSectionHeader(search
                     ? uiText("نتائج البحث", "Search results", "Resultados de búsqueda")
                     : uiText("شائع الآن", "Trending now", "Tendencias")));
-            klipyStickerList.addView(buildKlipyStickerGrid(main, false));
+            klipyStickerMainGrid = buildKlipyStickerGrid(main, false);
+            klipyStickerList.addView(klipyStickerMainGrid);
         }
         klipyStickerScroll.scrollTo(0, 0);
         showEmojiBar();
@@ -7838,8 +7887,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private GridLayout buildKlipyStickerGrid(List<KlipyClient.StickerResult> stickers, boolean isRecent) {
         GridLayout grid = new GridLayout(this);
-        int cols = klipyStickerColumns();
-        grid.setColumnCount(cols);
+        grid.setColumnCount(klipyStickerColumns());
+        addKlipyStickerTiles(grid, stickers, isRecent);
+        return grid;
+    }
+
+    private void addKlipyStickerTiles(GridLayout grid, List<KlipyClient.StickerResult> stickers, boolean isRecent) {
+        int cols = grid.getColumnCount();
         int width = emojiDrawerView != null && emojiDrawerView.getWidth() > 0
                 ? emojiDrawerView.getWidth() : getResources().getDisplayMetrics().widthPixels;
         int cell = (width - klipyStickerList.getPaddingLeft() - klipyStickerList.getPaddingRight()) / cols;
@@ -7872,7 +7926,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             }
             grid.addView(iv);
         }
-        return grid;
     }
 
     /** Sends a KLIPY sticker in the first file type the app takes: WebP, then PNG, then GIF. */
@@ -8502,8 +8555,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
         if (gifGrid != null) gifGrid.removeAllViews();
         boolean isTrending = trending || query.isEmpty();
+        final int gen = ++gifGen;
+        gifPage = 1;
+        gifHasMore = false;
+        gifLoadingMore = false;
+        gifMainGrid = null;
         KlipyClient.Callback cb = (results, error) -> {
-            if (gifGrid == null || gifStatusText == null) return;
+            if (gifGrid == null || gifStatusText == null || gen != gifGen) return;
             if (error != null) {
                 gifStatusText.setText(uiText("تعذّر التحميل: ", "Couldn't load: ", "No se pudo cargar: ") + error);
                 gifStatusText.setVisibility(View.VISIBLE);
@@ -8517,20 +8575,59 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 return;
             }
             gifStatusText.setVisibility(View.GONE);
+            gifHasMore = true;
             fillGifSections(new ArrayList<>(), results, !isTrending);
         };
         if (isTrending) {
-            KlipyClient.trending(cb);
+            KlipyClient.trending(1, cb);
         } else {
-            KlipyClient.search(query, cb);
+            KlipyClient.search(query, 1, cb);
+        }
+    }
+
+    // ---- More GIFs as the grid is scrolled near its end, a page at a time, as GIF pickers do. ----
+    private int gifGen = 0;
+    private int gifPage = 1;
+    private boolean gifHasMore = false;
+    private boolean gifLoadingMore = false;
+    /** The trending or search grid that further pages are added to (null on the recent tab). */
+    private LinearLayout gifMainGrid;
+
+    /** The scroll is within about a screen of its content's end. */
+    private boolean nearScrollEnd(ScrollView scroll) {
+        if (scroll == null || scroll.getChildCount() == 0) return false;
+        int left = scroll.getChildAt(0).getBottom() - (scroll.getScrollY() + scroll.getHeight());
+        return left < Math.max(dp(300), scroll.getHeight());
+    }
+
+    private void loadMoreGifs() {
+        if (gifLoadingMore || !gifHasMore || gifMainGrid == null || gifTab == GIF_TAB_RECENT || gifLastQuery == null) return;
+        gifLoadingMore = true;
+        final int gen = gifGen;
+        final int page = gifPage + 1;
+        KlipyClient.Callback cb = (results, error) -> {
+            if (gen != gifGen) return;
+            gifLoadingMore = false;
+            // An error or an empty page ends the list; a new tab or search starts it again.
+            if (error != null || results.isEmpty() || gifMainGrid == null) {
+                gifHasMore = false;
+                return;
+            }
+            gifPage = page;
+            addGifTiles(gifMainGrid, results);
+        };
+        if (gifLastQuery.isEmpty()) {
+            KlipyClient.trending(page, cb);
+        } else {
+            KlipyClient.search(gifLastQuery, page, cb);
         }
     }
 
     private static final int GIF_GRID_COLUMNS = 3;
     /** About the width of a GIF tile on a phone (three across). */
     private static final int GIF_PHONE_CELL_DP = 135;
-    private static final int GIF_GAP_DP = 4;
-    private static final int GIF_ROW_GAP_DP = 6;
+    private static final int GIF_GAP_DP = 6;
+    private static final int GIF_ROW_GAP_DP = 8;
 
     // ---- The GIF tab's row of tabs, like the :-) tab's: recent GIFs, then common searches. ----
     private static final int GIF_TAB_NONE = -2;
@@ -8623,8 +8720,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         selectGifTab(tab);
         if (gifScroll != null) gifScroll.scrollTo(0, 0);
         if (tab == GIF_TAB_RECENT) {
+            gifGen++;
+            gifHasMore = false;
+            gifLoadingMore = false;
+            gifMainGrid = null;
             List<KlipyClient.GifResult> recents = new ArrayList<>();
-            for (String[] g : keyboardPrefs.getRecentGifs()) recents.add(new KlipyClient.GifResult(g[0], g[1]));
+            for (String[] g : keyboardPrefs.getRecentGifs()) {
+                recents.add(new KlipyClient.GifResult(g[0], g[1], Integer.parseInt(g[2]), Integer.parseInt(g[3])));
+            }
             if (gifStatusText != null) gifStatusText.setVisibility(View.GONE);
             fillGifSections(recents, new ArrayList<>(), false);
         } else {
@@ -8671,7 +8774,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     ? uiText("نتائج البحث", "Search results", "Resultados de búsqueda")
                     : uiText("شائع الآن", "Trending now", "Tendencias");
             gifGrid.addView(gifSectionHeader(title));
-            gifGrid.addView(buildGifRow(main, false));
+            gifMainGrid = buildGifRow(main, false);
+            gifGrid.addView(gifMainGrid);
         }
     }
 
@@ -8698,28 +8802,75 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return Math.max(phoneColumns, Math.round(width / (float) dp(phoneCellDp)));
     }
 
-    private GridLayout buildGifRow(List<KlipyClient.GifResult> results, boolean isRecent) {
-        GridLayout grid = new GridLayout(this);
+    /** A GIF's height in a column this wide: its own shape, kept between 1:2 and 2:1 so a very
+     *  long or wide one doesn't take over the column; square when its size is unknown. */
+    private static int gifTileHeight(KlipyClient.GifResult gif, int cellW) {
+        if (gif.width <= 0 || gif.height <= 0) return cellW;
+        float ratio = Math.max(0.5f, Math.min(2f, gif.height / (float) gif.width));
+        return Math.round(cellW * ratio);
+    }
+
+    /** GIFs in their own shapes, in columns of equal width: each goes under the shortest column
+     *  (the masonry layout of GIF pickers), so the columns end close to one another. */
+    private LinearLayout buildGifRow(List<KlipyClient.GifResult> results, boolean isRecent) {
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.HORIZONTAL);
         grid.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        // Square tiles inside the same side margins as the emoji grid.
+        // Inside the same side margins as the emoji grid.
         int gap = dp(GIF_GAP_DP);
-        int rowGap = dp(GIF_ROW_GAP_DP);
         int availW = gifGridWidth();
         final int cols = movingGridColumns(availW, GIF_GRID_COLUMNS, GIF_PHONE_CELL_DP);
-        grid.setColumnCount(cols);
         int cellW = Math.max(dp(64), (availW - gap * (cols - 1)) / cols);
         int rest = availW - cellW * cols - gap * (cols - 1);
         if (rest > 0) grid.setPadding(rest / 2, 0, rest - rest / 2, 0); // equal edges after rounding
-        int i = 0;
+        GifColumns gc = new GifColumns(cols, cellW, isRecent);
+        for (int c = 0; c < cols; c++) {
+            gc.columns[c] = new LinearLayout(this);
+            gc.columns[c].setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(cellW, ViewGroup.LayoutParams.WRAP_CONTENT);
+            clp.leftMargin = c == 0 ? 0 : gap;
+            grid.addView(gc.columns[c], clp);
+        }
+        grid.setTag(gc);
+        addGifTiles(grid, results);
+        return grid;
+    }
+
+    /** A masonry grid's columns, how tall each has grown, and the GIFs already in it. */
+    private static final class GifColumns {
+        final LinearLayout[] columns;
+        final int[] heights;
+        final int cellW;
+        final boolean isRecent;
+        final java.util.Set<String> shown = new java.util.HashSet<>();
+        GifColumns(int cols, int cellW, boolean isRecent) {
+            columns = new LinearLayout[cols];
+            heights = new int[cols];
+            this.cellW = cellW;
+            this.isRecent = isRecent;
+        }
+    }
+
+    /** Adds GIFs under the shortest columns of a grid from buildGifRow, skipping any already in it. */
+    private void addGifTiles(LinearLayout grid, List<KlipyClient.GifResult> results) {
+        GifColumns gc = (GifColumns) grid.getTag();
+        LinearLayout[] columns = gc.columns;
+        int[] heights = gc.heights;
+        int cols = columns.length;
+        int cellW = gc.cellW;
+        boolean isRecent = gc.isRecent;
+        int rowGap = dp(GIF_ROW_GAP_DP);
         for (final KlipyClient.GifResult gif : results) {
+            if (!gc.shown.add(gif.fullUrl)) continue;
+            int col = 0;
+            for (int c = 1; c < cols; c++) if (heights[c] < heights[col]) col = c;
+            int h = gifTileHeight(gif, cellW);
             ImageView iv = new ImageView(this);
             iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
-            lp.width = cellW;
-            lp.height = cellW;
-            // Gaps only between tiles; rows a little further apart than tiles across.
-            lp.setMargins(i % cols == 0 ? 0 : gap, i < cols ? 0 : rowGap, 0, 0);
-            i++;
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(cellW, h);
+            // Gaps only between tiles; down a column a little further apart than across.
+            lp.topMargin = heights[col] == 0 ? 0 : rowGap;
+            heights[col] += lp.topMargin + h;
             iv.setLayoutParams(lp);
             iv.setBackground(roundedBg(sugBarC(), 6));
             iv.setClipToOutline(true);
@@ -8731,7 +8882,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 AppLogger.log("BlackBerryImeService", "buildGifRow()", e);
             }
             iv.setOnClickListener(v -> {
-                keyboardPrefs.recordUsedGif(gif.previewUrl, gif.fullUrl);
+                keyboardPrefs.recordUsedGif(gif.previewUrl, gif.fullUrl, gif.width, gif.height);
                 sendGif(gif.fullUrl);
             });
             if (isRecent) {
@@ -8744,9 +8895,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     return true;
                 });
             }
-            grid.addView(iv);
+            columns[col].addView(iv);
         }
-        return grid;
     }
 
     private void sendGif(String url) {
