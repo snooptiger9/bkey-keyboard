@@ -385,12 +385,21 @@ public class KeyboardPreferences {
         current.remove(face);
         current.add(0, face);
         while (current.size() > 24) current.remove(current.size() - 1);
+        saveRecentKaomoji(current);
+    }
+
+    public void removeRecentKaomoji(String face) {
+        List<String> current = new ArrayList<>(getRecentKaomoji());
+        if (current.remove(face)) saveRecentKaomoji(current);
+    }
+
+    private void saveRecentKaomoji(List<String> list) {
         try {
             JSONArray arr = new JSONArray();
-            for (String k : current) arr.put(k);
+            for (String k : list) arr.put(k);
             prefs.edit().putString("recent_kaomoji_v1", arr.toString()).apply();
         } catch (Exception e) {
-            AppLogger.log("KeyboardPreferences", "recordUsedKaomoji()", e);
+            AppLogger.log("KeyboardPreferences", "saveRecentKaomoji()", e);
         }
     }
 

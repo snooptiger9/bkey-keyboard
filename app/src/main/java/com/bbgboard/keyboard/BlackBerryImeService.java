@@ -3913,7 +3913,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         updateGifAttributionBar();
         if (gifSearchFocused) {
             updateGifQueryDisplay();
-        } else if (gifPanelShown && gifLastQuery != null) {
+        } else if (gifPanelShown && gifLastQuery != null && gifTab != GIF_TAB_RECENT) {
             loadGifResults(gifLastQuery.isEmpty(), gifLastQuery);
         }
     }
@@ -6644,17 +6644,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchClearBtn.setVisibility(View.GONE);
         gifSearchClearBtn.setOnClickListener(v -> {
             soundController.playKeyClick();
-            gifLastQuery = "";
-            updateGifSearchBoxDisplay("");
-            loadGifResults(true, "");
+            showGifTab(GIF_TAB_TRENDING);
         });
         gifSearchRow.addView(gifSearchClearBtn);
         LinearLayout.LayoutParams lpGifBack = new LinearLayout.LayoutParams(dp(34), dp(34));
         lpGifBack.rightMargin = dp(PANEL_BACK_GAP_DP);
         gifTopBar.addView(panelBackButton(), lpGifBack);
         gifTopBar.addView(gifSearchRow);
-        gifTopBar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        gifTopBar.addView(gifKlipyCredit);
+        // The recent tab and the common searches between search and the KLIPY credit, in the
+        // same bar, as the :-) tab keeps its tabs in its one top bar.
+        gifTopBar.addView(buildGifTabRow());
+        LinearLayout.LayoutParams lpCredit = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpCredit.leftMargin = dp(8);
+        gifTopBar.addView(gifKlipyCredit, lpCredit);
         gifCol.addView(gifTopBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
 
         gifStatusText = new TextView(this);
@@ -7241,11 +7243,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         selectEmojiBarTab(true);
         String activeLangCode = keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
+        for (int i = 0; i < gifTabViews.size(); i++) {
+            String[] w = GIF_TAB_WORDS[i];
+            gifTabViews.get(i).setText(uiText(w[0], w[1], w[2]));
+        }
+        refreshGifTabColors();
         if (gifLastQuery == null) {
-            gifLastQuery = "";
-            updateGifSearchBoxDisplay("");
-            loadGifResults(true, "");
-        } else if (!gifLastLoadedLangCode.equals(activeLangCode)) {
+            // As the emoji and :-) tabs: open on the recent GIFs when there are any.
+            showGifTab(keyboardPrefs.getRecentGifs().isEmpty() ? GIF_TAB_TRENDING : GIF_TAB_RECENT);
+        } else if (gifTab != GIF_TAB_RECENT && !gifLastLoadedLangCode.equals(activeLangCode)) {
             loadGifResults(gifLastQuery.isEmpty(), gifLastQuery);
         }
     }
@@ -7452,6 +7458,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 soundController.playKeyClick();
                 keyboardPrefs.recordUsedKaomoji(face);
             });
+            if (idx < 0) {
+                // As in the emoji and GIF recents: a long press takes a face out of the list.
+                tv.setOnLongClickListener(v -> {
+                    keyboardPrefs.removeRecentKaomoji(face);
+                    soundController.playKeyClick();
+                    int y = kaomojiScroll.getScrollY();
+                    boolean empty = keyboardPrefs.getRecentKaomoji().isEmpty();
+                    showKaomojiCategory(empty ? 0 : -1);
+                    if (!empty) kaomojiScroll.post(() -> kaomojiScroll.scrollTo(0, y));
+                    return true;
+                });
+            }
             kaomojiGrid.addView(tv);
         }
         kaomojiScroll.scrollTo(0, 0);
@@ -8131,6 +8149,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private void refreshGifSearchBarColors() {
         if (gifTopBarView != null) gifTopBarView.setBackgroundColor(sugBarC());
+        refreshGifTabColors();
         if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(keyBgC(), 12));
         if (gifSearchIconView != null) gifSearchIconView.setColors(labelC(), Color.TRANSPARENT);
         if (emojiSearchPillView != null) emojiSearchPillView.setBackground(roundedBg(keyBgC(), 12));
@@ -8241,8 +8260,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             }
             gifQueryBuilder.setLength(0);
         } else if (runSearch) {
-            gifLastQuery = typed;
-            loadGifResults(typed.isEmpty(), typed);
+            if (typed.isEmpty()) {
+                showGifTab(GIF_TAB_TRENDING);
+            } else {
+                gifLastQuery = typed;
+                selectGifTab(GIF_TAB_NONE);
+                loadGifResults(false, typed);
+            }
         }
         updateGifSearchBoxDisplay(gifLastQuery);
         updateOneHandedSwitchButton();
@@ -8468,7 +8492,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             gifStatusText.setVisibility(View.VISIBLE);
         }
         if (gifGrid != null) gifGrid.removeAllViews();
-        boolean showRecents = trending || query.isEmpty();
+        boolean isTrending = trending || query.isEmpty();
         KlipyClient.Callback cb = (results, error) -> {
             if (gifGrid == null || gifStatusText == null) return;
             if (error != null) {
@@ -8476,36 +8500,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 gifStatusText.setVisibility(View.VISIBLE);
                 return;
             }
-            List<KlipyClient.GifResult> recents = new ArrayList<>();
-            List<KlipyClient.GifResult> main = results;
-            if (showRecents) {
-                List<String[]> recentPairs = keyboardPrefs.getRecentGifs();
-
-                int recentLimit = movingGridColumns(gifGridWidth(), GIF_GRID_COLUMNS, GIF_PHONE_CELL_DP) * 3;
-                for (int i = 0; i < recentPairs.size() && i < recentLimit; i++) {
-                    String[] g = recentPairs.get(i);
-                    recents.add(new KlipyClient.GifResult(g[0], g[1]));
-                }
-                if (!recents.isEmpty()) {
-                    main = new ArrayList<>();
-                    for (KlipyClient.GifResult g : results) {
-                        boolean dup = false;
-                        for (KlipyClient.GifResult r : recents) {
-                            if (r.fullUrl.equals(g.fullUrl)) { dup = true; break; }
-                        }
-                        if (!dup) main.add(g);
-                    }
-                }
-            }
-            if (recents.isEmpty() && main.isEmpty()) {
+            // A reply for a tab or search the user has since left is dropped.
+            if (gifTab == GIF_TAB_RECENT || !query.equals(gifLastQuery)) return;
+            if (results.isEmpty()) {
                 gifStatusText.setText(uiText("ما فيه نتائج", "No results", "Sin resultados"));
                 gifStatusText.setVisibility(View.VISIBLE);
                 return;
             }
             gifStatusText.setVisibility(View.GONE);
-            fillGifSections(recents, main, !showRecents);
+            fillGifSections(new ArrayList<>(), results, !isTrending);
         };
-        if (showRecents) {
+        if (isTrending) {
             KlipyClient.trending(cb);
         } else {
             KlipyClient.search(query, cb);
@@ -8516,6 +8521,128 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** About the width of a GIF tile on a phone (three across). */
     private static final int GIF_PHONE_CELL_DP = 135;
     private static final int GIF_GAP_DP = 4;
+    private static final int GIF_ROW_GAP_DP = 6;
+
+    // ---- The GIF tab's row of tabs, like the :-) tab's: recent GIFs, then common searches. ----
+    private static final int GIF_TAB_NONE = -2;
+    private static final int GIF_TAB_RECENT = -1;
+    private static final int GIF_TAB_TRENDING = 0;
+    /** Arabic, English, Spanish name, then the search sent to KLIPY (English: its tags are). */
+    private static final String[][] GIF_TAB_WORDS = {
+        {"الرائج", "Trending", "Tendencias", ""},
+        {"ضحك", "Haha", "Jaja", "haha"},
+        {"حب", "Love", "Amor", "love"},
+        {"حزين", "Sad", "Triste", "sad"},
+        {"سعيد", "Happy", "Feliz", "happy"},
+        {"شكراً", "Thank you", "Gracias", "thank you"},
+        {"مرحباً", "Hello", "Hola", "hello"},
+        {"نعم", "Yes", "Sí", "yes"},
+        {"لا", "No", "No", "no"},
+        {"واو", "Wow", "Wow", "wow"},
+        {"غاضب", "Angry", "Enojo", "angry"},
+        {"رقص", "Dance", "Baile", "dance"},
+        {"مبروك", "Congrats", "Felicidades", "congratulations"},
+        {"صباح الخير", "Good morning", "Buenos días", "good morning"},
+        {"تصبح على خير", "Good night", "Buenas noches", "good night"},
+        {"حضن", "Hug", "Abrazo", "hug"},
+        {"آسف", "Sorry", "Perdón", "sorry"},
+        {"ملل", "Bored", "Aburrido", "bored"},
+        {"تصفيق", "Applause", "Aplausos", "applause"},
+    };
+    private int gifTab = GIF_TAB_TRENDING;
+    private LinearLayout gifTabRow;
+    private ModernIconView gifRecentTab;
+    private HorizontalScrollView gifTabScroll;
+    private final List<TextView> gifTabViews = new ArrayList<>();
+
+    private View buildGifTabRow() {
+        LinearLayout row = new LinearLayout(this);
+        gifTabRow = row;
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams lpRow = new LinearLayout.LayoutParams(0, dp(34), 1f);
+        lpRow.leftMargin = dp(6);
+        row.setLayoutParams(lpRow);
+
+        gifRecentTab = new ModernIconView(this, ModernIconView.ICON_CLOCK_RECENT, labelC(), Color.TRANSPARENT);
+        gifRecentTab.setStyle(0.66f, 1.7f);
+        gifRecentTab.setContentDescription("Recent");
+        gifRecentTab.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            showGifTab(GIF_TAB_RECENT);
+        });
+        row.addView(gifRecentTab, new LinearLayout.LayoutParams(dp(40), dp(34)));
+
+        gifTabScroll = new HorizontalScrollView(this);
+        gifTabScroll.setHorizontalScrollBarEnabled(false);
+        gifTabScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        LinearLayout tabs = new LinearLayout(this);
+        tabs.setOrientation(LinearLayout.HORIZONTAL);
+        tabs.setGravity(Gravity.CENTER_VERTICAL);
+        gifTabViews.clear();
+        for (int i = 0; i < GIF_TAB_WORDS.length; i++) {
+            final int idx = i;
+            TextView t = new TextView(this);
+            t.setGravity(Gravity.CENTER);
+            t.setMaxLines(1);
+            t.setIncludeFontPadding(false);
+            t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
+            t.setPadding(dp(12), 0, dp(12), 0);
+            t.setOnClickListener(v -> {
+                soundController.playKeyClick();
+                showGifTab(idx);
+            });
+            gifTabViews.add(t);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+            lp.leftMargin = dp(1);
+            lp.rightMargin = dp(1);
+            tabs.addView(t, lp);
+        }
+        gifTabScroll.addView(tabs);
+        row.addView(gifTabScroll, new LinearLayout.LayoutParams(0, dp(34), 1f));
+        return row;
+    }
+
+    /** Opens a tab of the GIF page: the recent GIFs (no network needed), trending, or a common search. */
+    private void showGifTab(int tab) {
+        if (gifGrid == null) return;
+        if (gifSearchBox != null) updateGifSearchBoxDisplay("");
+        gifLastQuery = tab > GIF_TAB_TRENDING ? GIF_TAB_WORDS[tab][3] : "";
+        selectGifTab(tab);
+        if (gifScroll != null) gifScroll.scrollTo(0, 0);
+        if (tab == GIF_TAB_RECENT) {
+            List<KlipyClient.GifResult> recents = new ArrayList<>();
+            for (String[] g : keyboardPrefs.getRecentGifs()) recents.add(new KlipyClient.GifResult(g[0], g[1]));
+            if (gifStatusText != null) gifStatusText.setVisibility(View.GONE);
+            fillGifSections(recents, new ArrayList<>(), false);
+        } else {
+            loadGifResults(tab == GIF_TAB_TRENDING, gifLastQuery);
+        }
+    }
+
+    /** Marks the tab shown, as the :-) tab marks its own. */
+    private void selectGifTab(int tab) {
+        gifTab = tab;
+        refreshGifTabColors();
+        if (tab >= 0 && tab < gifTabViews.size() && gifTabScroll != null) {
+            final View sel = gifTabViews.get(tab);
+            gifTabScroll.post(() -> gifTabScroll.smoothScrollTo(
+                    Math.max(0, sel.getLeft() - (gifTabScroll.getWidth() - sel.getWidth()) / 2), 0));
+        }
+    }
+
+    private void refreshGifTabColors() {
+        if (gifTabRow == null) return;
+        gifRecentTab.setColors(labelC(), Color.TRANSPARENT);
+        gifRecentTab.setBackground(gifTab == GIF_TAB_RECENT ? roundedBg(pressedC(), 12) : null);
+        gifRecentTab.setAlpha(gifTab == GIF_TAB_RECENT ? 1f : 0.7f);
+        for (int i = 0; i < gifTabViews.size(); i++) {
+            TextView t = gifTabViews.get(i);
+            boolean on = i == gifTab;
+            t.setTextColor(on ? labelC() : subC());
+            t.setBackground(on ? roundedBg(pressedC(), 12) : null);
+        }
+    }
 
     private void fillGifSections(List<KlipyClient.GifResult> recents, List<KlipyClient.GifResult> main, boolean isSearch) {
         gifGrid.removeAllViews();
@@ -8564,6 +8691,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         grid.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         // Square tiles inside the same side margins as the emoji grid.
         int gap = dp(GIF_GAP_DP);
+        int rowGap = dp(GIF_ROW_GAP_DP);
         int availW = gifGridWidth();
         final int cols = movingGridColumns(availW, GIF_GRID_COLUMNS, GIF_PHONE_CELL_DP);
         grid.setColumnCount(cols);
@@ -8577,8 +8705,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
             lp.width = cellW;
             lp.height = cellW;
-            // The same gap across and down, only between tiles.
-            lp.setMargins(i % cols == 0 ? 0 : gap, i < cols ? 0 : gap, 0, 0);
+            // Gaps only between tiles; rows a little further apart than tiles across.
+            lp.setMargins(i % cols == 0 ? 0 : gap, i < cols ? 0 : rowGap, 0, 0);
             i++;
             iv.setLayoutParams(lp);
             iv.setBackground(roundedBg(sugBarC(), 6));
@@ -8598,7 +8726,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 iv.setOnLongClickListener(v -> {
                     soundController.playKeyClick();
                     keyboardPrefs.removeRecentGif(gif.fullUrl);
-                    loadGifResults(true, "");
+                    int y = gifScroll != null ? gifScroll.getScrollY() : 0;
+                    showGifTab(keyboardPrefs.getRecentGifs().isEmpty() ? GIF_TAB_TRENDING : GIF_TAB_RECENT);
+                    if (gifScroll != null && gifTab == GIF_TAB_RECENT) gifScroll.post(() -> gifScroll.scrollTo(0, y));
                     return true;
                 });
             }
