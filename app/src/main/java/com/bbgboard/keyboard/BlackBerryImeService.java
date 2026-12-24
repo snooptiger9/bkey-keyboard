@@ -1854,6 +1854,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             }
             ensureInlineStrip();
             if (inlineStrip == null) return false;
+            // A password field with text in it keeps the suggestions it got while empty (hidden
+            // now), so they come back as soon as it is emptied again; the newer, narrower answer
+            // the autofill service sends for the typed text is not used.
+            InputConnection pic = getCurrentInputConnection();
+            if (passwordFieldActive && inlineHasSuggestions && !fieldIsEmpty(pic)
+                    && fieldKey(getCurrentInputEditorInfo()).equals(inlineFieldKey)) {
+                updateInlineStripVisibility();
+                return true;
+            }
+            inlineFieldKey = fieldKey(getCurrentInputEditorInfo());
             final int gen = ++inlineGen;
             inlineStripRow.removeAllViews();
             inlineHasSuggestions = false;
@@ -1955,6 +1965,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 && inlineOwnerPackage != null && inlineOwnerPackage.equals(currentEditorPackage());
         // While a fresh OTP chip is showing, it must not be covered by the system's suggestion.
         if (show && otpChipWins(getCurrentInputConnection()) && fieldIsEmpty(getCurrentInputConnection())) show = false;
+        // A password field: the saved logins and "Suggest strong password" are for before typing
+        // starts, so they go with the first letter, without waiting for the autofill service.
+        if (show && passwordFieldActive && !fieldIsEmpty(getCurrentInputConnection())) show = false;
         if (show) {
             inlineStrip.setBackgroundColor(keyboardView.getSuggestionBarColor());
             int barH = Math.round(keyboardView.getSuggestionBarHeightPx());
@@ -2135,6 +2148,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // else (a tap elsewhere, the app changing the text) drops it.
         boolean ownCommit = textCache.onSelection(newSelStart, newSelEnd, candidatesStart);
         if (textEditShowing) updateTextEditKeysState();
+        // In a password field the autofill suggestions only show while it is empty.
+        if (passwordFieldActive && inlineHasSuggestions) updateInlineStripVisibility();
         if (undoPending) {
             boolean collapsed = newSelStart == newSelEnd;
             boolean atUndo = collapsed && newSelStart == undoCursor;
@@ -2461,6 +2476,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 || (emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE)
                 || (toolsPanelView != null && toolsPanelView.getVisibility() == View.VISIBLE);
     }
+
+    /** The field the autofill suggestions in the strip were made for (fieldKey). */
+    private String inlineFieldKey = "";
 
     /** The field the autofill service last called a password field (fieldKey), or "". */
     private String autofillPasswordField = "";
