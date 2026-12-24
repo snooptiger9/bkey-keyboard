@@ -208,7 +208,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void reloadInputViewForSettings() {
         if (keyboardView == null || !isInputViewShown()) return;
         EditorInfo info = getCurrentInputEditorInfo();
-        setInputView(onCreateInputView());
+        View view = onCreateInputView();
+        setInputView(view);
+        // The window itself doesn't change, so Android doesn't send its insets to the new view:
+        // ask for them, or the keys sit down under the navigation bar until something else
+        // (opening the emoji panel) makes the window send them again.
+        view.post(view::requestApplyInsets);
         if (info != null) onStartInputView(info, true);
     }
 
