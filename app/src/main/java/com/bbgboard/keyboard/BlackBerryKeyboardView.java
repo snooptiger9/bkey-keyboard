@@ -1542,7 +1542,9 @@ public class BlackBerryKeyboardView extends View {
         if (keyboardStyle == KeyboardPreferences.STYLE_BLACKBERRY_FRETS) return 0f;
         float under;
         if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
-            under = materialBottomInsetDp(KeyType.CHAR, keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) * density;
+            // The room the key really leaves under it, less what a sideways screen already cut.
+            under = materialBottomInsetDp(KeyType.CHAR, keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) * density
+                    + tabletKeyGapY;
         } else if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
             under = 3f * density;
         } else {
