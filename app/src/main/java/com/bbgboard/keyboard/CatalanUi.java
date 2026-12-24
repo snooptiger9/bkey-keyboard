@@ -21,7 +21,6 @@ final class CatalanUi {
         TEXT.put("Pin", "Fixa");
         TEXT.put("Expand", "Desplega");
         TEXT.put("Collapse", "Replega");
-        TEXT.put("Powered by KLIPY", "Amb la tecnologia de KLIPY");
         TEXT.put("Search KLIPY...", "Cerca a KLIPY...");
         TEXT.put("Search emoji...", "Cerca emojis...");
         TEXT.put("No emoji found", "No s'ha trobat cap emoji");

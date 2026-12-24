@@ -21,7 +21,6 @@ final class FilipinoUi {
         TEXT.put("Pin", "I-pin");
         TEXT.put("Expand", "Palakihin");
         TEXT.put("Collapse", "Paliitin");
-        TEXT.put("Powered by KLIPY", "Pinapagana ng KLIPY");
         TEXT.put("Search KLIPY...", "Maghanap sa KLIPY...");
         TEXT.put("Search emoji...", "Maghanap ng emoji...");
         TEXT.put("No emoji found", "Walang nahanap na emoji");

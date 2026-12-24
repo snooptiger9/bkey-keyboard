@@ -21,7 +21,6 @@ final class SwedishUi {
         TEXT.put("Pin", "Fäst");
         TEXT.put("Expand", "Visa mer");
         TEXT.put("Collapse", "Visa mindre");
-        TEXT.put("Powered by KLIPY", "Drivs av KLIPY");
         TEXT.put("Search KLIPY...", "Sök på KLIPY...");
         TEXT.put("Search emoji...", "Sök emoji...");
         TEXT.put("No emoji found", "Ingen emoji hittades");

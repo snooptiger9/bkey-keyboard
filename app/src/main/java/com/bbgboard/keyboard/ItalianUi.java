@@ -22,7 +22,6 @@ final class ItalianUi {
         TEXT.put("Pin", "Blocca");
         TEXT.put("Expand", "Espandi");
         TEXT.put("Collapse", "Comprimi");
-        TEXT.put("Powered by KLIPY", "Con tecnologia KLIPY");
         TEXT.put("Search KLIPY...", "Cerca su KLIPY...");
         TEXT.put("Search emoji...", "Cerca emoji...");
         TEXT.put("No emoji found", "Nessuna emoji trovata");

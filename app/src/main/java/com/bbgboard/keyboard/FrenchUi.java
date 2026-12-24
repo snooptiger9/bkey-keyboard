@@ -22,7 +22,6 @@ final class FrenchUi {
         TEXT.put("Pin", "Épingler");
         TEXT.put("Expand", "Développer");
         TEXT.put("Collapse", "Réduire");
-        TEXT.put("Powered by KLIPY", "Propulsé par KLIPY");
         TEXT.put("Search KLIPY...", "Rechercher sur KLIPY...");
         TEXT.put("Search emoji...", "Rechercher un emoji...");
         TEXT.put("No emoji found", "Aucun emoji trouvé");

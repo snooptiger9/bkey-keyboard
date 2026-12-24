@@ -21,7 +21,6 @@ final class UkrainianUi {
         TEXT.put("Pin", "Закріпити");
         TEXT.put("Expand", "Розгорнути");
         TEXT.put("Collapse", "Згорнути");
-        TEXT.put("Powered by KLIPY", "На основі KLIPY");
         TEXT.put("Search KLIPY...", "Пошук у KLIPY...");
         TEXT.put("Search emoji...", "Пошук емодзі...");
         TEXT.put("No emoji found", "Емодзі не знайдено");

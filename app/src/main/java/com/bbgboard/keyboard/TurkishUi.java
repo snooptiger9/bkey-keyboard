@@ -22,7 +22,6 @@ final class TurkishUi {
         TEXT.put("Pin", "Sabitle");
         TEXT.put("Expand", "Genişlet");
         TEXT.put("Collapse", "Daralt");
-        TEXT.put("Powered by KLIPY", "KLIPY tarafından desteklenmektedir");
         TEXT.put("Search KLIPY...", "KLIPY'de ara...");
         TEXT.put("Search emoji...", "Emoji ara...");
         TEXT.put("No emoji found", "Emoji bulunamadı");

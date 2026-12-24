@@ -23,7 +23,6 @@ final class BanglaUi {
         TEXT.put("Pin", "পিন করুন");
         TEXT.put("Expand", "প্রসারিত করুন");
         TEXT.put("Collapse", "সংকুচিত করুন");
-        TEXT.put("Powered by KLIPY", "KLIPY দ্বারা চালিত");
         TEXT.put("Search KLIPY...", "KLIPY-তে খুঁজুন...");
         TEXT.put("Search emoji...", "ইমোজি খুঁজুন...");
         TEXT.put("No emoji found", "কোনো ইমোজি পাওয়া যায়নি");

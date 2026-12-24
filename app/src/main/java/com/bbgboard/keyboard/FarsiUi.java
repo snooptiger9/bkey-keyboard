@@ -22,7 +22,6 @@ final class FarsiUi {
         TEXT.put("Pin", "سنجاق کردن");
         TEXT.put("Expand", "باز کردن");
         TEXT.put("Collapse", "بستن");
-        TEXT.put("Powered by KLIPY", "ارائه‌شده توسط KLIPY");
         TEXT.put("Search KLIPY...", "جست‌وجو در KLIPY...");
         TEXT.put("Search emoji...", "جست‌وجوی ایموجی...");
         TEXT.put("No emoji found", "ایموجی‌ای پیدا نشد");

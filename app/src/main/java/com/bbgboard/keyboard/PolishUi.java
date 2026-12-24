@@ -21,7 +21,6 @@ final class PolishUi {
         TEXT.put("Pin", "Przypnij");
         TEXT.put("Expand", "Rozwiń");
         TEXT.put("Collapse", "Zwiń");
-        TEXT.put("Powered by KLIPY", "Dostarczane przez KLIPY");
         TEXT.put("Search KLIPY...", "Szukaj w KLIPY...");
         TEXT.put("Search emoji...", "Szukaj emoji...");
         TEXT.put("No emoji found", "Nie znaleziono emoji");

@@ -21,7 +21,6 @@ final class CzechUi {
         TEXT.put("Pin", "Připnout");
         TEXT.put("Expand", "Rozbalit");
         TEXT.put("Collapse", "Sbalit");
-        TEXT.put("Powered by KLIPY", "Využívá KLIPY");
         TEXT.put("Search KLIPY...", "Hledat v KLIPY...");
         TEXT.put("Search emoji...", "Hledat emoji...");
         TEXT.put("No emoji found", "Žádné emoji nenalezeno");

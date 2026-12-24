@@ -21,7 +21,6 @@ final class SwahiliUi {
         TEXT.put("Pin", "Weka juu");
         TEXT.put("Expand", "Onyesha zaidi");
         TEXT.put("Collapse", "Onyesha kidogo");
-        TEXT.put("Powered by KLIPY", "Inaendeshwa na KLIPY");
         TEXT.put("Search KLIPY...", "Tafuta KLIPY...");
         TEXT.put("Search emoji...", "Tafuta emoji...");
         TEXT.put("No emoji found", "Hakuna emoji iliyopatikana");

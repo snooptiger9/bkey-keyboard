@@ -23,7 +23,6 @@ final class HindiUi {
         TEXT.put("Pin", "पिन करें");
         TEXT.put("Expand", "विस्तार करें");
         TEXT.put("Collapse", "छोटा करें");
-        TEXT.put("Powered by KLIPY", "KLIPY द्वारा संचालित");
         TEXT.put("Search KLIPY...", "KLIPY में खोजें...");
         TEXT.put("Search emoji...", "इमोजी खोजें...");
         TEXT.put("No emoji found", "कोई इमोजी नहीं मिला");

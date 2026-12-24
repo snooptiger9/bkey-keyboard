@@ -21,7 +21,6 @@ final class GreekUi {
         TEXT.put("Pin", "Καρφίτσωμα");
         TEXT.put("Expand", "Ανάπτυξη");
         TEXT.put("Collapse", "Σύμπτυξη");
-        TEXT.put("Powered by KLIPY", "Με την υποστήριξη του KLIPY");
         TEXT.put("Search KLIPY...", "Αναζήτηση στο KLIPY...");
         TEXT.put("Search emoji...", "Αναζήτηση emoji...");
         TEXT.put("No emoji found", "Δεν βρέθηκαν emoji");

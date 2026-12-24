@@ -21,7 +21,6 @@ final class MalayUi {
         TEXT.put("Pin", "Semat");
         TEXT.put("Expand", "Kembangkan");
         TEXT.put("Collapse", "Runtuhkan");
-        TEXT.put("Powered by KLIPY", "Dikuasakan oleh KLIPY");
         TEXT.put("Search KLIPY...", "Cari KLIPY...");
         TEXT.put("Search emoji...", "Cari emoji...");
         TEXT.put("No emoji found", "Tiada emoji ditemui");

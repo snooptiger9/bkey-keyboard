@@ -21,7 +21,6 @@ final class RomanianUi {
         TEXT.put("Pin", "Fixează");
         TEXT.put("Expand", "Extinde");
         TEXT.put("Collapse", "Restrânge");
-        TEXT.put("Powered by KLIPY", "Oferit de KLIPY");
         TEXT.put("Search KLIPY...", "Caută în KLIPY...");
         TEXT.put("Search emoji...", "Caută emoji...");
         TEXT.put("No emoji found", "Niciun emoji găsit");

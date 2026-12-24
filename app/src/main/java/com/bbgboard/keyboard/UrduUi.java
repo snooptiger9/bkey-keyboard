@@ -22,7 +22,6 @@ final class UrduUi {
         TEXT.put("Pin", "پن کریں");
         TEXT.put("Expand", "پھیلائیں");
         TEXT.put("Collapse", "چھوٹا کریں");
-        TEXT.put("Powered by KLIPY", "KLIPY کے تعاون سے");
         TEXT.put("Search KLIPY...", "KLIPY میں تلاش کریں...");
         TEXT.put("Search emoji...", "ایموجی تلاش کریں...");
         TEXT.put("No emoji found", "کوئی ایموجی نہیں ملا");

@@ -21,7 +21,6 @@ final class GermanUi {
         TEXT.put("Pin", "Anheften");
         TEXT.put("Expand", "Maximieren");
         TEXT.put("Collapse", "Minimieren");
-        TEXT.put("Powered by KLIPY", "Bereitgestellt von KLIPY");
         TEXT.put("Search KLIPY...", "In KLIPY suchen...");
         TEXT.put("Search emoji...", "Emoji suchen...");
         TEXT.put("No emoji found", "Kein Emoji gefunden");

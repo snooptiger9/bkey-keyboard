@@ -21,7 +21,6 @@ final class DutchUi {
         TEXT.put("Pin", "Vastzetten");
         TEXT.put("Expand", "Uitvouwen");
         TEXT.put("Collapse", "Samenvouwen");
-        TEXT.put("Powered by KLIPY", "Mogelijk gemaakt door KLIPY");
         TEXT.put("Search KLIPY...", "Zoeken in KLIPY...");
         TEXT.put("Search emoji...", "Emoji zoeken...");
         TEXT.put("No emoji found", "Geen emoji gevonden");

@@ -5484,7 +5484,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (kaomojiHeader != null) kaomojiHeader.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
         if (stickerHeader != null) stickerHeader.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(8), dp(5));
         if (gifTopBarView != null) gifTopBarView.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(12), dp(5));
-        if (klipyStickerTopBar != null) klipyStickerTopBar.setPadding(tablet ? edgeGap : dp(8), dp(5), tablet ? edgeGap : dp(12), dp(5));
         if (clipHeaderRow != null) {
             clipHeaderRow.setPadding(tablet ? edgeGap : dp(8), dp(6),
                     tablet ? edgeGap + dp(6) : dp(12), dp(6));
@@ -6882,7 +6881,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         TextView label = new TextView(this);
         gifAttributionLabel = label;
-        label.setText(uiText("مقدَّم من KLIPY", "Powered by KLIPY", "Ofrecido por KLIPY"));
+        label.setText("Powered by KLIPY");
         label.setTextColor((labelC() & 0x00FFFFFF) | 0xF2000000);
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
         label.setPadding(dp(6), 0, dp(6), 0);
@@ -6896,7 +6895,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifAttributionBar == null || gifAttributionLabel == null) return;
         boolean arabic = keyboardView == null || keyboardView.isRtlScript();
         gifAttributionBar.setGravity(Gravity.CENTER_VERTICAL | (arabic ? Gravity.RIGHT : Gravity.LEFT));
-        gifAttributionLabel.setText(uiText("مقدَّم من KLIPY", "Powered by KLIPY", "Ofrecido por KLIPY"));
+        gifAttributionLabel.setText("Powered by KLIPY");
         setKlipyCreditPrefix();
     }
 
@@ -6929,33 +6928,20 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return t;
     }
 
-    /** Puts the credit's words in the language shown: capitals in Latin letters, a bit larger in
-     *  other scripts, and right to left for Arabic, Persian and Urdu. */
+    /** The credit's words: "Powered by" in English for every language, as GIF services give
+     *  their marks, in small capitals before KLIPY's logo. */
     private void setKlipyCreditPrefix() {
-        String full = uiText("مقدَّم من KLIPY", "Powered by KLIPY", "Ofrecido por KLIPY");
-        int k = full.indexOf("KLIPY");
-        String before = k >= 0 ? full.substring(0, k).trim() : full.trim();
-        String after = k >= 0 ? full.substring(k + 5).trim() : "";
-        String words = before + after;
-        boolean latin = words.matches("[\\p{IsLatin}\\s.'-]*");
-        boolean rtl = words.matches(".*[\\u0590-\\u08FF].*");
-        java.util.Locale loc = keyboardView != null
-                ? java.util.Locale.forLanguageTag(keyboardView.getActiveLanguageCode().replace('_', '-'))
-                : java.util.Locale.ROOT;
         for (LinearLayout credit : klipyCredits) {
-            credit.setLayoutDirection(rtl ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
-            String[] parts = {before, after};
+            credit.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
             for (int n = 0; n < 2; n++) {
                 TextView t = (TextView) credit.getChildAt(n == 0 ? 0 : 2);
-                String text = latin ? parts[n].toUpperCase(loc) : parts[n];
+                String text = n == 0 ? "POWERED BY" : "";
                 t.setText(text);
                 t.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
-                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, latin ? 6.5f : 8.5f);
-                t.setLetterSpacing(latin ? 0.04f : 0f);
-                // Letters in other scripts reach above and below the font's line (Arabic and Urdu
-                // marks, Hindi and Bangla vowel signs), so those keep the font's padding.
-                t.setIncludeFontPadding(!latin);
-                t.setPaddingRelative(n == 1 ? dp(3) : 0, 0, n == 0 ? dp(3) : 0, 0);
+                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 6.5f);
+                t.setLetterSpacing(0.04f);
+                t.setIncludeFontPadding(false);
+                t.setPaddingRelative(0, 0, n == 0 ? dp(3) : 0, 0);
             }
         }
     }
@@ -7460,7 +7446,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             stickerSegment = new LinearLayout(this);
             stickerSegment.setOrientation(LinearLayout.HORIZONTAL);
             stickerSegment.setPadding(dp(3), dp(3), dp(3), dp(3));
-            stickerTabKlipy = stickerSectionTab(true);
+            stickerTabKlipy = klipyStickerTab();
             stickerTabMine = stickerSectionTab(false);
             stickerSegment.addView(stickerTabKlipy, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
             stickerSegment.addView(stickerTabMine, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
@@ -7506,7 +7492,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         fillStickerGrid();
         if (BuildConfig.GIF_ENABLED) {
             stickerSegment.setBackground(roundedBg(keyBgC(), 12));
-            if (klipyStickerTopBar != null) klipyStickerTopBar.setBackgroundColor(sugBarC());
             if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(keyBgC(), 12));
             if (klipyStickerSearchIcon != null) klipyStickerSearchIcon.setColors(labelC(), Color.TRANSPARENT);
             if (klipyStickerClearBtn != null) klipyStickerClearBtn.setTextColor(labelC());
@@ -7518,10 +7503,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     // ---- KLIPY's stickers (bkey Plus and Google Play) ----
 
     private LinearLayout stickerSegment;
-    private TextView stickerTabKlipy;
+    private View stickerTabKlipy;
     private TextView stickerTabMine;
     private LinearLayout klipyStickerSection;
-    private LinearLayout klipyStickerTopBar;
     private LinearLayout klipyStickerSearchPill;
     private ModernIconView klipyStickerSearchIcon;
     private TextView klipyStickerClearBtn;
@@ -7544,6 +7528,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return movingGridColumns(width, KLIPY_STICKER_COLUMNS, KLIPY_STICKER_PHONE_CELL_DP);
     }
 
+    /** The KLIPY section's tab: KLIPY's credit, in place of a separate row for it. */
+    private View klipyStickerTab() {
+        FrameLayout tab = new FrameLayout(this);
+        tab.addView(buildKlipyCredit(), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        tab.setContentDescription("Powered by KLIPY");
+        tab.setOnClickListener(v -> {
+            soundController.playKeyClick();
+            setStickerSection(true);
+        });
+        return tab;
+    }
+
     private TextView stickerSectionTab(boolean klipy) {
         TextView tab = new TextView(this);
         tab.setGravity(Gravity.CENTER);
@@ -7564,11 +7561,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void setStickerSection(boolean klipy) {
         if (!BuildConfig.GIF_ENABLED || klipyStickerSection == null) return;
         stickerKlipySection = klipy;
-        stickerTabKlipy.setText("KLIPY");
         stickerTabMine.setText(uiText("ملصقاتي", "My stickers", "Mis stickers"));
-        for (TextView tab : new TextView[]{stickerTabKlipy, stickerTabMine}) {
+        stickerTabMine.setTextColor(labelC());
+        for (View tab : new View[]{stickerTabKlipy, stickerTabMine}) {
             boolean on = (tab == stickerTabKlipy) == klipy;
-            tab.setTextColor(labelC());
             tab.setBackground(on ? roundedBg(pressedC(), 10) : null);
             tab.setAlpha(on ? 1f : 0.7f);
         }
@@ -7623,28 +7619,15 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return pill;
     }
 
-    /** The row with KLIPY's credit above the stickers. */
-    private static final int KLIPY_STICKER_CREDIT_ROW_DP = 30;
     /** The gap after a page's back button where a search button follows it. */
     private static final int PANEL_BACK_GAP_DP = 12;
 
-    /** KLIPY's credit on the right, then the stickers (the search is in the header). */
+    /** KLIPY's stickers (the search and the credit are in the header). */
     private View buildKlipyStickerSection() {
         LinearLayout section = new LinearLayout(this);
         section.setOrientation(LinearLayout.VERTICAL);
         section.setVisibility(View.GONE);
         klipyStickerSection = section;
-
-        LinearLayout top = new LinearLayout(this);
-        top.setOrientation(LinearLayout.HORIZONTAL);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        top.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        top.setPadding(dp(8), dp(5), dp(12), dp(5));
-        klipyStickerTopBar = top;
-        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        top.addView(buildKlipyCredit());
-        // Only KLIPY's credit is left in this row (the search moved up beside the back button).
-        section.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(KLIPY_STICKER_CREDIT_ROW_DP)));
 
         klipyStickerStatus = new TextView(this);
         klipyStickerStatus.setGravity(Gravity.CENTER);

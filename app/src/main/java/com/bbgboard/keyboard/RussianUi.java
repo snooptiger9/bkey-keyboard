@@ -21,7 +21,6 @@ final class RussianUi {
         TEXT.put("Pin", "Закрепить");
         TEXT.put("Expand", "Развернуть");
         TEXT.put("Collapse", "Свернуть");
-        TEXT.put("Powered by KLIPY", "Работает на KLIPY");
         TEXT.put("Search KLIPY...", "Поиск в KLIPY...");
         TEXT.put("Search emoji...", "Поиск эмодзи...");
         TEXT.put("No emoji found", "Эмодзи не найдены");

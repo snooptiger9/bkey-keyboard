@@ -21,7 +21,6 @@ final class IndonesianUi {
         TEXT.put("Pin", "Sematkan");
         TEXT.put("Expand", "Perluas");
         TEXT.put("Collapse", "Ciutkan");
-        TEXT.put("Powered by KLIPY", "Didukung oleh KLIPY");
         TEXT.put("Search KLIPY...", "Cari di KLIPY...");
         TEXT.put("Search emoji...", "Cari emoji...");
         TEXT.put("No emoji found", "Emoji tidak ditemukan");

@@ -24,7 +24,6 @@ final class PortugueseUi {
         TEXT.put("Pin", "Afixar");
         TEXT.put("Expand", "Expandir");
         TEXT.put("Collapse", "Reduzir");
-        TEXT.put("Powered by KLIPY", "Com tecnologia KLIPY");
         TEXT.put("Search KLIPY...", "Pesquisar no KLIPY...");
         TEXT.put("Search emoji...", "Pesquisar emoji...");
         TEXT.put("No emoji found", "Nenhum emoji encontrado");
