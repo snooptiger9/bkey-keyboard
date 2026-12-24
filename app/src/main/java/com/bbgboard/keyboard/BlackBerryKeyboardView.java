@@ -2368,6 +2368,8 @@ public class BlackBerryKeyboardView extends View {
         if (this.passwordFieldMode == enabled) return;
         this.passwordFieldMode = enabled;
         computeKeyBounds(getWidth());
+        // The number row for passwords makes the keyboard taller: measure it again.
+        requestLayout();
         invalidate();
     }
 

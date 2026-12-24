@@ -1859,6 +1859,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             inlineHasSuggestions = false;
             updateInlineStripVisibility();
             if (list == null || list.isEmpty()) return true;
+            // Only the password manager's pinned button (the key) is left once typing starts: it
+            // must not cover the words, so the bar keeps them, as Gboard does.
+            boolean anyUnpinned = false;
+            for (android.view.inputmethod.InlineSuggestion s : list) {
+                if (s.getInfo() == null || !s.getInfo().isPinned()) { anyUnpinned = true; break; }
+            }
+            if (!anyUnpinned) return true;
             String pkg = currentEditorPackage();
             if (inlineOwnerPackage == null || !isAutofillServicePackage(pkg)) inlineOwnerPackage = pkg;
             int barH = keyboardView != null ? Math.round(keyboardView.getSuggestionBarHeightPx()) : dp(40);
