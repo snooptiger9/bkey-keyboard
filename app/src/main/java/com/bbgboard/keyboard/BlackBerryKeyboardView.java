@@ -1969,13 +1969,23 @@ public class BlackBerryKeyboardView extends View {
         return stripAnimFrom + (stripAnimTo - stripAnimFrom) * (el / (float) stripAnimMs);
     }
 
+    /** The keyboard was built again in place of one already showing (a setting changed): its
+     *  tools are already on screen, so they appear without sliding in again. */
+    private boolean stripAnimSkipOnce = false;
+
+    public void showToolsWithoutAnimationOnce() {
+        stripAnimSkipOnce = true;
+    }
+
     /** Moves the tools toward {@code to} from wherever they are now; jumps when the bar isn't on screen
      *  or the toolbar animation is switched off. */
     private void animateStripTools(float to) {
         long now = SystemClock.uptimeMillis();
         float from = stripToolsAnim(now);
         stripAnimTo = to;
-        if (!isShown() || from == to || !prefs.isToolbarAnimationEnabled()) {
+        boolean jump = stripAnimSkipOnce;
+        stripAnimSkipOnce = false;
+        if (jump || !isShown() || from == to || !prefs.isToolbarAnimationEnabled()) {
             stripAnimStart = -1L;
             return;
         }
@@ -3536,6 +3546,14 @@ public class BlackBerryKeyboardView extends View {
     }
 
     private static final float KEYS_LIFT_DP = 1.1f;
+
+    /** A keyboard built to replace one on screen keeps its gap over the gesture zone until
+     *  the window's insets reach it. */
+    public void takeBottomGapFrom(BlackBerryKeyboardView old) {
+        if (old == null) return;
+        bottomSafeDp = old.bottomSafeDp;
+        gestureInsideDp = old.gestureInsideDp;
+    }
 
     @Override
     public android.view.WindowInsets onApplyWindowInsets(android.view.WindowInsets insets) {

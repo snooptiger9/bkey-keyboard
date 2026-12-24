@@ -208,7 +208,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void reloadInputViewForSettings() {
         if (keyboardView == null || !isInputViewShown()) return;
         EditorInfo info = getCurrentInputEditorInfo();
+        // The new keyboard starts with the old one's room for the navigation bar, so it has the
+        // same height from its first frame instead of growing once its insets arrive.
+        BlackBerryKeyboardView oldView = keyboardView;
+        FrameLayout oldRoot = rootContainer;
         View view = onCreateInputView();
+        if (oldRoot != null) {
+            rootContainer.setPadding(oldRoot.getPaddingLeft(), oldRoot.getPaddingTop(),
+                    oldRoot.getPaddingRight(), oldRoot.getPaddingBottom());
+        }
+        keyboardView.takeBottomGapFrom(oldView);
+        keyboardView.showToolsWithoutAnimationOnce();
+        // and shows the bar as the old one did (its tools), not words for a moment.
+        if (oldView != null && oldView.isToolbarIdleMode()) keyboardView.setToolbarIdleMode(true);
         setInputView(view);
         // The window itself doesn't change, so Android doesn't send its insets to the new view:
         // ask for them, or the keys sit down under the navigation bar until something else
