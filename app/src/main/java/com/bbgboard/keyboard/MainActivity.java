@@ -4791,8 +4791,8 @@ public class MainActivity extends Activity {
 
         addGroup(root, tr("شريط الأدوات", "Toolbar"), createSwitchTile(
                 tr("أنميشن أيقونات شريط الأدوات", "Toolbar icons animation"),
-                tr("الأيقونات تدخل زر القائمة مع الاقتراحات وترجع بعدها",
-                        "Icons tuck into the menu button for suggestions, then return"),
+                tr("الأيقونات تنزل وتختفي مع الاقتراحات وترجع بعدها",
+                        "Icons slide down and hide for suggestions, then return"),
                 prefs.isToolbarAnimationEnabled(),
                 checked -> prefs.setToolbarAnimationEnabled(checked)
         ));
