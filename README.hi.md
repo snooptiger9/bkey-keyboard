@@ -174,16 +174,16 @@
 
 > **केवल आधिकारिक स्रोत:** bkey केवल इस रिपॉज़िटरी के Releases, Google Play, IzzyOnDroid और APKPure पर प्रकाशित होता है। कहीं और की कॉपी, जिसमें fork से बने बदले हुए संस्करण भी शामिल हैं, आधिकारिक नहीं हैं और असुरक्षित हो सकती हैं।
 
-दो संस्करण: जो आपके लिए बेहतर हो वह चुनें:
+तीन संस्करण: जो आपके लिए बेहतर हो वह चुनें:
 
-| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey<br><sub>(अनुशंसित)</sub> | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
-|---|:---:|:---:|
-| <sub>Play Protect चेतावनी के बिना इंस्टॉल होता है</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[देखें गोपनीयता और सुरक्षा](#hi-privacy)</sub> |
-| <sub>GIF खोज और छवि/स्टिकर पेस्ट</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>इन-ऐप अपडेट जाँच</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>सत्यापन कोड (OTP) सुझाव</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(वैकल्पिक, डिफ़ॉल्ट रूप से बंद)</sub> |
-| <sub>क्लिपबोर्ड में स्क्रीनशॉट</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>कॉपी किए टेक्स्ट का सुझाव</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey | <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> Google Play के लिए bkey | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
+|---|:---:|:---:|:---:|
+| <sub>Play Protect चेतावनी के बिना इंस्टॉल होता है</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |  | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[देखें गोपनीयता और सुरक्षा](#hi-privacy)</sub> |
+| <sub>GIF खोज और छवि/स्टिकर पेस्ट</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>इन-ऐप अपडेट जाँच</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>सत्यापन कोड (OTP) सुझाव</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(वैकल्पिक, डिफ़ॉल्ट रूप से बंद)</sub> |
+| <sub>क्लिपबोर्ड में स्क्रीनशॉट</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>कॉपी किए टेक्स्ट का सुझाव</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
 | संस्करण | इसमें क्या है | डाउनलोड |
 |---|---|---|

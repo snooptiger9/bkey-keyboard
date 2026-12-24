@@ -194,18 +194,18 @@
 
 > **المصادر الرسمية فقط:** bkey ينشر فقط في صفحة Releases بهذا المستودع، وGoogle Play، وIzzyOnDroid، وAPKPure. أي نسخة من مكان ثاني، ومنها النسخ المعدّلة من مستودعات منسوخة (fork)، غير رسمية وممكن تكون غير آمنة.
 
-نسختين — اختر اللي تناسبك:
+ثلاث نسخ — اختر اللي تناسبك:
 
 <div dir="rtl">
 
-| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey<br><sub>(موصى بها)</sub> | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey Plus |
-|---|:---:|:---:|
-| <sub>تتثبت بدون أي تحذير من Play Protect</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[شوف الخصوصية والأمان](#ar-privacy)</sub> |
-| <sub>بحث GIF ولصق الصور/الستيكرات</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>تحديث تلقائي من داخل التطبيق</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>اقتراح رمز التحقق (OTP)</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(اختياري، معطّل افتراضياً)</sub> |
-| <sub>حفظ لقطة الشاشة بالحافظة</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>اقتراح آخر نص منسوخ</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey | <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey من Google Play | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey Plus |
+|---|:---:|:---:|:---:|
+| <sub>تتثبت بدون أي تحذير من Play Protect</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |  | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[شوف الخصوصية والأمان](#ar-privacy)</sub> |
+| <sub>بحث GIF ولصق الصور/الستيكرات</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>تحديث تلقائي من داخل التطبيق</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>اقتراح رمز التحقق (OTP)</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(اختياري، معطّل افتراضياً)</sub> |
+| <sub>حفظ لقطة الشاشة بالحافظة</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>اقتراح آخر نص منسوخ</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
 </div>
 

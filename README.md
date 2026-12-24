@@ -179,16 +179,16 @@ tailored experience for each.
 
 > **Official sources only:** bkey is published only on this repository's Releases, Google Play, IzzyOnDroid and APKPure. Copies anywhere else, including modified versions from forks, are not official and may be unsafe.
 
-Two builds — pick the one that fits you:
+Three builds — pick the one that fits you:
 
-| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey<br><sub>(recommended)</sub> | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
-|---|:---:|:---:|
-| <sub>Installs with no Play Protect warning</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[see Privacy & security](#en-privacy)</sub> |
-| <sub>GIF search & image/sticker pasting</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>In-app update checker</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>Verification-code (OTP) suggestions</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(optional, off by default)</sub> |
-| <sub>Screenshot-to-clipboard</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
-| <sub>Copied-text suggestion</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey | <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> bkey for Google Play | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
+|---|:---:|:---:|:---:|
+| <sub>Installs with no Play Protect warning</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |  | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[see Privacy & security](#en-privacy)</sub> |
+| <sub>GIF search & image/sticker pasting</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>In-app update checker</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Verification-code (OTP) suggestions</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(optional, off by default)</sub> |
+| <sub>Screenshot-to-clipboard</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
+| <sub>Copied-text suggestion</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 
 | Build | What it has | Download |
 |---|---|---|
