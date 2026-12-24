@@ -195,6 +195,23 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private static final java.util.Set<String> APPEARANCE_PREF_KEYS = new java.util.HashSet<>(java.util.Arrays.asList(
             "theme_mode", "theme_follow_system", "keyboard_style", "key_font", "enter_color",
             "key_font_scale", "keyboard_scale", "suggestion_bar_scale", "suggestion_text_level"));
+    /** Settings that change which keys, tabs or buttons the keyboard is built with. */
+    private static final java.util.Set<String> RELOAD_VIEW_PREF_KEYS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "number_row_enabled", "number_row_for_passwords", "symbol_hints", "show_number_hints",
+            "words_on_keys", "always_uppercase_keycaps_en", "arabic_indic_digits", "voice_button_enabled",
+            "gif_tab_enabled", "sticker_tab_enabled", "clip_chip_enabled", "clip_mail_button",
+            "clip_phone_button", "screenshot_clip_enabled"));
+
+    private final Runnable reloadInputViewRunnable = this::reloadInputViewForSettings;
+
+    /** Builds the open keyboard again with the current settings, keeping the field it types in. */
+    private void reloadInputViewForSettings() {
+        if (keyboardView == null || !isInputViewShown()) return;
+        EditorInfo info = getCurrentInputEditorInfo();
+        setInputView(onCreateInputView());
+        if (info != null) onStartInputView(info, true);
+    }
+
     private final SharedPreferences.OnSharedPreferenceChangeListener appearanceChangeListener = (sp, key) -> {
         if ("multilingual_pair".equals(key)) {
             // Typing in two languages turned on/off or changed in Settings: applies at once.
@@ -224,6 +241,20 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     refreshPredictions();
                 }
             });
+            return;
+        }
+        if ("one_handed_mode".equals(key)) {
+            // Changed in Settings: the open keyboard moves at once (the tool applies it itself).
+            if (keyboardView != null) keyboardView.post(this::applyOneHandedMode);
+            return;
+        }
+        if (key != null && RELOAD_VIEW_PREF_KEYS.contains(key)) {
+            // Settings that change which keys, tabs or buttons the keyboard has: the open keyboard
+            // is built again, as when the screen turns, so the change shows at once.
+            if (keyboardView != null) {
+                keyboardView.removeCallbacks(reloadInputViewRunnable);
+                keyboardView.postDelayed(reloadInputViewRunnable, 120);
+            }
             return;
         }
         if (key == null || !APPEARANCE_PREF_KEYS.contains(key)) return;
