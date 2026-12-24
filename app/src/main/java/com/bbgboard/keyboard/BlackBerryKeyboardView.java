@@ -775,6 +775,20 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
+    /** The best word in the bar: the key font at weight 600 (bold before Android 9). A font
+     *  heavier than regular has no heavier face in its file, so it is drawn a little bolder. */
+    private void setTopSuggestionTypeface(Typeface base) {
+        int weight = android.os.Build.VERSION.SDK_INT >= 28 && base != null ? base.getWeight() : 400;
+        if (weight > 400) {
+            sugPrimaryTextPaint.setTypeface(base);
+            sugPrimaryTextPaint.setFakeBoldText(true);
+        } else {
+            sugPrimaryTextPaint.setTypeface(android.os.Build.VERSION.SDK_INT >= 28
+                    ? Typeface.create(base, 600, false) : Typeface.create(base, Typeface.BOLD));
+            sugPrimaryTextPaint.setFakeBoldText(false);
+        }
+    }
+
     private Typeface popupTypefaceFor(int fontId) {
         return loadKeyTypeface(getContext(), fontId);
     }
@@ -789,7 +803,7 @@ public class BlackBerryKeyboardView extends View {
         mainTextPaint.setTextAlign(Paint.Align.CENTER);
         mainTextPaint.setTypeface(loadKeyTypeface(context, prefs.getKeyFont()));
         sugTextPaint.setTypeface(mainTextPaint.getTypeface());
-        sugPrimaryTextPaint.setTypeface(Typeface.create(mainTextPaint.getTypeface(), Typeface.BOLD));
+        setTopSuggestionTypeface(mainTextPaint.getTypeface());
 
         subTextPaint.setTextAlign(Paint.Align.RIGHT);
 
@@ -916,7 +930,7 @@ public class BlackBerryKeyboardView extends View {
         mainTextPaint.setTypeface(loadKeyTypeface(getContext(), prefs.getKeyFont()));
         modeLabelScales.clear();
         sugTextPaint.setTypeface(mainTextPaint.getTypeface());
-        sugPrimaryTextPaint.setTypeface(Typeface.create(mainTextPaint.getTypeface(), Typeface.BOLD));
+        setTopSuggestionTypeface(mainTextPaint.getTypeface());
         popupTextPaint.setTypeface(popupTypefaceFor(prefs.getKeyFont()));
         applyLanguageMode();
 
