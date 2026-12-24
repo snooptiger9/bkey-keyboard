@@ -1014,6 +1014,13 @@ public class KeyboardPreferences {
         }
     }
 
+    /** True once, the first time asked after this version is installed: the picture cache is to be emptied. */
+    public boolean takeImageCacheReset() {
+        if (prefs.getBoolean("image_cache_reset_v1", false)) return false;
+        prefs.edit().putBoolean("image_cache_reset_v1", true).apply();
+        return true;
+    }
+
     public boolean isNumberRowForPasswords() {
         return prefs.getBoolean("number_row_for_passwords", true);
     }

@@ -101,6 +101,9 @@ public class SoundController {
             if (!cacheDir.exists()) {
                 cacheDir.mkdirs();
             }
+            // Sounds drawn by earlier versions (or for another sample rate) are never read again.
+            File[] old = context.getCacheDir().listFiles((d, name) -> name.startsWith("bb_sounds_") && !name.equals(cacheDir.getName()));
+            if (old != null) for (File dir : old) deleteTree(dir);
 
             final int[] ids = {0, 1, 2, 3, 4, 6, 7, 8, 9, 10};
             final String[] tapNames = {"tap_bb_classic.wav", "tap_bb_q10.wav", "tap_gboard_pop.wav", "tap_mech_switch.wav",
@@ -658,5 +661,11 @@ public class SoundController {
 
     public static String getSwipeProfileDisplayName(int swipeProfile) {
         return localized(getSwipeProfileDisplayNameAr(swipeProfile));
+    }
+
+    private static void deleteTree(File f) {
+        File[] children = f.listFiles();
+        if (children != null) for (File c : children) deleteTree(c);
+        f.delete();
     }
 }

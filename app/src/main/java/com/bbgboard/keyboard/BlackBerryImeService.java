@@ -932,6 +932,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         activeInstance = this;
         lastOrientation = getResources().getConfiguration().orientation;
         keyboardPrefs = new KeyboardPreferences(this);
+        // Once, after the update: empty the picture cache, so files earlier versions left in its
+        // folder without a record (never trimmed) go too; it fills again as pictures are shown.
+        if (keyboardPrefs.takeImageCacheReset()) {
+            ioExecutor.execute(() -> {
+                try {
+                    Glide.get(this).clearDiskCache();
+                } catch (Exception e) {
+                    AppLogger.log("BlackBerryImeService", "onCreate() clearDiskCache", e);
+                }
+            });
+        }
         keyboardPrefs.autoSetupLanguagesOnFirstRun(this);
         keyboardPrefs.registerChangeListener(appearanceChangeListener);
         ImeSubtypes.sync(this, keyboardPrefs.getEnabledLanguages());
@@ -6681,6 +6692,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifLastQuery = null;
         gifGrid.setOrientation(LinearLayout.VERTICAL);
         gifGrid.setPadding(dp(2), dp(4), dp(2), dp(56));
+        // New tiles (a tab, a search, a further page) get their pictures once they have a place.
+        gifGrid.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> loadNearTiles(gifScroll));
         gifScroll.addView(gifGrid);
         gifCol.addView(gifScroll);
 
@@ -6695,6 +6708,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 Math.round(43.5f * getResources().getDisplayMetrics().density), Gravity.BOTTOM));
         gifScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> {
             slideEmojiBar(v, sy - oy);
+            loadNearTiles(gifScroll);
             if (nearScrollEnd(gifScroll)) loadMoreGifs();
         });
         selectEmojiBarTab(false);
@@ -7752,11 +7766,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         klipyStickerScroll.setVerticalScrollBarEnabled(false);
         klipyStickerScroll.setOnScrollChangeListener((v, sx, sy, ox, oy) -> {
             slideEmojiBar(v, sy - oy);
+            loadNearTiles(klipyStickerScroll);
             if (nearScrollEnd(klipyStickerScroll)) loadMoreKlipyStickers();
         });
         klipyStickerList = new LinearLayout(this);
         klipyStickerList.setOrientation(LinearLayout.VERTICAL);
         klipyStickerList.setPadding(dp(6), dp(2), dp(6), dp(56));
+        klipyStickerList.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> loadNearTiles(klipyStickerScroll));
         klipyStickerScroll.addView(klipyStickerList);
         section.addView(klipyStickerScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         return section;
@@ -7809,7 +7825,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private void loadMoreKlipyStickers() {
         if (klipyStickerLoadingMore || !klipyStickerHasMore || klipyStickerMainGrid == null
-                || klipyStickerResults == null || !stickerKlipySection) return;
+                || klipyStickerResults == null || !stickerKlipySection || klipyStickerPage >= KLIPY_MAX_PAGES) return;
         klipyStickerLoadingMore = true;
         final int gen = klipyStickerGen;
         final int page = klipyStickerPage + 1;
@@ -7908,13 +7924,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp.width = cell;
             lp.height = cell;
             iv.setLayoutParams(lp);
-            try {
-                Glide.with(this).load(st.previewUrl)
-                        .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(160))
-                        .into(iv);
-            } catch (Exception e) {
-                AppLogger.log("BlackBerryImeService", "buildKlipyStickerGrid()", e);
-            }
+            iv.setTag(new MovingTile(st.previewUrl));
             iv.setOnClickListener(v -> sendKlipySticker(st));
             if (isRecent) {
                 iv.setOnLongClickListener(v -> {
@@ -8593,6 +8603,53 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** The trending or search grid that further pages are added to (null on the recent tab). */
     private LinearLayout gifMainGrid;
 
+    /** A GIF or sticker tile's picture, loaded only while the tile is on or near the screen. */
+    private static final class MovingTile {
+        final String url;
+        boolean loaded;
+        MovingTile(String url) { this.url = url; }
+    }
+
+    /**
+     * Loads the pictures of tiles on the screen and a screen above and below it, and lets go of
+     * the rest, as a recycling list does: however far the grid grows, only about three screens
+     * of moving pictures are decoded and playing at a time.
+     */
+    private void loadNearTiles(ScrollView scroll) {
+        if (scroll == null || scroll.getChildCount() == 0 || scroll.getHeight() == 0) return;
+        int h = scroll.getHeight();
+        loadNearTiles(scroll.getChildAt(0), 0, scroll.getScrollY() - h, scroll.getScrollY() + 2 * h);
+    }
+
+    private void loadNearTiles(View v, int y, int from, int to) {
+        Object tag = v.getTag();
+        if (tag instanceof MovingTile) {
+            MovingTile tile = (MovingTile) tag;
+            boolean near = y + v.getHeight() > from && y < to;
+            if (near == tile.loaded) return;
+            tile.loaded = near;
+            try {
+                if (near) {
+                    Glide.with(this).load(tile.url)
+                            .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(160))
+                            .into((ImageView) v);
+                } else {
+                    Glide.with(this).clear(v);
+                }
+            } catch (Exception e) {
+                AppLogger.log("BlackBerryImeService", "loadNearTiles()", e);
+            }
+            return;
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                View c = g.getChildAt(i);
+                loadNearTiles(c, y + c.getTop(), from, to);
+            }
+        }
+    }
+
     /** The scroll is within about a screen of its content's end. */
     private boolean nearScrollEnd(ScrollView scroll) {
         if (scroll == null || scroll.getChildCount() == 0) return false;
@@ -8600,8 +8657,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return left < Math.max(dp(300), scroll.getHeight());
     }
 
+    /** Pages of GIFs or stickers one grid grows to (KLIPY's 50 each): enough to browse, and the
+     *  grid stays light to scroll. */
+    private static final int KLIPY_MAX_PAGES = 3;
+
     private void loadMoreGifs() {
-        if (gifLoadingMore || !gifHasMore || gifMainGrid == null || gifTab == GIF_TAB_RECENT || gifLastQuery == null) return;
+        if (gifLoadingMore || !gifHasMore || gifMainGrid == null || gifTab == GIF_TAB_RECENT || gifLastQuery == null
+                || gifPage >= KLIPY_MAX_PAGES) return;
         gifLoadingMore = true;
         final int gen = gifGen;
         final int page = gifPage + 1;
@@ -8874,13 +8936,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             iv.setLayoutParams(lp);
             iv.setBackground(roundedBg(sugBarC(), 6));
             iv.setClipToOutline(true);
-            try {
-                Glide.with(this).load(gif.previewUrl)
-                        .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(160))
-                        .into(iv);
-            } catch (Exception e) {
-                AppLogger.log("BlackBerryImeService", "buildGifRow()", e);
-            }
+            iv.setTag(new MovingTile(gif.previewUrl));
             iv.setOnClickListener(v -> {
                 keyboardPrefs.recordUsedGif(gif.previewUrl, gif.fullUrl, gif.width, gif.height);
                 sendGif(gif.fullUrl);
