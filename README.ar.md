@@ -23,7 +23,7 @@
 [![IzzyOnDroid](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapt.izzysoft.de%2Ffdroid%2Fapi%2Fv1%2Fshield%2Fcom.snooptiger9.bkey&query=%24.message&prefix=v&label=IzzyOnDroid&color=64748B)](https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
-<p align="center"><b>bkey</b> (الموصى به)<br><sub>بدون إنترنت: لا شيء مما تكتبه يمكن أن يخرج من جوالك. من IzzyOnDroid أو GitHub</sub></p>
+<p align="center"><b>bkey</b><br><sub>بدون إنترنت: لا شيء مما تكتبه يمكن أن يخرج من جوالك. من IzzyOnDroid أو GitHub</sub></p>
 
 <p align="center">
 <a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="احصل على bkey من IzzyOnDroid" height="56"></a>

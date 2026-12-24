@@ -27,7 +27,7 @@
 
 </div>
 
-<p align="center"><b>bkey</b> (recommended)<br><sub>No internet: nothing you type can leave your phone. IzzyOnDroid and GitHub</sub></p>
+<p align="center"><b>bkey</b><br><sub>No internet: nothing you type can leave your phone. IzzyOnDroid and GitHub</sub></p>
 
 <p align="center">
 <a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="Get bkey on IzzyOnDroid" height="56"></a>

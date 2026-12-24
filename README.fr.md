@@ -23,7 +23,7 @@
 [![IzzyOnDroid](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapt.izzysoft.de%2Ffdroid%2Fapi%2Fv1%2Fshield%2Fcom.snooptiger9.bkey&query=%24.message&prefix=v&label=IzzyOnDroid&color=64748B)](https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
-<p align="center"><b>bkey</b> (recommandé)<br><sub>Sans internet : rien de ce que vous tapez ne peut quitter votre téléphone. Sur IzzyOnDroid et GitHub</sub></p>
+<p align="center"><b>bkey</b><br><sub>Sans internet : rien de ce que vous tapez ne peut quitter votre téléphone. Sur IzzyOnDroid et GitHub</sub></p>
 
 <p align="center">
 <a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izzyondroid_badge.png" alt="Obtenir bkey sur IzzyOnDroid" height="56"></a>
