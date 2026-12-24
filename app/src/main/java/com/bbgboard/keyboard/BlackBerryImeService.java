@@ -6563,7 +6563,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         });
         gifSearchRow.addView(gifSearchClearBtn);
         LinearLayout.LayoutParams lpGifBack = new LinearLayout.LayoutParams(dp(34), dp(34));
-        lpGifBack.rightMargin = dp(6);
+        lpGifBack.rightMargin = dp(PANEL_BACK_GAP_DP);
         gifTopBar.addView(panelBackButton(), lpGifBack);
         gifTopBar.addView(gifSearchRow);
         gifTopBar.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
@@ -7432,7 +7432,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             showKeyboardMain();
         });
         LinearLayout.LayoutParams lpBack = new LinearLayout.LayoutParams(dp(34), dp(34));
-        lpBack.rightMargin = dp(10);
+        // With KLIPY's search next to it, a wider gap so a quick tap doesn't land on the wrong one.
+        lpBack.rightMargin = dp(BuildConfig.GIF_ENABLED ? PANEL_BACK_GAP_DP : 10);
         header.addView(stickerBackBtn, lpBack);
         // The stickers icon before the title, sized and dimmed like the clipboard's.
         stickerTitleIcon = new ModernIconView(this, ModernIconView.ICON_STICKER,
@@ -7457,6 +7458,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             stickerTabMine = stickerSectionTab(false);
             stickerSegment.addView(stickerTabKlipy, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
             stickerSegment.addView(stickerTabMine, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+            // KLIPY's search sits between the back button and the two sections.
+            LinearLayout.LayoutParams lpSearch = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+            lpSearch.rightMargin = dp(8);
+            header.addView(buildKlipyStickerSearchPill(), lpSearch);
             header.addView(stickerSegment, new LinearLayout.LayoutParams(0, dp(34), 1f));
         }
         panel.addView(header);
@@ -7562,6 +7567,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             tab.setAlpha(on ? 1f : 0.7f);
         }
         klipyStickerSection.setVisibility(klipy ? View.VISIBLE : View.GONE);
+        // Kept in its place in "My stickers", so the two sections don't move.
+        if (klipyStickerSearchPill != null) klipyStickerSearchPill.setVisibility(klipy ? View.VISIBLE : View.INVISIBLE);
         stickerScroll.setVisibility(klipy ? View.GONE : View.VISIBLE);
         if (klipy) {
             updateKlipyStickerSearchPill();
@@ -7574,19 +7581,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         showEmojiBar();
     }
 
-    /** Laid out like the GIF tab: the search button on the left, KLIPY's credit on the right, then the stickers. */
-    private View buildKlipyStickerSection() {
-        LinearLayout section = new LinearLayout(this);
-        section.setOrientation(LinearLayout.VERTICAL);
-        section.setVisibility(View.GONE);
-        klipyStickerSection = section;
-
-        LinearLayout top = new LinearLayout(this);
-        top.setOrientation(LinearLayout.HORIZONTAL);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        top.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        top.setPadding(dp(8), dp(5), dp(12), dp(5));
-        klipyStickerTopBar = top;
+    /** KLIPY's sticker search, in the stickers header between the back button and the sections. */
+    private View buildKlipyStickerSearchPill() {
         LinearLayout pill = new LinearLayout(this);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER);
@@ -7618,10 +7614,31 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             applySearchBarMode();
             openGifSearchKeyboard();
         });
-        top.addView(pill, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
+        return pill;
+    }
+
+    /** The row with KLIPY's credit above the stickers. */
+    private static final int KLIPY_STICKER_CREDIT_ROW_DP = 30;
+    /** The gap after a page's back button where a search button follows it. */
+    private static final int PANEL_BACK_GAP_DP = 12;
+
+    /** KLIPY's credit on the right, then the stickers (the search is in the header). */
+    private View buildKlipyStickerSection() {
+        LinearLayout section = new LinearLayout(this);
+        section.setOrientation(LinearLayout.VERTICAL);
+        section.setVisibility(View.GONE);
+        klipyStickerSection = section;
+
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        top.setPadding(dp(8), dp(5), dp(12), dp(5));
+        klipyStickerTopBar = top;
         top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
         top.addView(buildKlipyCredit());
-        section.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)));
+        // Only KLIPY's credit is left in this row (the search moved up beside the back button).
+        section.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(KLIPY_STICKER_CREDIT_ROW_DP)));
 
         klipyStickerStatus = new TextView(this);
         klipyStickerStatus.setGravity(Gravity.CENTER);
