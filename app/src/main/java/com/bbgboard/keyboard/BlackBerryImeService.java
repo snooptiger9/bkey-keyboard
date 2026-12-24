@@ -1863,7 +1863,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (inlineOwnerPackage == null || !isAutofillServicePackage(pkg)) inlineOwnerPackage = pkg;
             int barH = keyboardView != null ? Math.round(keyboardView.getSuggestionBarHeightPx()) : dp(40);
             if (barH <= 0) barH = dp(40);
-            final android.util.Size size = new android.util.Size(dp(190), barH);
+            // A little narrower than before and clear of the bar's top and bottom edges (as on
+            // Gboard), never below the smallest size asked for in the request.
+            int chipH = Math.max(Math.min(barH, dp(30)), barH - dp(12));
+            final android.util.Size size = new android.util.Size(dp(160), chipH);
             for (android.view.inputmethod.InlineSuggestion suggestion : list) {
                 suggestion.inflate(this, size, getMainExecutor(), view -> {
                     if (view == null || gen != inlineGen || inlineStripRow == null) return;
