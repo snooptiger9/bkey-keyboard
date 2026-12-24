@@ -2949,11 +2949,17 @@ public class PredictionEngine {
         // decides.
         // Two words typed without the space ("thisis"): offered as a suggestion, never swapped
         // for a near word ("thesis").
-        if (!isArabic && missingSpaceSplit(wordLower) != null) return null;
+        Object[] split = isArabic ? null : bestMissingSpaceSplit(wordLower);
+        if (split != null && (isArabic || taps == null || !wordLower.equals(tapsWord))) return null;
         if (isArabic || taps == null || !wordLower.equals(tapsWord)) return countNearCorrection(wordLower, isArabic, strong);
         List<NearMiss> ranked = nearMisses(wordLower);
         if (ranked.isEmpty()) return null;
         String top = ranked.get(0).word;
+        // ...unless the touches show a plain one-letter slip that is clearly more likely than the
+        // two words ("goid" is "good", not "go id"), as LatinIME weighs a missing space like any
+        // other edit. Otherwise the split stays a suggestion and nothing is changed.
+        if (split != null && !(ranked.get(0).dist == 1 && ranked.get(0).slipLikely
+                && ranked.get(0).p > (Double) split[1])) return null;
         // 3-letter words are too ambiguous for silent correction: only fix a letter swap or a
         // slip onto a neighbouring key (Latin QWERTY); everything else stays a suggestion.
         if (wordLower.length() == 3) {
@@ -3095,6 +3101,12 @@ public class PredictionEngine {
      * the letters are a word themselves or no such split exists.
      */
     private String missingSpaceSplit(String typedFolded) {
+        Object[] best = bestMissingSpaceSplit(typedFolded);
+        return best == null ? null : (String) best[0];
+    }
+
+    /** The missing-space split and its likelihood (the two words' priors multiplied), or null. */
+    private Object[] bestMissingSpaceSplit(String typedFolded) {
         if (typedFolded.length() < 3 || typedFolded.length() > 24) return null;
         // Composed scripts, and languages that join words into one on purpose (Haustür).
         if (latinIsHindi || latinIsUrdu || latinIsBangla || latinIsGerman || latinIsDutch || latinIsSwedish) return null;
@@ -3118,7 +3130,7 @@ public class PredictionEngine {
                 best = wa + " " + wb;
             }
         }
-        return best;
+        return best == null ? null : new Object[]{best, bestP};
     }
 
     /** Two letters at least, except English "a" and "I". */
@@ -3231,6 +3243,16 @@ public class PredictionEngine {
                 m.slipLikely = false;
                 m.prior *= FAR_KEY;
             }
+            if (m.dist == 2 || (m.dist == 1 && fold(m.word).length() < typedFolded.length())) {
+                // A two-letter change, or a letter typed too many: each changed letter, and each
+                // extra letter, counts as a slip only when its touch landed near the key it
+                // stands for (LatinIME's proximity, for every kind of edit).
+                double t = tapEditLikelihood(typedFolded, fold(m.word));
+                if (t < 1.0) {
+                    m.slipLikely = false;
+                    m.prior *= t;
+                }
+            }
             m.p = m.prior * (m.dist == 1 ? 1.0 : TWO_EDITS) * (m.boost / 1000.0);
             Integer seen = next == null ? null : next.get(m.word);
             if (seen == null && next != null) seen = next.get(normalize(m.word));
@@ -3242,6 +3264,63 @@ public class PredictionEngine {
             return c != 0 ? c : x.word.compareTo(y.word);
         });
         return out;
+    }
+
+    /**
+     * How likely the touches make it that the typed word was meant as the candidate: the best
+     * letter-by-letter alignment of the two, where a changed letter whose touch was far from the
+     * candidate letter's key, or an extra typed letter whose touch was far from the keys of the
+     * letters beside it, counts x0.1 (FAR_KEY); everything else counts 1. 1 when the touches are
+     * not known for this word.
+     */
+    private double tapEditLikelihood(String typed, String cand) {
+        if (taps == null || !typed.equals(tapsWord)) return 1.0;
+        int n = typed.length(), k = cand.length();
+        // Among the alignments with the fewest edits (the edit distance), the fewest far touches:
+        // cost = edits * 16 + far touches, so fewer edits always wins.
+        int inf = 1 << 20;
+        int[][] cost = new int[n + 1][k + 1];
+        for (int[] row : cost) java.util.Arrays.fill(row, inf);
+        cost[0][0] = 0;
+        for (int i = 0; i <= n; i++) {
+            for (int j = 0; j <= k; j++) {
+                int cur = cost[i][j];
+                if (cur >= inf) continue;
+                if (i < n && j < k) {
+                    char a = typed.charAt(i), b = cand.charAt(j);
+                    // the same letter, or one changed for another
+                    int c = a == b ? 0 : 16 + (nearTouch(i, b) || soundAlike(a, b) ? 0 : 1);
+                    if (cur + c < cost[i + 1][j + 1]) cost[i + 1][j + 1] = cur + c;
+                    // two letters swapped
+                    if (i + 1 < n && j + 1 < k && a != b && a == cand.charAt(j + 1) && typed.charAt(i + 1) == b
+                            && cur + 16 < cost[i + 2][j + 2]) cost[i + 2][j + 2] = cur + 16;
+                }
+                // a letter the candidate has, missing from what was typed
+                if (j < k && cur + 16 < cost[i][j + 1]) cost[i][j + 1] = cur + 16;
+                // a letter typed too many: a slip when it landed near a letter beside it
+                if (i < n) {
+                    boolean near = (j > 0 && nearTouch(i, cand.charAt(j - 1))) || (j < k && nearTouch(i, cand.charAt(j)));
+                    int c = 16 + (near ? 0 : 1);
+                    if (cur + c < cost[i + 1][j]) cost[i + 1][j] = cur + c;
+                }
+            }
+        }
+        int c = cost[n][k];
+        if (c >= inf) return 1.0;
+        return Math.pow(FAR_KEY, Math.min(c % 16, 2));
+    }
+
+    /** The i-th touch landed near this letter's key (unknown counts as near). */
+    private boolean nearTouch(int i, char letter) {
+        float d = taps.distance(i, letter);
+        return Float.isNaN(d) || d <= TapProximity.NEAR;
+    }
+
+    private static boolean soundAlike(char x, char y) {
+        for (String pair : SOUND_ALIKE) {
+            if ((pair.charAt(0) == x && pair.charAt(1) == y) || (pair.charAt(0) == y && pair.charAt(1) == x)) return true;
+        }
+        return false;
     }
 
     private static NearMiss nearMissOf(Map<String, NearMiss> found, String w, int dist, long boost) {
