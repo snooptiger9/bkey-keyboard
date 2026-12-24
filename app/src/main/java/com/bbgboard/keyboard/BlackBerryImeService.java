@@ -6424,7 +6424,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiHeaderRow = header;
         // Back to the keys, in the top-left corner as on the kaomoji page.
         LinearLayout.LayoutParams lpEmojiBack = new LinearLayout.LayoutParams(dp(34), dp(34));
-        lpEmojiBack.rightMargin = dp(6);
+        lpEmojiBack.rightMargin = dp(PANEL_BACK_GAP_DP);
         header.addView(panelBackButton(), lpEmojiBack);
 
         LinearLayout tabsRow = new LinearLayout(this);
@@ -6432,20 +6432,26 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         tabsRow.setGravity(Gravity.CENTER_VERTICAL);
         tabsRow.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        // Search first in the tab row, as on Gboard (no longer a floating key over the grid).
+        // Search after the back button, the same button as the GIF and sticker pages' search.
         // It opens the normal keyboard with the emoji search bar above it.
-        ModernIconView searchTab = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
-        searchTab.setStyle(0.74f, 1.7f);
-        LinearLayout.LayoutParams lpSearchTab = new LinearLayout.LayoutParams(0, dp(34), 1f);
-        lpSearchTab.leftMargin = dp(2);
-        lpSearchTab.rightMargin = dp(2);
-        searchTab.setLayoutParams(lpSearchTab);
-        searchTab.setContentDescription("Search emoji");
-        searchTab.setOnClickListener(v -> {
+        LinearLayout searchPill = new LinearLayout(this);
+        searchPill.setGravity(Gravity.CENTER);
+        searchPill.setMinimumWidth(dp(56));
+        searchPill.setBackground(roundedBg(keyBgC(), 12));
+        emojiSearchPillView = searchPill;
+        emojiSearchIconView = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
+        emojiSearchIconView.setStyle(0.9f, 2.1f);
+        LinearLayout.LayoutParams lpSearchIc = new LinearLayout.LayoutParams(dp(28), dp(28));
+        lpSearchIc.setMargins(dp(14), 0, dp(14), 0);
+        searchPill.addView(emojiSearchIconView, lpSearchIc);
+        searchPill.setContentDescription("Search emoji");
+        searchPill.setOnClickListener(v -> {
             soundController.playKeyClick();
             openEmojiSearchKeyboard();
         });
-        tabsRow.addView(searchTab);
+        LinearLayout.LayoutParams lpSearchPill = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34));
+        lpSearchPill.rightMargin = dp(8);
+        header.addView(searchPill, lpSearchPill);
 
         emojiTabViews.clear();
         for (int i = 0; i < EMOJI_CAT_ICON_TYPES.length; i++) {
@@ -8047,6 +8053,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     // current theme (dark text on a dark bar with the white theme, a leftover tint after
     // switching back to black). Re-applying them every time the bar opens keeps it in sync.
     private LinearLayout gifSearchRowView;
+    /** The emoji page's search button, styled as the GIF page's. */
+    private LinearLayout emojiSearchPillView;
+    private ModernIconView emojiSearchIconView;
     private LinearLayout gifTopBarView;
     private ModernIconView gifSearchIconView;
 
@@ -8059,6 +8068,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifTopBarView != null) gifTopBarView.setBackgroundColor(sugBarC());
         if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(keyBgC(), 12));
         if (gifSearchIconView != null) gifSearchIconView.setColors(labelC(), Color.TRANSPARENT);
+        if (emojiSearchPillView != null) emojiSearchPillView.setBackground(roundedBg(keyBgC(), 12));
+        if (emojiSearchIconView != null) emojiSearchIconView.setColors(labelC(), Color.TRANSPARENT);
         tintKlipyCredit();
         if (gifSearchClearBtn != null) gifSearchClearBtn.setTextColor(labelC());
         // The full-width strip behind the rounded search pill had no background of its own, so it
