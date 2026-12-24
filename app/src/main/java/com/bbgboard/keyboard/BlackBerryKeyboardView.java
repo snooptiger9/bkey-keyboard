@@ -1381,6 +1381,24 @@ public class BlackBerryKeyboardView extends View {
         return 44f * density * suggestionBarScale;
     }
 
+    /** The tallest a key's letter may be, as a share of the key's visible height. */
+    private static final float MAX_LABEL_TO_KEY_HEIGHT = 0.78f;
+
+    private final RectF letterKeyShape = new RectF();
+
+    /** How tall a letter key looks (its drawn shape, not its touch area); unlimited before layout. */
+    private float letterKeyVisibleHeight() {
+        for (List<KeyDef> row : rows) {
+            for (KeyDef k : row) {
+                if (k.type == KeyType.CHAR && k.rect.height() > 0f) {
+                    neoKeyShape(k, letterKeyShape);
+                    return letterKeyShape.height();
+                }
+            }
+        }
+        return Float.MAX_VALUE;
+    }
+
     /** One letter row's height: the rows share the fixed key area (see keyAreaHeightForScale). */
     private float getKeyRowHeight() {
         return keyRowsHeightForScale(fittedScale()) / (letterRowCount() + (numberRowShown ? NUMBER_ROW_HEIGHT : 0f));
@@ -1563,26 +1581,18 @@ public class BlackBerryKeyboardView extends View {
         return Math.max(3, rows.size() - 1 - (numberRowShown ? 1 : 0));
     }
 
-    /** The number row keeps its room on every page (the symbols pages included) while it is on:
-     *  always, or in a password field when it is only for passwords. */
-    private boolean numberRowRoomKept() {
-        return isNumberRowActive() && !isNumericFieldMode;
-    }
-
     /** The number row's keys are a little shorter than the letter rows. */
     private static final float NUMBER_ROW_HEIGHT = 0.94f;
     private boolean numberRowShown;
 
     /**
      * The room above the bottom row, fixed as on Gboard and LatinIME: the keyboard keeps one height
-     * whatever page it shows, and the rows share it. With the always-on number row it holds
-     * that row (a password field too, when the row is only for passwords), so the symbols pages
-     * (no number row) get taller rows instead of a shorter keyboard.
+     * whatever page it shows, and the rows share it. The always-on number row (or the one for
+     * passwords) takes its share of the same room, so the keyboard stays as tall as without it
+     * and its rows are a little shorter.
      */
     private float keyAreaHeightForScale(float scale) {
-        boolean kept = numberRowRoomKept();
-        return keyRowHeightForScale(scale) * (letterRowCount() + (kept ? NUMBER_ROW_HEIGHT : 0f))
-                + (kept ? numberRowGapForStylePx() : 0f);
+        return keyRowHeightForScale(scale) * letterRowCount();
     }
 
     /** All the rows above the bottom row, the number row's share included (the area less its gap). */
@@ -3756,7 +3766,10 @@ public class BlackBerryKeyboardView extends View {
         drawShellBackground(canvas);
 
         float baseLetterSp = isHindi && !isSymbols ? 21.0f : ((!isRtlScript() && !isSymbols) ? 23.0f : 22.5f);
-        mainTextPaint.setTextSize(baseLetterSp * scaledDensity * keyFontScale);
+        // As LatinIME sizes labels from the key's height: where the keys are short (the number
+        // row on a phone held sideways) the letters shrink with them instead of overflowing.
+        mainTextPaint.setTextSize(Math.min(baseLetterSp * scaledDensity * keyFontScale,
+                letterKeyVisibleHeight() * MAX_LABEL_TO_KEY_HEIGHT));
         subTextPaint.setTextSize(10.5f * scaledDensity * Math.min(1.25f, keyFontScale));
         sugTextPaint.setTextSize(14.5f * scaledDensity * sugTextScale);
         sugPrimaryTextPaint.setTextSize(15.5f * scaledDensity * sugTextScale);
