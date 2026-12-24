@@ -1994,7 +1994,6 @@ public class BlackBerryKeyboardView extends View {
         float slot = stripToolPitch(n, getWidth());
         float iconSize = getStripIconSizePx();
         int color = toolbarIconColor;
-        float menuX = menuCenterX(getWidth());
         // The tool next to the button goes in first and comes out last.
         float stagger = n > 1 ? 0.4f : 0f;
         for (int i = 0; i < n; i++) {
@@ -2008,11 +2007,11 @@ public class BlackBerryKeyboardView extends View {
                 if (e <= 0f) continue;
                 int c = dimmedStripTools.contains(stripTools.get(i)) ? (color & 0x00FFFFFF) | 0x66000000 : color;
                 c = (c & 0x00FFFFFF) | (Math.round(Color.alpha(c) * e) << 24);
-                float x = menuX + (r.centerX() - menuX) * e;
-                float sc = 0.4f + 0.6f * e;
+                // Each tool slides down out of its own place as it fades, and back up into it.
+                float y = r.centerY() + (1f - e) * r.height() * 0.5f;
                 int save = canvas.save();
-                canvas.scale(sc, sc, x, r.centerY());
-                stripToolIcons.get(i).draw(canvas, x, r.centerY(), iconSize, c, false);
+                canvas.clipRect(r);
+                stripToolIcons.get(i).draw(canvas, r.centerX(), y, iconSize, c, false);
                 canvas.restoreToCount(save);
                 continue;
             }
