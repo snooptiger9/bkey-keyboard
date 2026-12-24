@@ -915,14 +915,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         super.onCreate();
         AppLogger.init(this);
         // Glide's default on-disk cache is 250 MB, which GIF previews filled to ~90 MB
-        // of app cache. Cap it before Glide's first use, once per process: a second init
+        // of app cache; 10 MB held too few previews (one page of GIFs and stickers is a few
+        // MB), so they downloaded again and showed blank. Cap it before Glide's first use,
+        // once per process: a second init
         // tears the first Glide down while its writes are still landing in the same folder,
         // and files it never recorded are then never trimmed.
         try {
             if (!Glide.isInitialized()) {
                 Glide.init(this, new com.bumptech.glide.GlideBuilder().setDiskCache(
                         new com.bumptech.glide.load.engine.cache.InternalCacheDiskCacheFactory(
-                                this, 10L * 1024 * 1024)));
+                                this, 50L * 1024 * 1024)));
             }
         } catch (Exception e) {
             AppLogger.log("BlackBerryImeService", "onCreate() Glide.init", e);
