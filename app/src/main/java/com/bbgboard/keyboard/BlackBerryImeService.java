@@ -6625,6 +6625,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         lpIc.setMargins(dp(14), 0, dp(14), 0);
         gifSearchIconView.setLayoutParams(lpIc);
         View gifKlipyCredit = buildKlipyCredit();
+        // A little smaller in the GIF bar, to leave room for the tabs beside it.
+        gifBarKlipyCredit = (LinearLayout) gifKlipyCredit;
+        gifBarKlipyCredit.getChildAt(1).getLayoutParams().height = dp(11);
+        setKlipyCreditPrefix();
         gifSearchRow.addView(gifSearchIconView);
         gifSearchRow.setOnClickListener(v -> {
             soundController.playKeyClick();
@@ -7014,15 +7018,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** The credit's words: "Powered by" in English for every language, as GIF services give
      *  their marks, in small capitals before KLIPY's logo. */
+    private LinearLayout gifBarKlipyCredit;
+
     private void setKlipyCreditPrefix() {
         for (LinearLayout credit : klipyCredits) {
+            float scale = credit == gifBarKlipyCredit ? 11f / 13f : 1f;
             credit.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
             for (int n = 0; n < 2; n++) {
                 TextView t = (TextView) credit.getChildAt(n == 0 ? 0 : 2);
                 String text = n == 0 ? "POWERED BY" : "";
                 t.setText(text);
                 t.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
-                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 6.5f);
+                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 6.5f * scale);
                 t.setLetterSpacing(0.04f);
                 t.setIncludeFontPadding(false);
                 t.setPaddingRelative(0, 0, n == 0 ? dp(3) : 0, 0);
@@ -8576,6 +8583,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifTabScroll = new HorizontalScrollView(this);
         gifTabScroll.setHorizontalScrollBarEnabled(false);
         gifTabScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        // The row fades out at an edge it can scroll past, so a cut word reads as "more this way".
+        gifTabScroll.setHorizontalFadingEdgeEnabled(true);
+        gifTabScroll.setFadingEdgeLength(dp(24));
         LinearLayout tabs = new LinearLayout(this);
         tabs.setOrientation(LinearLayout.HORIZONTAL);
         tabs.setGravity(Gravity.CENTER_VERTICAL);
