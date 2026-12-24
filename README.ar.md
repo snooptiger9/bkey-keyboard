@@ -23,25 +23,17 @@
 [![IzzyOnDroid](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapt.izzysoft.de%2Ffdroid%2Fapi%2Fv1%2Fshield%2Fcom.snooptiger9.bkey&query=%24.message&prefix=v&label=IzzyOnDroid&color=64748B)](https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey)
 [![Sponsor](https://img.shields.io/badge/Sponsor-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/snooptiger)
 
-<p align="center"><b>bkey</b><br><sub>بدون إنترنت: لا شيء مما تكتبه يمكن أن يخرج من جوالك. من IzzyOnDroid أو GitHub</sub></p>
-
 <p align="center">
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_top_bkey_ar.png" alt="احصل على bkey من IzzyOnDroid" height="56"></a>
+<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="احصل على bkey من Google Play" height="48"></a>
 &nbsp;
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/gh_bkey_ar.png" alt="تحميل bkey (APK)" height="56"></a>
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izp_bkey.png" alt="احصل على bkey من IzzyOnDroid" height="48"></a>
+<br>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_ar.png" alt="تحميل bkey (APK)" height="48"></a>
+&nbsp;
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_ar.png" alt="تحميل bkey Plus (APK)" height="48"></a>
 </p>
 
-<p align="center"><b>bkey من Google Play</b><br><sub>يضيف البحث عن GIF والملصقات (KLIPY). متوفر من Google Play فقط</sub></p>
-
-<p align="center">
-<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/google_play_badge.png" alt="احصل على bkey من Google Play" height="56"></a>
-</p>
-
-<p align="center"><b>bkey Plus</b><br><sub>يضيف البحث عن GIF ولصق الملصقات واقتراح رموز التحقق والتحديث من داخل التطبيق. متوفر من GitHub فقط</sub></p>
-
-<p align="center">
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/gh_plus_ar.png" alt="تحميل bkey Plus (APK)" height="56"></a>
-</p>
+<p align="center"><sub><a href="#ar-download">قارن بين النسخ الثلاث</a></sub></p>
 
 إذا أفادك المشروع، نجمة <img src="docs/icons/star.svg" width="22" height="22" align="absmiddle" alt=""> تعني لنا الكثير.
 
@@ -209,11 +201,21 @@
 
 </div>
 
-| النسخة | ماذا فيها | التحميل |
-|---|---|---|
-| <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> **bkey** | <sub>بدون إنترنت: لا شيء مما تكتبه يمكن أن يخرج من جوالك</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_ar.png" alt="تحميل bkey (APK)" height="44"></a><br><a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/iz_bkey_ar.png" alt="احصل على bkey من IzzyOnDroid" height="44"></a> |
-| <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> **bkey من Google Play** | <sub>البحث عن GIF والملصقات (KLIPY)</sub> | <a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="احصل على bkey من Google Play" height="44"></a><br><a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_ar.png" alt="احصل على bkey من APKPure" height="44"></a> |
-| <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> **bkey Plus** | <sub>البحث عن GIF والملصقات واقتراح رموز التحقق والتحديث من داخل التطبيق</sub> | <a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_ar.png" alt="تحميل bkey Plus (APK)" height="44"></a> |
+#### <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey
+
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_ar.png" alt="تحميل bkey (APK)" height="44"></a>
+&nbsp;
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izp_bkey.png" alt="احصل على bkey من IzzyOnDroid" height="44"></a>
+
+#### <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> bkey من Google Play
+
+<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="احصل على bkey من Google Play" height="44"></a>
+&nbsp;
+<a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/ap_bkey_ar.png" alt="احصل على bkey من APKPure" height="44"></a>
+
+#### <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus
+
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_ar.png" alt="تحميل bkey Plus (APK)" height="44"></a>
 
 > [!NOTE]
 > نسخة bkey Plus تتحدث أيضاً من داخل التطبيق (الإعدادات ← **حول التطبيق والنسخ الاحتياطي** ← **تحديث التطبيق**).
