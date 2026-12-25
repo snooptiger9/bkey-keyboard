@@ -3482,7 +3482,7 @@ public class BlackBerryKeyboardView extends View {
             languageKeyShown()
                 ? new KeyDef("🌐", "", Collections.singletonList("😀"), KeyType.LANGUAGE, emojiW)
                 : (emojiKeyHidden()
-                    ? makeEmojiHostKey()
+                    ? makeEmojiHostKey(emojiW)
                     : new KeyDef("😀", "", Collections.<String>emptyList(), KeyType.EMOJI, emojiW)),
             new KeyDef(spaceLabel, "", Collections.<String>emptyList(), KeyType.SPACE, spaceW),
             // On the symbols pages the ? key is right there, so the period shows no ? of its own.
@@ -5094,8 +5094,9 @@ public class BlackBerryKeyboardView extends View {
         return isEmojiHost(k) || (k != null && k.type == KeyType.EMOJI && emojiKeySuggestion != null);
     }
 
-    private KeyDef makeEmojiHostKey() {
-        KeyDef k = new KeyDef(isRtlScript() ? "،" : ",", "", Collections.singletonList("😀"), KeyType.CHAR, 1.0f);
+    /** The comma key in the emoji key's place, exactly as wide as the emoji key it replaces. */
+    private KeyDef makeEmojiHostKey(float weight) {
+        KeyDef k = new KeyDef(isRtlScript() ? "،" : ",", "", Collections.singletonList("😀"), KeyType.CHAR, weight);
         k.emojiHost = true;
         return k;
     }
