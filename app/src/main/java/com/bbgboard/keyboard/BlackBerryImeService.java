@@ -2224,18 +2224,19 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     /** Rounded, theme-colored pill with a hairline border: same look as the settings test field. */
-    /** The search bar's X: a key-colored 33dp square with 12dp corners, like the mic's, inside its 40dp touch area. */
+    /** The search bar's X: a 33dp square with 12dp corners, coloured like the panels' header buttons, inside its 40dp touch area. */
     private android.graphics.drawable.Drawable cancelBtnBg() {
         android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
-        d.setColor(keyBgC());
+        d.setColor(headerButtonC());
         d.setCornerRadius(dp(12));
         int in = (dp(40) - dp(33)) / 2;
         return new android.graphics.drawable.InsetDrawable(d, in);
     }
 
+    /** The search field and the box over it (emoji results, KLIPY's credit), like the header buttons. */
     private android.graphics.drawable.Drawable gifFloatingPillBg() {
         android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
-        d.setColor(keyBgC());
+        d.setColor(headerButtonC());
         d.setCornerRadius(dp(12));
         return d;
     }
@@ -5514,18 +5515,18 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private int shellC()      { return keyboardView != null ? keyboardView.getShellColor() : Color.parseColor("#111111"); }
     private int sugBarC()     { return keyboardView != null ? keyboardView.getSuggestionBarColor() : Color.parseColor("#171717"); }
-    /** The back, search and section buttons in the headers of the emoji, GIF, sticker, text-face
-     *  and clipboard pages. A key-coloured button barely shows on the bar, so on a light theme
-     *  it takes the keyboard's background (as the keys sit on it), and on a dark one the label
-     *  colour at low opacity, as the clipboard's back button already had. */
+    /** Buttons and fields on the bars of the emoji, GIF, sticker, text-face, clipboard and search
+     *  pages: the bar's colour with a little of the label colour mixed in, so they show on any
+     *  theme, the dynamic one included. On the default white theme this comes out as its
+     *  keyboard background (#E7EBF0). */
     private int headerButtonC() {
-        return keyboardView != null && keyboardView.isLightTheme() ? shellC() : pillC();
+        boolean light = keyboardView != null && keyboardView.isLightTheme();
+        return androidx.core.graphics.ColorUtils.blendARGB(sugBarC(), labelC(), light ? 0.06f : 0.2f);
     }
     private int keyBgC()      { return keyboardView != null ? keyboardView.getKeyBgColor() : Color.parseColor("#303030"); }
     private int labelC()     { return keyboardView != null ? keyboardView.getKeyLabelColor() : Color.WHITE; }
     private int subC()       { return (labelC() & 0x00FFFFFF) | 0xA0000000; }
     private int pillC()      { return (labelC() & 0x00FFFFFF) | 0x33000000; }
-    private int pillCLight() { return (labelC() & 0x00FFFFFF) | 0x18000000; }
 
     private int pressedC()    { return keyboardView != null ? keyboardView.getKeyPressedColor() : Color.parseColor("#323846"); }
     private int keyDividerC() { return keyboardView != null ? keyboardView.getKeyDividerColor() : Color.parseColor("#363636"); }
@@ -5738,7 +5739,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private ModernIconView clipSelectDeleteBtn;
 
     private ModernIconView clipHeaderBtn(int icon, int color, Runnable action) {
-        ModernIconView b = new ModernIconView(this, icon, color, pillCLight());
+        ModernIconView b = new ModernIconView(this, icon, color, headerButtonC());
         b.setStyle(0.72f, 1.7f);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(38), dp(38));
         lp.leftMargin = (int) (5.5f * getResources().getDisplayMetrics().density);
@@ -5759,7 +5760,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (on) {
             if (clipSelectBtn != null) {
                 clipSelectBtn.setIconType(ModernIconView.ICON_CHECK);
-                clipSelectBtn.setColors(labelC(), pillCLight());
+                clipSelectBtn.setColors(labelC(), headerButtonC());
             }
             updateClipSelectActions();
         } else {
@@ -5772,7 +5773,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void setClipSelectModeLook() {
         if (clipSelectBtn != null) {
             clipSelectBtn.setIconType(ModernIconView.ICON_EDIT_PENCIL);
-            clipSelectBtn.setColors((labelC() & 0x00FFFFFF) | 0x80000000, pillCLight());
+            clipSelectBtn.setColors((labelC() & 0x00FFFFFF) | 0x80000000, headerButtonC());
         }
         updateClipSelectActions();
     }
@@ -7627,7 +7628,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         fillStickerGrid();
         if (BuildConfig.GIF_ENABLED) {
             // On a dark theme the frame keeps the key colour, so the chosen section still shows on it.
-            stickerSegment.setBackground(roundedBg(keyboardView != null && keyboardView.isLightTheme() ? shellC() : keyBgC(), 12));
+            stickerSegment.setBackground(roundedBg(keyboardView != null && keyboardView.isLightTheme() ? headerButtonC() : keyBgC(), 12));
             if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(headerButtonC(), 12));
             if (klipyStickerSearchIcon != null) klipyStickerSearchIcon.setColors(labelC(), Color.TRANSPARENT);
             if (klipyStickerClearBtn != null) klipyStickerClearBtn.setTextColor(labelC());
@@ -8248,6 +8249,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // showed the window's old color (black) until the keyboard was closed and reopened.
         if (gifSearchBar != null) gifSearchBar.setBackgroundColor(sugBarC());
         if (gifBarRowView != null) gifBarRowView.setBackground(gifFloatingPillBg());
+        if (gifCancelBtnView != null) gifCancelBtnView.setBackground(cancelBtnBg());
         if (searchFieldIcon != null) searchFieldIcon.setColors(labelC(), Color.TRANSPARENT);
         if (stickerSaveBtn != null) stickerSaveBtn.setColors(labelC(), Color.TRANSPARENT);
         if (stickerMakeHint != null) stickerMakeHint.setTextColor(subC());
