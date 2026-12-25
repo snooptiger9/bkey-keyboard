@@ -28,9 +28,9 @@
 &nbsp;
 <a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izp_bkey.png" alt="احصل على bkey من IzzyOnDroid" height="48"></a>
 <br>
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_ar.png" alt="تحميل bkey (APK)" height="48"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v346.apk"><img src="docs/images/badges/dl_bkey_ar.png" alt="تحميل bkey (APK)" height="48"></a>
 &nbsp;
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_ar.png" alt="تحميل bkey Plus (APK)" height="48"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v346.apk"><img src="docs/images/badges/dl_plus_ar.png" alt="تحميل bkey Plus (APK)" height="48"></a>
 </p>
 
 <p align="center"><sub><a href="#ar-download">قارن بين النسخ الثلاث</a></sub></p>
@@ -201,7 +201,7 @@
 
 #### <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey
 
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v345.apk"><img src="docs/images/badges/dl_bkey_ar.png" alt="تحميل bkey (APK)" height="44"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v346.apk"><img src="docs/images/badges/dl_bkey_ar.png" alt="تحميل bkey (APK)" height="44"></a>
 &nbsp;
 <a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izp_bkey.png" alt="احصل على bkey من IzzyOnDroid" height="44"></a>
 
@@ -213,7 +213,7 @@
 
 #### <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus
 
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v345.apk"><img src="docs/images/badges/dl_plus_ar.png" alt="تحميل bkey Plus (APK)" height="44"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v346.apk"><img src="docs/images/badges/dl_plus_ar.png" alt="تحميل bkey Plus (APK)" height="44"></a>
 
 > [!NOTE]
 > نسخة bkey Plus تتحدث أيضاً من داخل التطبيق (الإعدادات ← **حول التطبيق والنسخ الاحتياطي** ← **تحديث التطبيق**).
