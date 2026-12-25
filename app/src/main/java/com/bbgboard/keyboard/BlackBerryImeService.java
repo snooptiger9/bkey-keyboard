@@ -2808,8 +2808,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
-    /** The tabs between ABC and delete are 64dp each, narrower when the bar is (one-handed mode,
-     *  a small screen), so they never run under ABC or delete. */
+    /** The tabs between ABC and delete: their size and the gap on each side. */
+    private static final int EMOJI_TAB_W_DP = 58, EMOJI_TAB_H_DP = 32, EMOJI_TAB_MARGIN_DP = 3;
+
+    /** The tabs between ABC and delete are EMOJI_TAB_W_DP each, narrower when the bar is
+     *  (one-handed mode, a small screen), so they never run under ABC or delete. */
     private void fitEmojiBarTabs() {
         if (!(emojiBarView instanceof ViewGroup) || ((ViewGroup) emojiBarView).getChildCount() < 3) return;
         ViewGroup bar = (ViewGroup) emojiBarView;
@@ -2820,7 +2823,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (shown == 0) return;
         int sides = bar.getChildAt(0).getLayoutParams().width + bar.getChildAt(2).getLayoutParams().width;
         int room = keyboardLayoutWidth() - bar.getPaddingLeft() - bar.getPaddingRight() - sides;
-        int w = Math.max(dp(36), Math.min(dp(64), room / shown - dp(8)));
+        int w = Math.max(dp(36), Math.min(dp(EMOJI_TAB_W_DP), room / shown - 2 * dp(EMOJI_TAB_MARGIN_DP)));
         for (int i = 0; i < tabs.getChildCount(); i++) {
             ViewGroup.LayoutParams lp = tabs.getChildAt(i).getLayoutParams();
             if (lp != null && lp.width != w) {
@@ -7133,9 +7136,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             hideStickerPanel();
         });
         emojiBarEmojiTab = emojiTab;
-        LinearLayout.LayoutParams lpTab = new LinearLayout.LayoutParams(dp(64), dp(34));
-        lpTab.leftMargin = dp(4);
-        lpTab.rightMargin = dp(4);
+        LinearLayout.LayoutParams lpTab = new LinearLayout.LayoutParams(dp(EMOJI_TAB_W_DP), dp(EMOJI_TAB_H_DP));
+        lpTab.leftMargin = dp(EMOJI_TAB_MARGIN_DP);
+        lpTab.rightMargin = dp(EMOJI_TAB_MARGIN_DP);
         tabs.addView(emojiTab, lpTab);
 
         // GIF needs the internet, which bkey Plus and the Google Play build have, so the tab
@@ -7159,9 +7162,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 }
                 showGifPanel();
             });
-            LinearLayout.LayoutParams lpGif = new LinearLayout.LayoutParams(dp(64), dp(34));
-            lpGif.leftMargin = dp(4);
-            lpGif.rightMargin = dp(4);
+            LinearLayout.LayoutParams lpGif = new LinearLayout.LayoutParams(dp(EMOJI_TAB_W_DP), dp(EMOJI_TAB_H_DP));
+            lpGif.leftMargin = dp(EMOJI_TAB_MARGIN_DP);
+            lpGif.rightMargin = dp(EMOJI_TAB_MARGIN_DP);
             tabs.addView(gifTab, lpGif);
             if (!keyboardPrefs.isGifTabEnabled()) gifTab.setVisibility(View.GONE);
         }
@@ -7184,9 +7187,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             }
             showStickerPanel();
         });
-        LinearLayout.LayoutParams lpSticker = new LinearLayout.LayoutParams(dp(64), dp(34));
-        lpSticker.leftMargin = dp(4);
-        lpSticker.rightMargin = dp(4);
+        LinearLayout.LayoutParams lpSticker = new LinearLayout.LayoutParams(dp(EMOJI_TAB_W_DP), dp(EMOJI_TAB_H_DP));
+        lpSticker.leftMargin = dp(EMOJI_TAB_MARGIN_DP);
+        lpSticker.rightMargin = dp(EMOJI_TAB_MARGIN_DP);
         tabs.addView(stickerTab, lpSticker);
         if (!keyboardPrefs.isStickerTabEnabled()) stickerTab.setVisibility(View.GONE);
 
@@ -7204,9 +7207,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             soundController.playKeyClick();
             showKaomojiPanel();
         });
-        LinearLayout.LayoutParams lpKao = new LinearLayout.LayoutParams(dp(64), dp(34));
-        lpKao.leftMargin = dp(4);
-        lpKao.rightMargin = dp(4);
+        LinearLayout.LayoutParams lpKao = new LinearLayout.LayoutParams(dp(EMOJI_TAB_W_DP), dp(EMOJI_TAB_H_DP));
+        lpKao.leftMargin = dp(EMOJI_TAB_MARGIN_DP);
+        lpKao.rightMargin = dp(EMOJI_TAB_MARGIN_DP);
         tabs.addView(kaoTab, lpKao);
 
         ModernIconView del = new ModernIconView(this, ModernIconView.ICON_BACKSPACE, labelC(), Color.TRANSPARENT);
