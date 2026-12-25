@@ -4362,20 +4362,12 @@ public class BlackBerryKeyboardView extends View {
             subTextPaint.setTextSize(prevSubSize);
         }
 
-        if (k.type == KeyType.EMOJI && emojiKeySuggestion != null) {
-            // A suggestion is showing: tap accepts it, so this dot says the key still
-            // opens the full emoji list on a long-press.
-            float dotR = 2.2f * density;
-            float[] dp0 = emojiCornerCenter(k.rect, dotR);
-            int prevDotColor = iconStrokePaint.getColor();
-            Paint.Style prevDotStyle = iconStrokePaint.getStyle();
-            iconStrokePaint.setColor(subTextPaint.getColor());
-            iconStrokePaint.setStyle(Paint.Style.FILL);
-            canvas.drawCircle(dp0[0], dp0[1], dotR, iconStrokePaint);
-            iconStrokePaint.setStyle(prevDotStyle);
-            iconStrokePaint.setColor(prevDotColor);
+        if (k.type == KeyType.EMOJI && emojiKeySuggestion != null && cornerMarkFits(k)) {
+            // A suggestion is showing: tap accepts it, so the small smiley (the comma key's mark)
+            // says the key still opens the full emoji list on a long-press.
+            drawEmojiBadge(canvas, k.rect);
         }
-        if (isEmojiHost(k)) {
+        if (isEmojiHost(k) && cornerMarkFits(k)) {
             if (emojiKeySuggestion == null) drawEmojiBadge(canvas, k.rect);
             else drawCornerEmojiSuggestion(canvas, k.rect, emojiKeySuggestion);
         }
@@ -4436,7 +4428,7 @@ public class BlackBerryKeyboardView extends View {
         } else if (k.type == KeyType.SHIFT) {
             drawShiftKeyIcon(canvas, k, iconSizeFor(k));
         } else if (k.type == KeyType.LANGUAGE) {
-            drawGlobeIcon(canvas, k.rect);
+            drawGlobeIcon(canvas, k);
         } else if (k.type == KeyType.EMOJI && emojiKeySuggestion == null) {
             // The emoji key is always the outlined smiley.
             drawEmojiLineIcon(canvas, k.rect);
@@ -4444,7 +4436,8 @@ public class BlackBerryKeyboardView extends View {
             // A suggested emoji for the word being typed shows on the key in colour.
             float prevSize = mainTextPaint.getTextSize();
             String glyph = emojiKeySuggestion;
-            mainTextPaint.setTextSize(15.5f * scaledDensity);
+            // An emoji is about 1.15 times its font size across; it keeps clear of the corner smiley.
+            mainTextPaint.setTextSize(centreMarkSize(k) / 1.15f);
             float textY = k.rect.centerY() - (mainTextPaint.descent() + mainTextPaint.ascent()) / 2f + 1.0f * density;
             textY = fitLabelInKey(k, glyph, textY);
             canvas.drawText(glyph, k.rect.centerX(), textY, mainTextPaint);
@@ -5251,8 +5244,9 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    private void drawGlobeIcon(Canvas canvas, RectF rect) {
-        msLanguage.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, iconStrokePaint.getColor(), false);
+    private void drawGlobeIcon(Canvas canvas, KeyDef k) {
+        msLanguage.draw(canvas, k.rect.centerX(), k.rect.centerY(), centreMarkSize(k),
+                iconStrokePaint.getColor(), false);
     }
 
     /** A simple outlined smiley for the emoji key: ring, two dot eyes and a smile. */
@@ -5263,18 +5257,6 @@ public class BlackBerryKeyboardView extends View {
         msEmoji.draw(canvas, rect.centerX(), rect.centerY(), 25f * density, color, false);
     }
 
-    /** Centre of a corner mark of the given radius, following each key style's own corner curve. */
-    private float[] emojiCornerCenter(RectF rect, float badgeR) {
-        // Tiny drawn face in the corner hints that a long-press on this key opens the emoji panel
-        // — a small drawing like the key's other corner marks, not a real emoji character.
-        // Placed in the top-right corner, well inside the key's edges so it never pokes outside it.
-        // rect is the key's raw layout cell, before the per-style gap/inset AND corner rounding
-        // that the visible key surface actually draws with — several styles (Pill, Glass, Outline,
-        // Soft raised, Circles) round that corner enough that just clearing the straight edges
-        // isn't enough; badgeCornerPos() follows the corner's own curve instead.
-        float[] v = visibleKeyBox(rect);
-        return badgeCornerPos(v[0], v[1], v[2], v[3], v[4], badgeR, 1.6f * density);
-    }
 
     /** The key's visible surface inside its layout cell: {left, top, right, bottom, corner radius}. */
     private float[] visibleKeyBox(RectF rect) {
@@ -5310,9 +5292,10 @@ public class BlackBerryKeyboardView extends View {
         return new float[]{v[2] - margin - badgeR, v[1] + margin + badgeR};
     }
 
-    /** The emoji suggestion, drawn small and centred in the key's top-right corner. */
+    /** The emoji suggestion, drawn small and centred in the key's top-right corner, as wide as
+     *  the corner smiley it replaces (so it shrinks with it on a short key). */
     private void drawCornerEmojiSuggestion(Canvas canvas, RectF rect, String emoji) {
-        float size = 9.5f * scaledDensity;
+        float size = emojiBadgeRadius(rect) * 2.4f / 1.15f;
         float prevSize = mainTextPaint.getTextSize();
         Paint.Align prevAlign = mainTextPaint.getTextAlign();
         mainTextPaint.setTextSize(size);
@@ -5330,9 +5313,78 @@ public class BlackBerryKeyboardView extends View {
     private void drawEmojiBadge(Canvas canvas, RectF rect) {
         // The emoji key's smiley drawn small, in the hint color like the small alt-character
         // hint (k.sub), so it reads as a subtle hint mark rather than a full icon.
-        float badgeR = 4.5f * density;
+        float badgeR = emojiBadgeRadius(rect);
         float[] badgePos = emojiBadgeCenter(rect, badgeR);
         msEmoji.draw(canvas, badgePos[0], badgePos[1], badgeR * 2.4f, subTextPaint.getColor(), false);
+    }
+
+    /** The corner smiley's radius: 5dp, smaller on a short key (sideways, the smallest keyboard)
+     *  and on a round key whose corner sits close to its middle, so the mark in the middle (the
+     *  globe, a suggested emoji) always keeps at least BADGE_CLEAR_CENTRE_DP of room. */
+    private float emojiBadgeRadius(RectF rect) {
+        float[] v = visibleKeyBox(rect);
+        float r = Math.min(5.0f * density, (v[3] - v[1]) * 0.11f);
+        float floor = 2.5f * density, centre = BADGE_CLEAR_CENTRE_DP * density;
+        while (r > floor && !badgeClear(emojiBadgeCenter(rect, r), rect.centerX(), rect.centerY(),
+                centre, r * 1.2f + 1.5f * density)) {
+            r -= 0.25f * density;
+        }
+        return Math.max(floor, r);
+    }
+
+    /** The room (a square this wide, in dp) the corner smiley leaves in the middle of its key. */
+    private static final float BADGE_CLEAR_CENTRE_DP = 17f;
+    /** The smallest the globe or a suggested emoji gets to make room for the corner mark. */
+    private static final float MIN_CENTRE_MARK_DP = 14f;
+
+    /** The biggest a mark centred on the key (the globe, a suggested emoji) may be, up to want,
+     *  and still keep clear of the corner smiley: on a short key it shrinks only as needed. */
+    private float sizeClearOfBadge(RectF rect, float want) {
+        float badgeR = emojiBadgeRadius(rect);
+        float[] b = emojiBadgeCenter(rect, badgeR);
+        float clear = badgeR * 1.2f + 1.5f * density;   // the face is drawn 2.4 radii across
+        float cx = rect.centerX(), cy = rect.centerY();
+        float lo = 0f, hi = want;
+        if (badgeClear(b, cx, cy, want, clear)) return want;
+        for (int i = 0; i < 12; i++) {
+            float g = (lo + hi) / 2f;
+            if (badgeClear(b, cx, cy, g, clear)) lo = g; else hi = g;
+        }
+        // Never below MIN_CENTRE_MARK_DP: where even that leaves no room (a small round key), the
+        // corner mark is left out instead (see cornerMarkFits).
+        return Math.max(lo, Math.min(want, MIN_CENTRE_MARK_DP * density));
+    }
+
+    /** The size the key's middle mark asks for (the globe, a suggested emoji); 0 for the comma,
+     *  which sits low and small and never reaches the corner. */
+    private float centreMarkWant(KeyDef k) {
+        if (k.type == KeyType.LANGUAGE) return 25f * density;
+        if (k.type == KeyType.EMOJI && emojiKeySuggestion != null) return 15.5f * scaledDensity * 1.15f;
+        return 0f;
+    }
+
+    /** The size the middle mark is drawn at: room left by the corner mark, or its full size
+     *  where the corner mark is left out. */
+    private float centreMarkSize(KeyDef k) {
+        float want = centreMarkWant(k);
+        return cornerMarkFits(k) ? sizeClearOfBadge(k.rect, want) : want;
+    }
+
+    /** False where the corner mark can't keep clear of the middle one (a small round key): it is
+     *  then left out, as the key still opens the emoji list on a long-press. */
+    private boolean cornerMarkFits(KeyDef k) {
+        float want = centreMarkWant(k);
+        if (want <= 0f) return true;
+        float badgeR = emojiBadgeRadius(k.rect);
+        return badgeClear(emojiBadgeCenter(k.rect, badgeR), k.rect.centerX(), k.rect.centerY(),
+                sizeClearOfBadge(k.rect, want), badgeR * 1.2f + 1.5f * density);
+    }
+
+    /** True if a square of side g centred at (cx, cy) stays at least clear away from b. */
+    private static boolean badgeClear(float[] b, float cx, float cy, float g, float clear) {
+        float nx = Math.max(cx - g / 2f, Math.min(b[0], cx + g / 2f));
+        float ny = Math.max(cy - g / 2f, Math.min(b[1], cy + g / 2f));
+        return Math.hypot(b[0] - nx, b[1] - ny) >= clear;
     }
 
     /**
@@ -5463,30 +5515,6 @@ public class BlackBerryKeyboardView extends View {
                 // period key, the emoji face, letter hints) keep a little room from the lines.
                 return new float[]{3.5f * density + gx, 4f * density + gy, 0f};
         }
-    }
-
-    /**
-     * Where to center a circular badge of radius badgeR so it sits just inside the top-right
-     * corner of a rounded rect [visLeft,visTop,visRight,visBottom] with corner radius cornerR —
-     * following the corner's own curve (via its arc center) rather than just the straight edges,
-     * so it works whether the corner is barely rounded or the shape is almost a full circle.
-     */
-    private float[] badgeCornerPos(float visLeft, float visTop, float visRight, float visBottom,
-                                    float cornerR, float badgeR, float marginIn) {
-        float visW = visRight - visLeft, visH = visBottom - visTop;
-        float r = Math.min(cornerR, Math.min(visW, visH) / 2f);
-        float bx, by;
-        if (r <= badgeR + marginIn) {
-            bx = visRight - badgeR - marginIn;
-            by = visTop + badgeR + marginIn;
-        } else {
-            float arcCx = visRight - r, arcCy = visTop + r;
-            float dist = r - badgeR - marginIn;
-            float k = 0.70710678f; // sin(45°) == cos(45°)
-            bx = arcCx + dist * k;
-            by = arcCy - dist * k;
-        }
-        return new float[]{bx, by};
     }
 
     public void setVoiceListening(boolean listening) {
