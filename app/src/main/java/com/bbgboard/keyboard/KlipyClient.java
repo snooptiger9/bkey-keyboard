@@ -175,15 +175,14 @@ final class KlipyClient {
                 if (item == null) continue;
                 JSONObject file = item.optJSONObject("file");
                 if (file == null) continue;
-                // The grid shows the smallest size KLIPY has (lightest to download and cache); the
-                // GIF sent is the medium one.
-                String previewSize = null;
-                for (String size : new String[]{"xs", "sm", "md", "hd"}) {
-                    if (gifUrl(file, size) != null) { previewSize = size; break; }
-                }
-                String previewUrl = previewSize != null ? gifUrl(file, previewSize) : null;
+                String previewUrl = gifUrl(file, "sm");
+                String previewSize = "sm";
                 String fullUrl = gifUrl(file, "md");
                 if (fullUrl == null) fullUrl = gifUrl(file, "hd");
+                if (previewUrl == null) {
+                    previewUrl = fullUrl;
+                    previewSize = gifUrl(file, "md") != null ? "md" : "hd";
+                }
                 if (fullUrl == null) fullUrl = previewUrl;
                 if (previewUrl != null && fullUrl != null) {
                     JSONObject tier = file.optJSONObject(previewSize);
@@ -236,8 +235,8 @@ final class KlipyClient {
                 String gif = firstUrl(file, "gif", "md", "hd", "sm");
                 String webp = firstUrl(file, "webp", "md", "hd", "sm");
                 String png = firstUrl(file, "png", "md", "hd", "sm");
-                String preview = firstUrl(file, "gif", "xs", "sm", "md", "hd");
-                if (preview == null) preview = firstUrl(file, "webp", "xs", "sm", "md", "hd");
+                String preview = firstUrl(file, "gif", "sm", "xs", "md", "hd");
+                if (preview == null) preview = firstUrl(file, "webp", "sm", "xs", "md", "hd");
                 if (preview == null) preview = png;
                 if (preview != null && (gif != null || webp != null || png != null)) {
                     list.add(new StickerResult(preview, webp, png, gif));
