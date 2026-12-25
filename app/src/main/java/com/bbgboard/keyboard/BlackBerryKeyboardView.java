@@ -6193,7 +6193,9 @@ public class BlackBerryKeyboardView extends View {
                         bounceKey = touchDownKey;
                         bounceStartTime = SystemClock.uptimeMillis();
                     }
-                    if (prefs.isKeyPreviewPopupEnabled()
+                    // No pop-up on the number pad, as on other keyboards: its keys are big
+                    // enough to see under the finger.
+                    if (prefs.isKeyPreviewPopupEnabled() && !isNumericFieldMode
                             && (touchDownKey.type == KeyType.CHAR || touchDownKey.type == KeyType.PERIOD)) {
 
                         activePreviewKey = touchDownKey;
