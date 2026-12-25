@@ -1273,8 +1273,8 @@ public class BlackBerryKeyboardView extends View {
             toolbarIconColor = iconStrokePaint.getColor();
             enterArrowPaint.setColor(Color.parseColor("#1E293B"));
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
-            // Slightly warm (same lightness as the cool #E7EBF0 it replaces), easier on the eyes.
-            bgShellPaint.setColor(Color.parseColor("#EBEAEA"));
+            // Near neutral with a trace of warmth, easier on the eyes than the cool #E7EBF0 it replaces.
+            bgShellPaint.setColor(Color.parseColor("#EDECEC"));
             sugBarPaint.setColor(Color.parseColor("#F5F7FA"));
             sugCenterHighlightPaint.setColor(Color.parseColor("#E8EEF5"));
             sugFlashPaint.setColor(Color.parseColor("#DBEAFE"));
