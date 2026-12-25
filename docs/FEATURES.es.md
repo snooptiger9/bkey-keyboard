@@ -73,3 +73,49 @@
 - Fila de números permanente, dígitos indo-arábigos (١٢٣) opcionales, modo de una mano, dictado por voz (botón de micrófono opcional) y ventana de vista previa de tecla.
 - **Ayudas al escribir:** una tarjeta Deshacer para recuperar texto borrado, y dos ajustes opcionales: espacio después de ? y !, y sin espacio antes de . y , tras elegir una sugerencia.
 - **Privacidad ante todo**: el modo incógnito desactiva el aprendizaje y el guardado del portapapeles; las contraseñas y los enlaces nunca se aprenden.
+
+<br>
+
+## Más funciones
+
+<img src="icons/sliders.svg" width="22" height="22" align="absmiddle" alt=""> **Barra y herramientas**
+- La barra de herramientas aparece cuando no hay sugerencias: botón de herramientas, micrófono y las que fijes.
+- El panel de herramientas reúne todas en mosaicos grandes: modo de una mano, altura del teclado, temas, idiomas, incógnito, atajos y más. Arrástralos para reordenarlos.
+- Cambia el tamaño del teclado en cada pantalla; vertical, horizontal, pantalla exterior y plegable abierto guardan su propio tamaño.
+
+<br>
+
+<img src="icons/smile.svg" width="22" height="22" align="absmiddle" alt=""> **Emojis, stickers y GIF**
+- Búsqueda de emojis con recientes y populares antes de escribir.
+- Pestaña de kaomoji con caras de texto en 10 categorías, más tus recientes (mantén pulsado para quitar).
+- Pestaña de stickers: stickers de palabras, los tuyos del creador de stickers y stickers de KLIPY *(Plus y Google Play)*.
+- Pestañas de GIF con tus recientes y búsquedas comunes, en tres columnas *(Plus y Google Play)*.
+
+<br>
+
+<img src="icons/keyboard.svg" width="22" height="22" align="absmiddle" alt=""> **Escritura**
+- Corrector ortográfico con hasta tres sugerencias.
+- Las palabras escritas sin espacio («thisis») se ofrecen como dos; contracciones inglesas como im → I'm.
+- La autocorrección usa dónde tocaste cada tecla y la palabra anterior.
+- Mantén pulsada la barra espaciadora y desliza arriba o abajo para mover el cursor por líneas; acelera con tu dedo.
+- Un toque junto a la primera o última tecla de una fila escribe esa tecla.
+- Pistas de símbolos opcionales en la esquina de cada tecla.
+
+<br>
+
+<img src="icons/clipboard.svg" width="22" height="22" align="absmiddle" alt=""> **Portapapeles**
+- Selecciona varios elementos con el lápiz y fíjalos o bórralos a la vez.
+- Sugerencias de autocompletado para contraseñas y datos guardados, solo con el campo vacío.
+
+<br>
+
+<img src="icons/palette.svg" width="22" height="22" align="absmiddle" alt=""> **Temas y sonidos**
+- Tema dinámico que sigue tu fondo de pantalla (Android 12+), y temas Silver, Neon y Gradient.
+- Sonidos Clicky Switch y Deep Clicky, grabados de teclados mecánicos reales.
+
+<br>
+
+<img src="icons/help.svg" width="22" height="22" align="absmiddle" alt=""> **Ajustes**
+- Búsqueda en los ajustes para encontrar cualquier opción por su nombre.
+- Tus idiomas de bkey aparecen en el selector de teclados de Android.
+- Restablece las estadísticas sin perder las palabras aprendidas.

@@ -70,3 +70,49 @@
 - Persistent number row, optional Arabic-Indic digits (١٢٣), one-handed mode, voice typing (optional mic button) and a key-preview popup.
 - **Typing helpers:** an Undo card to bring back deleted text, plus two optional settings: a space after ? and !, and no space before . and , after picking a suggestion.
 - **Privacy-first:** Incognito mode stops learning and clipboard saving; passwords and links are never learned.
+
+<br>
+
+## More features
+
+<img src="icons/sliders.svg" width="22" height="22" align="absmiddle" alt=""> **Toolbar & tools**
+- The toolbar shows when there are no suggestions: tools button, mic, and the tools you pin.
+- The tools panel holds every tool as a large tile: one-handed mode, keyboard height, themes, languages, incognito, shortcuts and more. Drag tiles to reorder them.
+- Resize the keyboard on every screen; upright, sideways, cover screen and unfolded foldable each keep their own size.
+
+<br>
+
+<img src="icons/smile.svg" width="22" height="22" align="absmiddle" alt=""> **Emoji, stickers & GIF**
+- Emoji search with recent and popular emoji before you type.
+- Kaomoji tab with text faces in 10 categories, plus your recent ones (long-press to remove).
+- Stickers tab: built-in word stickers, your own stickers from the sticker maker, and KLIPY stickers *(Plus and Google Play)*.
+- GIF tabs for your recent GIFs and common searches, in a three-column grid *(Plus and Google Play)*.
+
+<br>
+
+<img src="icons/keyboard.svg" width="22" height="22" align="absmiddle" alt=""> **Typing**
+- Spell checker with up to three suggestions.
+- Words typed without a space ("thisis") are offered as two words; English contractions like im → I'm.
+- Autocorrect uses where you touched each key and the word before it.
+- Hold the space bar and slide up or down to move the cursor by line; it speeds up with your finger.
+- A tap beside the first or last key of a row types that key.
+- Optional symbol hints show each long-press symbol in the key's corner.
+
+<br>
+
+<img src="icons/clipboard.svg" width="22" height="22" align="absmiddle" alt=""> **Clipboard**
+- Select several clips with the pencil, then pin or delete them at once.
+- Autofill chips for passwords and saved details, shown only when the field is empty.
+
+<br>
+
+<img src="icons/palette.svg" width="22" height="22" align="absmiddle" alt=""> **Themes & sounds**
+- Dynamic theme that follows your wallpaper (Android 12+), plus Silver, Neon and Gradient themes.
+- Clicky Switch and Deep Clicky key sounds, recorded from real mechanical keyboards.
+
+<br>
+
+<img src="icons/help.svg" width="22" height="22" align="absmiddle" alt=""> **Settings**
+- Search in settings finds any option by name.
+- Your bkey languages appear in Android's keyboard picker.
+- Reset typing stats while keeping your learned words.

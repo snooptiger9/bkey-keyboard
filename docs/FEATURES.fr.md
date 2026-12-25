@@ -73,3 +73,49 @@
 - Rangée de chiffres permanente, chiffres arabo-indiens facultatifs (١٢٣), mode une main, saisie vocale (bouton micro facultatif) et aperçu des touches.
 - **Aides à la saisie :** une carte Annuler pour récupérer le texte supprimé, et deux réglages facultatifs : une espace après ? et !, et pas d'espace avant . et , après le choix d'une suggestion.
 - **La confidentialité d'abord :** le mode navigation privée arrête l'apprentissage et l'enregistrement du presse-papiers ; les mots de passe et les liens ne sont jamais appris.
+
+<br>
+
+## Autres fonctionnalités
+
+<img src="icons/sliders.svg" width="22" height="22" align="absmiddle" alt=""> **Barre et outils**
+- La barre d'outils s'affiche sans suggestions : bouton d'outils, micro et les outils épinglés.
+- Le panneau d'outils regroupe tous les outils en grandes tuiles : mode une main, hauteur du clavier, thèmes, langues, navigation privée, raccourcis et plus. Faites-les glisser pour les réordonner.
+- Redimensionnez le clavier sur chaque écran ; portrait, paysage, écran externe et pliable ouvert gardent chacun leur taille.
+
+<br>
+
+<img src="icons/smile.svg" width="22" height="22" align="absmiddle" alt=""> **Emojis, autocollants et GIF**
+- Recherche d'emojis avec les récents et les populaires avant de taper.
+- Onglet kaomoji avec des visages en texte dans 10 catégories, plus vos récents (appui long pour retirer).
+- Onglet autocollants : autocollants de mots, les vôtres depuis le créateur, et autocollants KLIPY *(Plus et Google Play)*.
+- Onglets GIF pour vos récents et les recherches courantes, en trois colonnes *(Plus et Google Play)*.
+
+<br>
+
+<img src="icons/keyboard.svg" width="22" height="22" align="absmiddle" alt=""> **Saisie**
+- Correcteur orthographique avec jusqu'à trois suggestions.
+- Les mots tapés sans espace (« thisis ») sont proposés en deux mots ; contractions anglaises comme im → I'm.
+- La correction tient compte de l'endroit touché sur chaque touche et du mot précédent.
+- Appui long sur la barre d'espace puis glisser vers le haut ou le bas pour changer de ligne ; le curseur accélère avec le doigt.
+- Un appui à côté de la première ou dernière touche d'une rangée tape cette touche.
+- Indications de symboles facultatives dans le coin de chaque touche.
+
+<br>
+
+<img src="icons/clipboard.svg" width="22" height="22" align="absmiddle" alt=""> **Presse-papiers**
+- Sélectionnez plusieurs éléments avec le crayon, puis épinglez-les ou supprimez-les d'un coup.
+- Suggestions de saisie automatique pour mots de passe et données enregistrées, seulement quand le champ est vide.
+
+<br>
+
+<img src="icons/palette.svg" width="22" height="22" align="absmiddle" alt=""> **Thèmes et sons**
+- Thème dynamique qui suit votre fond d'écran (Android 12+), et thèmes Silver, Neon et Gradient.
+- Sons Clicky Switch et Deep Clicky, enregistrés sur de vrais claviers mécaniques.
+
+<br>
+
+<img src="icons/help.svg" width="22" height="22" align="absmiddle" alt=""> **Réglages**
+- Recherche dans les réglages pour trouver une option par son nom.
+- Vos langues bkey apparaissent dans le sélecteur de claviers d'Android.
+- Réinitialisez les statistiques en gardant les mots appris.
