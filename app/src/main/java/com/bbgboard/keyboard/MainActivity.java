@@ -180,6 +180,8 @@ public class MainActivity extends Activity {
      */
     /** Cards, rows and fields on the light settings pages: half a step off pure white. */
     private static final String CARD_WHITE = "#FAFBFC";
+    /** The light settings pages' background: one step darker than #F2F4F8, as the keyboard's. */
+    private static final String PAGE_BG = "#EFF1F5";
 
     private String dm(String lightHex) {
         if (prefs == null || !prefs.isAppDarkMode()) return lightHex;
@@ -195,7 +197,7 @@ public class MainActivity extends Activity {
             case "#FFFFFF": case CARD_WHITE: return "#1E1F24";
             case "#F8FAFC": case "#F9FAFB": return "#1C1D22";
             case "#F3F4F6": case "#F1F3F5": return "#24252B";
-            case "#F2F4F8": return "#121318";
+            case "#F2F4F8": case PAGE_BG: return "#121318";
             case "#2563EB": return "#3B82F6";
             case "#DC2626": return "#F87171";
             case "#FEE2E2": return "#3B1E1E";
@@ -217,7 +219,7 @@ public class MainActivity extends Activity {
      * screens. Overriding it at runtime keeps that gap the same color as the current mode.
      */
     private void applyWindowBackground() {
-        int color = Color.parseColor(dm("#F2F4F8"));
+        int color = Color.parseColor(dm(PAGE_BG));
         getWindow().setBackgroundDrawable(new ColorDrawable(color));
 
         // The system navigation bar (gesture/button bar) at the very bottom of the screen is
@@ -306,7 +308,7 @@ public class MainActivity extends Activity {
         applyWindowBackground();
 
         mainFrame = new FrameLayout(this);
-        mainFrame.setBackgroundColor(Color.parseColor(dm("#F2F4F8")));
+        mainFrame.setBackgroundColor(Color.parseColor(dm(PAGE_BG)));
         mainFrame.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -628,7 +630,7 @@ public class MainActivity extends Activity {
         if (isRtlUi()) pageContainer.setTextDirection(View.TEXT_DIRECTION_RTL);
 
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(Color.parseColor(dm("#F2F4F8")));
+        scroll.setBackgroundColor(Color.parseColor(dm(PAGE_BG)));
         scroll.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f
         ));
@@ -643,7 +645,7 @@ public class MainActivity extends Activity {
         LinearLayout titleRowTop = new LinearLayout(this);
         titleRowTop.setOrientation(LinearLayout.HORIZONTAL);
         titleRowTop.setGravity(Gravity.CENTER_VERTICAL);
-        titleRowTop.setBackgroundColor(Color.parseColor(dm("#F2F4F8")));
+        titleRowTop.setBackgroundColor(Color.parseColor(dm(PAGE_BG)));
         // A little lower than the sub-page titles, with the settings below it (Edge-to-edge,
         // the Android 15+ Play build, starts 6dp higher as before).
         titleRowTop.setPadding(dp(16), dp(isEdgeToEdge() ? 30 : 36), dp(16), dp(0));
@@ -680,7 +682,7 @@ public class MainActivity extends Activity {
             soundController.playKeyClick();
             prefs.setAppDarkMode(!prefs.isAppDarkMode());
             applyWindowBackground();
-            mainFrame.setBackgroundColor(Color.parseColor(dm("#F2F4F8")));
+            mainFrame.setBackgroundColor(Color.parseColor(dm(PAGE_BG)));
             reopenKeepingScroll(this::showHomeGboardSettingsMenu);
         });
 
@@ -1071,7 +1073,7 @@ public class MainActivity extends Activity {
         skipNavAnim = false;
 
         FrameLayout page = new FrameLayout(this);
-        page.setBackgroundColor(Color.parseColor(dm("#F2F4F8")));
+        page.setBackgroundColor(Color.parseColor(dm(PAGE_BG)));
         page.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         page.setLayoutDirection(isRtlUi() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
 
@@ -1592,7 +1594,7 @@ public class MainActivity extends Activity {
         }
 
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(Color.parseColor(dm("#F2F4F8")));
+        scroll.setBackgroundColor(Color.parseColor(dm(PAGE_BG)));
         scroll.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -2737,7 +2739,7 @@ public class MainActivity extends Activity {
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
-        bar.setBackgroundColor(Color.parseColor(dm("#F2F4F8")));
+        bar.setBackgroundColor(Color.parseColor(dm(PAGE_BG)));
         bar.setPadding(dp(16), dp(12), dp(16), dp(16));
         bar.setLayoutDirection(isRtlUi() ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         TextView cancel = new TextView(this);
@@ -2745,7 +2747,7 @@ public class MainActivity extends Activity {
         cancel.setGravity(Gravity.CENTER);
         cancel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
         cancel.setTextColor(Color.parseColor(dm("#2563EB")));
-        cancel.setBackground(borderedBox(dm("#F2F4F8"), dm("#9CA3AF"), 26));
+        cancel.setBackground(borderedBox(dm(PAGE_BG), dm("#9CA3AF"), 26));
         LinearLayout.LayoutParams lpC = new LinearLayout.LayoutParams(dp(120), dp(50));
         lpC.setMarginEnd(dp(12));
         bar.addView(cancel, lpC);
