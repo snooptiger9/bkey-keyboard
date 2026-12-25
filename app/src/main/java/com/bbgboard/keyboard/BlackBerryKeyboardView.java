@@ -3475,7 +3475,10 @@ public class BlackBerryKeyboardView extends View {
         // The period key is a letter wide too, like the emoji key; the space bar takes the rest.
         float periodW = emojiW;
         float spaceW = 4.7f + (1.0f - periodW) - extraKeys * extraW;
-        float symW = 1.25f + (1.0f - emojiW);
+        // ?123 and Enter are one width, as on other keyboards: they share what is left
+        // after the emoji, space and period keys, so the space bar keeps its width.
+        float sideW = (1.25f + (1.0f - emojiW) + 1.35f) / 2f;
+        float symW = sideW;
         List<KeyDef> bottom = new ArrayList<>(Arrays.asList(
             new KeyDef(symLabel, "", Collections.<String>emptyList(), KeyType.SYMBOLS, symW),
 
@@ -3495,7 +3498,7 @@ public class BlackBerryKeyboardView extends View {
                                     ? Arrays.asList("?", "¿", ",", "!", "¡", ";", ":", "…")
                                     : Arrays.asList("?", ",", "!", ";", ":", "…")),
                     KeyType.PERIOD, periodW),
-            new KeyDef("↵", "", Collections.<String>emptyList(), KeyType.ENTER, 1.35f)
+            new KeyDef("↵", "", Collections.<String>emptyList(), KeyType.ENTER, sideW)
         ));
         // Second symbols page, as on Gboard: the comma and period keys give way to < and >
         // (« and » for Arabic script).
