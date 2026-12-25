@@ -1273,12 +1273,13 @@ public class BlackBerryKeyboardView extends View {
             toolbarIconColor = iconStrokePaint.getColor();
             enterArrowPaint.setColor(Color.parseColor("#1E293B"));
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
-            bgShellPaint.setColor(Color.parseColor("#EAEEF3"));
+            // One step darker than #EAEEF3, so the keys stand out.
+            bgShellPaint.setColor(Color.parseColor("#E7EBF0"));
             sugBarPaint.setColor(Color.parseColor("#F5F7FA"));
             sugCenterHighlightPaint.setColor(Color.parseColor("#E8EEF5"));
             sugFlashPaint.setColor(Color.parseColor("#DBEAFE"));
-            // Half a step off pure white: as clear, a little easier on the eyes.
-            keyBgPaint.setColor(Color.parseColor("#FAFBFC"));
+            // Off pure white (#FAFBFC lightened a quarter step): clear, a little easier on the eyes.
+            keyBgPaint.setColor(Color.parseColor("#FBFCFD"));
             keyShadowPaint.setColor(Color.parseColor("#C5CDD8"));
             keySpecialBgPaint.setColor(Color.parseColor("#DCE2EA"));
             keyPressedPaint.setColor(Color.parseColor("#CBD5E1"));
