@@ -86,9 +86,11 @@ totalmente compatible con árabe, inglés, español, francés, hindi, urdu, port
 
 ### Privacidad y seguridad <img src="docs/icons/lock.svg" width="24" height="24" align="absmiddle" alt="">
 
-- **bkey** no tiene acceso a internet y no puede leer SMS, notificaciones, fotos ni almacenamiento. El dictado por voz es opcional y pasa por el servicio de voz de tu teléfono (normalmente el de Google), nunca por bkey.
+- **bkey:** sin internet y sin acceso a SMS, notificaciones, fotos ni almacenamiento. El dictado por voz pasa por el servicio de voz de tu teléfono, nunca por bkey.
 
-- **bkey Plus** añade búsqueda de GIF, pegado de imágenes, sugerencias OTP y el actualizador integrado. Las sugerencias OTP vienen desactivadas, solo leen notificaciones recién llegadas de WhatsApp o de mensajes, y no salen de tu dispositivo.
+- **bkey para Google Play:** añade búsqueda de GIF y stickers. Internet solo se usa para eso, sin acceso a fotos, almacenamiento ni notificaciones.
+
+- **bkey Plus:** añade búsqueda de GIF, pegado de imágenes, sugerencias OTP y el actualizador integrado. OTP viene desactivado y no sale de tu dispositivo.
 
 <br>
 

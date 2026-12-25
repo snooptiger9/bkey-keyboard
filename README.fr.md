@@ -86,9 +86,11 @@ charge l'arabe, l'anglais, l'espagnol, le français, l'hindi, l'ourdou, le portu
 
 ### Confidentialité et sécurité <img src="docs/icons/lock.svg" width="24" height="24" align="absmiddle" alt="">
 
-- **bkey** n'a aucun accès à internet et ne peut lire ni SMS, ni notifications, ni photos, ni stockage. La saisie vocale est facultative et passe par le service vocal de votre téléphone (généralement celui de Google), jamais par bkey.
+- **bkey :** pas d'internet, et aucun accès aux SMS, notifications, photos ou stockage. La saisie vocale passe par le service vocal du téléphone, jamais par bkey.
 
-- **bkey Plus** ajoute la recherche de GIF, le collage d'images, les suggestions OTP et la mise à jour intégrée. Les suggestions OTP sont désactivées par défaut, ne lisent que les notifications WhatsApp ou Messages tout juste arrivées, et restent sur votre appareil.
+- **bkey pour Google Play :** ajoute la recherche de GIF et d'autocollants. Internet ne sert qu'à cela, sans accès aux photos, au stockage ni aux notifications.
+
+- **bkey Plus :** ajoute la recherche de GIF, le collage d'images, les suggestions OTP et la mise à jour intégrée. L'OTP est désactivé par défaut et reste sur l'appareil.
 
 <br>
 
