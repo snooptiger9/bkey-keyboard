@@ -227,8 +227,6 @@ public class BlackBerryKeyboardView extends View {
     private static final float BOTTOM_SAFE_MIN_DP = 5f;
     private static final float BOTTOM_SAFE_MAX_DP = 8f;
     private float bottomSafeDp = BOTTOM_SAFE_FALLBACK_DP;
-    // How far the system gesture zone reaches up into this view (dp); 0 when unknown.
-    private float gestureInsideDp = 0f;
     private boolean longPressFromEmojiHost = false;
     private boolean hasSlidDuringLongPress = false;
     private List<String> longPressOptions = Collections.emptyList();
@@ -1084,11 +1082,11 @@ public class BlackBerryKeyboardView extends View {
             out.set(v[0], v[1], v[2], v[3]);
             return v[4];
         }
-        float[] in = keyVisibleInsetTopRight(key.type);
+        float[] in = keyVisibleInsetTopRight(shapeType(key));
         float bottom = in[1];
         if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
             boolean soft = keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND;
-            bottom = materialBottomInsetDp(key.type, soft) * density + tabletKeyGapY + (isNumericFieldMode ? -1.9f * density : 0f);
+            bottom = materialBottomInsetDp(shapeType(key), soft) * density + tabletKeyGapY + (isNumericFieldMode ? -1.9f * density : 0f);
         }
         out.set(raw.left + in[0], raw.top + in[1], raw.right - in[0], raw.bottom - bottom);
         boolean roundSpecial = pillKey && (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL
@@ -3543,7 +3541,6 @@ public class BlackBerryKeyboardView extends View {
     public void takeBottomGapFrom(BlackBerryKeyboardView old) {
         if (old == null) return;
         bottomSafeDp = old.bottomSafeDp;
-        gestureInsideDp = old.gestureInsideDp;
     }
 
     @Override
@@ -3572,7 +3569,6 @@ public class BlackBerryKeyboardView extends View {
             nav = insets.getStableInsetBottom();
         }
         float insideDp = Math.max(0f, gesture - nav) / density;
-        gestureInsideDp = insideDp;
         if (insideDp <= 0f) return 0f; // no gesture zone reaching the keyboard: no extra space
         return Math.max(BOTTOM_SAFE_MIN_DP, Math.min(BOTTOM_SAFE_MAX_DP, insideDp * 0.35f));
     }
@@ -4305,7 +4301,7 @@ public class BlackBerryKeyboardView extends View {
                     visRight = k.rect.right - hpad; visBottom = cy2 + d / 2f;
                 }
             } else {
-                float[] inset = keyVisibleInsetTopRight(k.type);
+                float[] inset = keyVisibleInsetTopRight(shapeType(k));
                 visLeft = k.rect.left + inset[0]; visTop = k.rect.top + inset[1];
                 visRight = k.rect.right - inset[0]; visBottom = k.rect.bottom - inset[1];
                 cornerRadius = inset[2];
@@ -4577,12 +4573,12 @@ public class BlackBerryKeyboardView extends View {
             cellH = Math.min(cellH, d * (round ? 0.78f : 0.86f));
             if (round) cellW = Math.min(cellW, d * 0.78f);
         } else {
-            float[] in = keyVisibleInsetTopRight(k.type);
+            float[] in = keyVisibleInsetTopRight(shapeType(k));
             float bottomIn = in[1];
             if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL) {
-                bottomIn = materialBottomInsetDp(k.type, false) * density + tabletKeyGapY;
+                bottomIn = materialBottomInsetDp(shapeType(k), false) * density + tabletKeyGapY;
             } else if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
-                bottomIn = materialBottomInsetDp(k.type, true) * density + tabletKeyGapY;
+                bottomIn = materialBottomInsetDp(shapeType(k), true) * density + tabletKeyGapY;
             }
             float visTop = k.rect.top + in[1], visBottom = k.rect.bottom - bottomIn;
             float pad = 1.5f * density;
@@ -4664,7 +4660,7 @@ public class BlackBerryKeyboardView extends View {
             bubbleR = d / 2f;
             keyVisibleTop = key.rect.centerY() - d / 2f;
         } else {
-            float[] inset = keyVisibleInsetTopRight(key.type);
+            float[] inset = keyVisibleInsetTopRight(shapeType(key));
             boolean flat = inset[0] == 0f && inset[1] == 0f;
             // The flat BlackBerry style has no gaps of its own: keep a small margin so the bubble reads as one key.
             float ix = flat ? 2.8f * density + tabletKeyGapX : inset[0];
@@ -4778,8 +4774,8 @@ public class BlackBerryKeyboardView extends View {
                 || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
 
             boolean soft = (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND);
-            float topInset = materialTopInsetDp(key.type, soft) * density + gy;
-            float bottomInset = materialBottomInsetDp(key.type, soft) * density + gy;
+            float topInset = materialTopInsetDp(shapeType(key), soft) * density + gy;
+            float bottomInset = materialBottomInsetDp(shapeType(key), soft) * density + gy;
             float hInset = (soft ? 2.6f : MATERIAL_KEY_INSET_X_DP) * density + gx;
             scratchKeyRect.set(rawRect.left + hInset, rawRect.top + topInset, rawRect.right - hInset, rawRect.bottom - bottomInset);
             snapX(scratchKeyRect, rawRect, hInset);
@@ -5391,9 +5387,15 @@ public class BlackBerryKeyboardView extends View {
         if (keyboardStyle == KeyboardPreferences.STYLE_GBOARD_MATERIAL
                 || keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND) {
             boolean soft = keyboardStyle == KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND;
-            cy += (materialTopInsetDp(k.type, soft) - materialBottomInsetDp(k.type, soft)) * density / 2f;
+            cy += (materialTopInsetDp(shapeType(k), soft) - materialBottomInsetDp(shapeType(k), soft)) * density / 2f;
         }
         return cy;
+    }
+
+    /** The type a key is shaped as: the comma key in the emoji key's place sits in the bottom
+     *  row, so it takes the bottom row's gaps (as the period key), not a letter key's. */
+    private static KeyType shapeType(KeyDef k) {
+        return k.emojiHost ? KeyType.PERIOD : k.type;
     }
 
     private float materialTopInsetDp(KeyType type, boolean soft) {
@@ -6169,13 +6171,9 @@ public class BlackBerryKeyboardView extends View {
 
                 touchDownKey = findKeyAt(x, y);
                 if (touchDownKey != null) touchDownKey = smartTouch(touchDownKey, x);
-                if (touchDownKey != null && forgivingLongPress(touchDownKey) && gestureInsideDp > 0f
-                        && y > getHeight() - gestureInsideDp * density) {
-                    // Inside the system's gesture zone a held press never reaches us (the system
-                    // delivers press and release together), so for keys with a long-press action
-                    // ignore the touch instead of running a wrong plain tap.
-                    touchDownKey = null;
-                }
+                // Inside the system's gesture zone a held press never reaches us (the system
+                // delivers press and release together), so a key's long-press can't happen there;
+                // its tap still works, as on any other part of the key.
                 // No emoji in a password or a number pad: the emoji key is greyed out and does nothing.
                 if (touchDownKey != null && touchDownKey.type == KeyType.EMOJI && voiceEmojiDisabled) {
                     touchDownKey = null;
