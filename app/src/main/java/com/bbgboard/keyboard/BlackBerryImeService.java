@@ -2831,7 +2831,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 tabs.getChildAt(i).setLayoutParams(lp);
             }
         }
+        // The tabs sit in the middle between ABC and delete, but a wide ABC label reaches further
+        // into its button than the delete icon does, so the gap on its side looks smaller: the
+        // tabs move toward delete by half that difference, so the gaps look the same.
+        if (emojiAbcBackLabel != null) {
+            float label = emojiAbcBackLabel.getPaint().measureText(emojiAbcBackLabel.getText().toString());
+            tabs.setTranslationX(Math.max(0f, (label - dp(EMOJI_BAR_DELETE_INK_DP)) / 4f));
+        }
     }
+
+    /** How wide the bar's delete icon is drawn. */
+    private static final int EMOJI_BAR_DELETE_INK_DP = 22;
 
     /** How much taller than the keyboard the emoji, sticker and GIF panel opens: 25% at the
      *  default keyboard height, easing to 20% toward the shortest and the tallest keyboard. */
