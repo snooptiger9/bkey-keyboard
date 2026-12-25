@@ -2384,7 +2384,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             int color = keyboardView.getNavBarColor();
             int side = keyboardView.getSideStripColor();
             // Under the emoji window the navigation area takes the bottom bar's color.
-            if (emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE) color = side = sugBarC();
+            if (emojiDrawerView != null && emojiDrawerView.getVisibility() == View.VISIBLE) color = side = emojiBarC();
             // The clipboard and tools panels: their own background (the plain color; over the
             // gradient theme they show the gradient, whose bottom is the color above already).
             else if (!keyboardView.isGradientTheme()
@@ -3888,7 +3888,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiDrawerView.setVisibility(View.VISIBLE);
         for (ModernIconView b : panelBackBtns) {
             b.setColors(labelC(), Color.TRANSPARENT);
-            b.setBackground(roundedBg(headerButtonC(), 12));
+            b.setBackground(roundedBg(panelButtonC(), 12));
         }
         emojiDrawerView.animate().cancel();
         emojiDrawerView.setAlpha(1f);
@@ -5515,13 +5515,27 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private int shellC()      { return keyboardView != null ? keyboardView.getShellColor() : Color.parseColor("#111111"); }
     private int sugBarC()     { return keyboardView != null ? keyboardView.getSuggestionBarColor() : Color.parseColor("#171717"); }
-    /** Buttons and fields on the bars of the emoji, GIF, sticker, text-face, clipboard and search
-     *  pages: the bar's colour with a little of the label colour mixed in, so they show on any
-     *  theme, the dynamic one included. On the default white theme this comes out as its
-     *  keyboard background (#E7EBF0). */
+    /** The emoji window's top and bottom bars take the window's own colour, as on Gboard. The
+     *  gradient theme keeps its bar colour (its window is a gradient, not one colour). */
+    private int emojiBarC() {
+        return keyboardView != null && keyboardView.isGradientTheme() ? sugBarC() : shellC();
+    }
+
+    /** Buttons and fields on the clipboard and search bars. */
     private int headerButtonC() {
+        return buttonOn(sugBarC());
+    }
+
+    /** Buttons on the emoji window's bars (back, search, sections). */
+    private int panelButtonC() {
+        return buttonOn(emojiBarC());
+    }
+
+    /** A button on a bar: the bar's colour with a little of the label colour mixed in, so it shows
+     *  on any theme, the dynamic one included. */
+    private int buttonOn(int bar) {
         boolean light = keyboardView != null && keyboardView.isLightTheme();
-        return androidx.core.graphics.ColorUtils.blendARGB(sugBarC(), labelC(), light ? 0.06f : 0.2f);
+        return androidx.core.graphics.ColorUtils.blendARGB(bar, labelC(), light ? 0.06f : 0.2f);
     }
     private int keyBgC()      { return keyboardView != null ? keyboardView.getKeyBgColor() : Color.parseColor("#303030"); }
     private int labelC()     { return keyboardView != null ? keyboardView.getKeyLabelColor() : Color.WHITE; }
@@ -6523,7 +6537,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setBackgroundColor(sugBarC());
+        header.setBackgroundColor(emojiBarC());
         header.setPadding(dp(8), dp(5), dp(8), dp(5));
         emojiHeaderRow = header;
         // Back to the keys, in the top-left corner as on the kaomoji page.
@@ -6541,7 +6555,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout searchPill = new LinearLayout(this);
         searchPill.setGravity(Gravity.CENTER);
         searchPill.setMinimumWidth(dp(56));
-        searchPill.setBackground(roundedBg(headerButtonC(), 12));
+        searchPill.setBackground(roundedBg(panelButtonC(), 12));
         emojiSearchPillView = searchPill;
         emojiSearchIconView = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
         emojiSearchIconView.setStyle(0.9f, 2.1f);
@@ -6625,7 +6639,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchRowView = gifSearchRow;
         gifSearchRow.setOrientation(LinearLayout.HORIZONTAL);
         gifSearchRow.setGravity(Gravity.CENTER_VERTICAL);
-        gifSearchRow.setBackground(roundedBg(headerButtonC(), 12));
+        gifSearchRow.setBackground(roundedBg(panelButtonC(), 12));
         // The GIF tab's own top bar, as tall as the emoji tab row: the search button fixed on the
         // left, the KLIPY credit alone on the right. Tapping search opens the field above the keys.
         LinearLayout gifTopBar = new LinearLayout(this);
@@ -6633,7 +6647,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifTopBar.setOrientation(LinearLayout.HORIZONTAL);
         gifTopBar.setGravity(Gravity.CENTER_VERTICAL);
         gifTopBar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        gifTopBar.setBackgroundColor(sugBarC());
+        gifTopBar.setBackgroundColor(emojiBarC());
         gifTopBar.setPadding(dp(8), dp(5), dp(12), dp(5));
         gifSearchRow.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)));
         gifSearchRow.setMinimumWidth(dp(56));
@@ -6993,7 +7007,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL | (arabic ? Gravity.RIGHT : Gravity.LEFT));
         // ~25% transparent so GIFs scroll visibly behind it; the label stays fully readable.
-        bar.setBackground(new android.graphics.drawable.ColorDrawable((sugBarC() & 0x00FFFFFF) | 0xBF000000));
+        bar.setBackground(new android.graphics.drawable.ColorDrawable((emojiBarC() & 0x00FFFFFF) | 0xBF000000));
         bar.setPadding(dp(10), 0, dp(10), 0);
 
         TextView label = new TextView(this);
@@ -7085,7 +7099,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackgroundColor(sugBarC());
+        bar.setBackgroundColor(emojiBarC());
         bar.setClickable(true);
         int edge = keyboardView != null ? Math.round(keyboardView.getBottomRowEdgeInsetPx(getResources().getDisplayMetrics().widthPixels)) : 0;
         bar.setPadding(edge + dp(6), 0, edge + dp(6), 0);
@@ -7325,7 +7339,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         ModernIconView b = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
         b.setStyle(0.95f, 1.9f);
         b.setContentDescription("Back");
-        b.setBackground(roundedBg(headerButtonC(), 12));
+        b.setBackground(roundedBg(panelButtonC(), 12));
         b.setOnClickListener(v -> {
             soundController.playKeyClick();
             showKeyboardMain();
@@ -7421,9 +7435,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         kaomojiPanel.setVisibility(View.VISIBLE);
         selectEmojiBarTab(BAR_TAB_KAOMOJI);
 
-        kaomojiHeader.setBackgroundColor(sugBarC());
+        kaomojiHeader.setBackgroundColor(emojiBarC());
         kaomojiBackBtn.setColors(labelC(), Color.TRANSPARENT);
-        kaomojiBackBtn.setBackground(roundedBg(headerButtonC(), 12));
+        kaomojiBackBtn.setBackground(roundedBg(panelButtonC(), 12));
         for (int i = 0; i < kaomojiCatTabs.size(); i++) {
             String en = Kaomoji.CATEGORIES[i];
             kaomojiCatTabs.get(i).setText(uiText(kaomojiArabicName(i), en, kaomojiSpanishName(i)));
@@ -7619,17 +7633,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (emojiHeaderRow != null) emojiHeaderRow.setVisibility(View.GONE);
         stickerPanel.setVisibility(View.VISIBLE);
         selectEmojiBarTab(BAR_TAB_STICKER);
-        stickerHeader.setBackgroundColor(sugBarC());
+        stickerHeader.setBackgroundColor(emojiBarC());
         stickerBackBtn.setColors(labelC(), Color.TRANSPARENT);
-        stickerBackBtn.setBackground(roundedBg(headerButtonC(), 12));
+        stickerBackBtn.setBackground(roundedBg(panelButtonC(), 12));
         stickerTitle.setTextColor(labelC());
         stickerTitleIcon.setColors((labelC() & 0x00FFFFFF) | 0xCC000000, Color.TRANSPARENT);
         stickerTitle.setText(uiText("ملصقات", "Stickers", "Stickers"));
         fillStickerGrid();
         if (BuildConfig.GIF_ENABLED) {
             // On a dark theme the frame keeps the key colour, so the chosen section still shows on it.
-            stickerSegment.setBackground(roundedBg(keyboardView != null && keyboardView.isLightTheme() ? headerButtonC() : keyBgC(), 12));
-            if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(headerButtonC(), 12));
+            stickerSegment.setBackground(roundedBg(keyboardView != null && keyboardView.isLightTheme() ? panelButtonC() : keyBgC(), 12));
+            if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(panelButtonC(), 12));
             if (klipyStickerSearchIcon != null) klipyStickerSearchIcon.setColors(labelC(), Color.TRANSPARENT);
             if (klipyStickerClearBtn != null) klipyStickerClearBtn.setTextColor(labelC());
             if (klipyStickerStatus != null) klipyStickerStatus.setTextColor(subC());
@@ -8237,11 +8251,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private void refreshGifSearchBarColors() {
-        if (gifTopBarView != null) gifTopBarView.setBackgroundColor(sugBarC());
+        if (gifTopBarView != null) gifTopBarView.setBackgroundColor(emojiBarC());
         refreshGifTabColors();
-        if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(headerButtonC(), 12));
+        if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(panelButtonC(), 12));
         if (gifSearchIconView != null) gifSearchIconView.setColors(labelC(), Color.TRANSPARENT);
-        if (emojiSearchPillView != null) emojiSearchPillView.setBackground(roundedBg(headerButtonC(), 12));
+        if (emojiSearchPillView != null) emojiSearchPillView.setBackground(roundedBg(panelButtonC(), 12));
         if (emojiSearchIconView != null) emojiSearchIconView.setColors(labelC(), Color.TRANSPARENT);
         tintKlipyCredit();
         if (gifSearchClearBtn != null) gifSearchClearBtn.setTextColor(labelC());
