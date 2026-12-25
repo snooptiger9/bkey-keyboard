@@ -7820,6 +7820,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private int klipyStickerPage = 1;
     private boolean klipyStickerHasMore = false;
     private boolean klipyStickerLoadingMore = false;
+    private View klipyStickerMoreSpinner;
     /** The trending or search grid that further pages are added to. */
     private GridLayout klipyStickerMainGrid;
 
@@ -7827,11 +7828,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (klipyStickerLoadingMore || !klipyStickerHasMore || klipyStickerMainGrid == null
                 || klipyStickerResults == null || !stickerKlipySection || klipyStickerPage >= KLIPY_MAX_PAGES) return;
         klipyStickerLoadingMore = true;
+        removeFromParent(klipyStickerMoreSpinner);
+        klipyStickerMoreSpinner = loadingMoreView();
+        klipyStickerList.addView(klipyStickerMoreSpinner);
         final int gen = klipyStickerGen;
         final int page = klipyStickerPage + 1;
         KlipyClient.StickerCallback cb = (results, error) -> {
             if (gen != klipyStickerGen || klipyStickerList == null) return;
             klipyStickerLoadingMore = false;
+            removeFromParent(klipyStickerMoreSpinner);
+            klipyStickerMoreSpinner = null;
             if (error != null || results.isEmpty() || klipyStickerMainGrid == null) {
                 klipyStickerHasMore = false;
                 return;
@@ -8659,17 +8665,40 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     /** Pages of GIFs or stickers one grid grows to (KLIPY's 50 each): enough to browse, and the
      *  grid stays light to scroll. */
-    private static final int KLIPY_MAX_PAGES = 3;
+    private static final int KLIPY_MAX_PAGES = 4;
+
+    /** "Loading..." under a grid while its next page loads, in the panels' own status style. */
+    private View loadingMoreView() {
+        TextView t = new TextView(this);
+        t.setGravity(Gravity.CENTER);
+        t.setTextColor(subC());
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        t.setText(uiText("جاري التحميل...", "Loading...", "Cargando..."));
+        t.setPadding(dp(16), dp(14), dp(16), dp(6));
+        t.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return t;
+    }
+
+    private static void removeFromParent(View v) {
+        if (v != null && v.getParent() instanceof ViewGroup) ((ViewGroup) v.getParent()).removeView(v);
+    }
+
+    private View gifMoreSpinner;
 
     private void loadMoreGifs() {
         if (gifLoadingMore || !gifHasMore || gifMainGrid == null || gifTab == GIF_TAB_RECENT || gifLastQuery == null
                 || gifPage >= KLIPY_MAX_PAGES) return;
         gifLoadingMore = true;
+        removeFromParent(gifMoreSpinner);
+        gifMoreSpinner = loadingMoreView();
+        gifGrid.addView(gifMoreSpinner);
         final int gen = gifGen;
         final int page = gifPage + 1;
         KlipyClient.Callback cb = (results, error) -> {
             if (gen != gifGen) return;
             gifLoadingMore = false;
+            removeFromParent(gifMoreSpinner);
+            gifMoreSpinner = null;
             // An error or an empty page ends the list; a new tab or search starts it again.
             if (error != null || results.isEmpty() || gifMainGrid == null) {
                 gifHasMore = false;
