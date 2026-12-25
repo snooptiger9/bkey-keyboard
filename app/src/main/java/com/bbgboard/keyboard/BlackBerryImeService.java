@@ -3885,7 +3885,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         emojiDrawerView.setVisibility(View.VISIBLE);
         for (ModernIconView b : panelBackBtns) {
             b.setColors(labelC(), Color.TRANSPARENT);
-            b.setBackground(roundedBg(keyBgC(), 12));
+            b.setBackground(roundedBg(headerButtonC(), 12));
         }
         emojiDrawerView.animate().cancel();
         emojiDrawerView.setAlpha(1f);
@@ -5512,6 +5512,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private int shellC()      { return keyboardView != null ? keyboardView.getShellColor() : Color.parseColor("#111111"); }
     private int sugBarC()     { return keyboardView != null ? keyboardView.getSuggestionBarColor() : Color.parseColor("#171717"); }
+    /** The back, search and section buttons in the emoji, GIF and sticker headers. On a light
+     *  theme a key-white button barely shows on the near-white bar, so there it takes the
+     *  keyboard's background, as the keys sit on it. */
+    private int headerButtonC() {
+        return keyboardView != null && keyboardView.isLightTheme() ? shellC() : keyBgC();
+    }
     private int keyBgC()      { return keyboardView != null ? keyboardView.getKeyBgColor() : Color.parseColor("#303030"); }
     private int labelC()     { return keyboardView != null ? keyboardView.getKeyLabelColor() : Color.WHITE; }
     private int subC()       { return (labelC() & 0x00FFFFFF) | 0xA0000000; }
@@ -6531,7 +6537,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         LinearLayout searchPill = new LinearLayout(this);
         searchPill.setGravity(Gravity.CENTER);
         searchPill.setMinimumWidth(dp(56));
-        searchPill.setBackground(roundedBg(keyBgC(), 12));
+        searchPill.setBackground(roundedBg(headerButtonC(), 12));
         emojiSearchPillView = searchPill;
         emojiSearchIconView = new ModernIconView(this, ModernIconView.ICON_SEARCH, labelC(), Color.TRANSPARENT);
         emojiSearchIconView.setStyle(0.9f, 2.1f);
@@ -6615,7 +6621,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchRowView = gifSearchRow;
         gifSearchRow.setOrientation(LinearLayout.HORIZONTAL);
         gifSearchRow.setGravity(Gravity.CENTER_VERTICAL);
-        gifSearchRow.setBackground(roundedBg(keyBgC(), 12));
+        gifSearchRow.setBackground(roundedBg(headerButtonC(), 12));
         // The GIF tab's own top bar, as tall as the emoji tab row: the search button fixed on the
         // left, the KLIPY credit alone on the right. Tapping search opens the field above the keys.
         LinearLayout gifTopBar = new LinearLayout(this);
@@ -7315,7 +7321,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         ModernIconView b = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW, labelC(), Color.TRANSPARENT);
         b.setStyle(0.95f, 1.9f);
         b.setContentDescription("Back");
-        b.setBackground(roundedBg(keyBgC(), 12));
+        b.setBackground(roundedBg(headerButtonC(), 12));
         b.setOnClickListener(v -> {
             soundController.playKeyClick();
             showKeyboardMain();
@@ -7413,7 +7419,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         kaomojiHeader.setBackgroundColor(sugBarC());
         kaomojiBackBtn.setColors(labelC(), Color.TRANSPARENT);
-        kaomojiBackBtn.setBackground(roundedBg(keyBgC(), 12));
+        kaomojiBackBtn.setBackground(roundedBg(headerButtonC(), 12));
         for (int i = 0; i < kaomojiCatTabs.size(); i++) {
             String en = Kaomoji.CATEGORIES[i];
             kaomojiCatTabs.get(i).setText(uiText(kaomojiArabicName(i), en, kaomojiSpanishName(i)));
@@ -7611,14 +7617,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         selectEmojiBarTab(BAR_TAB_STICKER);
         stickerHeader.setBackgroundColor(sugBarC());
         stickerBackBtn.setColors(labelC(), Color.TRANSPARENT);
-        stickerBackBtn.setBackground(roundedBg(keyBgC(), 12));
+        stickerBackBtn.setBackground(roundedBg(headerButtonC(), 12));
         stickerTitle.setTextColor(labelC());
         stickerTitleIcon.setColors((labelC() & 0x00FFFFFF) | 0xCC000000, Color.TRANSPARENT);
         stickerTitle.setText(uiText("ملصقات", "Stickers", "Stickers"));
         fillStickerGrid();
         if (BuildConfig.GIF_ENABLED) {
-            stickerSegment.setBackground(roundedBg(keyBgC(), 12));
-            if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(keyBgC(), 12));
+            stickerSegment.setBackground(roundedBg(headerButtonC(), 12));
+            if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(headerButtonC(), 12));
             if (klipyStickerSearchIcon != null) klipyStickerSearchIcon.setColors(labelC(), Color.TRANSPARENT);
             if (klipyStickerClearBtn != null) klipyStickerClearBtn.setTextColor(labelC());
             if (klipyStickerStatus != null) klipyStickerStatus.setTextColor(subC());
@@ -8228,9 +8234,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private void refreshGifSearchBarColors() {
         if (gifTopBarView != null) gifTopBarView.setBackgroundColor(sugBarC());
         refreshGifTabColors();
-        if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(keyBgC(), 12));
+        if (gifSearchRowView != null) gifSearchRowView.setBackground(roundedBg(headerButtonC(), 12));
         if (gifSearchIconView != null) gifSearchIconView.setColors(labelC(), Color.TRANSPARENT);
-        if (emojiSearchPillView != null) emojiSearchPillView.setBackground(roundedBg(keyBgC(), 12));
+        if (emojiSearchPillView != null) emojiSearchPillView.setBackground(roundedBg(headerButtonC(), 12));
         if (emojiSearchIconView != null) emojiSearchIconView.setColors(labelC(), Color.TRANSPARENT);
         tintKlipyCredit();
         if (gifSearchClearBtn != null) gifSearchClearBtn.setTextColor(labelC());
