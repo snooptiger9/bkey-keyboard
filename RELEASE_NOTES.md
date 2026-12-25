@@ -1,43 +1,38 @@
-<!-- versionCode: 345 -->
-### Release v345.0
+<!-- versionCode: 346 -->
+### Release v346.0
 
 #### What's New
 
-- **Resize on every screen:** The resize tool now works upright, sideways, on the cover screen and on the opened foldable. Each keeps its own size, within what that screen allows.
-- **Hide the Stickers tab:** A new option in the emoji settings.
+- **GIF tabs (Google Play):** Your recent GIFs and common searches sit in a row at the top of the GIF page.
+- **Spell checker:** Offers up to three close words instead of one, best first.
+- **Text faces:** Long-press a face in Recent to remove it.
 
 #### Improvements
 
-- **Number row:** Adds a short row to the keyboard instead of a full one. The gaps between rows give up most of the room, so the keys keep nearly their size, on every screen and key shape.
-- **Landscape:** On phones and cover screens the keyboard takes at most half the screen, with the same row gaps for every key shape. Letters, Shift and Backspace shrink with short keys instead of overflowing them.
-- **Tools panel:** 8 tools per page in landscape on every screen. Pages slide apart with a gap.
-- **Foldables and large screens:** The sticker, kaomoji and text-editing pages keep the same edges as the emoji page.
-- **Emoji search:** The search button now sits beside the back button, with a gap for quick taps.
-- **Fields above the keys:** Emoji search and the sticker maker have one height and slide up when they open. The keys shrink to make room on short screens.
-- **Sticker maker:** A smaller preview, a short "Tap to change color" hint beside it, and up to 25 characters per sticker (older longer stickers are kept).
-- **Emoji panel:** A little taller at the default keyboard height.
-- **Settings apply at once:** The number row, hints, the Stickers tab, the mic button and clipboard buttons change the open keyboard right away.
-- **Silver theme:** Soft raised keys now look raised.
-- **Toolbar icons:** Slide down in place when they hide.
-- **Material keys:** 5.5dp between keys.
-- **Rotation:** The emoji and sticker pages stay open when the phone turns.
-- **Android 15+:** The strip under the keyboard takes the theme color, and the keyboard sits evenly beside the camera cutout.
-- **One-handed mode:** Available only with the phone upright.
-- **Settings:** "Add keyboard" is now "Add language".
+- **Autocorrect:** Now knows the keyboard layout. When you hit a key right next to the one you meant, it treats that as a likely slip and fixes the word more readily, like "goid" → "good" or "thanka" → "thanks". When the wrong letter is far from the right one, it's treated as a real choice and the word is left alone more often.
+- **GIFs and stickers (Google Play):** GIFs show at their own shape in three columns. More load as you scroll, with a loading note. Only pictures near the screen stay loaded, so storage and battery stay in check.
+- **Themes:** Softer white keys in the White and Silver themes. The default and Dynamic themes get a slightly darker background, so the keys stand out, and the settings page follows.
+- **Emoji window:** The top and bottom bars match the window. Back, search and section buttons stand out on every theme, as do the search bars and clipboard buttons. The bottom tabs are a little smaller and sit centred.
+- **Key pop-up:** A soft shadow instead of an outline. No pop-up on the number pad, but the pressed key still lights up.
+- **Bottom row:** ?123 and Enter are one width. The row sits a touch higher, and the keyboard height stays the same.
+- **Comma in the emoji key's place:** As wide as the emoji key and as tall as the period key, on every screen, the split keyboard too.
+- **Emoji mark:** The small smiley on the comma and globe keys is a bit bigger, and it replaces the dot on the emoji key. It never touches the key's middle icon, at any size or rotation.
+- **?123 label:** No larger than 18sp in Arabic and Urdu.
+- **Number row:** A little higher, with even gaps between rows.
+- **Autofill:** Smaller chips with room around them. In password fields they show only while the field is empty.
+- **Default toolbar:** Clipboard, settings and emoji.
+- **Swipe to delete:** The delete tag in the animation is filled.
+- **Settings:** The footer names the GPL licence.
 
 #### Fixes
 
-- Keys were cut off on the cover screen in landscape with a field open.
-- The resize handle's top was cut off.
-- Number row keys touched in landscape, and Shift's dot touched its arrow.
+- Taps low on the comma key, in the gesture zone, now work.
+- Long-pressing the comma key no longer opens emoji in password and number fields.
+- The last row of stickers shows in full above the bottom bar.
+- Back buttons are clear in the Dynamic theme.
+- Shown passwords keep the password number row, and a single autofill key appears as a normal suggestion.
+- The keyboard stays steady when a setting rebuilds it.
 
-#### bkey Plus and Google Play
+**bkey Plus only**
 
-- **KLIPY stickers:** Browse and search KLIPY's stickers in the Stickers tab, next to your own. The tab opens on KLIPY each time; "My stickers" is one tap away.
-- **GIFs on Google Play:** The Google Play version now has the GIF tab too.
-- **GIF and sticker search:** The search button sits beside the back button, the search field slides up when it opens, and the magnifier now runs the search.
-- **Wide screens:** More GIFs and stickers per row, and the GIF page keeps the same edges as the emoji page.
-- **KLIPY credit:** "Powered by KLIPY" in English in every language. In the Stickers tab it sits inside the KLIPY button.
-- **Fixed:** GIF previews could fill the cache past its limit after turning or folding the phone. Clear the cache once after updating.
-- **Fixed:** The GIF tab could show nothing after turning the phone.
-- **Fixed:** The sticker preview didn't show in the Google Play version.
+- Targets Android SDK 36 like the other builds, which fixes the strip beside the camera cutout in landscape.
