@@ -4692,7 +4692,7 @@ public class BlackBerryKeyboardView extends View {
         // the bubble (Android 9+ draws it on the GPU; earlier versions keep the thin outline).
         if (android.os.Build.VERSION.SDK_INT >= 28) {
             previewBubblePaint.setColor(popupCardBgPaint.getColor());
-            previewBubblePaint.setShadowLayer(8f * density, 0f, 3f * density, Color.argb(56, 15, 23, 42));
+            previewBubblePaint.setShadowLayer(8f * density, 0f, 2f * density, Color.argb(46, 15, 23, 42));
             canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, previewBubblePaint);
         } else {
             canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupCardBgPaint);
