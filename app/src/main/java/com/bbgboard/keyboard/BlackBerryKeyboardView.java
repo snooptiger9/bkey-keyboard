@@ -1586,7 +1586,7 @@ public class BlackBerryKeyboardView extends View {
 
     // A little room between the line under the suggestion bar and the first row of keys.
     private float barKeyGapPx() {
-        return 3.5f * density;
+        return 3.3f * density;
     }
 
     /** The rows of letters (or symbols), without the number row and the bottom row. */
@@ -3531,13 +3531,13 @@ public class BlackBerryKeyboardView extends View {
         // when commitResizePreview() applies the final chosen scale.
         // A little free space under the bottom row, so its lower edge stays clear of the
         // system's navigation-gesture zone (touches inside it never reach the keys).
-        // Plus 1.1dp, so the keys sit a touch higher above the bottom of the screen.
+        // Plus 1.3dp, so the keys sit a touch higher above the bottom of the screen.
         int totalHeight = (int) contentHeightForScale(fittedScale()) + Math.round(bottomSafeDp * density)
                 + Math.round(KEYS_LIFT_DP * density);
         setMeasuredDimension(w, totalHeight);
     }
 
-    private static final float KEYS_LIFT_DP = 1.1f;
+    private static final float KEYS_LIFT_DP = 1.3f;
 
     /** A keyboard built to replace one on screen keeps its gap over the gesture zone until
      *  the window's insets reach it. */
