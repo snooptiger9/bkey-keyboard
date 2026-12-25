@@ -35,8 +35,7 @@ final class DynamicTheme {
         } : new int[]{
                 // Tone 95 one step darker (a fifth of the way to tone 90), so the keys stand out.
                 mix(c.getColor(android.R.color.system_neutral1_50), c.getColor(android.R.color.system_neutral1_100), 0.2f),
-                // Tone 99 a quarter step lighter (a quarter of the way to tone 100).
-                mix(c.getColor(android.R.color.system_neutral1_10), c.getColor(android.R.color.system_neutral1_0), 0.25f),
+                c.getColor(android.R.color.system_neutral1_10),
                 c.getColor(android.R.color.system_accent2_100),
                 c.getColor(android.R.color.system_accent2_200),
                 c.getColor(android.R.color.system_neutral1_900),

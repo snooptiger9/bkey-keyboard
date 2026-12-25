@@ -1278,8 +1278,8 @@ public class BlackBerryKeyboardView extends View {
             sugBarPaint.setColor(Color.parseColor("#F5F7FA"));
             sugCenterHighlightPaint.setColor(Color.parseColor("#E8EEF5"));
             sugFlashPaint.setColor(Color.parseColor("#DBEAFE"));
-            // Off pure white (#FAFBFC lightened a quarter step): clear, a little easier on the eyes.
-            keyBgPaint.setColor(Color.parseColor("#FBFCFD"));
+            // Half a step off pure white: as clear, a little easier on the eyes.
+            keyBgPaint.setColor(Color.parseColor("#FAFBFC"));
             keyShadowPaint.setColor(Color.parseColor("#C5CDD8"));
             keySpecialBgPaint.setColor(Color.parseColor("#DCE2EA"));
             keyPressedPaint.setColor(Color.parseColor("#CBD5E1"));
