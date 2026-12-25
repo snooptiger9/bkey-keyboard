@@ -288,6 +288,8 @@ public class BlackBerryKeyboardView extends View {
     private final Paint popupCardBorderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final Paint popupEdgePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** The key preview bubble's fill, with its shadow. */
+    private final Paint previewBubblePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint popupHighlightPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint popupTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final android.graphics.Rect previewTextBounds = new android.graphics.Rect();
@@ -4686,8 +4688,16 @@ public class BlackBerryKeyboardView extends View {
         RectF bubbleRect = drawRectA;
         bubbleRect.set(left, top, left + bubbleW, top + bubbleH);
 
-        canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupCardBgPaint);
-        canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupEdgePaint);
+        // It floats on a soft shadow, as Gboard's preview does: one blurred shadow drawn with
+        // the bubble (Android 9+ draws it on the GPU; earlier versions keep the thin outline).
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            previewBubblePaint.setColor(popupCardBgPaint.getColor());
+            previewBubblePaint.setShadowLayer(8f * density, 0f, 3f * density, Color.argb(56, 15, 23, 42));
+            canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, previewBubblePaint);
+        } else {
+            canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupCardBgPaint);
+            canvas.drawRoundRect(bubbleRect, bubbleR, bubbleR, popupEdgePaint);
+        }
 
         // The letter is 15% bigger than the same letter on the keys (it follows the letter-size
         // setting), and never bigger than the bubble, so no letter of any language sticks out
