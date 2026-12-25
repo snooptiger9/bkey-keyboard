@@ -5769,7 +5769,7 @@ public class BlackBerryKeyboardView extends View {
     private final java.util.HashMap<String, Float> modeLabelScales = new java.util.HashMap<>();
 
     /** How much larger a mode key's label is drawn so its letters stand as tall as the English
-     *  ?123 (at most a quarter larger, never smaller). Measured once per label. */
+     *  ?123 (at most 18sp of the 16, never smaller). Measured once per label. */
     private float modeLabelScale(String label) {
         Float cached = modeLabelScales.get(label);
         if (cached != null) return cached;
@@ -5785,7 +5785,7 @@ public class BlackBerryKeyboardView extends View {
         float refH = modeLabelBounds.height();
         p.getTextBounds(measured, 0, measured.length(), modeLabelBounds);
         float h = modeLabelBounds.height();
-        float scale = h > 0f && refH > 0f ? Math.max(1f, Math.min(1.25f, refH / h)) : 1f;
+        float scale = h > 0f && refH > 0f ? Math.max(1f, Math.min(18f / 16f, refH / h)) : 1f;
         modeLabelScales.put(label, scale);
         return scale;
     }
