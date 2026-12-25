@@ -142,25 +142,6 @@ tailored experience for each.
 
 - **bkey Plus** adds GIF search, image pasting, OTP suggestions and the in-app updater. OTP suggestions are off by default, read only newly arrived WhatsApp or messages-app notifications, and stay on your device.
 
-> <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> **About the Play Protect warning on bkey Plus**
->
-> Its internet and photo access make Google Play Protect flag it as a "Harmful app". This is normal for a sideloaded app with these permissions, not malware. To avoid it, install the standard bkey.
-
-<details>
-<summary><b>Steps to pause Play Protect scanning, if you still want to install bkey Plus (tap for details)</b></summary>
-
-<br>
-
-1. Open the **Google Play Store** app.
-2. Tap your profile picture, top right.
-3. Tap **Play Protect**.
-4. Tap the <img src="docs/icons/sliders.svg" width="22" height="22" align="absmiddle" alt=""> settings icon, top right.
-5. Turn off **Scan apps with Play Protect** — a prompt will ask "Pause app scanning instead?", pick **Pause**.
-6. Install the bkey Plus APK.
-7. Pause turns itself back on automatically after a day, but it's better to turn it back on yourself right after installing (recommended to keep it on for your other apps).
-
-</details>
-
 <br>
 
 <a id="en-download"></a>
@@ -173,7 +154,6 @@ Three builds — pick the one that fits you:
 
 | | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey | <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> bkey for Google Play | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
 |---|:---:|:---:|:---:|
-| <sub>Installs with no Play Protect warning</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |  | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[see Privacy & security](#en-privacy)</sub> |
 | <sub>GIF search & image/sticker pasting</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>In-app update checker</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>Verification-code (OTP) suggestions</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(optional, off by default)</sub> |
@@ -219,13 +199,6 @@ Three builds — pick the one that fits you:
 <br>
 
 No, never — all learning, correction and prediction happen locally on your device. See [Privacy & security](#en-privacy) for exactly what bkey and bkey Plus can each access.
-
-</details>
-<details>
-<summary><b>Why does Google Play Protect warn me when I install bkey Plus?</b></summary>
-<br>
-
-Internet and photo access together trigger it for any sideloaded app — expected, not malware. See [Privacy & security](#en-privacy) for why, or to pause the scan.
 
 </details>
 <details>

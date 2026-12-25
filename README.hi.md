@@ -137,25 +137,6 @@
 
 - **bkey Plus** में GIF खोज, छवि पेस्ट, OTP सुझाव और इन-ऐप अपडेटर जुड़ते हैं। OTP सुझाव डिफ़ॉल्ट रूप से बंद रहते हैं, केवल अभी आई WhatsApp या मैसेज ऐप की नोटिफ़िकेशन पढ़ते हैं, और आपके डिवाइस पर ही रहते हैं।
 
-> <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> **bkey Plus पर Play Protect की चेतावनी के बारे में**
->
-> इंटरनेट और फ़ोटो एक्सेस की वजह से Google Play Protect इसे "हानिकारक ऐप" बताता है। इन अनुमतियों वाले हाथ से इंस्टॉल किए गए ऐप के लिए यह सामान्य है, मैलवेयर नहीं। इससे बचने के लिए मानक bkey इंस्टॉल करें।
-
-<details>
-<summary><b>अगर फिर भी bkey Plus इंस्टॉल करना चाहें तो Play Protect स्कैन रोकने के चरण (देखने के लिए टैप करें)</b></summary>
-
-<br>
-
-1. **Google Play Store** ऐप खोलें।
-2. ऊपर दाईं ओर अपनी प्रोफ़ाइल फ़ोटो पर टैप करें।
-3. **Play Protect** पर टैप करें।
-4. ऊपर दाईं ओर सेटिंग्स आइकन <img src="docs/icons/sliders.svg" width="22" height="22" align="absmiddle" alt=""> पर टैप करें।
-5. **Play Protect से ऐप्स स्कैन करें** बंद करें; यह पूछेगा "ऐप स्कैनिंग रोकें?", **रोकें** चुनें।
-6. bkey Plus का APK इंस्टॉल करें।
-7. रोक एक दिन बाद अपने-आप फिर चालू हो जाती है, लेकिन बेहतर है कि इंस्टॉल के तुरंत बाद आप ख़ुद इसे चालू कर दें (आपके दूसरे ऐप्स के लिए इसे चालू रखने की सलाह है)।
-
-</details>
-
 <br>
 
 <a id="hi-download"></a>
@@ -168,7 +149,6 @@
 
 | | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey | <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> Google Play के लिए bkey | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
 |---|:---:|:---:|:---:|
-| <sub>Play Protect चेतावनी के बिना इंस्टॉल होता है</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |  | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[देखें गोपनीयता और सुरक्षा](#hi-privacy)</sub> |
 | <sub>GIF खोज और छवि/स्टिकर पेस्ट</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>इन-ऐप अपडेट जाँच</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>सत्यापन कोड (OTP) सुझाव</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(वैकल्पिक, डिफ़ॉल्ट रूप से बंद)</sub> |
@@ -214,13 +194,6 @@
 <br>
 
 नहीं, कभी नहीं: सारा सीखना, सुधार और अनुमान आपके डिवाइस पर ही होता है। हर संस्करण, bkey और bkey Plus, ठीक किस चीज़ तक पहुँच सकता है यह जानने के लिए [गोपनीयता और सुरक्षा](#hi-privacy) देखें।
-
-</details>
-<details>
-<summary><b>bkey Plus इंस्टॉल करते समय Google Play Protect चेतावनी क्यों देता है?</b></summary>
-<br>
-
-इंटरनेट और फ़ोटो एक्सेस एक साथ होने पर हाथ से इंस्टॉल किए किसी भी ऐप पर यह लगती है: यह अपेक्षित है, मैलवेयर नहीं। कारण जानने या स्कैन रोकने के लिए [गोपनीयता और सुरक्षा](#hi-privacy) देखें।
 
 </details>
 <details>

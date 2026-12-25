@@ -151,31 +151,6 @@
 
 ‏• **نسخة bkey Plus** تضيف بحث GIF، ولصق الصور، واقتراح رمز التحقق (OTP)، والتحديث من داخل التطبيق. اقتراح OTP معطّل افتراضياً، ويقرأ بس الإشعارات الجديدة من واتساب أو الرسائل، وكل شي يبقى على جهازك‏.
 
-> <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> **ملاحظة عن تحذير Play Protect بنسخة bkey Plus**
->
-> صلاحية الإنترنت والصور تخلي Google Play Protect يصنفها "Harmful app". هذا طبيعي لأي تطبيق مثبّت من خارج المتجر بهذي الصلاحيات، مو فيروس. وإذا ما تبيه، ثبّت نسخة bkey الأساسية‏.
-
-</div>
-
-<details>
-<summary dir="rtl"><b>‏خطوات تعليق فحص Play Protect، لو تبي تثبت نسخة bkey Plus برضه (اضغط للتفصيل)</b></summary>
-
-<br>
-
-<div dir="rtl">
-
-‏1. افتح تطبيق **متجر Google Play**.  
-‏2. اضغط صورة حسابك بأعلى يمين الشاشة.  
-‏3. اختر **Play Protect**.  
-‏4. اضغط أيقونة الإعدادات <img src="docs/icons/sliders.svg" width="22" height="22" align="absmiddle" alt=""> بأعلى يمين الشاشة.  
-‏5. أوقف خيار **Scan apps with Play Protect** — رح تطلع لك رسالة تسألك «Pause app scanning instead?»، اختر **Pause**.  
-‏6. ثبّت ملف نسخة bkey Plus.  
-‏7. خيار Pause يرجع يشتغل لوحده تلقائياً بعد يوم، لكن الأفضل ترجّعه بنفسك فوراً بعد التثبيت (يفضّل يضل شغّال دايماً لباقي تطبيقاتك).
-
-</div>
-
-</details>
-
 <br>
 
 <a id="ar-download"></a>
@@ -190,7 +165,6 @@
 
 | | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey | <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey من Google Play | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> نسخة bkey Plus |
 |---|:---:|:---:|:---:|
-| <sub>تتثبت بدون أي تحذير من Play Protect</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |  | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[شوف الخصوصية والأمان](#ar-privacy)</sub> |
 | <sub>بحث GIF ولصق الصور/الستيكرات</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>تحديث تلقائي من داخل التطبيق</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>اقتراح رمز التحقق (OTP)</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(اختياري، معطّل افتراضياً)</sub> |
@@ -240,13 +214,6 @@
 <br>
 
 لا إطلاقاً — كل التعلّم والتصحيح والتوقع يصير محلياً على جهازك. شوف [الخصوصية والأمان](#ar-privacy) لتفاصيل اللي تقدر نسخة bkey ونسخة bkey Plus يوصلون له بالضبط.
-
-</details>
-<details>
-<summary><b>ليش قوقل بروتكت يحذّرني عند تثبيت نسخة bkey Plus؟</b></summary>
-<br>
-
-لأن الإنترنت وصلاحية الصور مع بعض يفعّلون التحذير لأي تطبيق مُثبّت من خارج المتجر — سلوك متوقع، مو فيروس. شوف [الخصوصية والأمان](#ar-privacy) للتفاصيل أو لتعليق الفحص.
 
 </details>
 <details>

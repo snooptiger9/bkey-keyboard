@@ -138,25 +138,6 @@ totalmente compatible con árabe, inglés, español, hindi, francés, urdu, indo
 
 - **bkey Plus** añade búsqueda de GIF, pegado de imágenes, sugerencias OTP y el actualizador integrado. Las sugerencias OTP vienen desactivadas, solo leen notificaciones recién llegadas de WhatsApp o de mensajes, y no salen de tu dispositivo.
 
-> <img src="docs/icons/alert.svg" width="22" height="22" align="absmiddle" alt=""> **Sobre la advertencia de Play Protect en bkey Plus**
->
-> Su acceso a internet y a fotos hace que Google Play Protect la marque como "aplicación dañina". Es normal en una app instalada manualmente con estos permisos, no es malware. Para evitarlo, instala la versión estándar de bkey.
-
-<details>
-<summary><b>Pasos para pausar el análisis de Play Protect, si aun así quieres instalar bkey Plus (toca para ver)</b></summary>
-
-<br>
-
-1. Abre la app **Google Play Store**.
-2. Toca tu foto de perfil, arriba a la derecha.
-3. Toca **Play Protect**.
-4. Toca el icono de ajustes <img src="docs/icons/sliders.svg" width="22" height="22" align="absmiddle" alt="">, arriba a la derecha.
-5. Desactiva **Analizar apps con Play Protect**; te preguntará "¿Pausar el análisis de apps?", elige **Pausar**.
-6. Instala el APK de bkey Plus.
-7. La pausa se reactiva sola tras un día, pero es mejor que la reactives tú mismo justo después de instalar (se recomienda mantenerlo activado para tus otras apps).
-
-</details>
-
 <br>
 
 <a id="es-download"></a>
@@ -169,7 +150,6 @@ Tres versiones: elige la que mejor te venga:
 
 | | <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey | <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> bkey para Google Play | <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus |
 |---|:---:|:---:|:---:|
-| <sub>Se instala sin advertencia de Play Protect</sub> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |  | <img src="docs/icons/alert.svg" width="18" height="18" align="absmiddle" alt=""><br><sub>[ver Privacidad y seguridad](#es-privacy)</sub> |
 | <sub>Búsqueda de GIF y pegado de imágenes/stickers</sub> | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>Buscador de actualizaciones integrado</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""> |
 | <sub>Sugerencias de códigos de verificación (OTP)</sub> | — | — | <img src="docs/icons/check.svg" width="16" height="16" align="absmiddle" alt=""><br><sub>(opcional, desactivado por defecto)</sub> |
@@ -215,13 +195,6 @@ Tres versiones: elige la que mejor te venga:
 <br>
 
 No, nunca: todo el aprendizaje, la corrección y la predicción ocurren localmente en tu dispositivo. Consulta [Privacidad y seguridad](#es-privacy) para ver exactamente a qué puede acceder cada versión, bkey y bkey Plus.
-
-</details>
-<details>
-<summary><b>¿Por qué Google Play Protect me avisa al instalar bkey Plus?</b></summary>
-<br>
-
-El acceso a internet y a fotos juntos lo activa en cualquier app instalada manualmente: es esperado, no es malware. Consulta [Privacidad y seguridad](#es-privacy) para saber por qué o para pausar el análisis.
 
 </details>
 <details>
