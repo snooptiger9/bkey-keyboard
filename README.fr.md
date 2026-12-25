@@ -71,8 +71,6 @@ charge l'arabe, l'anglais, l'espagnol, l'hindi, le français, l'ourdou, l'indon�
   <img src="docs/gifs/swipe_select_all.gif?v=4" alt="Glisser dans la direction opposée pour tout sélectionner" width="320">
 - Glisser vers le bas au-dessus des touches : copier/coller ou disposition des symboles (au choix dans Réglages → Gestes de balayage).
 - Appui long + glisser sur la barre d'espace : déplacer le curseur caractère par caractère.
-
-  <img src="docs/gifs/cursor_move.gif?v=4" alt="Appui long + glisser sur la barre d'espace pour déplacer le curseur" width="320">
 - Glisser la barre d'espace à gauche/droite : passer d'une langue activée à l'autre (arabe/anglais/espagnol/hindi/français/ourdou/indonésien/bengali/portugais/russe/allemand/persan/turc/philippin/italien/malais/polonais/néerlandais) sans bouton de langue séparé.
 - Le français utilise la disposition AZERTY par défaut ; QWERTY se choisit dans Réglages → Langues.
 - Le néerlandais utilise QWERTY par défaut (AZERTY si le téléphone est réglé en néerlandais de Belgique) ; l'autre disposition se choisit dans Réglages → Langues.

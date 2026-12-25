@@ -78,8 +78,6 @@ tailored experience for each.
   <img src="docs/gifs/swipe_select_all.gif?v=4" alt="Swipe the opposite direction to select all" width="320">
 - Swipe down over the keys: copy/paste or the symbols layout (your choice in Settings → Swipe Gestures).
 - Press-and-hold + drag the space bar: move the cursor character by character.
-
-  <img src="docs/gifs/cursor_move.gif?v=4" alt="Press-and-hold + drag the space bar to move the cursor" width="320">
 - Swipe the space bar left/right: cycle through your enabled languages without a separate language button.
 - Long-press any key: popup with alternate characters (capitals, accents and symbols that fit the active language).
 

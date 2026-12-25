@@ -71,8 +71,6 @@ totalmente compatible con árabe, inglés, español, hindi, francés, urdu, indo
   <img src="docs/gifs/swipe_select_all.gif?v=4" alt="Desliza en la dirección opuesta para seleccionar todo" width="320">
 - Desliza hacia abajo sobre las teclas: copiar/pegar o el diseño de símbolos (lo eliges en Ajustes → Gestos de deslizamiento).
 - Mantén pulsada la barra espaciadora y arrastra: mueve el cursor carácter a carácter.
-
-  <img src="docs/gifs/cursor_move.gif?v=4" alt="Mantén pulsada y arrastra la barra espaciadora para mover el cursor" width="320">
 - Desliza la barra espaciadora a izquierda/derecha: cambia entre tus idiomas activados (árabe/inglés/español/hindi/francés/urdu/indonesio/bengalí/portugués/ruso/alemán/persa/turco/filipino/italiano/malayo/polaco/neerlandés) sin un botón de idioma aparte.
 - El francés usa la distribución AZERTY por defecto; QWERTY se elige en Ajustes → Idiomas.
 - El neerlandés usa QWERTY por defecto (AZERTY si el teléfono está en neerlandés de Bélgica); la otra distribución se elige en Ajustes → Idiomas.
