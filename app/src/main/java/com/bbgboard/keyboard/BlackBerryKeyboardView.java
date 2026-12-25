@@ -414,7 +414,11 @@ public class BlackBerryKeyboardView extends View {
                     openLongPressPopupForKey(popupKey);
                     return;
                 }
-                if ((touchDownKey.type == KeyType.CHAR || touchDownKey.type == KeyType.PERIOD || touchDownKey.type == KeyType.LANGUAGE) && !touchDownKey.alts.isEmpty()) {
+                // No emoji in a password or a number pad: the comma (or globe) in the emoji
+                // key's place opens no emoji pop-up there.
+                boolean emojiOff = isEmojiHost(touchDownKey) && voiceEmojiDisabled;
+                if ((touchDownKey.type == KeyType.CHAR || touchDownKey.type == KeyType.PERIOD || touchDownKey.type == KeyType.LANGUAGE)
+                        && !touchDownKey.alts.isEmpty() && !emojiOff) {
                     longPressConsumed = true;
                     activePreviewKey = null;
                     // The key already vibrated when pressed: the long-press pop-up opens without another one.
