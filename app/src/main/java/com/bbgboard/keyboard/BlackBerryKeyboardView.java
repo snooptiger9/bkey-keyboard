@@ -3714,6 +3714,8 @@ public class BlackBerryKeyboardView extends View {
 
     private static float bottomRowWeight(KeyDef k, boolean tablet) {
         if (!tablet) return k.weight;
+        // The comma key in the emoji key's place is as wide as the emoji key.
+        if (k.emojiHost) return 0.80f;
         // if/else rather than a switch on the enum: javac 17 and 21 compile an enum switch
         // differently, which would stop F-Droid's build matching ours byte for byte.
         KeyType t = k.type;
