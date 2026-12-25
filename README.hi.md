@@ -171,7 +171,9 @@
 
 ### समुदाय और बग <img src="docs/icons/users.svg" width="24" height="24" align="absmiddle" alt="">
 
-सेटिंग्स → **ऐप के बारे में और बैकअप** → **Error log** → **"Email developer"** क्रैश का विवरण सीधे **lvl60me@gmail.com** पर भेजता है: सुझाव या फ़ीडबैक के लिए भी यही पता है, और डेवलपर से संपर्क का यही एकमात्र तरीक़ा है।
+- **बग या सुझाव:** GitHub पर [issue खोलें](https://github.com/snooptiger9/bkey-keyboard/issues/new/choose)।
+- **सवाल या चर्चा:** [Discussions](https://github.com/snooptiger9/bkey-keyboard/discussions)।
+- **ईमेल:** सेटिंग्स → **ऐप के बारे में और बैकअप** → **Error log** → **"Email developer"** क्रैश का विवरण **lvl60me@gmail.com** पर भेजता है। जो बात निजी रखनी हो, उसके लिए भी यही पता।
 
 <br>
 

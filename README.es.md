@@ -172,7 +172,9 @@ No: es ligero y funciona por completo en el dispositivo, sin procesamiento en la
 
 ### Comunidad y errores <img src="docs/icons/users.svg" width="24" height="24" align="absmiddle" alt="">
 
-Ajustes → **Acerca de y copia de seguridad** → **Error log** → **"Email developer"** envía los detalles del fallo directamente a **lvl60me@gmail.com**: la misma dirección sirve para sugerencias o comentarios, y es la única forma de contactar con el desarrollador.
+- **Error o idea:** [abre un issue](https://github.com/snooptiger9/bkey-keyboard/issues/new/choose) en GitHub.
+- **Preguntas o charla:** [Discussions](https://github.com/snooptiger9/bkey-keyboard/discussions).
+- **Correo:** Ajustes → **Acerca de y copia de seguridad** → **Error log** → **"Email developer"** envía los detalles del fallo a **lvl60me@gmail.com**. Usa la misma dirección para lo que prefieras mantener en privado.
 
 <br>
 

@@ -179,7 +179,9 @@ No — it's lightweight and runs fully on-device, with no background cloud proce
 
 ### Community & bug reports <img src="docs/icons/users.svg" width="24" height="24" align="absmiddle" alt="">
 
-Settings → **About & backup** → **Error log** → **"Email developer"** sends crash details straight to **lvl60me@gmail.com** — the same address for suggestions or feedback, and the only way to reach the developer.
+- **Bug or idea:** [open an issue](https://github.com/snooptiger9/bkey-keyboard/issues/new/choose) on GitHub.
+- **Question or chat:** [Discussions](https://github.com/snooptiger9/bkey-keyboard/discussions).
+- **Email:** Settings → **About & backup** → **Error log** → **"Email developer"** sends crash details to **lvl60me@gmail.com**. Use the same address for anything you'd rather keep private.
 
 <br>
 

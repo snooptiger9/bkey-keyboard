@@ -172,7 +172,9 @@ Non : il est léger et fonctionne entièrement sur l'appareil, sans traitement e
 
 ### Communauté et rapports de bugs <img src="docs/icons/users.svg" width="24" height="24" align="absmiddle" alt="">
 
-Réglages → **À propos et sauvegarde** → **Journal d'erreurs** → **« Écrire au développeur »** envoie les détails du plantage directement à **lvl60me@gmail.com**, la même adresse pour les suggestions ou les retours, et le seul moyen de joindre le développeur.
+- **Bug ou idée :** [ouvrez un ticket](https://github.com/snooptiger9/bkey-keyboard/issues/new/choose) sur GitHub.
+- **Question ou discussion :** [Discussions](https://github.com/snooptiger9/bkey-keyboard/discussions).
+- **E-mail :** Réglages → **À propos et sauvegarde** → **Journal d'erreurs** → **« Écrire au développeur »** envoie les détails du plantage à **lvl60me@gmail.com**. Même adresse pour ce que vous préférez garder privé.
 
 <br>
 
