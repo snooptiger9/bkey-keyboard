@@ -52,7 +52,7 @@ If you find this useful, a <img src="docs/icons/star.svg" width="22" height="22"
 **bkey** is an Android keyboard (IME) built on the swipe gestures of the
 **classic keyboard**, with more customization and extra features: swipe up on any suggestion to accept it
 instantly, and swipe sideways across the letter row (direction configurable) for quick deletion
-instead of repeated backspace taps. Fully supports Arabic, English, Spanish, Hindi, French, Urdu, Indonesian, Bangla, Portuguese (Portugal and Brazil), Russian, German, Persian, Turkish, Filipino, Italian, Malay, Polish, Dutch, Ukrainian, Romanian, Czech, Catalan, Swedish, Swahili and Greek with a carefully
+instead of repeated backspace taps. Fully supports Arabic, English, Spanish, French, Hindi, Urdu, Portuguese, Russian, German and +16 more, with a carefully
 tailored experience for each.
 <br>
 
