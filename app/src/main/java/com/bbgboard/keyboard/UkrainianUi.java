@@ -26,6 +26,8 @@ final class UkrainianUi {
         TEXT.put("No emoji found", "Емодзі не знайдено");
         TEXT.put("Undo", "Скасувати");
         TEXT.put("No recent emojis yet", "Ще немає нещодавніх емодзі");
+        TEXT.put("No recent GIFs yet", "Ще немає нещодавніх GIF");
+        TEXT.put("No recent kaomoji yet", "Ще немає нещодавніх каомодзі");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Утримуйте емодзі, щоб видалити його");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Утримуйте GIF, щоб видалити його");
         TEXT.put("Loading...", "Завантаження...");

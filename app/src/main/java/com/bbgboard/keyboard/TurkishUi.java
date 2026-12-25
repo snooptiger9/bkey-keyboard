@@ -27,6 +27,8 @@ final class TurkishUi {
         TEXT.put("No emoji found", "Emoji bulunamadı");
         TEXT.put("Undo", "Geri al");
         TEXT.put("No recent emojis yet", "Henüz son kullanılan emoji yok");
+        TEXT.put("No recent GIFs yet", "Henüz son kullanılan GIF yok");
+        TEXT.put("No recent kaomoji yet", "Henüz son kullanılan kaomoji yok");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Silmek için bir emojiye uzun basın");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Silmek için bir GIF'e uzun basın");
         TEXT.put("Loading...", "Yükleniyor...");

@@ -27,6 +27,8 @@ final class UrduUi {
         TEXT.put("No emoji found", "کوئی ایموجی نہیں ملا");
         TEXT.put("Undo", "واپس لائیں");
         TEXT.put("No recent emojis yet", "ابھی تک کوئی حالیہ ایموجی نہیں");
+        TEXT.put("No recent GIFs yet", "ابھی تک کوئی حالیہ GIF نہیں");
+        TEXT.put("No recent kaomoji yet", "ابھی تک کوئی حالیہ کاؤموجی نہیں");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  کسی بھی ایموجی کو حذف کرنے کے لیے دیر تک دبائیں");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  کسی بھی GIF کو حذف کرنے کے لیے دیر تک دبائیں");
         TEXT.put("Loading...", "لوڈ ہو رہا ہے...");

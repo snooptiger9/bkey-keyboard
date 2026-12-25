@@ -26,6 +26,8 @@ final class GreekUi {
         TEXT.put("No emoji found", "Δεν βρέθηκαν emoji");
         TEXT.put("Undo", "Αναίρεση");
         TEXT.put("No recent emojis yet", "Δεν υπάρχουν πρόσφατα emoji ακόμα");
+        TEXT.put("No recent GIFs yet", "Δεν υπάρχουν πρόσφατα GIF ακόμα");
+        TEXT.put("No recent kaomoji yet", "Δεν υπάρχουν πρόσφατα kaomoji ακόμα");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Πατήστε παρατεταμένα ένα emoji για να το διαγράψετε");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Πατήστε παρατεταμένα ένα GIF για να το διαγράψετε");
         TEXT.put("Loading...", "Φόρτωση...");

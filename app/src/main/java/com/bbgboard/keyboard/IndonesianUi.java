@@ -26,6 +26,8 @@ final class IndonesianUi {
         TEXT.put("No emoji found", "Emoji tidak ditemukan");
         TEXT.put("Undo", "Urungkan");
         TEXT.put("No recent emojis yet", "Belum ada emoji terbaru");
+        TEXT.put("No recent GIFs yet", "Belum ada GIF terbaru");
+        TEXT.put("No recent kaomoji yet", "Belum ada kaomoji terbaru");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Tekan lama emoji untuk menghapusnya");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Tekan lama GIF untuk menghapusnya");
         TEXT.put("Loading...", "Memuat...");

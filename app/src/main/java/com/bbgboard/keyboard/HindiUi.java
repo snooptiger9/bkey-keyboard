@@ -28,6 +28,8 @@ final class HindiUi {
         TEXT.put("No emoji found", "कोई इमोजी नहीं मिला");
         TEXT.put("Undo", "पूर्ववत करें");
         TEXT.put("No recent emojis yet", "अभी तक कोई हाल का इमोजी नहीं");
+        TEXT.put("No recent GIFs yet", "अभी तक कोई हाल का GIF नहीं");
+        TEXT.put("No recent kaomoji yet", "अभी तक कोई हाल का काओमोजी नहीं");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  किसी भी इमोजी को हटाने के लिए देर तक दबाएँ");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  किसी भी GIF को हटाने के लिए देर तक दबाएँ");
         TEXT.put("Loading...", "लोड हो रहा है...");

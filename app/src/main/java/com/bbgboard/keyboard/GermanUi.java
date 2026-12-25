@@ -26,6 +26,8 @@ final class GermanUi {
         TEXT.put("No emoji found", "Kein Emoji gefunden");
         TEXT.put("Undo", "Rückgängig");
         TEXT.put("No recent emojis yet", "Noch keine zuletzt verwendeten Emojis");
+        TEXT.put("No recent GIFs yet", "Noch keine zuletzt verwendeten GIFs");
+        TEXT.put("No recent kaomoji yet", "Noch keine zuletzt verwendeten Kaomoji");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Emoji lange drücken, um es zu löschen");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  GIF lange drücken, um es zu löschen");
         TEXT.put("Loading...", "Wird geladen...");

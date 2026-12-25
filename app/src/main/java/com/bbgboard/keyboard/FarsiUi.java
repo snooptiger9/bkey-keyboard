@@ -27,6 +27,8 @@ final class FarsiUi {
         TEXT.put("No emoji found", "ایموجی‌ای پیدا نشد");
         TEXT.put("Undo", "واگرد");
         TEXT.put("No recent emojis yet", "هنوز ایموجی اخیری وجود ندارد");
+        TEXT.put("No recent GIFs yet", "هنوز GIF اخیری وجود ندارد");
+        TEXT.put("No recent kaomoji yet", "هنوز کائوموجی اخیری وجود ندارد");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  برای حذف هر ایموجی، آن را لمس کنید و نگه دارید");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  برای حذف هر GIF، آن را لمس کنید و نگه دارید");
         TEXT.put("Loading...", "در حال بارگذاری...");

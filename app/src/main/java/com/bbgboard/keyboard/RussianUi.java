@@ -26,6 +26,8 @@ final class RussianUi {
         TEXT.put("No emoji found", "Эмодзи не найдены");
         TEXT.put("Undo", "Отменить");
         TEXT.put("No recent emojis yet", "Пока нет недавних эмодзи");
+        TEXT.put("No recent GIFs yet", "Пока нет недавних GIF");
+        TEXT.put("No recent kaomoji yet", "Пока нет недавних каомодзи");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Нажмите и удерживайте эмодзи, чтобы удалить его");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Нажмите и удерживайте GIF, чтобы удалить его");
         TEXT.put("Loading...", "Загрузка...");

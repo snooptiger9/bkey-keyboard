@@ -26,6 +26,8 @@ final class RomanianUi {
         TEXT.put("No emoji found", "Niciun emoji găsit");
         TEXT.put("Undo", "Anulează");
         TEXT.put("No recent emojis yet", "Încă nu există emoji recente");
+        TEXT.put("No recent GIFs yet", "Încă nu există GIF-uri recente");
+        TEXT.put("No recent kaomoji yet", "Încă nu există kaomoji recente");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Ține apăsat un emoji pentru a-l șterge");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Ține apăsat un GIF pentru a-l șterge");
         TEXT.put("Loading...", "Se încarcă...");

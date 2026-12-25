@@ -26,6 +26,8 @@ final class PolishUi {
         TEXT.put("No emoji found", "Nie znaleziono emoji");
         TEXT.put("Undo", "Cofnij");
         TEXT.put("No recent emojis yet", "Brak ostatnio używanych emoji");
+        TEXT.put("No recent GIFs yet", "Brak ostatnio używanych GIF-ów");
+        TEXT.put("No recent kaomoji yet", "Brak ostatnio używanych kaomoji");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Przytrzymaj emoji, aby je usunąć");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Przytrzymaj GIF, aby go usunąć");
         TEXT.put("Loading...", "Wczytywanie...");

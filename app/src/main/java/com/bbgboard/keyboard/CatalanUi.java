@@ -26,6 +26,8 @@ final class CatalanUi {
         TEXT.put("No emoji found", "No s'ha trobat cap emoji");
         TEXT.put("Undo", "Desfés");
         TEXT.put("No recent emojis yet", "Encara no hi ha emojis recents");
+        TEXT.put("No recent GIFs yet", "Encara no hi ha GIF recents");
+        TEXT.put("No recent kaomoji yet", "Encara no hi ha kaomojis recents");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Mantén premut un emoji per suprimir-lo");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Mantén premut un GIF per suprimir-lo");
         TEXT.put("Loading...", "S'està carregant...");

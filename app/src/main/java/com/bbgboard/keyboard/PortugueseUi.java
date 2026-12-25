@@ -29,6 +29,8 @@ final class PortugueseUi {
         TEXT.put("No emoji found", "Nenhum emoji encontrado");
         TEXT.put("Undo", "Anular");
         TEXT.put("No recent emojis yet", "Ainda não há emojis recentes");
+        TEXT.put("No recent GIFs yet", "Ainda não há GIFs recentes");
+        TEXT.put("No recent kaomoji yet", "Ainda não há kaomojis recentes");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Mantenha premido um emoji para o eliminar");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Mantenha premido um GIF para o eliminar");
         TEXT.put("Loading...", "A carregar...");
@@ -107,6 +109,8 @@ final class PortugueseUi {
         BRAZIL.put("Collapse", "Recolher");
         BRAZIL.put("Undo", "Desfazer");
         BRAZIL.put("No recent emojis yet", "Nenhum emoji recente ainda");
+        BRAZIL.put("No recent GIFs yet", "Nenhum GIF recente ainda");
+        BRAZIL.put("No recent kaomoji yet", "Nenhum kaomoji recente ainda");
         BRAZIL.put("  •  Long-press any emoji to delete it", "  •  Toque e segure um emoji para excluí-lo");
         BRAZIL.put("  •  Long-press any GIF to delete it", "  •  Toque e segure um GIF para excluí-lo");
         BRAZIL.put("Loading...", "Carregando...");

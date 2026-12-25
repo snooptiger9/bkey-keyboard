@@ -26,6 +26,8 @@ final class DutchUi {
         TEXT.put("No emoji found", "Geen emoji gevonden");
         TEXT.put("Undo", "Ongedaan maken");
         TEXT.put("No recent emojis yet", "Nog geen recent gebruikte emoji");
+        TEXT.put("No recent GIFs yet", "Nog geen recent gebruikte GIF's");
+        TEXT.put("No recent kaomoji yet", "Nog geen recent gebruikte kaomoji");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Houd een emoji ingedrukt om hem te verwijderen");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Houd een GIF ingedrukt om hem te verwijderen");
         TEXT.put("Loading...", "Laden...");

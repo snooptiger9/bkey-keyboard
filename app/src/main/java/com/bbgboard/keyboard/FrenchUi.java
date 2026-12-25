@@ -27,6 +27,8 @@ final class FrenchUi {
         TEXT.put("No emoji found", "Aucun emoji trouvé");
         TEXT.put("Undo", "Annuler");
         TEXT.put("No recent emojis yet", "Aucun emoji récent pour l’instant");
+        TEXT.put("No recent GIFs yet", "Aucun GIF récent pour l’instant");
+        TEXT.put("No recent kaomoji yet", "Aucun kaomoji récent pour l’instant");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Appuyez longuement sur un emoji pour le supprimer");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Appuyez longuement sur un GIF pour le supprimer");
         TEXT.put("Loading...", "Chargement...");

@@ -27,6 +27,8 @@ final class ItalianUi {
         TEXT.put("No emoji found", "Nessuna emoji trovata");
         TEXT.put("Undo", "Annulla");
         TEXT.put("No recent emojis yet", "Nessuna emoji recente");
+        TEXT.put("No recent GIFs yet", "Nessuna GIF recente");
+        TEXT.put("No recent kaomoji yet", "Nessun kaomoji recente");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Tieni premuta un'emoji per eliminarla");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Tieni premuta una GIF per eliminarla");
         TEXT.put("Loading...", "Caricamento...");

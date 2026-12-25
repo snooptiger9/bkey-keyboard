@@ -26,6 +26,8 @@ final class SwahiliUi {
         TEXT.put("No emoji found", "Hakuna emoji iliyopatikana");
         TEXT.put("Undo", "Tendua");
         TEXT.put("No recent emojis yet", "Bado hakuna emoji za hivi karibuni");
+        TEXT.put("No recent GIFs yet", "Bado hakuna GIF za hivi karibuni");
+        TEXT.put("No recent kaomoji yet", "Bado hakuna kaomoji za hivi karibuni");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Bonyeza emoji kwa muda kuifuta");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Bonyeza GIF kwa muda kuifuta");
         TEXT.put("Loading...", "Inapakia...");

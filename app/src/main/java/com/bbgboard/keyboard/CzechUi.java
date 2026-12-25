@@ -26,6 +26,8 @@ final class CzechUi {
         TEXT.put("No emoji found", "Žádné emoji nenalezeno");
         TEXT.put("Undo", "Zpět");
         TEXT.put("No recent emojis yet", "Zatím žádné nedávné emoji");
+        TEXT.put("No recent GIFs yet", "Zatím žádné nedávné GIFy");
+        TEXT.put("No recent kaomoji yet", "Zatím žádné nedávné kaomoji");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Emoji smažete dlouhým stisknutím");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  GIF smažete dlouhým stisknutím");
         TEXT.put("Loading...", "Načítání...");

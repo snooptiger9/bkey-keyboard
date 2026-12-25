@@ -26,6 +26,8 @@ final class MalayUi {
         TEXT.put("No emoji found", "Tiada emoji ditemui");
         TEXT.put("Undo", "Buat asal");
         TEXT.put("No recent emojis yet", "Belum ada emoji terbaharu");
+        TEXT.put("No recent GIFs yet", "Belum ada GIF terbaharu");
+        TEXT.put("No recent kaomoji yet", "Belum ada kaomoji terbaharu");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Tekan lama mana-mana emoji untuk memadamnya");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Tekan lama mana-mana GIF untuk memadamnya");
         TEXT.put("Loading...", "Memuatkan...");

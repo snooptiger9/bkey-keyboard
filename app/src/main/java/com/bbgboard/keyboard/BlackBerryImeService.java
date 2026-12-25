@@ -7535,6 +7535,20 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             }
             kaomojiGrid.addView(tv);
         }
+        if (idx < 0 && faces.isEmpty()) {
+            // An empty Recent tab says so, as the emoji page does.
+            TextView empty = new TextView(this);
+            empty.setText(uiText("لا توجد وجوه مستخدمة حديثاً", "No recent kaomoji yet", "Aún no hay kaomojis recientes"));
+            empty.setTextColor(subC());
+            empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(dp(8), dp(18), dp(8), dp(22));
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams(
+                    GridLayout.spec(0), GridLayout.spec(0, kaomojiGrid.getColumnCount()));
+            lp.width = cellW * kaomojiGrid.getColumnCount();
+            empty.setLayoutParams(lp);
+            kaomojiGrid.addView(empty);
+        }
         kaomojiScroll.scrollTo(0, 0);
         showEmojiBar();
     }
@@ -8858,7 +8872,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             for (String[] g : keyboardPrefs.getRecentGifs()) {
                 recents.add(new KlipyClient.GifResult(g[0], g[1], Integer.parseInt(g[2]), Integer.parseInt(g[3])));
             }
-            if (gifStatusText != null) gifStatusText.setVisibility(View.GONE);
+            if (gifStatusText != null) {
+                // An empty Recent tab says so, as the emoji page does.
+                gifStatusText.setText(uiText("لا توجد GIF مستخدمة حديثاً", "No recent GIFs yet", "Aún no hay GIF recientes"));
+                gifStatusText.setVisibility(recents.isEmpty() ? View.VISIBLE : View.GONE);
+            }
             fillGifSections(recents, new ArrayList<>(), false);
         } else {
             loadGifResults(tab == GIF_TAB_TRENDING, gifLastQuery);

@@ -26,6 +26,8 @@ final class SwedishUi {
         TEXT.put("No emoji found", "Ingen emoji hittades");
         TEXT.put("Undo", "Ångra");
         TEXT.put("No recent emojis yet", "Inga senaste emojier än");
+        TEXT.put("No recent GIFs yet", "Inga senaste GIF:ar än");
+        TEXT.put("No recent kaomoji yet", "Inga senaste kaomoji än");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Håll ned en emoji för att radera den");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Håll ned en GIF för att radera den");
         TEXT.put("Loading...", "Läser in...");

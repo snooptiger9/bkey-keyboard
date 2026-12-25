@@ -28,6 +28,8 @@ final class BanglaUi {
         TEXT.put("No emoji found", "কোনো ইমোজি পাওয়া যায়নি");
         TEXT.put("Undo", "পূর্বাবস্থায় ফিরুন");
         TEXT.put("No recent emojis yet", "এখনও কোনো সাম্প্রতিক ইমোজি নেই");
+        TEXT.put("No recent GIFs yet", "এখনও কোনো সাম্প্রতিক GIF নেই");
+        TEXT.put("No recent kaomoji yet", "এখনও কোনো সাম্প্রতিক কাওমোজি নেই");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  যেকোনো ইমোজি মুছতে দীর্ঘক্ষণ চাপুন");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  যেকোনো GIF মুছতে দীর্ঘক্ষণ চাপুন");
         TEXT.put("Loading...", "লোড হচ্ছে...");

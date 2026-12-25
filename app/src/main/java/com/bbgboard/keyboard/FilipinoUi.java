@@ -26,6 +26,8 @@ final class FilipinoUi {
         TEXT.put("No emoji found", "Walang nahanap na emoji");
         TEXT.put("Undo", "I-undo");
         TEXT.put("No recent emojis yet", "Wala pang kamakailang emoji");
+        TEXT.put("No recent GIFs yet", "Wala pang kamakailang GIF");
+        TEXT.put("No recent kaomoji yet", "Wala pang kamakailang kaomoji");
         TEXT.put("  •  Long-press any emoji to delete it", "  •  Pindutin nang matagal ang emoji para burahin");
         TEXT.put("  •  Long-press any GIF to delete it", "  •  Pindutin nang matagal ang GIF para burahin");
         TEXT.put("Loading...", "Naglo-load...");
