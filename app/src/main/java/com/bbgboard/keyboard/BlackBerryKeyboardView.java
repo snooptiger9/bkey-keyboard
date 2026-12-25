@@ -1251,7 +1251,8 @@ public class BlackBerryKeyboardView extends View {
             sugBarPaint.setColor(SILVER_TOP);
             sugCenterHighlightPaint.setColor(Color.parseColor("#E8EBEF"));
             sugFlashPaint.setColor(Color.parseColor("#DBEAFE"));
-            keyBgPaint.setColor(Color.parseColor("#FFFFFF"));
+            // Half a step off pure white, as the white theme.
+            keyBgPaint.setColor(Color.parseColor("#FAFBFC"));
             keyShadowPaint.setColor(Color.parseColor("#8E97A4"));
             keySpecialBgPaint.setColor(Color.parseColor("#DCE2EA"));
             keyPressedPaint.setColor(Color.parseColor("#CBD5E1"));
@@ -1276,7 +1277,8 @@ public class BlackBerryKeyboardView extends View {
             sugBarPaint.setColor(Color.parseColor("#F5F7FA"));
             sugCenterHighlightPaint.setColor(Color.parseColor("#E8EEF5"));
             sugFlashPaint.setColor(Color.parseColor("#DBEAFE"));
-            keyBgPaint.setColor(Color.parseColor("#FFFFFF"));
+            // Half a step off pure white: as clear, a little easier on the eyes.
+            keyBgPaint.setColor(Color.parseColor("#FAFBFC"));
             keyShadowPaint.setColor(Color.parseColor("#C5CDD8"));
             keySpecialBgPaint.setColor(Color.parseColor("#DCE2EA"));
             keyPressedPaint.setColor(Color.parseColor("#CBD5E1"));

@@ -178,6 +178,9 @@ public class MainActivity extends Activity {
      * an actual selectable keyboard color (theme swatches, capsule colors, enter-key colors)
      * are never passed through this — only backgrounds/borders/text of the settings screens.
      */
+    /** Cards, rows and fields on the light settings pages: half a step off pure white. */
+    private static final String CARD_WHITE = "#FAFBFC";
+
     private String dm(String lightHex) {
         if (prefs == null || !prefs.isAppDarkMode()) return lightHex;
         switch (lightHex) {
@@ -189,7 +192,7 @@ public class MainActivity extends Activity {
             case "#9CA3AF": return "#868C97";
             case "#D1D5DB": return "#3A3B44";
             case "#E2E8F0": case "#E5E7EB": return "#33343C";
-            case "#FFFFFF": return "#1E1F24";
+            case "#FFFFFF": case CARD_WHITE: return "#1E1F24";
             case "#F8FAFC": case "#F9FAFB": return "#1C1D22";
             case "#F3F4F6": case "#F1F3F5": return "#24252B";
             case "#F2F4F8": return "#121318";
@@ -366,7 +369,7 @@ public class MainActivity extends Activity {
         floatingTestEdit.setHintTextColor(Color.parseColor(dm("#9CA3AF")));
         floatingTestEdit.setTextColor(Color.parseColor(dm("#111827")));
         floatingTestEdit.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
-        floatingTestEdit.setBackground(borderedBox(dm("#FFFFFF"), dm("#D1D5DB"), 14));
+        floatingTestEdit.setBackground(borderedBox(dm(CARD_WHITE), dm("#D1D5DB"), 14));
         floatingTestEdit.setPadding(dp(14), dp(10), dp(14), dp(10));
         floatingTestEdit.setElevation(dp(6));
         floatingTestEdit.setVisibility(View.GONE);
@@ -864,7 +867,7 @@ public class MainActivity extends Activity {
         EditText[] out = new EditText[1];
         LinearLayout field = createFieldPill(ModernIconView.ICON_SEARCH, tr("اسم الإعداد", "Setting name"),
                 Color.parseColor(dm("#6B7280")), out);
-        field.setBackground(roundedCard(dm("#FFFFFF"), 26));
+        field.setBackground(roundedCard(dm(CARD_WHITE), 26));
         LinearLayout.LayoutParams lpF = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lpF.bottomMargin = dp(10);
         field.setLayoutParams(lpF);
@@ -916,7 +919,7 @@ public class MainActivity extends Activity {
     private View createSettingsSearchRow(final SettingsSearch.Entry e, final EditText field) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);
-        row.setBackground(roundedCard(dm("#FFFFFF"), 16));
+        row.setBackground(roundedCard(dm(CARD_WHITE), 16));
         row.setPadding(dp(18), dp(14), dp(18), dp(14));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = dp(6);
@@ -1379,7 +1382,7 @@ public class MainActivity extends Activity {
             float top = i == 0 ? dp(16) : dp(4);
             float bottom = i == n - 1 ? dp(16) : dp(4);
             GradientDrawable bg = new GradientDrawable();
-            bg.setColor(Color.parseColor(dm("#FFFFFF")));
+            bg.setColor(Color.parseColor(dm(CARD_WHITE)));
             bg.setCornerRadii(new float[]{top, top, top, top, bottom, bottom, bottom, bottom});
             t.setBackground(bg);
             ViewGroup.LayoutParams raw = t.getLayoutParams();
@@ -1402,7 +1405,7 @@ public class MainActivity extends Activity {
         float top = roundTop ? dp(16) : dp(4);
         float bottom = roundBottom ? dp(16) : dp(4);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.parseColor(dm("#FFFFFF")));
+        bg.setColor(Color.parseColor(dm(CARD_WHITE)));
         bg.setCornerRadii(new float[]{top, top, top, top, bottom, bottom, bottom, bottom});
         t.setBackground(bg);
     }
@@ -1410,7 +1413,7 @@ public class MainActivity extends Activity {
     private LinearLayout createGroupedWhiteCard() {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(roundedCard(dm("#FFFFFF"), 20));
+        card.setBackground(roundedCard(dm(CARD_WHITE), 20));
         // Clips each row's press ripple to the card's own rounded corners
         // (so the first/last row's highlight doesn't stick out past them).
         card.setClipToOutline(true);
@@ -1764,7 +1767,7 @@ public class MainActivity extends Activity {
         bodyTv.setTypeface(Typeface.MONOSPACE);
         bodyTv.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         bodyTv.setTextDirection(View.TEXT_DIRECTION_LTR);
-        bodyTv.setBackground(roundedCard(dm("#FFFFFF"), 16));
+        bodyTv.setBackground(roundedCard(dm(CARD_WHITE), 16));
         bodyTv.setPadding(dp(14), dp(14), dp(14), dp(14));
         LinearLayout.LayoutParams lpBody = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -1834,7 +1837,7 @@ public class MainActivity extends Activity {
                 tr("أسبوعين", "2 weeks"), tr("30 يوماً", "30 days")};
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(roundedCard(dm("#FFFFFF"), 16));
+        card.setBackground(roundedCard(dm(CARD_WHITE), 16));
         card.setPadding(dp(16), dp(14), dp(16), dp(14));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -1896,7 +1899,7 @@ public class MainActivity extends Activity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setBackground(roundedCard(dm("#FFFFFF"), 16));
+        card.setBackground(roundedCard(dm(CARD_WHITE), 16));
         card.setPadding(dp(16), dp(14), dp(16), dp(14));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -1964,7 +1967,7 @@ public class MainActivity extends Activity {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setBackground(roundedCard(sel ? dm("#EFF6FF") : dm("#FFFFFF"), 12));
+            row.setBackground(roundedCard(sel ? dm("#EFF6FF") : dm(CARD_WHITE), 12));
             row.setPadding(dp(14), dp(compact ? 9 : 12), dp(14), dp(compact ? 9 : 12));
             LinearLayout.LayoutParams lpRow = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1990,7 +1993,7 @@ public class MainActivity extends Activity {
             row.setOnClickListener(v -> {
                 for (int j = 0; j < rows.size(); j++) {
                     boolean s = (j == idx);
-                    rows.get(j).setBackground(roundedCard(s ? dm("#EFF6FF") : dm("#FFFFFF"), 12));
+                    rows.get(j).setBackground(roundedCard(s ? dm("#EFF6FF") : dm(CARD_WHITE), 12));
                     labels.get(j).setTextColor(Color.parseColor(s ? dm("#2563EB") : dm("#1F2937")));
                     labels.get(j).setTypeface(s ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
                     checks.get(j).setOn(s);
@@ -2399,7 +2402,7 @@ public class MainActivity extends Activity {
         final LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(roundedCard(dm("#FFFFFF"), 16));
+        row.setBackground(roundedCard(dm(CARD_WHITE), 16));
         row.setPadding(dp(18), dp(14), dp(6), dp(14));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -2432,7 +2435,7 @@ public class MainActivity extends Activity {
         if (manyLayouts || canRemove) {
             View more = greyIcon(R.drawable.ms_more_vert);
             more.setLayoutParams(new LinearLayout.LayoutParams(dp(44), dp(44)));
-            more.setBackground(roundedCard(dm("#FFFFFF"), 22));
+            more.setBackground(roundedCard(dm(CARD_WHITE), 22));
             more.setClickable(true);
             more.setOnClickListener(v -> {
                 android.widget.PopupMenu menu = new android.widget.PopupMenu(this, v);
@@ -2598,7 +2601,7 @@ public class MainActivity extends Activity {
         EditText[] searchOut = new EditText[1];
         LinearLayout search = createFieldPill(ModernIconView.ICON_SEARCH, tr("ابحث عن لغة", "Search language"),
                 Color.parseColor(dm("#6B7280")), searchOut);
-        search.setBackground(roundedCard(dm("#FFFFFF"), 26));
+        search.setBackground(roundedCard(dm(CARD_WHITE), 26));
         LinearLayout.LayoutParams lpS = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lpS.bottomMargin = dp(10);
         search.setLayoutParams(lpS);
@@ -2650,7 +2653,7 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(roundedCard(dm("#FFFFFF"), 16));
+        row.setBackground(roundedCard(dm(CARD_WHITE), 16));
         row.setPadding(dp(18), dp(18), dp(18), dp(18));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = dp(6);
@@ -2817,7 +2820,7 @@ public class MainActivity extends Activity {
         pill.setPaddingRelative(dp(18), 0, dp(18), 0);
         pill.setTextColor(selected ? Color.WHITE : Color.parseColor(dm("#1F2937")));
         pill.setTypeface(selected ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-        pill.setBackground(selected ? roundedCard("#2563EB", 23) : borderedBox(dm("#FFFFFF"), dm("#9CA3AF"), 23));
+        pill.setBackground(selected ? roundedCard("#2563EB", 23) : borderedBox(dm(CARD_WHITE), dm("#9CA3AF"), 23));
     }
 
     /** A small picture of a keyboard layout: its letter rows and the bottom row. */
@@ -3070,7 +3073,7 @@ public class MainActivity extends Activity {
                             // settled right away.
                             row.setTranslationY(0f);
                             row.setAlpha(1f);
-                            row.setBackground(roundedCard(dm("#FFFFFF"), 16));
+                            row.setBackground(roundedCard(dm(CARD_WHITE), 16));
                             for (int i = 0; i < container.getChildCount(); i++) {
                                 container.getChildAt(i).setTranslationY(0f);
                             }
@@ -3113,7 +3116,7 @@ public class MainActivity extends Activity {
                 try {
                     row.setTranslationY(0f);
                     row.setAlpha(1f);
-                    row.setBackground(roundedCard(dm("#FFFFFF"), 16));
+                    row.setBackground(roundedCard(dm(CARD_WHITE), 16));
                 } catch (Throwable ignored) {
                     // row itself may be in a bad state -- nothing more we can safely do.
                 }
@@ -3305,7 +3308,7 @@ public class MainActivity extends Activity {
         box.setVisibility(View.GONE);
 
         LinearLayout card = createFoldHeaderRow(title, valueLine, box);
-        card.setBackground(roundedCard(dm("#FFFFFF"), 16));
+        card.setBackground(roundedCard(dm(CARD_WHITE), 16));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(4);
@@ -3871,7 +3874,7 @@ public class MainActivity extends Activity {
     // Keyboard background and space-bar colors per theme (same values as the keyboard view,
     // except Midnight slate and Forest green: lighter here so their color shows in a small tile).
     private static final String[] SWATCH_BG = {"#111111", "#EAEEF3", "#1B2747", "#17301F"};
-    private static final String[] SWATCH_KEY = {"#303030", "#FFFFFF", "#33446E", "#2F5340"};
+    private static final String[] SWATCH_KEY = {"#303030", "#FAFBFC", "#33446E", "#2F5340"};
     private static final String[] SWATCH_SPECIAL = {"#222222", "#DCE2EA", "#28365A", "#23402F"};
 
     /** The Dynamic theme's colors as the keyboard shows them now (light or dark with the system). */
@@ -4507,7 +4510,7 @@ public class MainActivity extends Activity {
         LinearLayout searchRow = new LinearLayout(this);
         searchRow.setOrientation(LinearLayout.HORIZONTAL);
         searchRow.setGravity(Gravity.CENTER_VERTICAL);
-        searchRow.setBackground(borderedBox(dm("#FFFFFF"), dm("#E5E7EB"), 26));
+        searchRow.setBackground(borderedBox(dm(CARD_WHITE), dm("#E5E7EB"), 26));
         searchRow.setPadding(dp(14), dp(2), dp(14), dp(2));
         LinearLayout.LayoutParams lpSearch = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lpSearch.bottomMargin = dp(12);
@@ -4580,7 +4583,7 @@ public class MainActivity extends Activity {
             LinearLayout wRow = new LinearLayout(this);
             wRow.setOrientation(LinearLayout.HORIZONTAL);
             wRow.setGravity(Gravity.CENTER_VERTICAL);
-            wRow.setBackground(borderedBox(dm("#FFFFFF"), dm("#EEF0F3"), 16));
+            wRow.setBackground(borderedBox(dm(CARD_WHITE), dm("#EEF0F3"), 16));
             wRow.setPadding(dp(14), dp(10), dp(6), dp(10));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.bottomMargin = dp(8);
