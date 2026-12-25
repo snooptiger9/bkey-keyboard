@@ -2871,8 +2871,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         emojiSectionsHost.getPaddingTop(), emojiSectionsHost.getPaddingRight(), pad);
                 if (gifGrid != null) gifGrid.setPadding(gifGrid.getPaddingLeft(), gifGrid.getPaddingTop(),
                         gifGrid.getPaddingRight(), pad);
-                if (kaomojiGrid != null) kaomojiGrid.setPadding(kaomojiGrid.getPaddingLeft(),
-                        kaomojiGrid.getPaddingTop(), kaomojiGrid.getPaddingRight(), pad);
+                // Every page's list ends clear of the bar, the sticker pages too.
+                for (View list : new View[]{kaomojiGrid, stickerGrid, klipyStickerList}) {
+                    if (list != null) list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(), pad);
+                }
             }
         }
     }
@@ -5512,11 +5514,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private int shellC()      { return keyboardView != null ? keyboardView.getShellColor() : Color.parseColor("#111111"); }
     private int sugBarC()     { return keyboardView != null ? keyboardView.getSuggestionBarColor() : Color.parseColor("#171717"); }
-    /** The back, search and section buttons in the emoji, GIF and sticker headers. On a light
-     *  theme a key-white button barely shows on the near-white bar, so there it takes the
-     *  keyboard's background, as the keys sit on it. */
+    /** The back, search and section buttons in the headers of the emoji, GIF, sticker, text-face
+     *  and clipboard pages. A key-coloured button barely shows on the bar, so on a light theme
+     *  it takes the keyboard's background (as the keys sit on it), and on a dark one the label
+     *  colour at low opacity, as the clipboard's back button already had. */
     private int headerButtonC() {
-        return keyboardView != null && keyboardView.isLightTheme() ? shellC() : keyBgC();
+        return keyboardView != null && keyboardView.isLightTheme() ? shellC() : pillC();
     }
     private int keyBgC()      { return keyboardView != null ? keyboardView.getKeyBgColor() : Color.parseColor("#303030"); }
     private int labelC()     { return keyboardView != null ? keyboardView.getKeyLabelColor() : Color.WHITE; }
@@ -5668,7 +5671,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int dimIconC = (labelC() & 0x00FFFFFF) | 0x80000000;
 
         ModernIconView backIconBtn = new ModernIconView(this, ModernIconView.ICON_BACK_ARROW,
-                labelC(), pillC());
+                labelC(), headerButtonC());
         // Same box as the other back buttons (12dp corners), at the size it had as a pill.
         backIconBtn.setBackgroundCornerRadius(dp(12));
         backIconBtn.setStyle(0.85f, 2.3f);
@@ -7623,7 +7626,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerTitle.setText(uiText("ملصقات", "Stickers", "Stickers"));
         fillStickerGrid();
         if (BuildConfig.GIF_ENABLED) {
-            stickerSegment.setBackground(roundedBg(headerButtonC(), 12));
+            // On a dark theme the frame keeps the key colour, so the chosen section still shows on it.
+            stickerSegment.setBackground(roundedBg(keyboardView != null && keyboardView.isLightTheme() ? shellC() : keyBgC(), 12));
             if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(headerButtonC(), 12));
             if (klipyStickerSearchIcon != null) klipyStickerSearchIcon.setColors(labelC(), Color.TRANSPARENT);
             if (klipyStickerClearBtn != null) klipyStickerClearBtn.setTextColor(labelC());
