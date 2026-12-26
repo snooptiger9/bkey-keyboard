@@ -476,7 +476,7 @@ public class MainActivity extends Activity {
     }
 
     // The layout page has Done/Cancel in the corner where the floating button sits, and the stats,
-    // About and Support pages have nothing to type: the button is hidden on those pages.
+    // Support and About pages (with Backup and Error log) have nothing to type: the button is hidden on those pages.
     private boolean layoutScreenOpen = false;
 
     private void closeFloatingTester() {
@@ -1744,6 +1744,8 @@ public class MainActivity extends Activity {
 
     private void openErrorLogScreen() {
         LinearLayout root = createSubScreenTemplate(tr("سجل الأخطاء", "Error log"), this::openAboutScreen);
+        layoutScreenOpen = true;
+        updateFloatingFab();
 
         String logText = AppLogger.readLog(this);
         boolean empty = logText == null || logText.trim().isEmpty();
@@ -5301,6 +5303,8 @@ public class MainActivity extends Activity {
 
     private void openBackupScreen() {
         LinearLayout root = createSubScreenTemplate(tr("النسخ الاحتياطي والاستعادة", "Backup & restore"), this::openAboutScreen);
+        layoutScreenOpen = true;
+        updateFloatingFab();
 
         int learned = 0;
         try { learned = predictionEngine.getLearnedWordCount(); } catch (Exception ignored) {}
