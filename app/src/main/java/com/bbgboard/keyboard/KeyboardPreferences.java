@@ -868,9 +868,14 @@ public class KeyboardPreferences {
         prefs.edit().putInt("swipe_sound_volume", clamped).apply();
     }
 
-    /** 0 = system default haptic; otherwise a custom buzz length in ms (5..50). */
+    private static final int DEFAULT_VIBRATION_MS = 24;
+
+    /** 0 = system default haptic, when chosen on the slider; otherwise a buzz length in ms (5..50). */
     public int getVibrationMs() {
-        int v = prefs.getInt("vibration_ms", 0);
+        // Touch vibration turned off on the phone stays off until a strength is chosen here.
+        if (!prefs.contains("vibration_ms") && android.provider.Settings.System.getInt(appCtx.getContentResolver(),
+                android.provider.Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) == 0) return 0;
+        int v = prefs.getInt("vibration_ms", DEFAULT_VIBRATION_MS);
         return v <= 0 ? 0 : Math.max(5, Math.min(50, v));
     }
 
