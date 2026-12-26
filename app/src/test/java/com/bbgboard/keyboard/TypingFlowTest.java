@@ -426,8 +426,8 @@ public class TypingFlowTest {
     @Test
     public void sameSlipWithoutTouchesIsLeftAlone() throws Exception {
         // Typed without touch points (as from a hardware keyboard): too unsure to change.
-        type("ftom ", true);
-        assertEquals("ftom ", text());
+        type("bsll ", true);   // ball, bell or bull
+        assertEquals("bsll ", text());
     }
 
     @Test

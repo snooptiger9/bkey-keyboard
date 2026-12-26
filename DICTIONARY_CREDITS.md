@@ -432,3 +432,12 @@ forms of a main-list word without its accents, and vulgar words (checked against
 used only as a filter) were left out. For Arabic, Persian and Bangla a word was kept only when it is
 a word of the main list with a prefix or an ending (و، ال، ـها...). These words are only used as known
 words, ranked below every word of the main list.
+
+All the dictionaries except Swahili and Vietnamese (checked, nothing to remove) went through one more
+pass. Names of people, misspelled or joined words, very rare words and words the rules were unsure
+about were taken out of the suggestions; countries and cities stay. Most of them were moved to
+extra_xx.txt, so a name that is typed is never changed. Names were found with the capital letters and
+the translations of the OpenSubtitles corpus (https://opus.nlpl.eu, http://www.opensubtitles.org) and
+the names-dataset package (https://github.com/philipperemy/name-dataset), rare words with wordfreq,
+Tatoeba and TED, and spelling with the LibreOffice Hunspell dictionaries; places were recognised with
+GeoNames (CC-BY-4.0). These were used only as filters and are not included.
