@@ -3717,8 +3717,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             hideKaomojiPanel();
 
             updateAbcBackLabels(keyboardView == null || keyboardView.isArabic());
-            showTextEditPanel(false);
-            refreshClipboardDrawerList();
+            showTextEditPanel(false);   // also fills the list
             if (clipScroll != null) clipScroll.scrollTo(0, 0);
             matchDrawerHeightToKeyboard(clipboardDrawerView);
             refreshBottomBarGeometry();
@@ -7773,8 +7772,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         stickerTitle.setTextColor(labelC());
         stickerTitleIcon.setColors((labelC() & 0x00FFFFFF) | 0xCC000000, Color.TRANSPARENT);
         stickerTitle.setText(uiText("ملصقات", "Stickers", "Stickers"));
-        fillStickerGrid();
-        if (BuildConfig.GIF_ENABLED) {
+        if (!BuildConfig.GIF_ENABLED) {
+            fillStickerGrid();
+        } else {
             // On a dark theme the frame keeps the key colour, so the chosen section still shows on it.
             stickerSegment.setBackground(roundedBg(keyboardView != null && keyboardView.isLightTheme() ? panelButtonC() : keyBgC(), 12));
             if (klipyStickerSearchPill != null) klipyStickerSearchPill.setBackground(roundedBg(panelButtonC(), 12));
@@ -7864,6 +7864,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             } else {
                 loadKlipyStickers();
             }
+        } else {
+            fillStickerGrid();
         }
         showEmojiBar();
     }
@@ -8782,6 +8784,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifSearchClearBtn != null) gifSearchClearBtn.setVisibility(hasQuery ? View.VISIBLE : View.GONE);
     }
 
+    /** The trending GIFs last loaded, shown again without the network for a while. */
+    private List<KlipyClient.GifResult> gifTrending;
+    private long gifTrendingAt;
+    private static final long GIF_TRENDING_KEEP_MS = 60L * 60L * 1000L;
+
     private void loadGifResults(boolean trending, String query) {
         gifLastLoadedLangCode = keyboardView != null ? keyboardView.getActiveLanguageCode() : KeyboardPreferences.LANG_EN;
         if (gifStatusText != null) {
@@ -8795,7 +8802,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifHasMore = false;
         gifLoadingMore = false;
         gifMainGrid = null;
+        final boolean kept = isTrending && gifTrending != null
+                && SystemClock.elapsedRealtime() - gifTrendingAt < GIF_TRENDING_KEEP_MS;
         KlipyClient.Callback cb = (results, error) -> {
+            if (isTrending && !kept && error == null && !results.isEmpty()) {
+                gifTrending = results;
+                gifTrendingAt = SystemClock.elapsedRealtime();
+            }
             if (gifGrid == null || gifStatusText == null || gen != gifGen) return;
             if (error != null) {
                 gifStatusText.setText(uiText("تعذّر التحميل: ", "Couldn't load: ", "No se pudo cargar: ") + error);
@@ -8813,7 +8826,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             gifHasMore = true;
             fillGifSections(new ArrayList<>(), results, !isTrending);
         };
-        if (isTrending) {
+        if (kept) {
+            cb.onResult(gifTrending, null);
+        } else if (isTrending) {
             KlipyClient.trending(1, cb);
         } else {
             KlipyClient.search(query, 1, cb);
