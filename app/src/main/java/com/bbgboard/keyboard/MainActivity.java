@@ -1110,7 +1110,7 @@ public class MainActivity extends Activity {
             if (i == 0) lpT.setMarginEnd(dp(6));
             View f = new View(this);
             GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                    new int[]{Color.parseColor("#2563EB"), Color.parseColor("#7C3AED")});
+                    new int[]{Color.parseColor("#2563EB"), Color.parseColor("#3B82F6")});
             g.setCornerRadius(dp(3));
             f.setBackground(g);
             f.setVisibility(i < step ? View.VISIBLE : View.INVISIBLE);
@@ -1216,45 +1216,17 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** The big setup button: a blue-to-violet pill with a light that sweeps across it, and a
-     *  small press-in when touched. */
+    /** The big setup button: a blue pill with a small press-in when touched. */
     private TextView createSetupButton(String label) {
         final float density = getResources().getDisplayMetrics().density;
-        TextView b = new TextView(this) {
-            private final android.graphics.Paint shine = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            private final android.graphics.Path clipPath = new android.graphics.Path();
-            private final android.graphics.RectF rect = new android.graphics.RectF();
-            private final long born = android.os.SystemClock.uptimeMillis();
-
-            @Override
-            protected void onDraw(android.graphics.Canvas c) {
-                super.onDraw(c);
-                float w = getWidth(), h = getHeight();
-                long period = 2600L;
-                float p = ((android.os.SystemClock.uptimeMillis() - born) % period) / (float) period;
-                if (p < 0.45f) {
-                    float x = -w * 0.4f + (w * 1.8f) * (p / 0.45f);
-                    shine.setShader(new android.graphics.LinearGradient(x - w * 0.18f, 0, x + w * 0.18f, h,
-                            new int[]{0x00FFFFFF, 0x55FFFFFF, 0x00FFFFFF}, null,
-                            android.graphics.Shader.TileMode.CLAMP));
-                    clipPath.reset();
-                    rect.set(0, 0, w, h);
-                    clipPath.addRoundRect(rect, h / 2f, h / 2f, android.graphics.Path.Direction.CW);
-                    c.save();
-                    c.clipPath(clipPath);
-                    c.drawRect(0, 0, w, h, shine);
-                    c.restore();
-                }
-                if (isShown()) postInvalidateOnAnimation();
-            }
-        };
+        TextView b = new TextView(this);
         b.setText(label);
         b.setTextColor(Color.WHITE);
         b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setGravity(Gravity.CENTER);
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{Color.parseColor("#2563EB"), Color.parseColor("#7C3AED")});
+                new int[]{Color.parseColor("#2563EB"), Color.parseColor("#3B82F6")});
         g.setCornerRadius(dp(29));
         b.setBackground(g);
         b.setElevation(4f * density);
