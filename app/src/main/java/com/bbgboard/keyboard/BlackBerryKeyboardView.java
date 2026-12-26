@@ -10,19 +10,16 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Typeface;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
-import android.widget.PopupWindow;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -146,8 +143,7 @@ public class BlackBerryKeyboardView extends View {
     private boolean isShift = false;
     private boolean isCapsLock = false;
     private boolean isResizeDragMode = false;
-    // Must match the Math.min() clamp on updatedScale in ACTION_MOVE below -- this is the
-    // largest scale the resize-drag bar can ever reach.
+    /** The largest size the resize ever offers. */
     private static final float RESIZE_DRAG_MAX_SCALE = 1.45f;
     private boolean isNumericFieldMode = false;
     private long lastShiftTapTime = 0L;
@@ -191,11 +187,8 @@ public class BlackBerryKeyboardView extends View {
     /** Where picked words fly: a layer of the keyboard window above the keys (see flyingWordLayer()). */
     private TopOverlayCanvasView topOverlayView;
 
-    // The resize-drag preview: a genuinely separate floating popup window, matching
-    // Gboard's own mechanism (see commitResizePreview()/showResizePreviewPopup() below)
-    // rather than an overlay drawn inside this same view's window.
-    private PopupWindow resizePreviewPopup;
-    private ResizePreviewOverlayView resizePreviewView;
+    /** The resize's frame and bar: a layer of the keyboard window, shown while resizing. */
+    private ResizeLayer resizeLayer;
     private String flyingWordText = null;
     private float flyingWordCenterX = 0f;
     private long flyingStartTime = 0L;
@@ -302,6 +295,7 @@ public class BlackBerryKeyboardView extends View {
     private final Paint shiftActiveAccentPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint resizeFillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint resizeFrameBorderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint resizeTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private float startX = 0f;
     private float startY = 0f;
@@ -552,192 +546,126 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
-    // The resize-drag preview, matching Gboard's real mechanism: a genuinely separate
-    // floating window (see showResizePreviewPopup()/commitResizePreview() above) that
-    // sits ON TOP of the real keyboard -- which never resizes or redraws for any of
-    // this -- rather than an overlay drawn inside the keyboard's own view/window. Its
-    // background is fully transparent, so the real keyboard underneath shows through
-    // naturally below the dimmed/boundary area this draws, with no painted fill of its
-    // own standing in for it.
-    private class ResizePreviewOverlayView extends View {
-        float previewScale = 1.0f;
-        // The scale the current drag started from -- always previewScale's value at
-        // ACTION_DOWN, never the committed keyboardScale directly.
-        float resizeStartScale = 1.0f;
-        boolean isResizingDrag = false;
-        boolean resizeDoneButtonPressed = false;
-        boolean resizeResetButtonPressed = false;
-        float dragStartY = 0f;
+    /**
+     * Resizing the keyboard: it is framed, with a bar on its top edge. Dragging the bar moves that
+     * edge with the finger and the keyboard changes size under it. The window holds the tallest
+     * size all the while (see resizeRoomAbovePx()), so only the keyboard inside it moves.
+     */
+    private class ResizeLayer extends View {
+        private static final float BAR_DP = 40f;
+        private final RectF bar = new RectF();
+        private final RectF resetBtn = new RectF();
+        private final RectF doneBtn = new RectF();
+        private final android.graphics.Path barShape = new android.graphics.Path();
+        private RectF pressed = null;
+        private boolean dragging = false;
+        private float dragStartY = 0f;
+        private int dragStartHeight = 0;
 
-        // The fixed height this popup was created at (the largest size the preview
-        // could ever reach, reserved once up front -- see showResizePreviewPopup()).
-        // Used instead of getHeight() for every rect/boundary calculation so none of it
-        // depends on this view's own layout pass having already landed.
-        int totalPreviewHeightPx = 0;
-
-        final RectF resizeHandleBarRect = new RectF();
-        final RectF resizeDoneButtonRect = new RectF();
-        final RectF resizeResetButtonRect = new RectF();
-        final RectF resizeDragHandlePillRect = new RectF();
-
-        ResizePreviewOverlayView(Context ctx) {
+        ResizeLayer(Context ctx) {
             super(ctx);
+            setVisibility(GONE);
         }
 
-        // Positions the floating boundary band (the handle bar represented by
-        // resizeHandleBarRect, with Reset/move-handle/Done riding on it) at the height
-        // the keyboard would be at `scale`. Cheap, pure arithmetic off
-        // totalPreviewHeightPx -- safe to call on every single ACTION_MOVE of a drag.
-        void computeOverlayRects(int w, float scale) {
-            float barH = 36f * density;
-            // The handle sits where the keyboard's top would be at this size.
-            float boundaryTopY = Math.max(0f, totalPreviewHeightPx - heightForScale(scale));
-
-            resizeHandleBarRect.set(0f, boundaryTopY, w, boundaryTopY + barH);
-
-            // Each control gets a full-height 48dp touch target; the visible round button
-            // is drawn centred inside it.
-            float hit = 48f * density;
-            float edge = 4f * density;
-            resizeResetButtonRect.set(edge, boundaryTopY, edge + hit, boundaryTopY + barH);
-            resizeDoneButtonRect.set(w - edge - hit, boundaryTopY, w - edge, boundaryTopY + barH);
-            resizeDragHandlePillRect.set((w - hit) / 2f, boundaryTopY, (w + hit) / 2f, boundaryTopY + barH);
-        }
-
-        // Round button in the toolbar's own style; a pressed button gets a light wash of
-        // the icon colour on top of its fill.
-        private void drawResizeButton(Canvas canvas, RectF r, int fill, boolean pressed, KeyIcon icon, int iconColor) {
-            float rad = 15f * density;
-            resizeFillPaint.setColor(fill);
-            canvas.drawCircle(r.centerX(), r.centerY(), rad, resizeFillPaint);
-            if (pressed) {
-                resizeFillPaint.setColor((iconColor & 0x00FFFFFF) | 0x2E000000);
-                canvas.drawCircle(r.centerX(), r.centerY(), rad, resizeFillPaint);
+        /** The keyboard's top edge in this layer: both sit in the same frame, so walk up to it. */
+        private float keyboardTop() {
+            float y = -getTop();
+            View v = BlackBerryKeyboardView.this;
+            while (v != null && v != getParent()) {
+                y += v.getTop();
+                v = v.getParent() instanceof View ? (View) v.getParent() : null;
             }
-            icon.draw(canvas, r.centerX(), r.centerY(), 19f * density, iconColor, false);
+            return y;
+        }
+
+        private void placeBar() {
+            float top = keyboardTop();
+            float barH = BAR_DP * density;
+            float w = getWidth(), hit = 56f * density;
+            bar.set(0f, top - barH, w, top);
+            resetBtn.set(0f, bar.top, hit, bar.bottom);
+            doneBtn.set(w - hit, bar.top, w, bar.bottom);
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
-            RectF bar = resizeHandleBarRect;
-            float w = getWidth();
-            float h = totalPreviewHeightPx;
-            int iconColor = toolbarIconColor;
-            int barColor = getSuggestionBarColor();
-
-            // Thin outline of where the keyboard will end up, in the theme's icon colour.
-            resizeFrameBorderPaint.setColor((iconColor & 0x00FFFFFF) | 0x6E000000);
+            placeBar();
+            int accent = RESIZE_COLOR;
+            float bottom = bar.bottom + BlackBerryKeyboardView.this.getHeight();
             float half = resizeFrameBorderPaint.getStrokeWidth() / 2f;
-            canvas.drawLine(half, bar.top, half, h, resizeFrameBorderPaint);
-            canvas.drawLine(w - half, bar.top, w - half, h, resizeFrameBorderPaint);
+            resizeFillPaint.setColor((accent & 0x00FFFFFF) | 0x1F000000);
+            canvas.drawRect(0f, bar.bottom, getWidth(), bottom, resizeFillPaint);
+            resizeFrameBorderPaint.setColor(accent);
+            canvas.drawRect(half, bar.bottom, getWidth() - half, bottom - half, resizeFrameBorderPaint);
 
-            // Solid handle bar in the suggestion-bar colour so nothing shows through it.
-            resizeFillPaint.setColor(barColor);
-            canvas.drawRect(bar, resizeFillPaint);
-            canvas.drawLine(0f, bar.top + half, w, bar.top + half, resizeFrameBorderPaint);
-
-            int keyBg = keyBgPaint.getColor();
-            drawResizeButton(canvas, resizeResetButtonRect, keyBg, resizeResetButtonPressed, msResizeReset, iconColor);
-            drawResizeButton(canvas, resizeDragHandlePillRect, keyBg, isResizingDrag, msResizeGrip, iconColor);
-            drawResizeButton(canvas, resizeDoneButtonRect, iconColor, resizeDoneButtonPressed, msResizeDone, barColor);
+            float r = 14f * density;
+            barShape.rewind();
+            barShape.addRoundRect(bar, new float[]{r, r, r, r, 0f, 0f, 0f, 0f}, android.graphics.Path.Direction.CW);
+            resizeFillPaint.setColor(accent);
+            canvas.drawPath(barShape, resizeFillPaint);
+            if (pressed != null) {
+                resizeFillPaint.setColor(0x33FFFFFF);
+                canvas.drawCircle(pressed.centerX(), pressed.centerY(), 18f * density, resizeFillPaint);
+            }
+            float cy = bar.centerY(), icon = 22f * density;
+            msResizeReset.draw(canvas, resetBtn.centerX(), cy, icon, Color.WHITE, false);
+            msResizeDone.draw(canvas, doneBtn.centerX(), cy, icon, Color.WHITE, false);
+            // The grip and the size it is at now, as settings shows it.
+            String size = Math.round(userScale() / KeyboardPreferences.DEFAULT_KEYBOARD_SCALE * 100f) + "%";
+            resizeTextPaint.setTextSize(15f * scaledDensity);
+            float gap = 4f * density, textW = resizeTextPaint.measureText(size);
+            float x = bar.centerX() - (icon + gap + textW) / 2f;
+            msResizeGrip.draw(canvas, x + icon / 2f, cy, icon, Color.WHITE, false);
+            canvas.drawText(size, x + icon + gap,
+                    cy - (resizeTextPaint.descent() + resizeTextPaint.ascent()) / 2f, resizeTextPaint);
         }
 
         @Override
         public boolean onTouchEvent(MotionEvent event) {
-            float x = event.getX();
-            float y = event.getY();
+            float x = event.getX(), y = event.getY();
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
-                    resizeDoneButtonPressed = false;
-                    resizeResetButtonPressed = false;
-                    isResizingDrag = false;
-                    if (y >= resizeHandleBarRect.top && y <= resizeHandleBarRect.bottom) {
-                        if (resizeDoneButtonRect.contains(x, y)) {
-                            resizeDoneButtonPressed = true;
-                            invalidate();
-                            return true;
-                        }
-                        if (resizeResetButtonRect.contains(x, y)) {
-                            resizeResetButtonPressed = true;
-                            invalidate();
-                            return true;
-                        }
-                        isResizingDrag = true;
-                        dragStartY = y;
-                        resizeStartScale = previewScale;
-                        return true;
-                    }
-                    // A touch anywhere else in the popup (above the boundary, on the
-                    // dimmed area) is still swallowed here so it can never reach the
-                    // real keyboard window underneath -- the whole point of this being
-                    // a separate, touchable popup on top of it.
-                    return true;
-
-                case MotionEvent.ACTION_MOVE:
-                    if (isResizingDrag) {
-                        float dyMove = y - dragStartY;
-                        float deltaScale = -dyMove / (220f * density);
-                        float updatedScale = Math.max(smallestResizeScale(), Math.min(largestScaleHere(), resizeStartScale + deltaScale));
-                        if (Math.abs(updatedScale - previewScale) > 0.004f) {
-                            // Nothing here ever touches the real keyboard's window or
-                            // key bounds -- only this popup's own previewScale and the
-                            // lightweight boundary/controls rects computed from it,
-                            // which is what keeps even a fast drag completely free of
-                            // any flicker. The real resize happens exactly once, only
-                            // when Done is pressed (see commitResizePreview()).
-                            previewScale = updatedScale;
-                            computeOverlayRects(getWidth(), previewScale);
-                            invalidate();
-                        }
-                    }
-                    return true;
-
-                case MotionEvent.ACTION_UP:
-                case MotionEvent.ACTION_CANCEL: {
-                    boolean wasDonePressed = resizeDoneButtonPressed;
-                    boolean wasResetPressed = resizeResetButtonPressed;
-                    boolean wasResizing = isResizingDrag;
-                    resizeDoneButtonPressed = false;
-                    resizeResetButtonPressed = false;
-                    isResizingDrag = false;
+                    placeBar();
+                    pressed = resetBtn.contains(x, y) ? resetBtn : doneBtn.contains(x, y) ? doneBtn : null;
+                    // The bar can be grabbed a little above and below it too.
+                    float slop = 10f * density;
+                    dragging = pressed == null && y >= bar.top - slop && y <= bar.bottom + slop;
+                    dragStartY = y;
+                    dragStartHeight = heightForScale(userScale());
                     invalidate();
-
-                    if (event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
-                        return true;
-                    }
-
-                    if (wasDonePressed && resizeDoneButtonRect.contains(x, y)) {
-                        BlackBerryKeyboardView.this.commitResizePreview(previewScale);
-                        return true;
-                    }
-                    if (wasResetPressed && resizeResetButtonRect.contains(x, y)) {
-                        // Resets the live preview back to the default size -- same as
-                        // the reference video's "Reset" pill -- but stays open so the
-                        // new size is only actually applied once Done is pressed, like
-                        // every other change made while this popup is open.
-                        previewScale = Math.max(smallestResizeScale(),
-                                Math.min(largestScaleHere(), KeyboardPreferences.DEFAULT_KEYBOARD_SCALE));
-                        computeOverlayRects(getWidth(), previewScale);
-                        soundController.playKeyClick();
-                        invalidate();
-                        return true;
-                    }
-                    if (wasResizing) {
-                        // Committing is reserved for "Done" alone -- lifting the finger
-                        // (or a tap on the handle itself) just ends this particular drag
-                        // gesture and leaves the preview exactly where it is, so the
-                        // user can keep adjusting before pressing Done.
-                        return true;
-                    }
                     return true;
-                }
-
+                case MotionEvent.ACTION_MOVE:
+                    if (dragging) resizeTo(scaleForHeight(dragStartHeight + Math.round(dragStartY - y)));
+                    return true;
+                case MotionEvent.ACTION_UP:
+                    RectF tapped = pressed != null && pressed.contains(x, y) ? pressed : null;
+                    endTouch();
+                    if (tapped == null) return true;
+                    soundController.playKeyClick();
+                    if (tapped == doneBtn) setResizeDragMode(false);
+                    else resizeTo(KeyboardPreferences.DEFAULT_KEYBOARD_SCALE);
+                    return true;
+                case MotionEvent.ACTION_CANCEL:
+                    endTouch();
+                    return true;
                 default:
                     return true;
             }
         }
+
+        private void endTouch() {
+            boolean moved = dragging;
+            pressed = null;
+            dragging = false;
+            invalidate();
+            // The app below takes the keyboard's new edge now that it has settled.
+            if (moved) BlackBerryKeyboardView.this.requestLayout();
+        }
     }
+
+    /** The resize's selection color, as the Shift accent. */
+    private static final int RESIZE_COLOR = 0xFF2563EB;
 
     private void drawGhostFlyingWord(Canvas canvas, String word, float cx, float startBaselineY, float progress) {
         float p = Math.max(0f, Math.min(1f, progress));
@@ -832,7 +760,9 @@ public class BlackBerryKeyboardView extends View {
         shiftActiveAccentPaint.setStrokeCap(Paint.Cap.ROUND);
 
         resizeFrameBorderPaint.setStyle(Paint.Style.STROKE);
-        resizeFrameBorderPaint.setStrokeWidth(1.5f * density);
+        resizeFrameBorderPaint.setStrokeWidth(2f * density);
+        resizeTextPaint.setColor(Color.WHITE);
+        resizeTextPaint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         fretLinePaint.setStrokeWidth(2.4f * density);
         keyDividerPaint.setStrokeWidth(0.8f * density);
 
@@ -868,7 +798,6 @@ public class BlackBerryKeyboardView extends View {
         // the view is gone.
         handler.removeCallbacksAndMessages(null);
         dismissFlyingPopup();
-        dismissResizePreviewPopup();
         if (keyLayer != null) {
             keyLayer.recycle();
             keyLayer = null;
@@ -906,12 +835,19 @@ public class BlackBerryKeyboardView extends View {
         return topOverlayView;
     }
 
+    /** The layer that frames the keyboard while it is being resized (see ResizeLayer). */
+    public View resizeLayer() {
+        if (resizeLayer == null) resizeLayer = new ResizeLayer(getContext());
+        return resizeLayer;
+    }
+
     private boolean flyingLayerShown() {
         return topOverlayView != null && topOverlayView.isAttachedToWindow();
     }
 
     public void reloadAppearanceFromPrefs() {
         this.keyboardScaleMode = null;
+        this.bottomSpaceDp = prefs.getBottomSpaceDp();
         this.keyFontScale = prefs.getKeyFontScale();
         this.suggestionBarScale = prefs.getSuggestionBarScale();
         this.sugTextScale = 1f + 0.08f * prefs.getSuggestionTextLevel();
@@ -1449,7 +1385,7 @@ public class BlackBerryKeyboardView extends View {
 
     /** The scale at which the whole keyboard (toolbar, keys, the gap under them) is this tall. */
     private float scaleForHeight(int height) {
-        float extra = bottomSafeDp * density + KEYS_LIFT_DP * density;
+        float extra = belowKeysPx();
         float atZero = contentHeightForScale(0f) + extra;
         float per = contentHeightForScale(1f) + extra - atZero;
         return per > 0f ? Math.max(MIN_SCALE, (height - atZero) / per) : Float.MAX_VALUE;
@@ -1497,7 +1433,7 @@ public class BlackBerryKeyboardView extends View {
                 : Math.max(MIN_SCALE, (maxKeys - keysAtZero) / perScale);
         if (shortScreenSideways()) {
             int half = Math.round(getResources().getDisplayMetrics().heightPixels * LANDSCAPE_MAX_SCREEN_FRACTION);
-            float extra = bottomSafeDp * density + KEYS_LIFT_DP * density;
+            float extra = belowKeysPx();
             float atZero = getSuggestionBarHeight() + barKeyGapPx() + keyAreaHeightForScale(0f, false)
                     + bottomRowHeightForScale(0f) + extra;
             float per = keyAreaHeightForScale(1f, false) + bottomRowHeightForScale(1f) + getSuggestionBarHeight()
@@ -1514,15 +1450,13 @@ public class BlackBerryKeyboardView extends View {
     /** The keyboard's height without that limit. */
     /** The whole keyboard's height at this scale: the content and the gap under the keys. */
     private int heightForScale(float scale) {
-        return (int) contentHeightForScale(scale) + Math.round(bottomSafeDp * density)
-                + Math.round(KEYS_LIFT_DP * density);
+        return (int) contentHeightForScale(scale) + belowKeysPx();
     }
 
     public int naturalHeightPx() {
         int saved = maxHeightPx;
         maxHeightPx = 0;
-        int h = (int) contentHeightForScale(fittedScale()) + Math.round(bottomSafeDp * density)
-                + Math.round(KEYS_LIFT_DP * density);
+        int h = (int) contentHeightForScale(fittedScale()) + belowKeysPx();
         maxHeightPx = saved;
         return h;
     }
@@ -1828,113 +1762,43 @@ public class BlackBerryKeyboardView extends View {
     public void setResizeDragMode(boolean enabled) {
         if (this.isResizeDragMode == enabled) return;
         this.isResizeDragMode = enabled;
-        // Unlike every earlier version of this feature, turning resize-drag mode on or
-        // off never touches this view's own size or layout any more -- the live preview
-        // lives entirely in a separate floating popup window (see
-        // showResizePreviewPopup()/dismissResizePreviewPopup()), which can sit above the
-        // real keyboard without it (or the real IME window behind it) ever resizing.
-        // The real content stays exactly as it was: still fully visible, still its own
-        // real size -- only now something else floats above it while this is open.
-        // The window grows to hold the tallest size first (see resizeRoomAbovePx()), and the
-        // handle opens once it has, so it is never placed above the window and cut off.
-        getRootView().requestLayout();
+        if (resizeLayer != null) resizeLayer.setVisibility(enabled ? VISIBLE : GONE);
         if (enabled) {
-            showResizePreviewWhenRoom(0);
-        } else {
-            dismissResizePreviewPopup();
+            keyboardScale = Math.max(smallestResizeScale(), Math.min(largestScaleHere(), userScale()));
+        } else if (scaleMode().equals(keyboardScaleMode)
+                && Math.abs(prefs.getKeyboardScale(keyboardScaleMode) - keyboardScale) > 0.0005f) {
+            // Saved once, for this screen and way of holding it only.
+            prefs.setKeyboardScale(keyboardScaleMode, keyboardScale);
         }
+        requestLayout();
+        computeKeyBounds(getWidth());
+        invalidate();
+    }
+
+    /** The bar is being dragged: the keyboard's edge has not settled yet. */
+    public boolean isResizeDragging() {
+        return isResizeDragMode && resizeLayer != null && resizeLayer.dragging;
+    }
+
+    /** The keyboard takes this size at once, within what the screen allows. */
+    private void resizeTo(float scale) {
+        scale = Math.max(smallestResizeScale(), Math.min(largestScaleHere(), scale));
+        if (Math.abs(scale - userScale()) < 0.001f) return;
+        keyboardScale = scale;
+        requestLayout();
+        computeKeyBounds(getWidth());
+        invalidate();
+        resizeLayer.invalidate();
     }
 
     /** How much room the resize needs above the keyboard for its tallest size; 0 when not resizing. */
     public int resizeRoomAbovePx() {
         if (!isResizeDragMode) return 0;
-        return Math.max(0, heightForScale(largestScaleHere()) - getHeight());
-    }
-
-    /** Opens the handle once the window has the room for it, checking each frame for a short while. */
-    private void showResizePreviewWhenRoom(int tries) {
-        if (!isResizeDragMode) return;
-        int[] loc = new int[2];
-        getLocationInWindow(loc);
-        boolean room = loc[1] + getHeight() >= heightForScale(largestScaleHere());
-        if (room || tries >= 20) {
-            showResizePreviewPopup();
-        } else {
-            postOnAnimation(() -> showResizePreviewWhenRoom(tries + 1));
-        }
+        return Math.max(0, heightForScale(largestScaleHere()) - getMeasuredHeight());
     }
 
     public boolean isResizeDragMode() {
         return isResizeDragMode;
-    }
-
-    // Commits the final chosen scale -- the single moment the real keyboard window ever
-    // actually resizes in this whole feature, called only when "Done" is pressed in the
-    // resize-preview popup.
-    void commitResizePreview(float finalScale) {
-        // Saved for this screen and way of holding it only, within what it allows.
-        keyboardScale = Math.max(smallestResizeScale(), Math.min(largestScaleHere(), finalScale));
-        keyboardScaleMode = scaleMode();
-        prefs.setKeyboardScale(keyboardScaleMode, keyboardScale);
-        isResizeDragMode = false;
-        dismissResizePreviewPopup();
-        requestLayout();
-        computeKeyBounds(getWidth());
-        invalidate();
-        soundController.playKeyClick();
-    }
-
-    private void showResizePreviewPopup() {
-        try {
-            int w = Math.max(getWidth(), getResources().getDisplayMetrics().widthPixels);
-            int maxPreviewHeight = heightForScale(largestScaleHere());
-            // It starts at the size shown, which is never above what this screen allows.
-            float shown = Math.max(smallestResizeScale(), Math.min(largestScaleHere(), userScale()));
-            if (resizePreviewView == null) {
-                resizePreviewView = new ResizePreviewOverlayView(getContext());
-            }
-            resizePreviewView.totalPreviewHeightPx = maxPreviewHeight;
-            resizePreviewView.previewScale = shown;
-            resizePreviewView.resizeStartScale = shown;
-            resizePreviewView.isResizingDrag = false;
-            resizePreviewView.resizeDoneButtonPressed = false;
-            resizePreviewView.resizeResetButtonPressed = false;
-            resizePreviewView.computeOverlayRects(w, shown);
-
-            if (resizePreviewPopup == null) {
-                resizePreviewPopup = new PopupWindow(resizePreviewView, w, maxPreviewHeight, false);
-                resizePreviewPopup.setTouchable(true);
-                resizePreviewPopup.setFocusable(false);
-                resizePreviewPopup.setClippingEnabled(false);
-                resizePreviewPopup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            } else {
-                resizePreviewPopup.setWidth(w);
-                resizePreviewPopup.setHeight(maxPreviewHeight);
-            }
-
-            if (!resizePreviewPopup.isShowing() && getWindowToken() != null) {
-                int[] loc = new int[2];
-                getLocationInWindow(loc);
-                int kbBottomInWindow = loc[1] + getHeight();
-                int popupTopY = kbBottomInWindow - maxPreviewHeight;
-                resizePreviewPopup.showAtLocation(this, Gravity.NO_GRAVITY, 0, popupTopY);
-            }
-            resizePreviewView.invalidate();
-        } catch (Exception e) {
-            AppLogger.log("BlackBerryKeyboardView", "showResizePreviewPopup()", e);
-        }
-    }
-
-    private void dismissResizePreviewPopup() {
-        if (resizePreviewPopup != null) {
-            try {
-                if (resizePreviewPopup.isShowing()) {
-                    resizePreviewPopup.dismiss();
-                }
-            } catch (Exception e) {
-                AppLogger.log("BlackBerryKeyboardView", "dismissResizePreviewPopup()", e);
-            }
-        }
     }
 
     public void setToolbarIdleMode(boolean idle) {
@@ -3527,21 +3391,23 @@ public class BlackBerryKeyboardView extends View {
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         int w = MeasureSpec.getSize(widthMeasureSpec);
-        // The real keyboard window is never resized just by turning resize-drag mode on
-        // or off: the live preview now lives entirely in its own separate floating popup
-        // (see ResizePreviewOverlayView/resizePreviewPopup below), which can grow above
-        // the keyboard's own bounds without this view -- or the real IME window behind
-        // it -- changing size at all. This view's own height only ever changes once,
-        // when commitResizePreview() applies the final chosen scale.
         // A little free space under the bottom row, so its lower edge stays clear of the
         // system's navigation-gesture zone (touches inside it never reach the keys).
-        // Plus 1.3dp, so the keys sit a touch higher above the bottom of the screen.
-        int totalHeight = (int) contentHeightForScale(fittedScale()) + Math.round(bottomSafeDp * density)
-                + Math.round(KEYS_LIFT_DP * density);
+        // Plus 1.3dp, so the keys sit a touch higher above the bottom of the screen, and the
+        // empty space picked in settings.
+        int totalHeight = (int) contentHeightForScale(fittedScale()) + belowKeysPx();
         setMeasuredDimension(w, totalHeight);
     }
 
     private static final float KEYS_LIFT_DP = 1.3f;
+    /** The empty space under the keys picked in settings, 0 unless set. */
+    private int bottomSpaceDp = 0;
+
+    /** The room under the keys. A phone held sideways has none to spare for the picked space. */
+    private int belowKeysPx() {
+        return Math.round(bottomSafeDp * density) + Math.round(KEYS_LIFT_DP * density)
+                + (shortScreenSideways() ? 0 : Math.round(bottomSpaceDp * density));
+    }
 
     /** A keyboard built to replace one on screen keeps its gap over the gesture zone until
      *  the window's insets reach it. */
@@ -3600,10 +3466,8 @@ public class BlackBerryKeyboardView extends View {
     private void computeKeyBounds(int w) {
         keyGeometry = null;
         if (w <= 0) return;
-        // Content is always anchored flush at the top of the view, at the committed
-        // keyboardScale -- this view's own height always matches that scale exactly now
-        // (see onMeasure()), since the resize-drag preview lives entirely in its own
-        // separate floating popup and never grows this view itself.
+        // Content is always anchored flush at the top of the view, whose height follows the
+        // keyboard's size (see onMeasure()).
         float contentTopOffset = 0f;
         float sugH = getSuggestionBarHeight();
         float keyH = getKeyRowHeight();
@@ -6157,16 +6021,7 @@ public class BlackBerryKeyboardView extends View {
                 handler.removeCallbacks(spaceCursorHoldRunnable);
                 handler.removeCallbacks(spacePickerRunnable);
 
-                // Resize-drag mode is modal: once it's on, nothing else on the keyboard
-                // responds to touch -- never a key, the mic/menu buttons, or a suggestion
-                // tap. The real content is genuinely frozen, not just visually dimmed. All
-                // of the handle/Reset/Done/drag handling itself now lives entirely in the
-                // separate resize-preview popup window floating above this view (see
-                // ResizePreviewOverlayView), which sits on top and should normally
-                // intercept these touches before they ever reach here -- this is kept as a
-                // defensive fallback in case that popup isn't showing for some reason.
-                // never a key, the mic/menu buttons, or a suggestion tap. The real content
-                // is genuinely frozen, not just visually dimmed.
+                // While resizing nothing on the keyboard responds: its layer takes the touches.
                 if (isResizeDragMode) {
                     return true;
                 }

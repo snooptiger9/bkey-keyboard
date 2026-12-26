@@ -576,6 +576,18 @@ public class KeyboardPreferences {
         prefs.edit().putFloat("keyboard_scale" + mode, Math.max(0.5f, Math.min(1.45f, scale))).apply();
     }
 
+    /** The most empty space that can be added under the keyboard: about 6 mm. */
+    public static final int MAX_BOTTOM_SPACE_DP = 40;
+
+    /** Empty space under the keyboard that raises it from the bottom of the screen. */
+    public int getBottomSpaceDp() {
+        return Math.max(0, Math.min(MAX_BOTTOM_SPACE_DP, prefs.getInt("bottom_space_dp", 0)));
+    }
+
+    public void setBottomSpaceDp(int dp) {
+        prefs.edit().putInt("bottom_space_dp", Math.max(0, Math.min(MAX_BOTTOM_SPACE_DP, dp))).apply();
+    }
+
     /** Suggestion bar height shown as 100%. */
     public static final float DEFAULT_SUGGESTION_BAR_SCALE = 1.02f;
 

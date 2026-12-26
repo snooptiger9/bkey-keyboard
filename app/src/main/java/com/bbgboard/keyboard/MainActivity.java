@@ -3576,6 +3576,12 @@ public class MainActivity extends Activity {
                 pct -> pct + "%"));
 
         root.addView(buildSizerCard(
+                tr("مساحة فارغة تحت الكيبورد", "Empty space below the keyboard"),
+                prefs.getBottomSpaceDp(), 0, 0, KeyboardPreferences.MAX_BOTTOM_SPACE_DP,
+                prefs::setBottomSpaceDp,
+                v -> "\u200E" + v + " dp"));
+
+        root.addView(buildSizerCard(
                 tr("ارتفاع صف الاقتراحات العلوي", "Suggestion bar height"),
                 Math.round(prefs.getSuggestionBarScale() / KeyboardPreferences.DEFAULT_SUGGESTION_BAR_SCALE * 100), 100, 69, 122,
                 pct -> prefs.setSuggestionBarScale(pct / 100f * KeyboardPreferences.DEFAULT_SUGGESTION_BAR_SCALE),

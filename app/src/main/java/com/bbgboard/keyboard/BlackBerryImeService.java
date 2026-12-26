@@ -194,7 +194,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private static final java.util.Set<String> APPEARANCE_PREF_KEYS = new java.util.HashSet<>(java.util.Arrays.asList(
             "theme_mode", "theme_follow_system", "keyboard_style", "key_font", "enter_color",
-            "key_font_scale", "keyboard_scale", "suggestion_bar_scale", "suggestion_text_level"));
+            "key_font_scale", "keyboard_scale", "bottom_space_dp", "suggestion_bar_scale", "suggestion_text_level"));
     /** Settings that change which keys, tabs or buttons the keyboard is built with. */
     private static final java.util.Set<String> RELOAD_VIEW_PREF_KEYS = new java.util.HashSet<>(java.util.Arrays.asList(
             "number_row_enabled", "number_row_for_passwords", "symbol_hints", "show_number_hints",
@@ -1303,6 +1303,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         imeFrame.addView(rootContainer, lpRoot);
         imeFrame.addView(keyboardView.flyingWordLayer(), new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        imeFrame.addView(keyboardView.resizeLayer(), new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         return imeFrame;
     }
 
@@ -2036,6 +2038,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return false;
     }
 
+    /** The keyboard's top as the app last saw it. */
+    private int settledTop = 0;
+
     @Override
     public void onComputeInsets(InputMethodService.Insets outInsets) {
         super.onComputeInsets(outInsets);
@@ -2048,9 +2053,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             rootContainer.getLocationInWindow(root);
             imeFrame.getLocationInWindow(frame);
             int top = root[1];
+            // While the resize's bar is dragged the app keeps its place, and moves once it is let go.
+            if (keyboardView == null || !keyboardView.isResizeDragging()) settledTop = top;
+            else top = settledTop;
             outInsets.contentTopInsets = top;
             outInsets.visibleTopInsets = top;
             outInsets.touchableInsets = InputMethodService.Insets.TOUCHABLE_INSETS_REGION;
+            // The resize's bar sits above the keyboard, and takes touches too.
+            if (keyboardView != null && keyboardView.isResizeDragMode()) top = frame[1];
             outInsets.touchableRegion.set(0, top, frame[0] + imeFrame.getWidth(), frame[1] + imeFrame.getHeight());
             return;
         }
@@ -2076,9 +2086,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (keyboardView != null) {
             keyboardView.dismissFlyingPopup();
 
-            // Defensive: don't let a resize-preview popup survive the keyboard being
-            // hidden -- if resize-drag mode were somehow still on when this fires,
-            // leaving it open would leak that separate floating window.
+            // A resize left open ends with the size it shows.
             if (keyboardView.isResizeDragMode()) {
                 keyboardView.setResizeDragMode(false);
             }
@@ -2349,11 +2357,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 LayoutParams lp = (LayoutParams) keyboard.getLayoutParams();
                 int room = MeasureSpec.getSize(heightMeasureSpec);
                 keyboard.measure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(room, MeasureSpec.AT_MOST));
-                // While resizing, room above the keys for the tallest size the resize offers,
-                // so its handle never leaves the window.
+                // While resizing, room above the keys for the tallest size the resize offers:
+                // the window keeps one height and only the keyboard inside it changes.
                 int above = flySpace;
                 if (keyboardView != null && keyboardView.isResizeDragMode()) {
-                    above = Math.max(above, keyboardView.resizeRoomAbovePx());
+                    above += keyboardView.resizeRoomAbovePx();
                 }
                 lp.topMargin = Math.max(0, Math.min(above, room - keyboard.getMeasuredHeight()));
             }
