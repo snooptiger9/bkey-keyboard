@@ -526,6 +526,7 @@ public class BlackBerryKeyboardView extends View {
         @Override
         protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
+            drawPreviewInOverlay(canvas, this);
             if (flyingWordText == null) return;
 
             long elapsed = SystemClock.uptimeMillis() - flyingStartTime;
@@ -3975,8 +3976,12 @@ public class BlackBerryKeyboardView extends View {
             mainTextPaint.setTextScaleX(1f);
         }
 
-        if (activePreviewKey != null) {
-            drawKeyPreviewBubble(canvas, activePreviewKey);
+        // The preview is drawn in the layer above the keys when the keyboard has one, so a top-row
+        // bubble sits as far above its key as on the other rows instead of being pushed onto it.
+        if (previewInOverlay()) {
+            if (overlayPreviewKey != activePreviewKey) topOverlayView.invalidate();
+        } else if (activePreviewKey != null) {
+            drawKeyPreviewBubble(canvas, activePreviewKey, 2f * density);
         }
 
         if (isLongPressPopupVisible && !longPressOptions.isEmpty()) {
@@ -4652,7 +4657,58 @@ public class BlackBerryKeyboardView extends View {
 
     private static final float PREVIEW_BUBBLE_SCALE = 1.15f;
 
-    private void drawKeyPreviewBubble(Canvas canvas, KeyDef key) {
+    /** The key the layer above the keys last drew a preview for (null: none). */
+    private KeyDef overlayPreviewKey = null;
+
+    /** The layer above the keys is in the keyboard window and laid out, so it can draw the preview. */
+    private boolean previewInOverlay() {
+        return topOverlayView != null && topOverlayView.getParent() != null
+                && topOverlayView.getWidth() > 0 && topOverlayView.getHeight() > 0;
+    }
+
+    /** Draws the key preview in the layer above the keys, at the key's place on the keyboard. */
+    private void drawPreviewInOverlay(Canvas canvas, View layer) {
+        KeyDef key = keysVisibleIn(layer) && previewInOverlay() ? activePreviewKey : null;
+        overlayPreviewKey = key;
+        if (key == null) return;
+        // The keys' place in the layer: both sit in the same frame, so walk up to it.
+        float dx = -layer.getLeft() - layer.getTranslationX(), dy = -layer.getTop() - layer.getTranslationY();
+        View v = this;
+        while (v != null && v != layer.getParent()) {
+            dx += v.getLeft() + v.getTranslationX();
+            dy += v.getTop() + v.getTranslationY();
+            View p = v.getParent() instanceof View ? (View) v.getParent() : null;
+            if (p != null && p != layer.getParent()) {
+                dx -= p.getScrollX();
+                dy -= p.getScrollY();
+            }
+            v = p;
+        }
+        int save = canvas.save();
+        canvas.translate(dx, dy);
+        // It may rise above the keyboard into the layer, up to the layer's own top.
+        drawKeyPreviewBubble(canvas, key, Math.min(2f * density, 2f * density - dy));
+        canvas.restoreToCount(save);
+    }
+
+    /** The keys and every view between them and the layer's parent are visible. */
+    private boolean keysVisibleIn(View layer) {
+        View v = this;
+        while (v != null && v != layer.getParent()) {
+            if (v.getVisibility() != VISIBLE) return false;
+            v = v.getParent() instanceof View ? (View) v.getParent() : null;
+        }
+        return true;
+    }
+
+    @Override
+    protected void onVisibilityChanged(View changedView, int visibility) {
+        super.onVisibilityChanged(changedView, visibility);
+        // A preview left in the layer above the keys goes when the keys are hidden.
+        if (overlayPreviewKey != null && topOverlayView != null) topOverlayView.invalidate();
+    }
+
+    private void drawKeyPreviewBubble(Canvas canvas, KeyDef key, float minTop) {
         // The key as drawn in the chosen key shape, with the same corners (a circle on the round keys).
         float bubbleW, bubbleH, bubbleR, keyVisibleTop;
         if (keyboardStyle == KeyboardPreferences.STYLE_CIRCLES) {
@@ -4682,7 +4738,7 @@ public class BlackBerryKeyboardView extends View {
         if (left + bubbleW > getWidth() - 4f * density) left = getWidth() - 4f * density - bubbleW;
         // Close above the key as drawn (5dp, as Gboard places it), not above its touch area.
         float top = keyVisibleTop - bubbleH - 5f * density;
-        if (top < 2f * density) top = 2f * density;
+        if (top < minTop) top = minTop;
         RectF bubbleRect = drawRectA;
         bubbleRect.set(left, top, left + bubbleW, top + bubbleH);
 
