@@ -672,6 +672,21 @@ public class TypingFlowTest {
     }
 
     @Test
+    public void vietnamesePutsWordsWithTheSameLettersFirst() throws Exception {
+        useLanguage(KeyboardPreferences.LANG_VI);
+        type("chi", true);
+        settle();
+        assertTrue(barWords().toString(), barWords().contains("chị"));
+        // A word that only lacks its marks is not treated as a slip.
+        type(" bien", true);
+        settle();
+        assertTrue(barWords().toString(), barWords().contains("biển"));
+        type(" khoong ", true);
+        settle();
+        assertTrue(barWords().toString(), barWords().contains("phải"));
+    }
+
+    @Test
     public void otherLanguagesNeverUseTelex() throws Exception {
         useLanguage(KeyboardPreferences.LANG_EN);
         type("as aa dd ow", true);

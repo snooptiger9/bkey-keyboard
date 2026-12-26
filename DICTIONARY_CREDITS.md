@@ -395,8 +395,9 @@ FrequencyWords lists, and kept only when they passed three rules; any word the r
    (both as listed in https://github.com/undertheseanlp/dictionary).
 3. Safety: vulgar, sexual and offensive words and the words built on them were dropped by hand, and so were names,
    except checked countries, cities and holidays, which keep their capital (Việt Nam, Hà Nội).
-These lists were used only as filters and are not included. The words of several syllables also give the
-next-word suggestions. VietnameseTypos.java fixes ươ written uơ ("nguời" -> "người") and syllables ending in c, ch, p
+These lists were used only as filters and are not included. The words of several syllables also give
+next-word suggestions, after those of pairs_vi.txt: for 3,895 syllables, up to 12 syllables that follow each one most often,
+counted in the same subtitles (seen together at least 10 times), with offensive pairs dropped by hand. VietnameseTypos.java fixes ươ written uơ ("nguời" -> "người") and syllables ending in c, ch, p
 or t without the tone they must have ("viêc" -> "việc"), only when one word has those letters and Hunspell rejects the wrong
 form. Words typed without any mark are never changed silently and show the marked words as suggestions.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,

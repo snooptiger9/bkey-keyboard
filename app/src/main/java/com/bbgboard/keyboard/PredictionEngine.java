@@ -548,6 +548,7 @@ public class PredictionEngine {
     });
     private static final Object SAVE_LOCK = new Object();
     private static final int BASE_TOP_K = 14;
+    private static final int VI_SAME_LETTERS_BONUS = 5;
     private static final Pattern EMAIL_EDGE_PUNCT = Pattern.compile("^[،.؟!؛:\\\",()।॥]+|[،.؟!؛:\\\",()।॥]+$");
     private static final Pattern ALL_PUNCT = Pattern.compile("[،.؟!؛:\\\",()।॥¿¡«»۔]");
     private final android.os.Handler saveHandler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -664,7 +665,10 @@ public class PredictionEngine {
             synchronized (this) { copy = new HashMap<>(words); }
             loadBundledDictionary(appContext, asset, copy, 60, 20);
             loadExtraWords(lang);
-            if (KeyboardPreferences.LANG_VI.equals(lang)) moveVietnamesePhrases(copy);
+            if (KeyboardPreferences.LANG_VI.equals(lang)) {
+                moveVietnamesePhrases(copy);
+                loadVietnamesePairs();
+            }
             if (KeyboardPreferences.LANG_UK.equals(lang)) {
                 // Ukrainian words are written with the letter apostrophe ʼ (U+02BC), the one the
                 // ʼ key types: м'ясо becomes мʼясо. Matching treats ' ’ ʼ alike either way.
@@ -827,10 +831,38 @@ public class PredictionEngine {
                     String prev = fold(syllables[i]);
                     Map<String, Integer> next = baseViBigrams.get(prev);
                     if (next == null) { next = new HashMap<>(); baseViBigrams.put(prev, next); }
+                    // Below the counted pairs of pairs_vi.txt, which know how often two words meet.
+                    int weight = e.getValue() / 3;
                     Integer had = next.get(syllables[i + 1]);
-                    if (had == null || had < e.getValue()) next.put(syllables[i + 1], e.getValue());
+                    if (had == null || had < weight) next.put(syllables[i + 1], weight);
                 }
             }
+        }
+    }
+
+    /** Reads pairs_vi.txt: a word, a tab, then the words that most often follow it, each with its weight. */
+    private void loadVietnamesePairs() {
+        try (java.io.BufferedReader r = new java.io.BufferedReader(
+                new java.io.InputStreamReader(appContext.getAssets().open("pairs_vi.txt"), "UTF-8"), 32 * 1024)) {
+            Map<String, Map<String, Integer>> pairs = new HashMap<>();
+            String line;
+            while ((line = r.readLine()) != null) {
+                int tab = line.indexOf('\t');
+                if (tab < 0) continue;
+                String[] next = line.substring(tab + 1).split(" ");
+                Map<String, Integer> weights = new HashMap<>();
+                for (int i = 0; i + 1 < next.length; i += 2) weights.put(next[i], Integer.parseInt(next[i + 1]));
+                pairs.put(fold(line.substring(0, tab)), weights);
+            }
+            synchronized (this) {
+                for (Map.Entry<String, Map<String, Integer>> e : pairs.entrySet()) {
+                    Map<String, Integer> had = baseViBigrams.get(e.getKey());
+                    if (had == null) baseViBigrams.put(e.getKey(), e.getValue());
+                    else had.putAll(e.getValue());
+                }
+            }
+        } catch (java.io.IOException ignored) {
+            // The pairs from the word list are still there.
         }
     }
 
@@ -2631,6 +2663,16 @@ public class PredictionEngine {
                 if (!extra.isEmpty()) addTopBaseCandidates(extra, baseWords, scored);
             }
 
+            boolean onlyLacksMarks = false;
+            if (latinIsVietnamese && !isArabic) {
+                // The word may be complete and only lack its marks: "to" for "tớ" before "tối".
+                for (Map.Entry<String, Integer> e : scored.entrySet()) {
+                    if (e.getKey().length() != prefixLower.length()) continue;
+                    e.setValue(e.getValue() + VI_SAME_LETTERS_BONUS);
+                    onlyLacksMarks = true;
+                }
+            }
+
             boolean hadCompletions = !scored.isEmpty();
             if (scored.isEmpty() && prefixLower.length() >= 3) collectNearWords(prefixLower, isArabic, scored);
 
@@ -2641,7 +2683,7 @@ public class PredictionEngine {
             String prefixFolded = isArabic ? fold(prefix) : foldTyped(prefix);
             if (!sorted.isEmpty()) ordered.add(sorted.get(0));
 
-            if (hadCompletions) {
+            if (hadCompletions && !onlyLacksMarks) {
                 String fix = findInlineFix(prefix, prefixLower, isArabic);
                 if (fix != null && (ordered.isEmpty() || !fold(fix).equals(fold(ordered.get(0))))) {
                     ordered.add(fix);
