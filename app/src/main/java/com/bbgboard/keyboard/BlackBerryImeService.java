@@ -8310,6 +8310,10 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         updateGifQueryDisplay();
     }
 
+    /** The search fields' slide in and out. */
+    private static final int SEARCH_SLIDE_DP = 16;
+    private static final int SEARCH_SLIDE_MS = 180;
+
     private void openGifSearchKeyboard() {
         if (keyboardView == null || gifSearchBar == null) return;
         gifSearchFocused = true;
@@ -8335,7 +8339,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         matchSearchBarToKeyboard();
         gifSearchBar.setVisibility(View.VISIBLE);
         // The fields slide up into place over the keys.
-        fadeIn(gifSearchBar, 16, 180);
+        dropLeavingSearchBar();
+        fadeIn(gifSearchBar, SEARCH_SLIDE_DP, SEARCH_SLIDE_MS);
         applyNavigationBarColor();
         updateOneHandedSwitchButton();
         forceWindowRepaintAfterResize();
@@ -8357,8 +8362,57 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         gifSearchBar.setLayoutParams(bar);
     }
 
+    /** The picture of a search field sliding away, while it does. */
+    private ImageView searchBarLeaving;
+
+    private void dropLeavingSearchBar() {
+        if (searchBarLeaving == null) return;
+        searchBarLeaving.animate().cancel();
+        imeFrame.getOverlay().remove(searchBarLeaving);
+        searchBarLeaving = null;
+    }
+
+    /**
+     * The field leaves as it came, the other way round: it slides down and fades over what opens
+     * under it. A picture of it moves, so the real one is free at once for the next search.
+     */
+    private void slideSearchBarAway() {
+        dropLeavingSearchBar();
+        if (imeFrame == null || gifSearchBar == null || !gifSearchBar.isShown()
+                || gifSearchBar.getWidth() <= 0 || gifSearchBar.getHeight() <= 0) return;
+        final int w = gifSearchBar.getWidth(), h = gifSearchBar.getHeight();
+        final Bitmap picture = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        gifSearchBar.draw(new android.graphics.Canvas(picture));
+        final android.graphics.Rect at = new android.graphics.Rect(0, 0, w, h);
+        imeFrame.offsetDescendantRectToMyCoords(gifSearchBar, at);
+        // The window keeps its bottom edge when its height changes.
+        final int aboveBottom = imeFrame.getHeight() - at.top;
+        final ImageView leaving = new ImageView(this);
+        leaving.setImageBitmap(picture);
+        searchBarLeaving = leaving;
+        // Placed once the window has its new height, in the frame that first shows it.
+        imeFrame.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                imeFrame.getViewTreeObserver().removeOnPreDrawListener(this);
+                if (searchBarLeaving != leaving) return true;
+                int top = imeFrame.getHeight() - aboveBottom;
+                leaving.layout(at.left, top, at.left + w, top + h);
+                imeFrame.getOverlay().add(leaving);
+                int down = Math.max(0, rootContainer.getTop() - top) + dp(SEARCH_SLIDE_DP);
+                leaving.animate().alpha(0f).translationY(down).setDuration(SEARCH_SLIDE_MS)
+                        .setInterpolator(new android.view.animation.AccelerateInterpolator())
+                        .withEndAction(() -> {
+                            if (searchBarLeaving == leaving) dropLeavingSearchBar();
+                        }).start();
+                return true;
+            }
+        });
+    }
+
     private void closeGifSearchKeyboard(boolean runSearch) {
         if (!gifSearchFocused) return;
+        slideSearchBarAway();
         gifSearchFocused = false;
         fitKeysUnderSearchBar(false);
         final boolean wasEmojiSearch = emojiSearchMode;
