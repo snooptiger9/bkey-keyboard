@@ -4927,11 +4927,11 @@ public class MainActivity extends Activity {
     }
 
     /** A big animated number card: count-up, gentle slide-in, and a colored gradient. */
-    private View createStatCard(String label, String caption, final int target, int colorFrom, int colorTo, long delayMs) {
+    private LinearLayout createStatCard(String label, String caption, final int target, int colorFrom, int colorTo, long delayMs) {
         return createStatCard(label, caption, target, colorFrom, colorTo, delayMs, "");
     }
 
-    private View createStatCard(String label, String caption, final int target, int colorFrom, int colorTo, long delayMs, final String suffix) {
+    private LinearLayout createStatCard(String label, String caption, final int target, int colorFrom, int colorTo, long delayMs, final String suffix) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(22), dp(14), dp(22), dp(14));
@@ -4977,6 +4977,33 @@ public class MainActivity extends Activity {
                 .format((Integer) a.getAnimatedValue()) + suffix));
         va.start();
         return card;
+    }
+
+    /** Two number cards side by side, equal in size, their numbers on one line. */
+    private View statCardsInRow(LinearLayout first, LinearLayout second) {
+        final LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setBaselineAligned(false);
+        for (LinearLayout card : new LinearLayout[]{first, second}) {
+            card.setPadding(dp(16), dp(14), dp(16), dp(14));
+            ((TextView) card.getChildAt(1)).setTextSize(TypedValue.COMPLEX_UNIT_SP, 40f);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+            lp.bottomMargin = dp(14);
+            if (card == second) lp.setMarginStart(dp(12));
+            row.addView(card, lp);
+        }
+        // A label that wraps in one card only would push its number down: both take as many lines.
+        final TextView a = (TextView) first.getChildAt(0), b = (TextView) second.getChildAt(0);
+        row.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override public boolean onPreDraw() {
+                row.getViewTreeObserver().removeOnPreDrawListener(this);
+                int lines = Math.max(a.getLineCount(), b.getLineCount());
+                a.setMinLines(lines);
+                b.setMinLines(lines);
+                return true;
+            }
+        });
+        return row;
     }
 
     private static final int REQ_BACKUP_SAVE = 7101;
@@ -5310,14 +5337,15 @@ public class MainActivity extends Activity {
         try { learned = predictionEngine.getLearnedWordCount(); } catch (Exception ignored) {}
         int shortcuts = prefs.getShortcuts().size();
 
-        root.addView(createStatCard(
-                tr("كلمات في النسخة", "Words in your backup"),
-                tr("هذه الكلمات ستُحفظ في الملف", "These words will be saved to the file"),
-                learned, Color.parseColor("#F59E0B"), Color.parseColor("#EA580C"), 0L));
-        root.addView(createStatCard(
-                tr("اختصارات الكلمات", "Word shortcuts"),
-                tr("تُحفظ معها في نفس الملف", "Saved in the same file"),
-                shortcuts, Color.parseColor("#8B5CF6"), Color.parseColor("#6D28D9"), 140L));
+        root.addView(statCardsInRow(
+                createStatCard(
+                        tr("كلمات في النسخة", "Words in your backup"),
+                        tr("هذه الكلمات ستُحفظ في الملف", "These words will be saved to the file"),
+                        learned, Color.parseColor("#F59E0B"), Color.parseColor("#EA580C"), 0L),
+                createStatCard(
+                        tr("اختصارات الكلمات", "Word shortcuts"),
+                        tr("تُحفظ معها في نفس الملف", "Saved in the same file"),
+                        shortcuts, Color.parseColor("#8B5CF6"), Color.parseColor("#6D28D9"), 140L)));
 
         root.addView(createActionCard(ModernIconView.ICON_BACKUP,
                 tr("حفظ نسخة احتياطية", "Back up now"),
