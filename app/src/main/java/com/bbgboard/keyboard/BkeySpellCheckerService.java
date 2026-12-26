@@ -139,6 +139,7 @@ public class BkeySpellCheckerService extends SpellCheckerService {
         s.add(KeyboardPreferences.LANG_RU, RussianTypos.all());
         s.add(KeyboardPreferences.LANG_UK, UkrainianTypos.all());
         s.add(KeyboardPreferences.LANG_EL, GreekTypos.all());
+        s.add(KeyboardPreferences.LANG_VI, VietnameseTypos.all());
         s.add(KeyboardPreferences.LANG_FA, FarsiTypos.all());
         s.add(KeyboardPreferences.LANG_BN, BanglaTypos.all());
         // The keyboard's own certain fixes (the ones it auto-corrects with).

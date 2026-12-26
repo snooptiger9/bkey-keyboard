@@ -689,6 +689,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (KeyboardPreferences.LANG_SV.equals(code)) return SwedishUi.EMOJI_CATEGORIES;
         if (KeyboardPreferences.LANG_SW.equals(code)) return SwahiliUi.EMOJI_CATEGORIES;
         if (KeyboardPreferences.LANG_EL.equals(code)) return GreekUi.EMOJI_CATEGORIES;
+        if (KeyboardPreferences.LANG_VI.equals(code)) return VietnameseUi.EMOJI_CATEGORIES;
         return EMOJI_CAT_TITLES_EN;
     }
 
@@ -1649,7 +1650,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 : KeyboardPreferences.LANG_CA.equals(voiceLang) ? "ca-ES"
                 : KeyboardPreferences.LANG_SV.equals(voiceLang) ? "sv-SE"
                 : KeyboardPreferences.LANG_SW.equals(voiceLang) ? "sw-KE"
-                : KeyboardPreferences.LANG_EL.equals(voiceLang) ? "el-GR" : "en-US");
+                : KeyboardPreferences.LANG_EL.equals(voiceLang) ? "el-GR"
+                : KeyboardPreferences.LANG_VI.equals(voiceLang) ? "vi-VN" : "en-US");
     }
 
     private final ExecutorService predictionExecutor = Executors.newSingleThreadExecutor(r -> {
@@ -4077,6 +4079,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (KeyboardPreferences.LANG_SV.equals(code)) return SwedishUi.get(en);
         if (KeyboardPreferences.LANG_SW.equals(code)) return SwahiliUi.get(en);
         if (KeyboardPreferences.LANG_EL.equals(code)) return GreekUi.get(en);
+        if (KeyboardPreferences.LANG_VI.equals(code)) return VietnameseUi.get(en);
         return en;
     }
 
@@ -4763,11 +4766,39 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifQueryBuilder.length() != before) updateGifQueryDisplay();
     }
 
+    /** Letters at the end of the text: the word being typed there. */
+    private static int lastWordLength(CharSequence before) {
+        int n = before.length();
+        while (n > 0 && Character.isLetter(before.charAt(n - 1))) n--;
+        return before.length() - n;
+    }
+
+    /**
+     * Vietnamese (Telex): the word before the cursor as this key changes it ("tiêng" + s → tiếng),
+     * or null when the key only adds itself. Links, addresses, passwords and codes are left alone.
+     */
+    private String telexWord(CharSequence before, String text) {
+        if (keyboardView == null || !KeyboardPreferences.LANG_VI.equals(keyboardView.getCurrentLangCode())
+                || text.length() != 1 || before == null) return null;
+        int len = lastWordLength(before);
+        int at = before.length() - len;
+        if (len == 0 || len > 8) return null;
+        if (at > 0 && "@/\\._-0123456789".indexOf(before.charAt(at - 1)) >= 0) return null;
+        String word = before.subSequence(at, before.length()).toString();
+        String typed = VietnameseTelex.type(word, text.charAt(0));
+        return typed.equals(word + text) ? null : typed;
+    }
+
     @Override
     public void onCharacterTyped(String text) {
         tapTrace.add(text, keyboardView != null ? keyboardView.tapPoint() : null);
         justLearnedWord = null;   // typing on: the word learned last was kept
         if (gifSearchFocused) {
+            String telex = telexWord(gifQueryBuilder, text);
+            if (telex != null) {
+                gifQueryBuilder.setLength(gifQueryBuilder.length() - lastWordLength(gifQueryBuilder));
+                text = telex;
+            }
             if (appendToSearchField(text)) updateGifQueryDisplay();
             return;
         }
@@ -4782,6 +4813,22 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 return;
             } else if (hindiComposer().isComposing()) {
                 hindiComposer().finish();   // space or punctuation keeps the Hindi word
+            }
+        }
+        if (!autoSpaceBlockedField && !passwordFieldActive) {
+            CharSequence before = textBefore(ic, 12);
+            String telex = telexWord(before, text);
+            CharSequence sel = telex != null ? ic.getSelectedText(0) : null;
+            if (telex != null && (sel == null || sel.length() == 0)) {
+                // Only what changes is written again: the letters before it stay as they are.
+                String old = before.subSequence(before.length() - lastWordLength(before), before.length()).toString();
+                int same = 0;
+                while (same < old.length() && same < telex.length() && old.charAt(same) == telex.charAt(same)) same++;
+                replaceAroundCursor(ic, old.length() - same, 0, telex.substring(same));
+                lastSpaceTapTime = 0L;
+                chipsFresh = false;
+                refreshPredictions();
+                return;
             }
         }
         if (banglaPhoneticActive()) {

@@ -2546,6 +2546,18 @@ public class BlackBerryKeyboardView extends View {
         CATALAN_ALTS.put("l", "l·l");
     }
 
+    // Vietnamese: the marked letters, then the tones. With Telex both can also be typed.
+    private static final Map<String, String> VIETNAMESE_ALTS = new HashMap<>();
+    static {
+        VIETNAMESE_ALTS.put("a", "ă,â,á,à,ả,ã,ạ");
+        VIETNAMESE_ALTS.put("d", "đ");
+        VIETNAMESE_ALTS.put("e", "ê,é,è,ẻ,ẽ,ẹ");
+        VIETNAMESE_ALTS.put("i", "í,ì,ỉ,ĩ,ị");
+        VIETNAMESE_ALTS.put("o", "ô,ơ,ó,ò,ỏ,õ,ọ");
+        VIETNAMESE_ALTS.put("u", "ư,ú,ù,ủ,ũ,ụ");
+        VIETNAMESE_ALTS.put("y", "ý,ỳ,ỷ,ỹ,ỵ");
+    }
+
     private List<String> latinAlts(String letter, List<String> raw) {
         boolean french = KeyboardPreferences.LANG_FR.equals(currentLangCode);
         boolean italian = KeyboardPreferences.LANG_IT.equals(currentLangCode);
@@ -2554,6 +2566,7 @@ public class BlackBerryKeyboardView extends View {
         boolean romanian = KeyboardPreferences.LANG_RO.equals(currentLangCode);
         boolean czech = KeyboardPreferences.LANG_CS.equals(currentLangCode);
         boolean catalan = KeyboardPreferences.LANG_CA.equals(currentLangCode);
+        boolean vietnamese = KeyboardPreferences.LANG_VI.equals(currentLangCode);
         boolean portuguese = KeyboardPreferences.LANG_PT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_PT_BR.equals(currentLangCode);
         boolean spanish = KeyboardPreferences.LANG_ES.equals(currentLangCode) || french || portuguese;
@@ -2565,10 +2578,10 @@ public class BlackBerryKeyboardView extends View {
             if (!shifted) fil.add(letter.toUpperCase(Locale.ROOT));
             return fil;
         }
-        if (italian || polish || dutch || romanian || czech || catalan) {
-            // Italian / Polish / Dutch / Romanian / Czech / Catalan: its own letters, then the capital. Digits stay on the numbers/symbols page.
+        if (italian || polish || dutch || romanian || czech || catalan || vietnamese) {
+            // Italian / Polish / Dutch / Romanian / Czech / Catalan / Vietnamese: its own letters, then the capital. Digits stay on the numbers/symbols page.
             List<String> it = new ArrayList<>();
-            String acc = (polish ? POLISH_ALTS : dutch ? DUTCH_ALTS : romanian ? ROMANIAN_ALTS : czech ? CZECH_ALTS : catalan ? CATALAN_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
+            String acc = (polish ? POLISH_ALTS : dutch ? DUTCH_ALTS : romanian ? ROMANIAN_ALTS : czech ? CZECH_ALTS : catalan ? CATALAN_ALTS : vietnamese ? VIETNAMESE_ALTS : ITALIAN_ALTS).get(letter.toLowerCase(Locale.ROOT));
             if (acc != null) for (String a : acc.split(",")) it.add(shifted ? a.toUpperCase(Locale.ROOT) : a);
             if (!shifted) it.add(letter.toUpperCase(Locale.ROOT));
             return it;
@@ -3257,6 +3270,7 @@ public class BlackBerryKeyboardView extends View {
         else if (KeyboardPreferences.LANG_PL.equals(currentLangCode)) own = "zł";
         else if (KeyboardPreferences.LANG_CS.equals(currentLangCode)) own = "Kč";
         else if (KeyboardPreferences.LANG_SV.equals(currentLangCode)) own = "kr";
+        else if (KeyboardPreferences.LANG_VI.equals(currentLangCode)) own = "₫";
         else if (isGerman || KeyboardPreferences.LANG_IT.equals(currentLangCode)
                 || KeyboardPreferences.LANG_NL.equals(currentLangCode)
                 || KeyboardPreferences.LANG_CA.equals(currentLangCode)
@@ -5034,6 +5048,7 @@ public class BlackBerryKeyboardView extends View {
         if (KeyboardPreferences.LANG_SW.equals(code)) return "Kiswahili";
         if (KeyboardPreferences.LANG_UK.equals(code)) return "Українська";
         if (KeyboardPreferences.LANG_EL.equals(code)) return "Ελληνικά";
+        if (KeyboardPreferences.LANG_VI.equals(code)) return "Tiếng Việt";
         return "English";
     }
 
