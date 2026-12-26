@@ -8462,18 +8462,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     /** The picture of a search field sliding away, while it does. */
-    private ImageView searchBarLeaving;
+    private FrameLayout searchBarLeaving;
 
     private void dropLeavingSearchBar() {
         if (searchBarLeaving == null) return;
-        searchBarLeaving.animate().cancel();
+        searchBarLeaving.getChildAt(0).animate().cancel();
         imeFrame.getOverlay().remove(searchBarLeaving);
         searchBarLeaving = null;
     }
 
     /**
-     * The field leaves as it came, the other way round: it slides down and fades over what opens
-     * under it. A picture of it moves, so the real one is free at once for the next search.
+     * The field slides down out of sight, solid all the way, never fading. A picture of it moves, so the real one is free at once for the next search.
      */
     private void slideSearchBarAway() {
         dropLeavingSearchBar();
@@ -8486,8 +8485,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         imeFrame.offsetDescendantRectToMyCoords(gifSearchBar, at);
         // The window keeps its bottom edge when its height changes.
         final int aboveBottom = imeFrame.getHeight() - at.top;
-        final ImageView leaving = new ImageView(this);
-        leaving.setImageBitmap(picture);
+        final ImageView bar = new ImageView(this);
+        bar.setImageBitmap(picture);
+        // Cuts the picture off at the line where the field ended.
+        final FrameLayout leaving = new FrameLayout(this);
+        leaving.addView(bar);
         searchBarLeaving = leaving;
         // Placed once the window has its new height, in the frame that first shows it.
         imeFrame.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
@@ -8496,10 +8498,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 imeFrame.getViewTreeObserver().removeOnPreDrawListener(this);
                 if (searchBarLeaving != leaving) return true;
                 int top = imeFrame.getHeight() - aboveBottom;
-                leaving.layout(at.left, top, at.left + w, top + h);
+                int down = Math.max(h, rootContainer.getTop() - top);
+                leaving.layout(at.left, top, at.left + w, top + down);
+                bar.layout(0, 0, w, h);
                 imeFrame.getOverlay().add(leaving);
-                int down = Math.max(0, rootContainer.getTop() - top) + dp(SEARCH_SLIDE_DP);
-                leaving.animate().alpha(0f).translationY(down).setDuration(SEARCH_SLIDE_MS)
+                bar.animate().translationY(down).setDuration(SEARCH_SLIDE_MS)
                         .setInterpolator(new android.view.animation.AccelerateInterpolator())
                         .withEndAction(() -> {
                             if (searchBarLeaving == leaving) dropLeavingSearchBar();
