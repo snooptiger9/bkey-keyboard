@@ -8,3 +8,5 @@ bkey is free, open source and ad-free. If you enjoy it, you can help:
 - **Share it** with a friend, or rate it on Google Play. It helps more than you'd think.
 
 Thank you for typing with bkey.
+
+---
