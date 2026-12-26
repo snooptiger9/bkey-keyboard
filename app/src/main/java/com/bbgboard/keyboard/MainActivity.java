@@ -3547,7 +3547,7 @@ public class MainActivity extends Activity {
                 pct -> pct + "%"));
 
         root.addView(buildSizerCard(
-                tr("مساحة فارغة تحت الكيبورد", "Empty space below the keyboard"),
+                tr("مساحة تحت الكيبورد", "Space below keyboard"),
                 prefs.getBottomSpaceDp(), 0, 0, KeyboardPreferences.MAX_BOTTOM_SPACE_DP,
                 prefs::setBottomSpaceDp,
                 v -> "\u200E" + v + " dp"));

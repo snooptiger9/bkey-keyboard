@@ -86,7 +86,7 @@ final class SettingsSearch {
         opt(THEME, "لون زر الإدخال", "Enter key color");
         opt(THEME, "حجم الحروف داخل المربعات", "Key letter size");
         opt(THEME, "ارتفاع الكيبورد العام", "Overall keyboard height");
-        opt(THEME, "مساحة فارغة تحت الكيبورد", "Empty space below the keyboard");
+        opt(THEME, "مساحة تحت الكيبورد", "Space below keyboard");
         opt(THEME, "ارتفاع صف الاقتراحات العلوي", "Suggestion bar height");
         opt(THEME, "حجم خط الاقتراحات", "Suggestion text size");
 
