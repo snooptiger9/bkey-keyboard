@@ -99,6 +99,8 @@ tailored experience for each.
 
 - **bkey Plus:** adds GIF search, image pasting, OTP suggestions and the in-app updater. OTP is off by default and stays on your device.
 
+Full privacy policies: [bkey](PRIVACY-LITE.md) · [Google Play](PRIVACY.md) · [bkey Plus](PRIVACY-PLUS.md) · [Report a security issue](SECURITY.md)
+
 <br>
 
 <a id="en-download"></a>
@@ -155,7 +157,18 @@ Three builds — pick the one that fits you:
 <summary><b>Does the keyboard send anything I type to the internet?</b></summary>
 <br>
 
-No, never — all learning, correction and prediction happen locally on your device. See [Privacy & security](#en-privacy) for exactly what bkey and bkey Plus can each access.
+No. All learning, correction and prediction happen on your device. The one exception is GIF and sticker search in the Google Play build and bkey Plus: the words you type in that search box go to KLIPY to find results. The standard bkey has no internet access at all.
+
+</details>
+<details>
+<summary><b>How do I check that my APK is the original?</b></summary>
+<br>
+
+Every official build is signed with the same certificate. Run `apksigner verify --print-certs bkey.apk` and compare the SHA-256 with this one:
+
+```
+4b805884f23886f28b0ce4c53fd4b0a147c77f79d0840e964279cca75fc445d4
+```
 
 </details>
 <details>

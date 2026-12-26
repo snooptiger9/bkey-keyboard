@@ -92,6 +92,8 @@ charge l'arabe, l'anglais, l'espagnol, le français, l'hindi, l'ourdou, le portu
 
 - **bkey Plus :** ajoute la recherche de GIF, le collage d'images, les suggestions OTP et la mise à jour intégrée. L'OTP est désactivé par défaut et reste sur l'appareil.
 
+Politiques de confidentialité complètes : [bkey](PRIVACY-LITE.md) · [Google Play](PRIVACY.md) · [bkey Plus](PRIVACY-PLUS.md) · [Signaler un problème de sécurité](SECURITY.md)
+
 <br>
 
 <a id="fr-download"></a>
@@ -148,7 +150,18 @@ Trois versions, choisissez celle qui vous convient :
 <summary><b>Le clavier envoie-t-il ce que je tape sur internet ?</b></summary>
 <br>
 
-Non, jamais : tout l'apprentissage, la correction et la prédiction se font localement sur votre appareil. Voir [Confidentialité et sécurité](#fr-privacy) pour savoir exactement à quoi bkey et bkey Plus peuvent accéder.
+Non. Tout l'apprentissage, la correction et la prédiction se font sur votre appareil. La seule exception est la recherche de GIF et d'autocollants dans la version Google Play et dans bkey Plus : les mots saisis dans ce champ de recherche sont envoyés à KLIPY pour trouver des résultats. La version standard de bkey n'a aucun accès à internet.
+
+</details>
+<details>
+<summary><b>Comment vérifier que mon APK est l'original ?</b></summary>
+<br>
+
+Toutes les versions officielles sont signées avec le même certificat. Lancez `apksigner verify --print-certs bkey.apk` et comparez le SHA-256 avec celui-ci :
+
+```
+4b805884f23886f28b0ce4c53fd4b0a147c77f79d0840e964279cca75fc445d4
+```
 
 </details>
 <details>
