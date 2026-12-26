@@ -93,7 +93,7 @@ tailored experience for each.
 
 ### Privacy & security <img src="docs/icons/lock.svg" width="24" height="24" align="absmiddle" alt="">
 
-- **bkey:** no internet, and no access to SMS, notifications, photos or storage. Voice typing goes through your phone's speech service, never bkey.
+- **bkey:** no internet, and no access to SMS, notifications, photos or storage. Voice typing goes through your phone's speech service.
 
 - **bkey for Google Play:** adds GIF and sticker search. Internet is used only for that, with no access to photos, storage or notifications.
 

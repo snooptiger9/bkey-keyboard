@@ -86,7 +86,7 @@ charge l'arabe, l'anglais, l'espagnol, le français, l'hindi, l'ourdou, le portu
 
 ### Confidentialité et sécurité <img src="docs/icons/lock.svg" width="24" height="24" align="absmiddle" alt="">
 
-- **bkey :** pas d'internet, et aucun accès aux SMS, notifications, photos ou stockage. La saisie vocale passe par le service vocal du téléphone, jamais par bkey.
+- **bkey :** pas d'internet, et aucun accès aux SMS, notifications, photos ou stockage. La saisie vocale passe par le service vocal du téléphone.
 
 - **bkey pour Google Play :** ajoute la recherche de GIF et d'autocollants. Internet ne sert qu'à cela, sans accès aux photos, au stockage ni aux notifications.
 

@@ -86,7 +86,7 @@ totalmente compatible con árabe, inglés, español, francés, hindi, urdu, port
 
 ### Privacidad y seguridad <img src="docs/icons/lock.svg" width="24" height="24" align="absmiddle" alt="">
 
-- **bkey:** sin internet y sin acceso a SMS, notificaciones, fotos ni almacenamiento. El dictado por voz pasa por el servicio de voz de tu teléfono, nunca por bkey.
+- **bkey:** sin internet y sin acceso a SMS, notificaciones, fotos ni almacenamiento. El dictado por voz pasa por el servicio de voz de tu teléfono.
 
 - **bkey para Google Play:** añade búsqueda de GIF y stickers. Internet solo se usa para eso, sin acceso a fotos, almacenamiento ni notificaciones.
 
