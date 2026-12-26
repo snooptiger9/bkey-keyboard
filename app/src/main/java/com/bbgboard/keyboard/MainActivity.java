@@ -1501,7 +1501,7 @@ public class MainActivity extends Activity {
         if (showBottomDivider) {
             View div = new View(this);
             div.setBackgroundColor(Color.parseColor(dm("#EDEFF2")));
-            div.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+            div.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(2)));
             wrapper.addView(div);
         }
 
