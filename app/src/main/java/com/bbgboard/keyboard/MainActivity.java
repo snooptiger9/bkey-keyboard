@@ -178,7 +178,7 @@ public class MainActivity extends Activity {
      * are never passed through this — only backgrounds/borders/text of the settings screens.
      */
     /** Cards, rows and fields on the light settings pages: half a step off pure white. */
-    private static final String CARD_WHITE = "#FAFBFC";
+    private static final String CARD_WHITE = "#F6F7F9";
     /** The light settings pages' background: one step darker than #F2F4F8, as the keyboard's. */
     private static final String PAGE_BG = "#EFF1F5";
 
@@ -194,8 +194,8 @@ public class MainActivity extends Activity {
             case "#D1D5DB": return "#3A3B44";
             case "#E2E8F0": case "#E5E7EB": return "#33343C";
             case "#FFFFFF": case CARD_WHITE: return "#1E1F24";
-            case "#F8FAFC": case "#F9FAFB": return "#1C1D22";
-            case "#F3F4F6": case "#F1F3F5": return "#24252B";
+            case "#F4F6F9": case "#F5F6F8": return "#1C1D22";
+            case "#EFF0F3": case "#EDEFF2": return "#24252B";
             case "#F2F4F8": case PAGE_BG: return "#121318";
             case "#2563EB": return "#3B82F6";
             case "#DC2626": return "#F87171";
@@ -1270,7 +1270,7 @@ public class MainActivity extends Activity {
         LinearLayout pill = new LinearLayout(this);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
-        pill.setBackground(borderedBox(dm("#F9FAFB"), dm("#E5E7EB"), 22));
+        pill.setBackground(borderedBox(dm("#F5F6F8"), dm("#E5E7EB"), 22));
         pill.setPadding(dp(14), dp(2), dp(14), dp(2));
         ModernIconView ic = new ModernIconView(this, iconType, accent, Color.TRANSPARENT);
         ic.setStyle(0.9f, 1.4f);
@@ -1500,7 +1500,7 @@ public class MainActivity extends Activity {
 
         if (showBottomDivider) {
             View div = new View(this);
-            div.setBackgroundColor(Color.parseColor(dm("#F1F3F5")));
+            div.setBackgroundColor(Color.parseColor(dm("#EDEFF2")));
             div.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
             wrapper.addView(div);
         }
@@ -3806,7 +3806,7 @@ public class MainActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(dp(2), dp(2), dp(2), dp(2));
-        row.setBackground(roundedCard(dm("#F3F4F6"), 11));
+        row.setBackground(roundedCard(dm("#EFF0F3"), 11));
         TextView defBtn = sizerToggleButton(tr("افتراضي", "Default"), !customSelected);
         TextView curBtn = sizerToggleButton(tr("مخصص", "Custom"), customSelected);
         defBtn.setOnClickListener(onDefault);
@@ -3886,7 +3886,7 @@ public class MainActivity extends Activity {
         FrameLayout holder = new FrameLayout(this);
         holder.setLayoutParams(large ? new LinearLayout.LayoutParams(dp(92), dp(76))
                 : new LinearLayout.LayoutParams(dp(68), dp(60)));
-        holder.setBackground(roundedCard(selected ? dm("#EFF6FF") : dm("#F3F4F6"), 13));
+        holder.setBackground(roundedCard(selected ? dm("#EFF6FF") : dm("#EFF0F3"), 13));
         holder.setElevation(selected ? dp(3) : dp(1));
         final boolean gradient = theme == KeyboardPreferences.THEME_GRADIENT;
         final boolean neo = theme == KeyboardPreferences.THEME_NEO;
@@ -4025,7 +4025,7 @@ public class MainActivity extends Activity {
 
         FrameLayout holder = new FrameLayout(this);
         holder.setLayoutParams(new LinearLayout.LayoutParams(dp(62), dp(54)));
-        holder.setBackground(roundedCard(selected ? dm("#EFF6FF") : dm("#F3F4F6"), 13));
+        holder.setBackground(roundedCard(selected ? dm("#EFF6FF") : dm("#EFF0F3"), 13));
         holder.setElevation(selected ? dp(3) : dp(1));
 
         TextView sample = new TextView(this);
@@ -4073,7 +4073,7 @@ public class MainActivity extends Activity {
 
         FrameLayout holder = new FrameLayout(this);
         holder.setLayoutParams(new LinearLayout.LayoutParams(dp(92), dp(76)));
-        holder.setBackground(roundedCard(selected ? dm("#EFF6FF") : dm("#F3F4F6"), 13));
+        holder.setBackground(roundedCard(selected ? dm("#EFF6FF") : dm("#EFF0F3"), 13));
         holder.setElevation(selected ? dp(3) : dp(1));
         holder.addView(new KeyStylePreviewView(this, styleId, prefs.getThemeMode(), prefs.getEnterColor()),
                 new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -4594,7 +4594,7 @@ public class MainActivity extends Activity {
                     chip.setSingleLine(true);
                     chip.setTextColor(Color.parseColor(dm("#4B5563")));
                     chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-                    chip.setBackground(roundedCard(dm("#F3F4F6"), 10));
+                    chip.setBackground(roundedCard(dm("#EFF0F3"), 10));
                     chip.setPadding(dp(8), dp(2), dp(8), dp(2));
                     LinearLayout.LayoutParams lpChip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                     lpChip.setMarginEnd(dp(6));
@@ -6283,7 +6283,7 @@ public class MainActivity extends Activity {
                 btn.setTypeface(Typeface.DEFAULT_BOLD);
                 btn.setTextColor(added ? Color.parseColor(dm("#9CA3AF")) : tealB);
                 btn.setPadding(dp(14), dp(6), dp(14), dp(6));
-                btn.setBackground(borderedBox(dm("#F8FAFC"), dm("#E2E8F0"), 16));
+                btn.setBackground(borderedBox(dm("#F4F6F9"), dm("#E2E8F0"), 16));
                 if (!added) {
                     btn.setOnClickListener(v -> {
                         if (token != null) {
@@ -6323,7 +6323,7 @@ public class MainActivity extends Activity {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setBackground(borderedBox(dm("#F8FAFC"), dm("#E2E8F0"), 10));
+            row.setBackground(borderedBox(dm("#F4F6F9"), dm("#E2E8F0"), 10));
             row.setPadding(dp(12), dp(8), dp(12), dp(8));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.bottomMargin = dp(6);
