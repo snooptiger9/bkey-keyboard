@@ -6147,7 +6147,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         int keyC = keyBgC();
         textEditNeedsText.clear();
         textEditLabels.clear();
-        int sideC = (labelC() & 0x00FFFFFF) | 0x26000000;
+        // The side keys: the keyboard's own grey on the white, black and dynamic themes. The others
+        // keep a tint of the label, since on silver that grey can't be told from the panel.
+        int theme = keyboardPrefs.getThemeMode();
+        boolean keyGrey = theme == KeyboardPreferences.THEME_GBOARD_WHITE || theme == KeyboardPreferences.THEME_BLACKBERRY_DARK
+                || theme == KeyboardPreferences.THEME_DYNAMIC;
+        int sideC = keyGrey && keyboardView != null ? keyboardView.getKeySpecialBgColor() : (labelC() & 0x00FFFFFF) | 0x26000000;
 
         LinearLayout panel = new LinearLayout(this);
         panel.setOrientation(LinearLayout.HORIZONTAL);
@@ -9201,7 +9206,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             lp.topMargin = heights[col] == 0 ? 0 : rowGap;
             heights[col] += lp.topMargin + h;
             iv.setLayoutParams(lp);
-            iv.setBackground(roundedBg(sugBarC(), 6));
+            iv.setBackground(roundedBg(panelButtonC(), 6));
             iv.setClipToOutline(true);
             iv.setTag(new MovingTile(gif.previewUrl));
             iv.setOnClickListener(v -> {

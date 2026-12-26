@@ -755,7 +755,6 @@ public class BlackBerryKeyboardView extends View {
         enterArrowPaint.setStrokeCap(Paint.Cap.ROUND);
         enterArrowPaint.setStrokeJoin(Paint.Join.ROUND);
 
-        shiftActiveAccentPaint.setColor(Color.parseColor("#3B82F6"));
         shiftActiveAccentPaint.setStrokeWidth(2.6f * density);
         shiftActiveAccentPaint.setStrokeCap(Paint.Cap.ROUND);
 
@@ -1102,6 +1101,7 @@ public class BlackBerryKeyboardView extends View {
         final int mode = !isDynamicTheme() ? themeMode
                 : prefs.systemIsNight() ? KeyboardPreferences.THEME_BLACKBERRY_DARK : KeyboardPreferences.THEME_GBOARD_WHITE;
         applyThemeColors(mode);
+        shiftActiveAccentPaint.setColor(TOOL_ACTIVE_ACCENT);
         if (isDynamicTheme()) applyDynamicColors(DynamicTheme.colors(getContext(), prefs.systemIsNight()));
     }
 
@@ -1130,6 +1130,7 @@ public class BlackBerryKeyboardView extends View {
         iconStrokePaint.setColor(c[DynamicTheme.LABEL]);
         toolbarIconColor = c[DynamicTheme.LABEL];
         enterArrowPaint.setColor(c[DynamicTheme.LABEL]);
+        shiftActiveAccentPaint.setColor(c[DynamicTheme.ENTER]);
     }
 
     private void applyThemeColors(int themeMode) {
@@ -1215,7 +1216,7 @@ public class BlackBerryKeyboardView extends View {
         } else if (themeMode == KeyboardPreferences.THEME_GBOARD_WHITE) {
             // One step darker than #EAEEF3, so the keys stand out.
             bgShellPaint.setColor(Color.parseColor("#E7EBF0"));
-            sugBarPaint.setColor(Color.parseColor("#F5F7FA"));
+            sugBarPaint.setColor(bgShellPaint.getColor());
             sugCenterHighlightPaint.setColor(Color.parseColor("#E8EEF5"));
             sugFlashPaint.setColor(Color.parseColor("#DBEAFE"));
             // Half a step off pure white: as clear, a little easier on the eyes.
@@ -1293,7 +1294,7 @@ public class BlackBerryKeyboardView extends View {
             enterArrowPaint.setColor(mainTextPaint.getColor());
         } else {
             bgShellPaint.setColor(Color.parseColor("#111111"));
-            sugBarPaint.setColor(Color.parseColor("#171717"));
+            sugBarPaint.setColor(bgShellPaint.getColor());
             sugCenterHighlightPaint.setColor(Color.parseColor("#20232A"));
             sugFlashPaint.setColor(Color.parseColor("#2E2E2E"));
             keyBgPaint.setColor(Color.parseColor("#303030"));
@@ -5626,7 +5627,7 @@ public class BlackBerryKeyboardView extends View {
     private void drawShiftKeyIcon(Canvas canvas, KeyDef key, float size) {
         RectF rect = key.rect;
         int prevColor = mainTextPaint.getColor();
-        int color = (isCapsLock || isShift) ? 0xFF3B82F6 : prevColor;
+        int color = (isCapsLock || isShift) ? shiftActiveAccentPaint.getColor() : prevColor;
         float iconY = rect.centerY() + 1f * density;
         msShift.draw(canvas, rect.centerX(), iconY, size, color, false);
 
