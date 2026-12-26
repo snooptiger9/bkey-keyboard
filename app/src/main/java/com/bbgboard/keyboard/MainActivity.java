@@ -180,7 +180,7 @@ public class MainActivity extends Activity {
     /** Cards, rows and fields on the light settings pages: half a step off pure white. */
     private static final String CARD_WHITE = "#F6F7F9";
     /** The light settings pages' background: one step darker than #F2F4F8, as the keyboard's. */
-    private static final String PAGE_BG = "#EDEFF3";
+    private static final String PAGE_BG = "#EBEDF1";
 
     private String dm(String lightHex) {
         if (prefs == null || !prefs.isAppDarkMode()) return lightHex;
@@ -190,11 +190,11 @@ public class MainActivity extends Activity {
             case "#4B5563": return "#B7BBC2";
             case "#44474E": return "#C4C7C5";
             case "#6B7280": case "#5F6368": return "#9AA0AC";
-            case "#9CA3AF": return "#868C97";
+            case "#9CA3AF": case "#7D8492": return "#868C97";
             case "#D1D5DB": return "#3A3B44";
-            case "#E2E8F0": case "#E5E7EB": return "#33343C";
+            case "#E2E8F0": case "#E5E7EB": case "#D2D9E3": return "#33343C";
             case "#FFFFFF": case CARD_WHITE: return "#1E1F24";
-            case "#F4F6F9": case "#F5F6F8": return "#1C1D22";
+            case "#F4F6F9": case "#F5F6F8": case "#EDF0F5": return "#1C1D22";
             case "#EFF0F3": case "#EDEFF2": return "#24252B";
             case "#F2F4F8": case PAGE_BG: return "#121318";
             case "#2563EB": return "#3B82F6";
@@ -857,7 +857,7 @@ public class MainActivity extends Activity {
         int copyrightYear = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
         TextView copyrightTv = new TextView(this);
         copyrightTv.setText("© bkey " + copyrightYear + tr(" — مرخّص بموجب GPL-3.0-or-later", " — Licensed under GPL-3.0-or-later"));
-        copyrightTv.setTextColor(Color.parseColor(dm("#9CA3AF")));
+        copyrightTv.setTextColor(Color.parseColor(dm("#7D8492")));
         copyrightTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
         copyrightTv.setGravity(Gravity.CENTER);
         copyrightTv.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
@@ -1122,7 +1122,7 @@ public class MainActivity extends Activity {
         View[] fills = new View[2];
         for (int i = 0; i < 2; i++) {
             FrameLayout track = new FrameLayout(this);
-            track.setBackground(roundedCard(dm("#E5E7EB"), 3));
+            track.setBackground(roundedCard(dm("#D2D9E3"), 3));
             LinearLayout.LayoutParams lpT = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
             if (i == 0) lpT.setMarginEnd(dp(6));
             View f = new View(this);
@@ -1186,7 +1186,7 @@ public class MainActivity extends Activity {
         note.setText(step == 1
                 ? tr("يعرض أندرويد تنبيهاً قياسياً عند تفعيل أي لوحة مفاتيح.", "Android shows a standard notice when you turn on any keyboard.")
                 : tr("يمكنك التبديل بين لوحات المفاتيح في أي وقت.", "You can switch keyboards anytime."));
-        note.setTextColor(Color.parseColor(dm("#9CA3AF")));
+        note.setTextColor(Color.parseColor(dm("#7D8492")));
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         note.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams lpNote = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1288,7 +1288,7 @@ public class MainActivity extends Activity {
         LinearLayout pill = new LinearLayout(this);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
-        pill.setBackground(borderedBox(dm("#F5F6F8"), dm("#E5E7EB"), 22));
+        pill.setBackground(borderedBox(dm("#EDF0F5"), dm("#D2D9E3"), 22));
         pill.setPadding(dp(14), dp(2), dp(14), dp(2));
         ModernIconView ic = new ModernIconView(this, iconType, accent, Color.TRANSPARENT);
         ic.setStyle(0.9f, 1.4f);
@@ -1297,7 +1297,7 @@ public class MainActivity extends Activity {
         EditText et = new EditText(this);
         et.setHint(hint);
         et.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
-        et.setHintTextColor(Color.parseColor(dm("#9CA3AF")));
+        et.setHintTextColor(Color.parseColor(dm("#7D8492")));
         et.setTextColor(Color.parseColor(dm("#111827")));
         et.setBackground(null);
         et.setPadding(dp(10), dp(12), dp(4), dp(12));
@@ -2354,7 +2354,7 @@ public class MainActivity extends Activity {
             LinearLayout add = new LinearLayout(this);
             add.setOrientation(LinearLayout.HORIZONTAL);
             add.setGravity(Gravity.CENTER_VERTICAL);
-            add.setBackground(roundedCard(prefs.isAppDarkMode() ? "#2A2C34" : "#E3E7EF", 28));
+            add.setBackground(roundedCard(prefs.isAppDarkMode() ? "#2A2C34" : "#D9DEE8", 28));
             add.setPadding(dp(20), dp(14), dp(26), dp(14));
             TextView plus = new TextView(this);
             plus.setText("+");
@@ -4992,14 +4992,14 @@ public class MainActivity extends Activity {
             if (card == second) lp.setMarginStart(dp(12));
             row.addView(card, lp);
         }
-        // A label that wraps in one card only would push its number down: both take as many lines.
+        // A label that wraps in one card only would push its number down: both take the taller height.
         final TextView a = (TextView) first.getChildAt(0), b = (TextView) second.getChildAt(0);
         row.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
             @Override public boolean onPreDraw() {
                 row.getViewTreeObserver().removeOnPreDrawListener(this);
-                int lines = Math.max(a.getLineCount(), b.getLineCount());
-                a.setMinLines(lines);
-                b.setMinLines(lines);
+                int height = Math.max(a.getHeight(), b.getHeight());
+                a.setMinHeight(height);
+                b.setMinHeight(height);
                 return true;
             }
         });
@@ -6336,9 +6336,9 @@ public class MainActivity extends Activity {
                 btn.setText(added ? tr("مضاف", "Added") : tr("إضافة", "Add"));
                 btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
                 btn.setTypeface(Typeface.DEFAULT_BOLD);
-                btn.setTextColor(added ? Color.parseColor(dm("#9CA3AF")) : tealB);
+                btn.setTextColor(added ? Color.parseColor(dm("#7D8492")) : tealB);
                 btn.setPadding(dp(14), dp(6), dp(14), dp(6));
-                btn.setBackground(borderedBox(dm("#F4F6F9"), dm("#E2E8F0"), 16));
+                btn.setBackground(borderedBox(dm("#EDF0F5"), dm("#D2D9E3"), 16));
                 if (!added) {
                     btn.setOnClickListener(v -> {
                         if (token != null) {
@@ -6378,7 +6378,7 @@ public class MainActivity extends Activity {
             LinearLayout row = new LinearLayout(this);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setBackground(borderedBox(dm("#F4F6F9"), dm("#E2E8F0"), 10));
+            row.setBackground(borderedBox(dm("#EDF0F5"), dm("#D2D9E3"), 10));
             row.setPadding(dp(12), dp(8), dp(12), dp(8));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.bottomMargin = dp(6);
@@ -6398,7 +6398,7 @@ public class MainActivity extends Activity {
             tv.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
             ModernIconView del = new ModernIconView(this, ModernIconView.ICON_TRASH,
-                    Color.parseColor(dm("#9CA3AF")), Color.TRANSPARENT);
+                    Color.parseColor(dm("#7D8492")), Color.TRANSPARENT);
             del.setStyle(0.85f, 1.5f);
             LinearLayout.LayoutParams lpDel = new LinearLayout.LayoutParams(dp(20), dp(20));
             lpDel.leftMargin = dp(16);
