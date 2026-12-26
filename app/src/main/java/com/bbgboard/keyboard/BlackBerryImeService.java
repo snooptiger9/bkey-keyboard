@@ -6468,7 +6468,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         clipboardRepo.removeClip(clip.text);
                         refreshClipboardDrawerList();
                     }));
-            showThemedMenu(v, items.toArray(new View[0]));
+            showThemedMenu(row, items.toArray(new View[0]));
             return true;
         });
 
@@ -6615,14 +6615,16 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // keyboard window's own height flicker (quickly resize then snap back) right as the menu
         // appeared. A fixed, already-known size never changes what rootContainer resolves to.
         int rootW = rootContentWidth();
-        int rootH0 = rootContainer.getHeight();
+        // Without the room kept for the navigation bar: the container adds that itself, and counting
+        // it twice made the keyboard taller while the menu was open.
+        int rootH0 = rootContainer.getHeight() - rootContainer.getPaddingTop() - rootContainer.getPaddingBottom();
         final FrameLayout overlay = new FrameLayout(this);
         overlay.setLayoutParams(new FrameLayout.LayoutParams(rootW, rootH0));
         overlay.setClickable(true);
         overlay.setOnClickListener(v -> dismissClipMenu());
 
         int[] anchorOff = offsetWithinRoot(anchor);
-        final int anchorTop = anchorOff[1];
+        final int anchorTop = anchorOff[1] - rootContainer.getPaddingTop();
         final int anchorBottom = anchorTop + anchor.getHeight();
         // The menu's layer sits inside the keyboard's side padding, so it is measured from there.
         int anchorLeft = anchorOff[0] - rootContainer.getPaddingLeft();
@@ -6633,7 +6635,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         FrameLayout.LayoutParams menuLp = new FrameLayout.LayoutParams(menuWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
         menuLp.leftMargin = clampedLeft;
-        menuLp.topMargin = anchorBottom + dp(4);
         // Measure the menu now so its final position is known before it is ever shown: flip
         // above the anchor when it would overflow below, then clamp inside the keyboard so
         // neither row can be clipped (the post-layout height was unreliable for lower items).
@@ -6641,7 +6642,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         int menuH = menu.getMeasuredHeight();
         int rootH = rootH0;
-        int gap = dp(4);
+        int gap = dp(6);
         int top = anchorBottom + gap;
         if (top + menuH > rootH - gap) {
             top = anchorTop - menuH - gap;
