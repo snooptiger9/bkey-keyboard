@@ -1787,7 +1787,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     // Once typing pauses, the kept text is compared with the field's real text: if they differ,
-    // it is dropped (and noted in the error log), so a wrong copy never outlives the pause.
+    // it is dropped, so a wrong copy never outlives the pause.
     private static final long TEXT_CACHE_CHECK_MS = 400L;
     private final Runnable textCacheCheck = () -> {
         try {
@@ -1796,8 +1796,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             if (kept == null || ic == null) return;
             String real = readTextBefore90(ic);
             if (!real.endsWith(kept) && !kept.endsWith(real)) {
-                AppLogger.log("BlackBerryImeService", "typing cache differed from the field ("
-                        + kept.length() + " vs " + real.length() + " chars)", null);
                 invalidateTextCache();
                 refreshPredictions();
             }
