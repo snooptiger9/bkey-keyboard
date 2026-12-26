@@ -314,12 +314,7 @@ public class MainActivity extends Activity {
         ));
 
         showHomeGboardSettingsMenu();
-        // The keyboard's tools panel can open a page straight away (Themes, Languages, Preferences).
-        String openScreen = getIntent() != null ? getIntent().getStringExtra(EXTRA_OPEN_SCREEN) : null;
-        if ("themes".equals(openScreen)) openThemeAndStyleScreen();
-        else if ("languages".equals(openScreen)) openLanguagesScreen();
-        else if ("preferences".equals(openScreen)) openPreferencesScreen();
-        else if ("shortcuts".equals(openScreen)) openShortcutsScreen();
+        openRequestedScreen(getIntent());
 
         FrameLayout rootContainer = new FrameLayout(this);
         rootContainer.setLayoutParams(new ViewGroup.LayoutParams(
@@ -344,6 +339,29 @@ public class MainActivity extends Activity {
         setContentView(rootContainer);
         updateBackCallback();
         checkFlavorSwitch();
+    }
+
+    /** The keyboard's tools panel can open a page straight away (Themes, Languages, Preferences). */
+    private void openRequestedScreen(Intent intent) {
+        String openScreen = intent != null ? intent.getStringExtra(EXTRA_OPEN_SCREEN) : null;
+        if ("themes".equals(openScreen)) openThemeAndStyleScreen();
+        else if ("languages".equals(openScreen)) openLanguagesScreen();
+        else if ("preferences".equals(openScreen)) openPreferencesScreen();
+        else if ("shortcuts".equals(openScreen)) openShortcutsScreen();
+    }
+
+    /** Opening the settings while they are open arrives here instead of adding a second copy
+     *  (singleTop; singleTask would cancel a Google Play purchase left half way). The app icon
+     *  returns to the page that was left; the keyboard opens the home page or its own page. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent.hasCategory(Intent.CATEGORY_LAUNCHER)) return;
+        closeFloatingTester();
+        scrollStack.clear();
+        showHomeGboardSettingsMenu();
+        openRequestedScreen(intent);
     }
 
     /** bkey and Plus share one applicationId, so sideloading one over the other replaces the
