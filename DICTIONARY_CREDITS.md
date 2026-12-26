@@ -396,8 +396,7 @@ FrequencyWords lists, and kept only when they passed three rules; any word the r
 3. Safety: vulgar, sexual and offensive words and the words built on them were dropped by hand, and so were names,
    except checked countries, cities and holidays, which keep their capital (Việt Nam, Hà Nội).
 These lists were used only as filters and are not included. The words of several syllables also give
-next-word suggestions, after those of pairs_vi.txt: for 3,895 syllables, up to 12 syllables that follow each one most often,
-counted in the same subtitles (seen together at least 10 times), with offensive pairs dropped by hand. VietnameseTypos.java fixes ươ written uơ ("nguời" -> "người") and syllables ending in c, ch, p
+next-word suggestions, after those of pairs_vi.txt (see "Next-word pairs"). VietnameseTypos.java fixes ươ written uơ ("nguời" -> "người") and syllables ending in c, ch, p
 or t without the tone they must have ("viêc" -> "việc"), only when one word has those letters and Hunspell rejects the wrong
 form. Words typed without any mark are never changed silently and show the marked words as suggestions.
 keytypos_xx.txt (German, Portuguese, Brazilian Portuguese, Indonesian, Turkish, Italian, Malay,
@@ -408,6 +407,16 @@ language's Hunspell dictionary (the Tagalog word list for Filipino, OpenTaal for
 Russian one) even with a capital letter, is
 never seen as a word in wordfreq (in the language or in English; for Swahili, in its two Leipzig corpora), is not one letter away from any
 other word of the language, and comes from one word only. The first letter is never changed.
+
+## Next-word pairs
+
+app/src/main/assets/pairs_xx.txt hold words that often follow each other: 500 pairs for each language and 5,000 for
+Vietnamese, whose words are written as separate syllables. They were counted in the subtitles of OpenSubtitles
+(http://www.opensubtitles.org/, v2024 from OPUS, https://opus.nlpl.eu/; v2018 for Vietnamese) and, so that a pair has to be
+common outside films too, in the sentences of Tatoeba (https://tatoeba.org, CC-BY 2.0 FR) and the TED talks of TED2020
+(from OPUS); for Swahili, Filipino, Urdu, Malay and Hindi also in the web sentences of CCMatrix (from OPUS), because many of
+their subtitles are machine translations. Only the most frequent pairs were kept, at most three for each word (six for
+Vietnamese), both words are in the language's own list above, and offensive or violent pairs were dropped by hand.
 
 ## Extra common words (CC-BY-4.0)
 

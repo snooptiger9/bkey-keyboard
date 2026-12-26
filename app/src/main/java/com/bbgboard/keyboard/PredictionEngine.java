@@ -629,34 +629,34 @@ public class PredictionEngine {
 
     private void loadLanguage(String lang) {
         if (appContext == null || lang == null) return;
-        String asset; Map<String, Integer> words; java.util.TreeMap<String, List<String>> idx;
-        if (KeyboardPreferences.LANG_AR.equals(lang)) { asset = "dict_ar.txt"; words = baseArWords; idx = baseArByFold; }
-        else if (KeyboardPreferences.LANG_EN.equals(lang)) { asset = "dict_en.txt"; words = baseEnWords; idx = baseEnByFold; }
-        else if (KeyboardPreferences.LANG_ES.equals(lang)) { asset = "dict_es.txt"; words = baseEsWords; idx = baseEsByFold; }
-        else if (KeyboardPreferences.LANG_HI.equals(lang)) { asset = "dict_hi.txt"; words = baseHiWords; idx = baseHiByFold; }
-        else if (KeyboardPreferences.LANG_BN.equals(lang)) { asset = "dict_bn.txt"; words = baseBnWords; idx = baseBnByFold; }
-        else if (KeyboardPreferences.LANG_FR.equals(lang)) { asset = "dict_fr.txt"; words = baseFrWords; idx = baseFrByFold; }
-        else if (KeyboardPreferences.LANG_UR.equals(lang)) { asset = "dict_ur.txt"; words = baseUrWords; idx = baseUrByFold; }
-        else if (KeyboardPreferences.LANG_ID.equals(lang)) { asset = "dict_id.txt"; words = baseIdWords; idx = baseIdByFold; }
-        else if (KeyboardPreferences.LANG_PT.equals(lang)) { asset = "dict_pt.txt"; words = basePtWords; idx = basePtByFold; }
-        else if (KeyboardPreferences.LANG_PT_BR.equals(lang)) { asset = "dict_pt_br.txt"; words = basePtBrWords; idx = basePtBrByFold; }
-        else if (KeyboardPreferences.LANG_RU.equals(lang)) { asset = "dict_ru.txt"; words = baseRuWords; idx = baseRuByFold; }
-        else if (KeyboardPreferences.LANG_DE.equals(lang)) { asset = "dict_de.txt"; words = baseDeWords; idx = baseDeByFold; }
-        else if (KeyboardPreferences.LANG_FA.equals(lang)) { asset = "dict_fa.txt"; words = baseFaWords; idx = baseFaByFold; }
-        else if (KeyboardPreferences.LANG_TR.equals(lang)) { asset = "dict_tr.txt"; words = baseTrWords; idx = baseTrByFold; }
-        else if (KeyboardPreferences.LANG_FIL.equals(lang)) { asset = "dict_fil.txt"; words = baseFilWords; idx = baseFilByFold; }
-        else if (KeyboardPreferences.LANG_IT.equals(lang)) { asset = "dict_it.txt"; words = baseItWords; idx = baseItByFold; }
-        else if (KeyboardPreferences.LANG_MS.equals(lang)) { asset = "dict_ms.txt"; words = baseMsWords; idx = baseMsByFold; }
-        else if (KeyboardPreferences.LANG_PL.equals(lang)) { asset = "dict_pl.txt"; words = basePlWords; idx = basePlByFold; }
-        else if (KeyboardPreferences.LANG_NL.equals(lang)) { asset = "dict_nl.txt"; words = baseNlWords; idx = baseNlByFold; }
-        else if (KeyboardPreferences.LANG_RO.equals(lang)) { asset = "dict_ro.txt"; words = baseRoWords; idx = baseRoByFold; }
-        else if (KeyboardPreferences.LANG_CS.equals(lang)) { asset = "dict_cs.txt"; words = baseCsWords; idx = baseCsByFold; }
-        else if (KeyboardPreferences.LANG_CA.equals(lang)) { asset = "dict_ca.txt"; words = baseCaWords; idx = baseCaByFold; }
-        else if (KeyboardPreferences.LANG_SV.equals(lang)) { asset = "dict_sv.txt"; words = baseSvWords; idx = baseSvByFold; }
-        else if (KeyboardPreferences.LANG_SW.equals(lang)) { asset = "dict_sw.txt"; words = baseSwWords; idx = baseSwByFold; }
-        else if (KeyboardPreferences.LANG_UK.equals(lang)) { asset = "dict_uk.txt"; words = baseUkWords; idx = baseUkByFold; }
-        else if (KeyboardPreferences.LANG_EL.equals(lang)) { asset = "dict_el.txt"; words = baseElWords; idx = baseElByFold; }
-        else if (KeyboardPreferences.LANG_VI.equals(lang)) { asset = "dict_vi.txt"; words = baseViWords; idx = baseViByFold; }
+        String asset; Map<String, Integer> words; Map<String, Map<String, Integer>> pairs; java.util.TreeMap<String, List<String>> idx;
+        if (KeyboardPreferences.LANG_AR.equals(lang)) { asset = "dict_ar.txt"; words = baseArWords; pairs = baseArBigrams; idx = baseArByFold; }
+        else if (KeyboardPreferences.LANG_EN.equals(lang)) { asset = "dict_en.txt"; words = baseEnWords; pairs = baseEnBigrams; idx = baseEnByFold; }
+        else if (KeyboardPreferences.LANG_ES.equals(lang)) { asset = "dict_es.txt"; words = baseEsWords; pairs = baseEsBigrams; idx = baseEsByFold; }
+        else if (KeyboardPreferences.LANG_HI.equals(lang)) { asset = "dict_hi.txt"; words = baseHiWords; pairs = baseHiBigrams; idx = baseHiByFold; }
+        else if (KeyboardPreferences.LANG_BN.equals(lang)) { asset = "dict_bn.txt"; words = baseBnWords; pairs = baseBnBigrams; idx = baseBnByFold; }
+        else if (KeyboardPreferences.LANG_FR.equals(lang)) { asset = "dict_fr.txt"; words = baseFrWords; pairs = baseFrBigrams; idx = baseFrByFold; }
+        else if (KeyboardPreferences.LANG_UR.equals(lang)) { asset = "dict_ur.txt"; words = baseUrWords; pairs = baseUrBigrams; idx = baseUrByFold; }
+        else if (KeyboardPreferences.LANG_ID.equals(lang)) { asset = "dict_id.txt"; words = baseIdWords; pairs = baseIdBigrams; idx = baseIdByFold; }
+        else if (KeyboardPreferences.LANG_PT.equals(lang)) { asset = "dict_pt.txt"; words = basePtWords; pairs = basePtBigrams; idx = basePtByFold; }
+        else if (KeyboardPreferences.LANG_PT_BR.equals(lang)) { asset = "dict_pt_br.txt"; words = basePtBrWords; pairs = basePtBrBigrams; idx = basePtBrByFold; }
+        else if (KeyboardPreferences.LANG_RU.equals(lang)) { asset = "dict_ru.txt"; words = baseRuWords; pairs = baseRuBigrams; idx = baseRuByFold; }
+        else if (KeyboardPreferences.LANG_DE.equals(lang)) { asset = "dict_de.txt"; words = baseDeWords; pairs = baseDeBigrams; idx = baseDeByFold; }
+        else if (KeyboardPreferences.LANG_FA.equals(lang)) { asset = "dict_fa.txt"; words = baseFaWords; pairs = baseFaBigrams; idx = baseFaByFold; }
+        else if (KeyboardPreferences.LANG_TR.equals(lang)) { asset = "dict_tr.txt"; words = baseTrWords; pairs = baseTrBigrams; idx = baseTrByFold; }
+        else if (KeyboardPreferences.LANG_FIL.equals(lang)) { asset = "dict_fil.txt"; words = baseFilWords; pairs = baseFilBigrams; idx = baseFilByFold; }
+        else if (KeyboardPreferences.LANG_IT.equals(lang)) { asset = "dict_it.txt"; words = baseItWords; pairs = baseItBigrams; idx = baseItByFold; }
+        else if (KeyboardPreferences.LANG_MS.equals(lang)) { asset = "dict_ms.txt"; words = baseMsWords; pairs = baseMsBigrams; idx = baseMsByFold; }
+        else if (KeyboardPreferences.LANG_PL.equals(lang)) { asset = "dict_pl.txt"; words = basePlWords; pairs = basePlBigrams; idx = basePlByFold; }
+        else if (KeyboardPreferences.LANG_NL.equals(lang)) { asset = "dict_nl.txt"; words = baseNlWords; pairs = baseNlBigrams; idx = baseNlByFold; }
+        else if (KeyboardPreferences.LANG_RO.equals(lang)) { asset = "dict_ro.txt"; words = baseRoWords; pairs = baseRoBigrams; idx = baseRoByFold; }
+        else if (KeyboardPreferences.LANG_CS.equals(lang)) { asset = "dict_cs.txt"; words = baseCsWords; pairs = baseCsBigrams; idx = baseCsByFold; }
+        else if (KeyboardPreferences.LANG_CA.equals(lang)) { asset = "dict_ca.txt"; words = baseCaWords; pairs = baseCaBigrams; idx = baseCaByFold; }
+        else if (KeyboardPreferences.LANG_SV.equals(lang)) { asset = "dict_sv.txt"; words = baseSvWords; pairs = baseSvBigrams; idx = baseSvByFold; }
+        else if (KeyboardPreferences.LANG_SW.equals(lang)) { asset = "dict_sw.txt"; words = baseSwWords; pairs = baseSwBigrams; idx = baseSwByFold; }
+        else if (KeyboardPreferences.LANG_UK.equals(lang)) { asset = "dict_uk.txt"; words = baseUkWords; pairs = baseUkBigrams; idx = baseUkByFold; }
+        else if (KeyboardPreferences.LANG_EL.equals(lang)) { asset = "dict_el.txt"; words = baseElWords; pairs = baseElBigrams; idx = baseElByFold; }
+        else if (KeyboardPreferences.LANG_VI.equals(lang)) { asset = "dict_vi.txt"; words = baseViWords; pairs = baseViBigrams; idx = baseViByFold; }
         else return;
         if (!loadedLangs.add(lang)) return;
         loadKeySlips(lang);
@@ -665,10 +665,8 @@ public class PredictionEngine {
             synchronized (this) { copy = new HashMap<>(words); }
             loadBundledDictionary(appContext, asset, copy, 60, 20);
             loadExtraWords(lang);
-            if (KeyboardPreferences.LANG_VI.equals(lang)) {
-                moveVietnamesePhrases(copy);
-                loadVietnamesePairs();
-            }
+            if (KeyboardPreferences.LANG_VI.equals(lang)) moveVietnamesePhrases(copy);
+            loadPairs(lang, pairs);
             if (KeyboardPreferences.LANG_UK.equals(lang)) {
                 // Ukrainian words are written with the letter apostrophe ʼ (U+02BC), the one the
                 // ʼ key types: м'ясо becomes мʼясо. Matching treats ' ’ ʼ alike either way.
@@ -840,29 +838,30 @@ public class PredictionEngine {
         }
     }
 
-    /** Reads pairs_vi.txt: a word, a tab, then the words that most often follow it, each with its weight. */
-    private void loadVietnamesePairs() {
+    /** Reads pairs_xx.txt: a word, a tab, then the words that most often follow it, each with its weight. */
+    private void loadPairs(String lang, Map<String, Map<String, Integer>> target) {
         try (java.io.BufferedReader r = new java.io.BufferedReader(
-                new java.io.InputStreamReader(appContext.getAssets().open("pairs_vi.txt"), "UTF-8"), 32 * 1024)) {
-            Map<String, Map<String, Integer>> pairs = new HashMap<>();
+                new java.io.InputStreamReader(appContext.getAssets().open("pairs_" + lang + ".txt"), "UTF-8"), 32 * 1024)) {
+            Map<String, Map<String, Integer>> read = new HashMap<>();
             String line;
             while ((line = r.readLine()) != null) {
                 int tab = line.indexOf('\t');
                 if (tab < 0) continue;
                 String[] next = line.substring(tab + 1).split(" ");
-                Map<String, Integer> weights = new HashMap<>();
+                String prev = fold(line.substring(0, tab));
+                Map<String, Integer> weights = read.get(prev);   // Arabic أن and إن share one entry
+                if (weights == null) { weights = new HashMap<>(); read.put(prev, weights); }
                 for (int i = 0; i + 1 < next.length; i += 2) weights.put(next[i], Integer.parseInt(next[i + 1]));
-                pairs.put(fold(line.substring(0, tab)), weights);
             }
             synchronized (this) {
-                for (Map.Entry<String, Map<String, Integer>> e : pairs.entrySet()) {
-                    Map<String, Integer> had = baseViBigrams.get(e.getKey());
-                    if (had == null) baseViBigrams.put(e.getKey(), e.getValue());
+                for (Map.Entry<String, Map<String, Integer>> e : read.entrySet()) {
+                    Map<String, Integer> had = target.get(e.getKey());
+                    if (had == null) target.put(e.getKey(), e.getValue());
                     else had.putAll(e.getValue());
                 }
             }
         } catch (java.io.IOException ignored) {
-            // The pairs from the word list are still there.
+            // The pairs written in this class are still there.
         }
     }
 
