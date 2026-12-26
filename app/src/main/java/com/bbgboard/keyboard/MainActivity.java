@@ -475,8 +475,8 @@ public class MainActivity extends Activity {
         floatingTestFab.setVisibility(!layoutScreenOpen && isOwnImeEnabled() && isOwnImeSelected() ? View.VISIBLE : View.GONE);
     }
 
-    // The layout page has Done/Cancel in the corner where the floating button sits, and the stats
-    // and About pages have nothing to type: the button is hidden on those pages.
+    // The layout page has Done/Cancel in the corner where the floating button sits, and the stats,
+    // About and Support pages have nothing to type: the button is hidden on those pages.
     private boolean layoutScreenOpen = false;
 
     private void closeFloatingTester() {
@@ -5044,6 +5044,8 @@ public class MainActivity extends Activity {
     /** "Support bkey": three heart keys (1, 2, 3 hearts) that open Google Play's payment sheet. */
     private void openSupportScreen() {
         LinearLayout root = createSubScreenTemplate(tr("ادعم bkey", "Support bkey"));
+        layoutScreenOpen = true;
+        updateFloatingFab();
 
         LinearLayout card = createGroupedWhiteCard();
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
