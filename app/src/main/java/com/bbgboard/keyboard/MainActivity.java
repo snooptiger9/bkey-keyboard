@@ -35,7 +35,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.PopupWindow;
 import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.List;
@@ -3635,42 +3634,43 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * The value above a slider's thumb while it is dragged. It is drawn over this screen, in the
+     * same frame as the thumb: a window of its own moves late, and stood still whenever the
+     * number's width changed.
+     */
     private void attachValueBubble(final SeekBar seek, final IntLabelFormatter fmt) {
         seek.setScaleX(1.01f); // 1% bigger track and thumb; layout size is unchanged
         seek.setScaleY(1.01f);
-        final PopupWindow[] pop = new PopupWindow[1];
-        final TextView[] tv = new TextView[1];
-        final int[] lastShown = {-1};
+        final ViewGroup host = findViewById(android.R.id.content);
+        final TextView[] bubble = new TextView[1];
         final Runnable dismiss = () -> {
-            PopupWindow pw = pop[0];
-            pop[0] = null;
-            if (pw != null) {
-                try { pw.dismiss(); } catch (Exception ignored) {}
-            }
+            if (bubble[0] != null) host.getOverlay().remove(bubble[0]);
+            bubble[0] = null;
         };
-        // Where the bubble goes for the current value: {x, y} on screen.
-        final java.util.function.Supplier<int[]> place = () -> {
-            tv[0].setText(fmt.format(seek.getProgress()));
-            tv[0].measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        final Runnable update = () -> {
+            TextView t = bubble[0];
+            if (t == null) return;
+            t.setText(fmt.format(seek.getProgress()));
+            t.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+            int w = t.getMeasuredWidth(), h = t.getMeasuredHeight();
             int avail = seek.getWidth() - seek.getPaddingLeft() - seek.getPaddingRight();
             float frac = seek.getMax() > 0 ? seek.getProgress() / (float) seek.getMax() : 0f;
             if (seek.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) frac = 1f - frac;
-            int[] loc = new int[2];
-            seek.getLocationOnScreen(loc);
-            int w = tv[0].getMeasuredWidth(), h = tv[0].getMeasuredHeight();
-            return new int[]{loc[0] + seek.getPaddingLeft() + Math.round(avail * frac) - w / 2, loc[1] - h - dp(6)};
-        };
-        final Runnable update = () -> {
-            if (pop[0] == null) return;
-            int[] xy = place.get();
-            pop[0].update(xy[0], xy[1], -2, -2);
+            int[] at = new int[2], base = new int[2];
+            seek.getLocationInWindow(at);
+            host.getLocationInWindow(base);
+            int x = at[0] - base[0] + seek.getPaddingLeft() + Math.round(avail * frac) - w / 2;
+            int y = at[1] - base[1] - h - dp(6);
+            x = Math.max(0, Math.min(x, host.getWidth() - w));
+            t.layout(x, y, x + w, y + h);
         };
         // A fast drag can lose the finger-up (the screen rebuilds, the list scrolls away, the
         // touch is taken over): while the bubble is up, check that the slider is still being
         // dragged and take the bubble down as soon as it is not.
         final Runnable watchdog = new Runnable() {
             @Override public void run() {
-                if (pop[0] == null) return;
+                if (bubble[0] == null) return;
                 if (!seek.isAttachedToWindow() || !seek.isShown() || !seek.isPressed()) {
                     dismiss.run();
                     return;
@@ -3683,10 +3683,11 @@ public class MainActivity extends Activity {
             @Override public void onViewDetachedFromWindow(View v) { dismiss.run(); }
         });
         seek.setOnTouchListener((v, e) -> {
+            // The slider takes the touch first, so the bubble goes to the value it has now.
+            boolean handled = v.onTouchEvent(e);
             int a = e.getActionMasked();
             if (a == MotionEvent.ACTION_DOWN) {
                 dismiss.run();
-                lastShown[0] = -1;
                 TextView t = new TextView(this);
                 t.setTextColor(Color.WHITE);
                 t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
@@ -3698,32 +3699,19 @@ public class MainActivity extends Activity {
                 bg.setCornerRadius(dp(16));
                 bg.setStroke(dp(1), Color.parseColor("#4D60A5FA"));
                 t.setBackground(bg);
-                tv[0] = t;
-                PopupWindow pw = new PopupWindow(t, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                pw.setTouchable(false);
-                pw.setFocusable(false);
-                pw.setElevation(dp(6));
-                pop[0] = pw;
-                try {
-                    int[] xy = place.get();
-                    pw.showAtLocation(seek, Gravity.TOP | Gravity.START, xy[0], xy[1]);
-                } catch (Exception ex) { pop[0] = null; }
-                seek.post(update);
+                t.setElevation(dp(6));
+                bubble[0] = t;
+                host.getOverlay().add(t);
+                update.run();
                 seek.removeCallbacks(watchdog);
                 seek.postDelayed(watchdog, 400);
             } else if (a == MotionEvent.ACTION_MOVE) {
-                // Move the bubble only when the value changed, not on every finger movement
-                // (checked after the slider has handled this movement).
-                seek.post(() -> {
-                    if (seek.getProgress() == lastShown[0]) return;
-                    lastShown[0] = seek.getProgress();
-                    update.run();
-                });
+                update.run();
             } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
                 seek.removeCallbacks(watchdog);
                 dismiss.run();
             }
-            return false;
+            return handled;
         });
     }
 
