@@ -868,7 +868,7 @@ public class KeyboardPreferences {
         prefs.edit().putInt("swipe_sound_volume", clamped).apply();
     }
 
-    private static final int DEFAULT_VIBRATION_MS = 29;
+    private static final int DEFAULT_VIBRATION_MS = 25;
 
     /** 0 = system default haptic, when chosen on the slider; otherwise a buzz length in ms (5..50). */
     public int getVibrationMs() {

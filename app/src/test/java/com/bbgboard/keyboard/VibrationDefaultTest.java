@@ -13,9 +13,9 @@ import org.robolectric.annotation.Config;
 public class VibrationDefaultTest {
 
     @Test
-    public void untouchedSliderStartsAt29AndAChosenValueStays() {
+    public void untouchedSliderStartsAt25AndAChosenValueStays() {
         KeyboardPreferences prefs = new KeyboardPreferences(RuntimeEnvironment.getApplication());
-        assertEquals(29, prefs.getVibrationMs());
+        assertEquals(25, prefs.getVibrationMs());
         prefs.setVibrationMs(0);   // "System default" chosen on the slider
         assertEquals(0, prefs.getVibrationMs());
         prefs.setVibrationMs(12);
