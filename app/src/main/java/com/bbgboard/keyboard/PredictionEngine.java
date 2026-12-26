@@ -324,7 +324,7 @@ public class PredictionEngine {
     /** The day (since 1970) each learned word was last typed, so old one-off words fade away. */
     private final Map<String, Integer> learnedWordDay = new HashMap<>();
     /** As LatinIME's user history: a word typed only once or twice and not again for this many days is forgotten. */
-    private static final int FORGET_AFTER_DAYS = 60;
+    private static final int FORGET_AFTER_DAYS = 30;
 
     private static int today() {
         return (int) (System.currentTimeMillis() / 86400000L);

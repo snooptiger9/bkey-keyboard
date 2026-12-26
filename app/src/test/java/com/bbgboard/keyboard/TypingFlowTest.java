@@ -546,6 +546,47 @@ public class TypingFlowTest {
     }
 
     @Test
+    public void aWordSwipedAwayRightAfterItIsTypedIsUnlearned() throws Exception {
+        type("xqzjvk ", true);
+        type("xqzjvk ", true);
+        for (int i = 0; i < 50 && learnedCount("xqzjvk") == null; i++) { Thread.sleep(20); settle(); }
+        assertEquals(Integer.valueOf(2), learnedCount("xqzjvk"));
+        ime.onSwipeLeftDeleteWord();
+        report();
+        assertEquals("xqzjvk ", text());
+        assertEquals(Integer.valueOf(1), learnedCount("xqzjvk"));
+        // The word before it was kept when it was typed: swiping it away later changes nothing.
+        ime.onSwipeLeftDeleteWord();
+        report();
+        assertEquals("", text());
+        assertEquals(Integer.valueOf(1), learnedCount("xqzjvk"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void aWordTypedOnceOrTwiceIsForgottenAfterThirtyDays() throws Exception {
+        PredictionEngine engine = new PredictionEngine(RuntimeEnvironment.getApplication(),
+                new KeyboardPreferences(RuntimeEnvironment.getApplication()));
+        for (int i = 0; i < 200 && !engine.learnWordAndTransition("xqzold", "", "", false, true, true); i++) Thread.sleep(20);
+        engine.learnWordAndTransition("xqznew", "", false);
+        for (int i = 0; i < 3; i++) engine.learnWordAndTransition("xqzkept", "", false);
+        Field days = PredictionEngine.class.getDeclaredField("learnedWordDay");
+        days.setAccessible(true);
+        java.util.Map<String, Integer> day = (java.util.Map<String, Integer>) days.get(engine);
+        int today = day.get("xqznew");
+        day.put("xqzold", today - 31);
+        day.put("xqznew", today - 30);
+        day.put("xqzkept", today - 31);
+        java.lang.reflect.Method forget = PredictionEngine.class.getDeclaredMethod("forgetOldOneOffWords");
+        forget.setAccessible(true);
+        forget.invoke(engine);
+        Field words = PredictionEngine.class.getDeclaredField("learnedWords");
+        words.setAccessible(true);
+        java.util.Set<String> left = ((java.util.Map<String, Integer>) words.get(engine)).keySet();
+        assertTrue(left.toString(), !left.contains("xqzold") && left.contains("xqznew") && left.contains("xqzkept"));
+    }
+
+    @Test
     public void theWordBeforeDecidesBetweenNearCorrections() throws Exception {
         Field pe = BlackBerryImeService.class.getDeclaredField("predictionEngine");
         pe.setAccessible(true);

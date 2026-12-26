@@ -4987,21 +4987,35 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         String before = cs == null ? "" : cs.toString();
         if (before.endsWith(word)) {
             // This Backspace starts deleting the word itself.
-            final String prev = justLearnedPrev;
-            justLearnedWord = null;
-            try {
-                predictionExecutor.execute(() -> predictionEngine.unlearnWord(word, prev));
-            } catch (java.util.concurrent.RejectedExecutionException e) {
-                predictionEngine.unlearnWord(word, prev);
-            }
+            unlearnJustLearned();
             return;
         }
         // Only the space or punctuation after it goes: keep watching; anything else ends it.
-        String trimmed = before;
-        while (!trimmed.isEmpty() && !Character.isLetterOrDigit(trimmed.charAt(trimmed.length() - 1))) {
-            trimmed = trimmed.substring(0, trimmed.length() - 1);
+        if (!withoutTrailingPunctuation(before).endsWith(word)) justLearnedWord = null;
+    }
+
+    /** The same for a swipe, which deletes the word with the space after it in one go. */
+    private void unlearnIfSwipedAway(String deleted) {
+        if (justLearnedWord == null || predictionEngine == null) return;
+        if (withoutTrailingPunctuation(deleted).endsWith(justLearnedWord)) unlearnJustLearned();
+        else justLearnedWord = null;
+    }
+
+    private void unlearnJustLearned() {
+        final String word = justLearnedWord;
+        final String prev = justLearnedPrev;
+        justLearnedWord = null;
+        try {
+            predictionExecutor.execute(() -> predictionEngine.unlearnWord(word, prev));
+        } catch (java.util.concurrent.RejectedExecutionException e) {
+            predictionEngine.unlearnWord(word, prev);
         }
-        if (!trimmed.endsWith(word)) justLearnedWord = null;
+    }
+
+    private static String withoutTrailingPunctuation(String s) {
+        int end = s.length();
+        while (end > 0 && !Character.isLetterOrDigit(s.charAt(end - 1))) end--;
+        return s.substring(0, end);
     }
 
     @Override
@@ -5217,6 +5231,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         : (selEt != null && selEt.selectionStart >= 0 ? selEt.startOffset + selEt.selectionStart : cursorNow(ic));
                 recordUndo(before.substring(i), c);
             }
+            unlearnIfSwipedAway(before.substring(i));
             ic.deleteSurroundingText(deleteLength, 0);
             keyboardPrefs.addStat("stat_swipe_deletes", 1);
         }
