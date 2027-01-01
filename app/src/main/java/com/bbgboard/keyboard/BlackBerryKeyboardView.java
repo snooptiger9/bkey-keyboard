@@ -271,6 +271,8 @@ public class BlackBerryKeyboardView extends View {
     private final Paint keyShadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint keySpecialBgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint keyPressedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    /** A held side key (Shift, Backspace, ?123...): lighter than keyPressedPaint on Matte black. */
+    private final Paint sidePressedPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint fretLinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint keyDividerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mainTextPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -1146,6 +1148,9 @@ public class BlackBerryKeyboardView extends View {
         applyThemeColors(mode);
         shiftActiveAccentPaint.setColor(TOOL_ACTIVE_ACCENT);
         if (isDynamicTheme()) applyDynamicColors(DynamicTheme.colors(getContext(), prefs.systemIsNight()));
+        // Matte black's side keys are lighter than its letters, so held they go lighter still.
+        sidePressedPaint.setColor(themeMode == KeyboardPreferences.THEME_BLACKBERRY_DARK
+                ? 0xFF4C4C4C : keyPressedPaint.getColor());
     }
 
     private void applyDynamicColors(int[] c) {
@@ -1344,7 +1349,7 @@ public class BlackBerryKeyboardView extends View {
             sugFlashPaint.setColor(Color.parseColor("#2E2E2E"));
             keyBgPaint.setColor(Color.parseColor("#313131"));
             keyShadowPaint.setColor(Color.parseColor("#090909"));
-            keySpecialBgPaint.setColor(Color.parseColor("#2A2A2A"));
+            keySpecialBgPaint.setColor(Color.parseColor("#3E3E3E"));
             keyPressedPaint.setColor(Color.parseColor("#3A3A3A"));
             fretLinePaint.setColor(Color.parseColor("#3B3B3B"));
             keyDividerPaint.setColor(Color.parseColor("#363636"));
@@ -4225,7 +4230,7 @@ public class BlackBerryKeyboardView extends View {
             canvas.drawCircle(cx, cy, r * (1f + (LISTEN_RING - 1f) * size * 0.5f), listenFillPaint);
             postInvalidateOnAnimation();
         }
-        listenFillPaint.setColor(voiceListening ? accent : listenMicPressed ? keyPressedPaint.getColor() : keySpecialBgPaint.getColor());
+        listenFillPaint.setColor(voiceListening ? accent : listenMicPressed ? sidePressedPaint.getColor() : keySpecialBgPaint.getColor());
         canvas.drawCircle(cx, cy, r, listenFillPaint);
         int icon = !voiceListening ? ink
                 : androidx.core.graphics.ColorUtils.calculateLuminance(accent) > 0.4 ? 0xFF111827 : Color.WHITE;
@@ -4585,7 +4590,7 @@ public class BlackBerryKeyboardView extends View {
         boolean isSpecial = (k.type != KeyType.CHAR && k.type != KeyType.SPACE) || k.emojiHost;
         Paint bg;
         if (!staticPass && looksPressed(k)) {
-            bg = keyPressedPaint;
+            bg = isSpecial ? sidePressedPaint : keyPressedPaint;
         } else if (k.type == KeyType.ENTER && enterCustom) {
             bg = enterFillPaint;
         } else if (isSpecial) {
@@ -4595,7 +4600,7 @@ public class BlackBerryKeyboardView extends View {
         }
 
         drawStyledKeyCell(canvas, k, bg);
-        if (isNeoTheme()) drawNeoKeyRim(canvas, k, bg == keyPressedPaint);
+        if (isNeoTheme()) drawNeoKeyRim(canvas, k, bg == keyPressedPaint || bg == sidePressedPaint);
         // Not on the bkey shape (no gaps) or borderless (no space bar drawn).
         if (isSilverTheme() && k.type == KeyType.SPACE && keyboardStyle != KeyboardPreferences.STYLE_BLACKBERRY_FRETS
                 && keyboardStyle != KeyboardPreferences.STYLE_GBOARD_BORDERLESS) {
@@ -5271,7 +5276,7 @@ public class BlackBerryKeyboardView extends View {
 
     private void drawStyledKeyCell(Canvas canvas, KeyDef key, Paint fillPaint) {
         RectF rawRect = key.rect;
-        boolean pressed = (fillPaint == keyPressedPaint);
+        boolean pressed = (fillPaint == keyPressedPaint || fillPaint == sidePressedPaint);
         boolean isSpecialKey = (key.type != KeyType.CHAR && key.type != KeyType.SPACE);
         boolean pillKey = (key.type == KeyType.SYMBOLS || key.type == KeyType.KEYBOARD || key.type == KeyType.ENTER);
         final float gx = tabletKeyGapX;

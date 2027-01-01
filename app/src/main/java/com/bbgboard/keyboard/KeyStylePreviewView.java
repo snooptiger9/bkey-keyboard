@@ -59,11 +59,11 @@ final class KeyStylePreviewView extends View {
             shell = col("#17301F"); keyBg = col("#2F5340"); special = col("#23402F");
             shadow = col("#0F2016"); divider = col("#26442F"); outline = col("#3F6B52"); label = Color.WHITE;
         } else {
-            // Deliberately lighter (#3B3B3B/#2D2D2D) than the real keyboard's Matte black
-            // (#313131/#2A2A2A, see BlackBerryKeyboardView.applyThemeColors): this small preview
+            // Deliberately lighter (#3B3B3B/#494949) than the real keyboard's Matte black
+            // (#313131/#3E3E3E, see BlackBerryKeyboardView.applyThemeColors): this small preview
             // tile needs stronger contrast so the key shapes stay legible at this size, even
             // though the real keyboard keeps its original, truer-to-black colors.
-            shell = col("#181818"); keyBg = col("#3B3B3B"); special = col("#2D2D2D");
+            shell = col("#181818"); keyBg = col("#3B3B3B"); special = col("#494949");
             shadow = col("#090909"); divider = col("#363636"); outline = col("#525B6C"); label = Color.WHITE;
         }
     }
