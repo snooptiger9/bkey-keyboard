@@ -41,22 +41,22 @@ final class KeyStylePreviewView extends View {
             label = dc[DynamicTheme.LABEL];
         } else if (themeMode == KeyboardPreferences.THEME_NEO) {
             // Dark navy keys with the neon blue rim as their outline.
-            shell = BlackBerryKeyboardView.NEO_SHELL; keyBg = BlackBerryKeyboardView.NEO_KEY_BG; special = col("#0E111D");
+            shell = BlackBerryKeyboardView.NEO_SHELL; keyBg = BlackBerryKeyboardView.NEO_KEY_BG; special = col("#1D2237");
             shadow = col("#040508"); divider = col("#181D2E"); outline = BlackBerryKeyboardView.NEO_COLOR; label = Color.WHITE;
         } else if (gradient) {
             // See-through keys over the navy-to-plum background, a little stronger for this small tile.
-            shell = BlackBerryKeyboardView.GRADIENT_MID; keyBg = 0x33FFFFFF; special = 0x1FFFFFFF;
+            shell = BlackBerryKeyboardView.GRADIENT_MID; keyBg = 0x33FFFFFF; special = 0x4DFFFFFF;
             shadow = 0x00000000; divider = 0x2EFFFFFF; outline = 0x80FFFFFF; label = Color.WHITE;
         } else if (light) {
             shell = col("#EAEEF3"); keyBg = col(silver ? "#FAFBFC" : "#FBFCFE"); special = col(silver ? "#DCE2EA" : "#D8DEE7");
             shadow = col("#C5CDD8"); divider = col("#DCE2EA"); outline = col("#94A3B8"); label = BlackBerryKeyboardView.LETTERS_ON_LIGHT;
         } else if (themeMode == KeyboardPreferences.THEME_MIDNIGHT_SLATE) {
             // Lighter than the real keyboard so the navy shows in this small tile.
-            shell = col("#1B2747"); keyBg = col("#33446E"); special = col("#28365A");
+            shell = col("#1B2747"); keyBg = col("#33446E"); special = col("#3E5282");
             shadow = col("#111A30"); divider = col("#2A3858"); outline = col("#475569"); label = Color.WHITE;
         } else if (themeMode == KeyboardPreferences.THEME_FOREST_GREEN) {
             // Lighter than the real keyboard so the green shows in this small tile.
-            shell = col("#17301F"); keyBg = col("#2F5340"); special = col("#23402F");
+            shell = col("#17301F"); keyBg = col("#2F5340"); special = col("#39624B");
             shadow = col("#0F2016"); divider = col("#26442F"); outline = col("#3F6B52"); label = Color.WHITE;
         } else {
             // Deliberately lighter (#3B3B3B/#494949) than the real keyboard's Matte black
