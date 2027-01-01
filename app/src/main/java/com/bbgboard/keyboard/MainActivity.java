@@ -4100,7 +4100,7 @@ public class MainActivity extends Activity {
     // except Midnight slate and Forest green: lighter here so their color shows in a small tile).
     private static final String[] SWATCH_BG = {"#181818", "#EAEEF3", "#1B2747", "#17301F"};
     private static final String[] SWATCH_KEY = {"#313131", "#FBFCFE", "#33446E", "#2F5340"};
-    private static final String[] SWATCH_SPECIAL = {"#3E3E3E", "#D8DEE7", "#3E5282", "#39624B"};
+    private static final String[] SWATCH_SPECIAL = {"#3C3C3C", "#D8DEE7", "#3C507F", "#37604A"};
 
     /** The Dynamic theme's colors as the keyboard shows them now (light or dark with the system). */
     private int[] dynamicSwatch() {

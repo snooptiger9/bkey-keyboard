@@ -1154,11 +1154,11 @@ public class BlackBerryKeyboardView extends View {
     /** The dark themes' side keys are lighter than their letters, so held they go lighter still. */
     private int sidePressedColor() {
         switch (themeMode) {
-            case KeyboardPreferences.THEME_BLACKBERRY_DARK: return 0xFF4C4C4C;
-            case KeyboardPreferences.THEME_MIDNIGHT_SLATE: return 0xFF364458;
-            case KeyboardPreferences.THEME_FOREST_GREEN: return 0xFF2C4E3C;
+            case KeyboardPreferences.THEME_BLACKBERRY_DARK: return 0xFF4A4A4A;
+            case KeyboardPreferences.THEME_MIDNIGHT_SLATE: return 0xFF344256;
+            case KeyboardPreferences.THEME_FOREST_GREEN: return 0xFF2B4C3A;
             case KeyboardPreferences.THEME_GRADIENT: return 0x5CFFFFFF;
-            case KeyboardPreferences.THEME_NEO: return 0xFF272E4C;
+            case KeyboardPreferences.THEME_NEO: return 0xFF252C48;
             default: return keyPressedPaint.getColor();
         }
     }
@@ -1203,7 +1203,7 @@ public class BlackBerryKeyboardView extends View {
             sugFlashPaint.setColor(Color.parseColor("#1E293B"));
             keyBgPaint.setColor(NEO_KEY_BG);
             keyShadowPaint.setColor(Color.parseColor("#040508"));
-            keySpecialBgPaint.setColor(Color.parseColor("#1D2237"));
+            keySpecialBgPaint.setColor(Color.parseColor("#1B2034"));
             keyPressedPaint.setColor(Color.parseColor("#1D2238"));
             fretLinePaint.setColor(Color.parseColor("#20263B"));
             keyDividerPaint.setColor(Color.parseColor("#181D2E"));
@@ -1307,7 +1307,7 @@ public class BlackBerryKeyboardView extends View {
             sugFlashPaint.setColor(Color.parseColor("#1E3A8A"));
             keyBgPaint.setColor(Color.parseColor("#1E293B"));
             keyShadowPaint.setColor(Color.parseColor("#090D16"));
-            keySpecialBgPaint.setColor(Color.parseColor("#2A3649"));
+            keySpecialBgPaint.setColor(Color.parseColor("#283447"));
             keyPressedPaint.setColor(Color.parseColor("#334155"));
             fretLinePaint.setColor(Color.parseColor("#26334D"));
             keyDividerPaint.setColor(Color.parseColor("#172236"));
@@ -1333,7 +1333,7 @@ public class BlackBerryKeyboardView extends View {
             sugFlashPaint.setColor(Color.parseColor("#14532D"));
             keyBgPaint.setColor(Color.parseColor("#1B3126"));
             keyShadowPaint.setColor(Color.parseColor("#07100C"));
-            keySpecialBgPaint.setColor(Color.parseColor("#243F31"));
+            keySpecialBgPaint.setColor(Color.parseColor("#223D2F"));
             keyPressedPaint.setColor(Color.parseColor("#2A4A39"));
             fretLinePaint.setColor(Color.parseColor("#264034"));
             keyDividerPaint.setColor(Color.parseColor("#16281F"));
@@ -1359,7 +1359,7 @@ public class BlackBerryKeyboardView extends View {
             sugFlashPaint.setColor(Color.parseColor("#2E2E2E"));
             keyBgPaint.setColor(Color.parseColor("#313131"));
             keyShadowPaint.setColor(Color.parseColor("#090909"));
-            keySpecialBgPaint.setColor(Color.parseColor("#3E3E3E"));
+            keySpecialBgPaint.setColor(Color.parseColor("#3C3C3C"));
             keyPressedPaint.setColor(Color.parseColor("#3A3A3A"));
             fretLinePaint.setColor(Color.parseColor("#3B3B3B"));
             keyDividerPaint.setColor(Color.parseColor("#363636"));
