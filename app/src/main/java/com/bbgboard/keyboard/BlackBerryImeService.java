@@ -7504,13 +7504,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private static final int SKIN_DARK = 0x1F3FF;
     private static final int[] SKIN_TONES = {SKIN_LIGHT, SKIN_MEDIUM, SKIN_DARK};
 
-    /** People and sports that become a woman or a man with the ♀ or ♂ sign after them. */
+    /** People who become a woman or a man with the ♀ or ♂ sign after them. Small full-body figures
+     *  (sports, walking, wheelchairs) are left out: their versions look the same but for the shirt. */
     private static final int[][] GENDER_BASES = {
-        {0x26F9,0x26F9},{0x1F3C3,0x1F3C4},{0x1F3CA,0x1F3CC},{0x1F46E,0x1F471},{0x1F473,0x1F473},
-        {0x1F477,0x1F477},{0x1F481,0x1F482},{0x1F486,0x1F487},{0x1F575,0x1F575},{0x1F645,0x1F647},
-        {0x1F64B,0x1F64B},{0x1F64D,0x1F64E},{0x1F6A3,0x1F6A3},{0x1F6B4,0x1F6B6},{0x1F926,0x1F926},
-        {0x1F935,0x1F935},{0x1F937,0x1F939},{0x1F93C,0x1F93E},{0x1F9B8,0x1F9B9},{0x1F9CD,0x1F9CF},
-        {0x1F9D4,0x1F9D4},{0x1F9D6,0x1F9DF}
+        {0x1F46E,0x1F46E},{0x1F470,0x1F471},{0x1F473,0x1F473},{0x1F477,0x1F477},{0x1F481,0x1F482},
+        {0x1F486,0x1F487},{0x1F575,0x1F575},{0x1F645,0x1F647},{0x1F64B,0x1F64B},{0x1F64D,0x1F64E},
+        {0x1F926,0x1F926},{0x1F935,0x1F935},{0x1F937,0x1F937},{0x1F9B8,0x1F9B9},{0x1F9CF,0x1F9CF},
+        {0x1F9D4,0x1F9D4},{0x1F9D6,0x1F9D6},{0x1F9D9,0x1F9DF}
     };
 
     /** The woman or man version, or null where there is none. Jobs and hair styles swap the
@@ -7522,6 +7522,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             int with = em.codePointAt(3);
             // Holding hands, the festive person and the ballet dancer come only as a person.
             if (with == 0x1F91D || with == 0x1F384 || with == 0x1FA70) return null;
+            if (with == 0x1F9AF || with == 0x1F9BC || with == 0x1F9BD) return null;
             return (woman ? "\uD83D\uDC69" : "\uD83D\uDC68") + em.substring(2);
         }
         for (int[] r : GENDER_BASES) {

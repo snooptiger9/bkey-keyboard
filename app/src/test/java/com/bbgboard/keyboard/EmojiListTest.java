@@ -51,11 +51,11 @@ public class EmojiListTest {
         assertEquals("👨‍🦰", BlackBerryImeService.genderVersion("🧑‍🦰", false));
         assertEquals("👮‍♀️", BlackBerryImeService.genderVersion("👮", true));
         assertEquals("🕵️‍♂️", BlackBerryImeService.genderVersion("🕵️", false));
-        for (String em : new String[]{"🧑", "🧑‍🎄", "🧑‍🤝‍🧑", "👨‍👩‍👧‍👦", "👍", "😀", "🧕", "👸"}) {
+        for (String em : new String[]{"🧑", "🧑‍🎄", "🧑‍🤝‍🧑", "👨‍👩‍👧‍👦", "👍", "😀", "🧕", "👸", "🧑‍🦼", "🏃", "🚴", "🧘"}) {
             assertNull(em, BlackBerryImeService.genderVersion(em, true));
         }
         int with = 0;
         for (String em : all()) if (BlackBerryImeService.genderVersion(em, true) != null) with++;
-        assertEquals(75, with);
+        assertEquals(52, with);
     }
 }
