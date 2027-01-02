@@ -122,7 +122,7 @@ final class KeyStylePreviewView extends View {
             }
             case KeyboardPreferences.STYLE_GBOARD_MATERIAL: {
                 inset(raw, 3f * d * s, 4f * d * s);
-                radius = isSpecial ? r.height() / 2f : 9.5f * d * s;
+                radius = isSpecial ? r.height() / 2f : BlackBerryKeyboardView.MATERIAL_KEY_RADIUS_DP * d * s;
                 p.setColor(fill); c.drawRoundRect(r, radius, radius, p); break;
             }
             case KeyboardPreferences.STYLE_GBOARD_BORDERLESS: {
@@ -195,7 +195,7 @@ final class KeyStylePreviewView extends View {
             case KeyboardPreferences.STYLE_GBOARD_MATERIAL:
             case KeyboardPreferences.STYLE_GBOARD_BORDERLESS:
                 if (isSpecial) return r.height() / 2f;
-                return (style == KeyboardPreferences.STYLE_GBOARD_MATERIAL ? 9.5f : 13f) * d * s;
+                return (style == KeyboardPreferences.STYLE_GBOARD_MATERIAL ? BlackBerryKeyboardView.MATERIAL_KEY_RADIUS_DP : 13f) * d * s;
             case KeyboardPreferences.STYLE_MODERN_PILL: return 14f * d * s;
             case KeyboardPreferences.STYLE_OUTLINED: return 11f * d * s;
             case KeyboardPreferences.STYLE_KEYCAP_3D: return 7.5f * d * s;

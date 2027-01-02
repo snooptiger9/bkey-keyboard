@@ -1871,6 +1871,8 @@ public class BlackBerryKeyboardView extends View {
         }
     }
 
+    /** The corners of a Material key. */
+    static final float MATERIAL_KEY_RADIUS_DP = 8f;
     /** Half the gap between two Material keys. */
     private static final float MATERIAL_KEY_INSET_X_DP = 2.5f;
     /** The same on a phone's letter rows with eleven keys or more: 4.4dp between keys. */
@@ -5338,7 +5340,7 @@ public class BlackBerryKeyboardView extends View {
             scratchKeyRect.set(rawRect.left + hInset, rawRect.top + topInset, rawRect.right - hInset, rawRect.bottom - bottomInset);
             snapX(scratchKeyRect, rawRect, hInset);
             RectF r = scratchKeyRect;
-            float radius = pillKey ? r.height() / 2f : (soft ? 17f : 9.5f) * density;
+            float radius = pillKey ? r.height() / 2f : (soft ? 17f : MATERIAL_KEY_RADIUS_DP) * density;
             if (!pressed) drawSoftKeyShadow(canvas, r, radius);
             canvas.drawRoundRect(r, radius, radius, fillPaint);
             return;
@@ -6056,7 +6058,7 @@ public class BlackBerryKeyboardView extends View {
         final float gy = tabletKeyGapY + numericGapPx();
         switch (keyboardStyle) {
             case KeyboardPreferences.STYLE_GBOARD_MATERIAL:
-                return new float[]{materialKeyInsetXDp(type) * density + gx, materialTopInsetDp(type, false) * density + gy, 9.5f * density};
+                return new float[]{materialKeyInsetXDp(type) * density + gx, materialTopInsetDp(type, false) * density + gy, MATERIAL_KEY_RADIUS_DP * density};
             case KeyboardPreferences.STYLE_GBOARD_SOFT_ROUND:
                 return new float[]{2.6f * density + gx, materialTopInsetDp(type, true) * density + gy, 17f * density};
             case KeyboardPreferences.STYLE_GBOARD_BORDERLESS:
