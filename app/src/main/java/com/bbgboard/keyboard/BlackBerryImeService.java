@@ -415,10 +415,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private static final long CLIP_CHIP_MS = 60 * 1000L;
     private static final long SHOT_CHIP_MS = 60 * 1000L;
-    private String clipChipText = null;
-    private long clipChipTime = 0L;
 
-    private boolean clipChipSensitive = false;
+    private static final class CopiedText {
+        final String text;
+        final boolean sensitive;
+        final long time = SystemClock.elapsedRealtime();
+        CopiedText(String text, boolean sensitive) { this.text = text; this.sensitive = sensitive; }
+        boolean expired() { return SystemClock.elapsedRealtime() - time >= CLIP_CHIP_MS; }
+    }
+    /** The last copied text, in the middle of the bar, and the one copied before it, beside it. */
+    private CopiedText clipChip = null;
+    private CopiedText olderClipChip = null;
     private final Runnable clipChipExpiry = this::refreshPredictions;
 
     // Undo after deleting (optional): text removed by swipe-delete or a held backspace can be
@@ -442,6 +449,36 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return keyboardView != null && keyboardView.isRtlScript() ? 2 : 0;
     }
 
+    /** The side slot of the text copied before the last one: always the one Undo never takes. */
+    private int olderClipSlot() {
+        return 2 - undoSideSlot();
+    }
+
+    /** True when it can show beside the last copied text, which holds the middle. */
+    private boolean olderClipReady() {
+        return olderClipChip != null && !olderClipChip.expired() && !(gifSearchFocused && olderClipChip.sensitive);
+    }
+
+    private void addOlderClip(List<String> bar) {
+        if (!olderClipReady()) return;
+        bar.set(olderClipSlot(), clipChipDisplay(olderClipChip));
+        keyboardView.setClipSideSlot(olderClipSlot());
+    }
+
+    /** The copied text in the tapped slot, or null. It leaves the bar; the other one stays. */
+    private CopiedText takeClipChip(int slot) {
+        CopiedText taken = null;
+        if (slot == 1) {
+            taken = clipChip;
+            clipChip = olderClipChip;
+            olderClipChip = null;
+        } else if (slot == olderClipSlot() && olderClipReady()) {
+            taken = olderClipChip;
+            olderClipChip = null;
+        }
+        return taken;
+    }
+
     /**
      * The card that would hold the middle of the bar if Undo weren't showing: {label, type,
      * blocked} for a code (3), screenshot (2) or copied text (4), or null.
@@ -456,8 +493,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             return new Object[]{uiText("لصق", "Paste", "Pegar"), 2, !editorAcceptsScreenshot()};
         }
         if (!noPasteField && !numericFieldActive && hasValidClipChip() && chipFieldOk(ic)
-                && !(gifSearchFocused && clipChipSensitive)) {
-            return new Object[]{clipChipDisplay(clipChipText), 4, false};
+                && !(gifSearchFocused && clipChip.sensitive)) {
+            return new Object[]{clipChipDisplay(clipChip), 4, false};
         }
         return null;
     }
@@ -502,12 +539,12 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     }
 
     private boolean hasValidClipChip() {
-        return clipChipText != null
+        return clipChip != null
                 && keyboardPrefs != null && keyboardPrefs.isClipChipEnabled()
                 && !keyboardPrefs.isIncognitoMode()
                 && !passwordFieldActive
                 && !noLearningField
-                && (SystemClock.elapsedRealtime() - clipChipTime) < CLIP_CHIP_MS;
+                && !clipChip.expired();
     }
 
     private boolean screenshotChipActive = false;
@@ -558,13 +595,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
     private void clearClipChip() {
         screenshotChipActive = false;
-        clipChipText = null;
-        clipChipSensitive = false;
+        clipChip = null;
+        olderClipChip = null;
         uiHandler.removeCallbacks(clipChipExpiry);
     }
 
-    private String clipChipDisplay(String full) {
-        if (clipChipSensitive) {
+    private String clipChipDisplay(CopiedText copied) {
+        String full = copied.text;
+        if (copied.sensitive) {
             int len = Math.max(4, Math.min(full.trim().length(), 10));
             StringBuilder dots = new StringBuilder(len);
             for (int i = 0; i < len; i++) dots.append('•');
@@ -593,7 +631,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         long otpAge = System.currentTimeMillis() - keyboardPrefs.getPendingWhatsAppOtpTime();
         long now = SystemClock.elapsedRealtime();
         if (hasValidShotChip() && now - screenshotChipTime < otpAge) return false;
-        if (hasValidClipChip() && now - clipChipTime < otpAge) return false;
+        if (hasValidClipChip() && now - clipChip.time < otpAge) return false;
         return true;
     }
 
@@ -998,10 +1036,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         if (keyboardPrefs.isClipChipEnabled()) {
                             screenshotChipActive = false;
                             chipsFresh = true;
-                            clipChipText = copiedText;
-                            clipChipSensitive = sensitive;
-                            clipChipTime = SystemClock.elapsedRealtime();
-                            uiHandler.removeCallbacks(clipChipExpiry);
+                            if (clipChip != null && !clipChip.text.equals(copiedText)) olderClipChip = clipChip;
+                            clipChip = new CopiedText(copiedText, sensitive);
                             uiHandler.postDelayed(clipChipExpiry, CLIP_CHIP_MS + 100L);
                             refreshPredictions();
                             updateInlineStripVisibility();
@@ -1979,6 +2015,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return icWrapped;
     }
 
+    /** Android's own narrow font, so more of a long name or email shows on an autofill chip. */
+    private static final String AUTOFILL_FONT = "sans-serif-condensed";
+
     @Override
     @TargetApi(Build.VERSION_CODES.R)
     public android.view.inputmethod.InlineSuggestionsRequest onCreateInlineSuggestionsRequest(Bundle uiExtras) {
@@ -2006,11 +2045,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         new androidx.autofill.inline.common.TextViewStyle.Builder()
                                 .setTextColor(label)
                                 .setTextSize(14f)
+                                .setTypeface(AUTOFILL_FONT, Typeface.NORMAL)
                                 .build();
                 androidx.autofill.inline.common.TextViewStyle subStyle =
                         new androidx.autofill.inline.common.TextViewStyle.Builder()
                                 .setTextColor((label & 0x00FFFFFF) | 0xB0000000)
                                 .setTextSize(11f)
+                                .setTypeface(AUTOFILL_FONT, Typeface.NORMAL)
                                 .build();
                 styleBuilder.setChipStyle(chipStyle)
                         .setSingleIconChipStyle(chipStyle)
@@ -2050,11 +2091,13 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                         new androidx.autofill.inline.common.TextViewStyle.Builder()
                                 .setTextColor(fbText)
                                 .setTextSize(14f)
+                                .setTypeface(AUTOFILL_FONT, Typeface.NORMAL)
                                 .build();
                 androidx.autofill.inline.common.TextViewStyle fallbackSub =
                         new androidx.autofill.inline.common.TextViewStyle.Builder()
                                 .setTextColor((fbText & 0x00FFFFFF) | 0xB0000000)
                                 .setTextSize(11f)
+                                .setTypeface(AUTOFILL_FONT, Typeface.NORMAL)
                                 .build();
                 styleBuilder.setChipStyle(fallbackChip)
                         .setSingleIconChipStyle(fallbackChip)
@@ -4116,7 +4159,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     uiHandler.post(() -> {
                         if (keyboardView != null) keyboardView.setScreenshotThumb(thumb);
                         if (keyboardPrefs.isClipChipEnabled()) {
-                            clipChipText = null;
+                            clipChip = null;
+                            olderClipChip = null;
                             screenshotChipActive = true;
                             chipsFresh = true;
                             screenshotChipTime = SystemClock.elapsedRealtime();
@@ -4237,7 +4281,6 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             }
         }
         soundController.playKeyClick();
-        showKeyboardMain();
     }
 
     /** Just the screenshot preview itself — no title/subtitle text, sized by whatever slot the caller gives it. */
@@ -4778,6 +4821,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         final InputConnection chipIc = getCurrentInputConnection();
         keyboardView.setMiddleBlocked(false);
         keyboardView.setUndoSideSlot(-1);
+        keyboardView.setClipSideSlot(-1);
         barWordsHidden = false;
         if (undoPending) {
             if (undoChipShowing()) {
@@ -4790,6 +4834,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     bar.set(side, uiText("تراجع", "Undo", "Deshacer"));
                     int type = (Integer) chip[1];
                     if (type == 2) ensureShotThumb();
+                    if (type == 4) addOlderClip(bar);
                     keyboardView.setToolbarIdleMode(false);
                     keyboardView.setMiddleBlocked((Boolean) chip[2]);
                     keyboardView.setSuggestions(bar, type);
@@ -4837,9 +4882,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             return;
         }
         if (!noPasteField && !numericFieldActive && hasValidClipChip() && chipPrefixOk(ctx[0]) && chipFieldOk(chipIc)
-                && !(gifSearchFocused && clipChipSensitive)) {
+                && !(gifSearchFocused && clipChip.sensitive)) {
             keyboardView.setToolbarIdleMode(false);
-            keyboardView.setSuggestions(Arrays.asList("", clipChipDisplay(clipChipText), ""), 4);
+            List<String> bar = Arrays.asList("", clipChipDisplay(clipChip), "");
+            addOlderClip(bar);
+            keyboardView.setSuggestions(bar, 4);
             keyboardView.setEmojiKeySuggestion(null);
             keyboardView.clearKeyWords();
             return;
@@ -5701,9 +5748,9 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (gifSearchFocused) {
             InputConnection fic = getCurrentInputConnection();
             Object[] chip = fic != null ? waitingChip(fic, getTypingContext()[0]) : null;
-            if (zoneIndex == 1 && chip != null && (Integer) chip[1] == 4) {
-                pasteIntoSearchField(clipChipText);
-                clearClipChip();
+            CopiedText copied = chip != null && (Integer) chip[1] == 4 ? takeClipChip(zoneIndex) : null;
+            if (copied != null) {
+                pasteIntoSearchField(copied.text);
                 refreshPredictions();
             }
             return;
@@ -5726,8 +5773,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             refreshPredictions();
             return;
         }
-        boolean undoBesideChip = undoChipShowing() && waitingChip(ic, getTypingContext()[0]) != null;
-        if (undoChipShowing() && !(undoBesideChip && zoneIndex == 1)) {
+        Object[] besideUndo = undoChipShowing() ? waitingChip(ic, getTypingContext()[0]) : null;
+        boolean undoBesideChip = besideUndo != null;
+        boolean chipTapped = undoBesideChip && (zoneIndex == 1
+                || (Integer) besideUndo[1] == 4 && zoneIndex == olderClipSlot() && olderClipReady());
+        if (undoChipShowing() && !chipTapped) {
             if (zoneIndex == (undoBesideChip ? undoSideSlot() : 1)) {
                 String back = undoText.toString();
                 undoPending = false;
@@ -5773,14 +5823,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         if (!noPasteField && !numericFieldActive && hasValidClipChip() && currentPrefix.isEmpty() && chipFieldOk(ic)) {
 
-            if (zoneIndex == 1) {
+            CopiedText copied = takeClipChip(zoneIndex);
+            if (copied != null) {
                 finishBanglaComposing();
-                if (looksLikeCode(clipChipText)) typeCodeOneByOne(clipChipText);
+                if (looksLikeCode(copied.text)) typeCodeOneByOne(copied.text);
                 else {
-                    ic.commitText(clipChipText, 1);
+                    ic.commitText(copied.text, 1);
                     refreshPredictions();
                 }
-                clearClipChip();
             }
             return;
         }
@@ -6827,8 +6877,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 finishBanglaComposing();
                 ic.commitText(clip.text + " ", 1);
             }
-            soundController.playKeyClick();
-            showKeyboardMain();
+            soundController.playKeyClick();   // the clipboard stays open, for pasting more
         });
         textTv.setOnLongClickListener(v -> {
             if (clipSelectMode) return false;

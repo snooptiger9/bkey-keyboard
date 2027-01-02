@@ -2287,6 +2287,15 @@ public class BlackBerryKeyboardView extends View {
     // screenshot card holds the middle, so both can be used. -1 when it isn't there.
     private int undoSideSlot = -1;
 
+    /** The side slot of the second copied text, or -1. */
+    private int clipSideSlot = -1;
+
+    public void setClipSideSlot(int slot) {
+        if (clipSideSlot == slot) return;
+        clipSideSlot = slot;
+        invalidate();
+    }
+
     public void setUndoSideSlot(int slot) {
         if (undoSideSlot == slot) return;
         undoSideSlot = slot;
@@ -4057,6 +4066,8 @@ public class BlackBerryKeyboardView extends View {
                 canvas.scale(0.9f, 0.9f, r.centerX(), r.centerY());
                 drawUndoChip(canvas, r, word, paint);
                 canvas.restoreToCount(sideSave);
+            } else if (i == clipSideSlot && !word.isEmpty()) {
+                drawClipTextChip(canvas, r, word, paint);
             } else if (i == 1 && (middleIconType == 2 && shotThumb != null || middleIconType == 3
                     || middleIconType == 4) && !word.isEmpty()) {
                 long el = chipAppearStart < 0 ? CHIP_APPEAR_MS : now - chipAppearStart;
@@ -5552,6 +5563,8 @@ public class BlackBerryKeyboardView extends View {
         drawIconTextChip(canvas, slot, label, textPaint, true);
     }
 
+    private static final float MIN_CHIP_TEXT_SCALE_X = 0.85f;
+
     private void drawIconTextChip(Canvas canvas, RectF slot, String label, Paint textPaint, boolean undoIcon) {
         float chipH = Math.min(slot.height() - 12f * density, 38f * density);
         float iconW = 14f * density;
@@ -5559,7 +5572,12 @@ public class BlackBerryKeyboardView extends View {
         float gap = 7f * density;
         float prevSize = textPaint.getTextSize();
         textPaint.setTextSize(Math.max(8f * scaledDensity, prevSize - 2f * scaledDensity));
-        String shown = ellipsizeWord(label, slot.width() - 2f * pad - iconW - gap - 10f * density, textPaint);
+        float room = slot.width() - 2f * pad - iconW - gap - 10f * density;
+        // Long text is narrowed a little, its height kept, before it is cut.
+        if (!ellipsizeWord(label, room, textPaint).equals(label)) {
+            textPaint.setTextScaleX(Math.max(MIN_CHIP_TEXT_SCALE_X, room / textPaint.measureText(label)));
+        }
+        String shown = ellipsizeWord(label, room, textPaint);
         float textW = textPaint.measureText(shown);
         float chipW = pad + iconW + gap + textW + pad;
         float cx = slot.centerX();
@@ -5596,6 +5614,7 @@ public class BlackBerryKeyboardView extends View {
         canvas.drawText(shown, textX, textY, textPaint);
         textPaint.setTextAlign(prevAlign);
         textPaint.setTextSize(prevSize);
+        textPaint.setTextScaleX(1f);
     }
 
     private void drawScreenshotChip(Canvas canvas, RectF slot, String label, Paint textPaint) {
