@@ -2023,6 +2023,20 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     /** Android's own narrow font, so more of a long name or email shows on an autofill chip. */
     private static final String AUTOFILL_FONT = "sans-serif-condensed";
 
+    /**
+     * The chip's edges: 12dp at each side. 2 of those before the icon are the icon's own margin,
+     * because beside a long name Android's layout pushes the chip's content 2dp out and cuts what
+     * crosses the padding: now that is the margin, not the edge of the icon.
+     */
+    static void setAutofillChipStyle(androidx.autofill.inline.v1.InlineSuggestionUi.Style.Builder style,
+                                     androidx.autofill.inline.common.ViewStyle.Builder chip, float density) {
+        int side = Math.round(12f * density), iconMargin = (int) Math.ceil(2f * density);
+        style.setSingleIconChipStyle(chip.setPadding(side, 0, side, 0).build());
+        style.setChipStyle(chip.setPadding(side - iconMargin, 0, side, 0).build());
+        style.setStartIconStyle(new androidx.autofill.inline.common.ImageViewStyle.Builder()
+                .setLayoutMargin(iconMargin, 0, 0, 0).build());
+    }
+
     @Override
     @TargetApi(Build.VERSION_CODES.R)
     public android.view.inputmethod.InlineSuggestionsRequest onCreateInlineSuggestionsRequest(Bundle uiExtras) {
@@ -2040,11 +2054,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 android.graphics.drawable.Icon chipBg = android.graphics.drawable.Icon
                         .createWithResource(this, R.drawable.inline_chip_bg)
                         .setTint(keyboardView.isGradientTheme() ? Color.parseColor("#3B3C7E") : keyboardView.getKeyBgColor());
-                androidx.autofill.inline.common.ViewStyle chipStyle =
-                        new androidx.autofill.inline.common.ViewStyle.Builder()
-                                .setBackground(chipBg)
-                                .setPadding(dp(12), 0, dp(12), 0)
-                                .build();
+                androidx.autofill.inline.common.ViewStyle.Builder chipStyle =
+                        new androidx.autofill.inline.common.ViewStyle.Builder().setBackground(chipBg);
                 int label = keyboardView.getKeyLabelColor();
                 androidx.autofill.inline.common.TextViewStyle titleStyle =
                         new androidx.autofill.inline.common.TextViewStyle.Builder()
@@ -2058,9 +2069,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                                 .setTextSize(11f)
                                 .setTypeface(AUTOFILL_FONT, Typeface.NORMAL)
                                 .build();
-                styleBuilder.setChipStyle(chipStyle)
-                        .setSingleIconChipStyle(chipStyle)
-                        .setTitleStyle(titleStyle)
+                setAutofillChipStyle(styleBuilder, chipStyle, getResources().getDisplayMetrics().density);
+                styleBuilder.setTitleStyle(titleStyle)
                         .setSubtitleStyle(subStyle);
             } else {
                 // The keyboard view isn't built yet: send a dark style anyway so the system
@@ -2087,11 +2097,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     default:
                         fbBg = Color.parseColor("#313131"); fbText = Color.WHITE;
                 }
-                androidx.autofill.inline.common.ViewStyle fallbackChip =
-                        new androidx.autofill.inline.common.ViewStyle.Builder()
-                                .setBackgroundColor(fbBg)
-                                .setPadding(dp(12), 0, dp(12), 0)
-                                .build();
+                androidx.autofill.inline.common.ViewStyle.Builder fallbackChip =
+                        new androidx.autofill.inline.common.ViewStyle.Builder().setBackgroundColor(fbBg);
                 androidx.autofill.inline.common.TextViewStyle fallbackTitle =
                         new androidx.autofill.inline.common.TextViewStyle.Builder()
                                 .setTextColor(fbText)
@@ -2104,9 +2111,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                                 .setTextSize(11f)
                                 .setTypeface(AUTOFILL_FONT, Typeface.NORMAL)
                                 .build();
-                styleBuilder.setChipStyle(fallbackChip)
-                        .setSingleIconChipStyle(fallbackChip)
-                        .setTitleStyle(fallbackTitle)
+                setAutofillChipStyle(styleBuilder, fallbackChip, getResources().getDisplayMetrics().density);
+                styleBuilder.setTitleStyle(fallbackTitle)
                         .setSubtitleStyle(fallbackSub);
             }
             Bundle styles = androidx.autofill.inline.UiVersions.newStylesBuilder()
