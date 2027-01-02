@@ -2498,6 +2498,7 @@ volkomen
 makker
 duisternis
 briljant
+Suriname
 schouder
 godzijdank
 lacht
@@ -3698,6 +3699,7 @@ beleid
 detail
 apparatuur
 achterhalen
+Slovenië
 voortdurend
 scholen
 traceren
@@ -4498,6 +4500,7 @@ gil
 rapporten
 rozen
 gastheer
+Tsjechië
 ontvoeren
 verondersteld
 feestjes
@@ -4898,6 +4901,11 @@ werking
 verbazen
 ontvangst
 beleven
+Hongkong
+Mali
+Athene
+Luxemburg
+Qatar
 toonde
 ideale
 gezinnen
@@ -5298,6 +5306,9 @@ chocola
 logica
 belangen
 binnenkant
+Georgië
+Uruguay
+IJsland
 wetenschappelijk
 wanhoop
 besluiten
@@ -5698,6 +5709,9 @@ verleiding
 overwogen
 klauwen
 nadenkt
+Armenië
+Ghana
+Tanzania
 vraagje
 vertegenwoordigen
 realiseert
@@ -6098,6 +6112,7 @@ zalm
 dam
 vizier
 roer
+Azerbeidzjan
 trieste
 afgeven
 verspilling
@@ -6498,6 +6513,11 @@ kastje
 lip
 schud
 pogingen
+Slowakije
+Kameroen
+Zimbabwe
+Bangladesh
+Manilla
 enigszins
 legers
 provincie
@@ -6898,6 +6918,18 @@ stoten
 kisten
 lazer
 schitterende
+Namibië
+Guyana
+Honduras
+Haïti
+Litouwen
+Niger
+Oeganda
+Senegal
+Belgrado
+Boekarest
+Rwanda
+Nicaragua
 kapel
 smelt
 hoopten
@@ -7698,6 +7730,7 @@ geïnformeerd
 wijzigen
 mobieltjes
 bewerking
+Ivoorkust
 jeans
 herboren
 beviel
@@ -8098,6 +8131,7 @@ mijlen
 uitroeien
 opnam
 gezongen
+Montenegro
 gemogen
 verlieten
 meespelen
@@ -8498,6 +8532,13 @@ bezighouden
 meesterwerk
 nota
 komedie
+Botswana
+Mozambique
+Oman
+Zambia
+Guinee
+Liberia
+Laos
 spugen
 Turkije
 onafhankelijkheid
@@ -8898,6 +8939,7 @@ jassen
 opladen
 lekke
 vacht
+Bahrein
 percentage
 intern
 hypothetisch
@@ -9298,6 +9340,10 @@ geluksvogel
 vreedzaam
 beschaafde
 reusachtige
+Oezbekistan
+Andorra
+Eritrea
+Gambia
 hok
 hoekje
 atoombom
@@ -10098,6 +10144,11 @@ parochie
 merkwaardig
 verzeild
 gaatjes
+Mongolië
+Malawi
+Tadzjikistan
+Burundi
+Estland
 konijntje
 voetsporen
 begeeft
@@ -11298,6 +11349,8 @@ werf
 aluminium
 voorleggen
 strik
+Gabon
+Togo
 overtreedt
 verbazing
 trotseren
@@ -11698,6 +11751,7 @@ edelen
 behoor
 vrijgekomen
 invoeren
+Barbados
 vakanties
 peel
 filmde
@@ -12098,6 +12152,9 @@ Hamburg
 clubhuis
 zuidwesten
 showtime
+Benin
+Kirgizië
+Bhutan
 rolde
 penarie
 onvergeeflijk
@@ -12498,6 +12555,8 @@ geslepen
 stieren
 kraak
 vroedvrouw
+Letland
+Tsjaad
 valk
 langsgaan
 markeren
@@ -13698,6 +13757,8 @@ transfer
 verdoemenis
 bedrijfsleven
 operator
+Samoa
+Mauritanië
 bekendheid
 bijgekomen
 teniet
@@ -14098,6 +14159,9 @@ Troje
 wanden
 winkeldiefstal
 ontgaan
+Seychellen
+Turkmenistan
+Brunei
 kapiteins
 ontmaagd
 snelst
@@ -15298,6 +15362,7 @@ cider
 teruggehaald
 voorkom
 vakbonden
+Grenada
 kalveren
 tor
 Nijl
@@ -15698,6 +15763,9 @@ verworven
 Damascus
 voortgezet
 prooien
+Moldavië
+Jerevan
+Djibouti
 armzalige
 vereisen
 nederzetting
@@ -16098,6 +16166,7 @@ voorbeeldig
 klaarstaat
 chardonnay
 doorheeft
+Kathmandu
 kroonprins
 refrein
 luist

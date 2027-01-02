@@ -8721,7 +8721,6 @@ hộp đen
 chủ nô
 thông đồng
 quèn
-xổng
 hàu
 ton
 lum
@@ -9610,7 +9609,6 @@ tham mưu trưởng
 nhẵn
 dúng
 ứ
-gượm
 vôi
 ò
 thớt
@@ -10211,7 +10209,6 @@ quắc
 chau
 tời
 diên
-phóc
 lú
 dìu
 mả
@@ -10991,7 +10988,6 @@ quạu
 chườm
 chỏ
 sững
-thèn
 xuy
 phẩy
 ngắc
@@ -11245,7 +11241,6 @@ bại liệt
 gió đông
 con ngươi
 khấn
-quác
 gí
 háu
 trảo
@@ -11653,7 +11648,6 @@ giũa
 nhụt
 đười
 sùi
-nhùng
 khương
 ợt
 ruổi
@@ -11877,7 +11871,6 @@ thư mục
 lập công
 xả thân
 thảm đỏ
-trúng phóc
 móc nối
 hình chiếu
 đạo tin lành
@@ -11956,7 +11949,6 @@ cuồng phong
 khai phá
 lữa
 cạy
-đụt
 quầng
 dởm
 phọt
@@ -11970,7 +11962,6 @@ ngao
 ùa
 bờm
 tệp
-quạc
 giãi
 sà
 rộ
@@ -12311,7 +12302,6 @@ lầm lạc
 sương giá
 bán cầu não
 trường đấu
-tọng
 rông
 ém
 khua
@@ -12454,7 +12444,6 @@ lưỡng cực
 sếu
 vịn
 trấu
-đãy
 rằm
 ngăm
 miết
@@ -12587,7 +12576,6 @@ nẻ
 mủi
 sã
 ạnh
-nhứ
 ních
 trứ
 bỏi
@@ -12731,10 +12719,8 @@ mồng
 lịm
 soán
 hóm
-nẫng
 én
 nhuốc
-ruỗng
 ghề
 phàng
 cá mòi
@@ -12860,7 +12846,6 @@ tó
 thẫm
 sụn
 gon
-ngoạm
 nhẩm
 thè
 lêu
@@ -13038,7 +13023,6 @@ rá
 huyễn
 hoen
 sá
-nhong
 kềnh
 giong
 quân dịch
@@ -13166,7 +13150,6 @@ chuyên dụng
 sờ sờ
 tuyệt mệnh
 bụi đời
-mục ruỗng
 dân dụng
 cõi lòng
 bè phái
@@ -13539,7 +13522,6 @@ cộm
 rinh
 trẻo
 nhậy
-giề
 niệu
 cồ
 tun
@@ -13724,7 +13706,6 @@ loang
 mần
 chớm
 cữu
-trệch
 tậu
 gỏi
 kiếu
@@ -14104,7 +14085,6 @@ dị vật
 cao kều
 quy thuận
 chữ nổi
-thụi
 cữ
 hững
 phẩn
@@ -14307,7 +14287,6 @@ dim
 nhón
 tắp
 dun
-khoắt
 hực
 khấc
 thuồng
@@ -14477,8 +14456,6 @@ khò
 đờm
 èo
 mành
-xèng
-dợ
 nhăm
 giuộc
 lị
@@ -14486,7 +14463,6 @@ nũng
 ục
 giậm
 chạc
-nhủi
 nhạnh
 nhèo
 nhợ
@@ -14695,11 +14671,8 @@ pu
 lặc
 thùa
 êu
-chẹt
-òng
 lỏn
 lúp
-vâm
 ngoắc
 mú
 đôm
@@ -14771,7 +14744,6 @@ ngựa gỗ
 nội thành
 hắt hủi
 thoát vị
-sồn sồn
 đờ đẫn
 đối địch
 nhõng nhẽo
@@ -14894,7 +14866,6 @@ tổng tấn công
 bà đỡ
 dẽ giun
 chiến lũy
-nhín
 dẫy
 tạch
 gôm
@@ -14908,7 +14879,6 @@ nhửng
 ẹo
 nhén
 nhớn
-bòi
 lúm
 đơm
 nhiếc
@@ -15077,7 +15047,6 @@ ngao du
 xét duyệt
 bóp nghẹt
 thỉnh kinh
-khỏe như vâm
 tiền đề
 cống phẩm
 đắm đuối
@@ -15125,7 +15094,6 @@ gấu mèo
 nghĩa tử
 ma trơi
 trung đoàn trưởng
-nạy
 chề
 giập
 nây
@@ -15134,11 +15102,8 @@ vểnh
 bẵng
 chụm
 dúi
-hượm
 nhít
-cời
 xạc
-suyển
 xình
 rổi
 soa
@@ -15160,7 +15125,6 @@ loay
 nghêu
 vánh
 thếch
-ngoéo
 liếng
 bất hảo
 đàm tiếu
@@ -15382,7 +15346,6 @@ giộp
 đước
 vón
 kheo
-phỗng
 quắn
 loát
 thin
@@ -15392,11 +15355,8 @@ inh
 phè
 sạt
 tum
-nhúa
-khọm
 khem
 khệnh
-tẻm
 ám muội
 phòng xa
 địa hạt
@@ -15623,7 +15583,6 @@ chành
 dát
 phị
 thủa
-giếc
 khóm
 vót
 rằn
@@ -15638,7 +15597,6 @@ xằng
 chiền
 ùn
 léng
-xùng
 beo
 lờn
 rảo
@@ -15646,13 +15604,11 @@ rảo
 sẩm
 tuất
 lém
-huỵch
 nghiêu
 thúy
 rần
 cân xứng
 phong kiến
-nhẵn nhụi
 xuống thang
 thai nghén
 vô sản
@@ -15661,7 +15617,6 @@ gia công
 lăng nhục
 thanh lý
 nối kết
-đầu têu
 thành bại
 rạng danh
 đường chéo
@@ -15736,7 +15691,6 @@ mồm mép
 sơ yếu
 ban mai
 nhi đồng
-khệnh khạng
 mai mốt
 nhiễu sự
 cớ sao
@@ -15895,7 +15849,6 @@ gàu
 trố
 rây
 tưởi
-giừ
 quết
 tếch
 lởi
@@ -15922,7 +15875,6 @@ lọn
 tợ
 nghé
 dặc
-phịt
 tễnh
 mẩm
 u buồn
@@ -16190,17 +16142,13 @@ tam quân
 bẹn
 mõ
 đõ
-cạu
 xố
 rướn
 dẹt
 chạn
-trè
 thúng
 phụt
-phệt
 nghễ
-khênh
 hênh
 nạc
 sỗ
@@ -16217,7 +16165,6 @@ hẫng
 bèm
 ngác
 rua
-cỡn
 bờ đê
 tằn tiện
 cầm trịch
@@ -16233,7 +16180,6 @@ tái xanh
 giáp lá cà
 tắt tiếng
 thiên thu
-tháu cáy
 bắt mạch
 thứ nguyên
 đa chiều
@@ -16470,11 +16416,9 @@ nước phép
 cao tổ
 cức
 muống
-chíu
 lòn
 nem
 chiêng
-sễ
 trảng
 sớ
 vạy
@@ -16493,18 +16437,14 @@ khoải
 kiểng
 xoát
 hì
-khìn
 rắt
 tèn
 rôm
 phổng
 rặt
 voan
-đừa
 ngoa
-dớ
 sù
-đọi
 tụm
 lộp
 sênh
@@ -16542,7 +16482,6 @@ tảo thanh
 hồng thập tự
 tập quán
 rề rà
-suy suyển
 đứt đoạn
 giải trừ
 nước chấm
@@ -16556,7 +16495,6 @@ hàn lâm
 la liệt
 đậm đặc
 rơi vãi
-nẫng tay trên
 lãnh hải
 từ thông
 tang thương
@@ -16609,7 +16547,6 @@ tinh khôn
 hậu họa
 xao động
 thủy lợi
-nhớp nhúa
 tranh đua
 mùi mẫn
 khóa nòng
@@ -16795,7 +16732,6 @@ tẩu tán
 mật thư
 tên thụy
 tinh thành
-phòi
 quải
 híp
 dùa
@@ -16806,15 +16742,9 @@ nỏi
 móp
 đỏi
 lé
-nùi
-thồi
 lườm
-hĩm
 dấp
-coóc
-loăng
 ghẹ
-xáp
 ót
 lẹt
 bải
@@ -16822,7 +16752,6 @@ ngầy
 bót
 sém
 ịch
-trâng
 nhíu
 trẩu
 tễ
@@ -16831,7 +16760,6 @@ sửu
 béc
 hoắt
 lìm
-chỗm
 quấn quít
 phồn thịnh
 phóng uế
@@ -16842,7 +16770,6 @@ phụ cấp
 nhà tu kín
 càng cua
 thê lương
-nuốt trộng
 co bóp
 khí công
 ông trẻ
@@ -16905,7 +16832,6 @@ anh hùng rơm
 nhơ nhớp
 đứng tuổi
 cố nhân
-ngoéo tay
 vỡ lòng
 tín điều
 rối ren
@@ -17081,7 +17007,6 @@ mật báo
 hình bầu dục
 tôn sư
 thương nghị
-góa bụa
 quy cách
 ngựa quen đường cũ
 khuếch tán
@@ -17210,7 +17135,6 @@ giói
 ọc
 đêu
 ngan
-phỡn
 ngật
 nhản
 giắt
@@ -17222,7 +17146,6 @@ bộp
 liến
 thửa
 ùng
-ĩnh
 bệt
 gườm
 ầy
@@ -17287,7 +17210,6 @@ xót xa
 hồi môn
 địa giới
 phi cảng
-trâng tráo
 sự chủ
 cất bước
 đau xót
@@ -17320,7 +17242,6 @@ nhường lời
 nhập trường
 khả dụng
 trời đánh thánh vật
-quạu quọ
 sừng sững
 hà tất
 chơi với lửa
@@ -17431,7 +17352,6 @@ tái cử
 bóc trần
 mơn mởn
 cao tần
-quạc quạc
 tàu biển
 nói khoác
 vù vù
@@ -17576,14 +17496,10 @@ xịch
 diệc
 đòng
 đằm
-nả
 hằm
 é
-dón
-đin
 dé
 sì
-hoác
 xú
 huých
 gụ
@@ -17669,7 +17585,6 @@ khai giảng
 vờ vịt
 quen tay
 võ sinh
-nhong nhong
 cấp phát
 tùy tâm
 quy y
@@ -17712,7 +17627,6 @@ mũi đất
 thích khẩu
 vô tội vạ
 bệnh nghề nghiệp
-loăng quăng
 làm giá
 nghịch đảo
 cực quang
@@ -17746,7 +17660,6 @@ nỗi niềm
 trung lộ
 nói gở
 nếp sống
-chui nhủi
 phân đội
 chọc tiết
 bức bách
@@ -17889,7 +17802,6 @@ lời văn
 bảng màu
 hèn mạt
 trâu ngựa
-dây dợ
 mọt gông
 khăng khít
 lai tạp
@@ -17899,7 +17811,6 @@ ngoại xâm
 thế tục
 vòng tránh thai
 xuyên táo
-khuya khoắt
 cản phá
 lộn ruột
 đa nhiệm
@@ -17961,11 +17872,8 @@ chắm
 lẽn
 vích
 đì
-dọng
 nò
-xục
 khỏng
-côm
 chụt
 rứa
 nõ
@@ -17983,14 +17891,12 @@ quài
 nẫu
 xoẹt
 uỵch
-loong
 thẫn
 bụ
 bẫm
 kịt
 ạch
 xoạc
-trẽ
 ghè
 niêu
 cơi
@@ -18000,7 +17906,6 @@ sậu
 nhao
 veo
 chóe
-gièm
 đường máu
 khăn gói
 bất thần
@@ -18043,7 +17948,6 @@ chớm nở
 thang cuốn
 cá vược
 màng trinh
-quác quác
 o o
 vườn bách thú
 tốt ngày
@@ -18114,7 +18018,6 @@ tổng quan
 thiên kiến
 ồn ã
 bậu cửa
-dớ dẩn
 đại thắng
 bỏ xó
 hiền dịu
@@ -18327,7 +18230,6 @@ tổng bí thư
 trao tay
 nghị trường
 tầm nã
-huỵch toẹt
 bách khoa
 ai đời
 củ cải đường
@@ -18387,10 +18289,8 @@ môn khách
 tổng công trình sư
 bỏ thầu
 troi
-tỏm
 khuông
 nhay
-môm
 cụi
 ròm
 gằn
@@ -18410,29 +18310,19 @@ quàn
 triện
 nghinh
 huơ
-tòn
 chiểu
-giầm
 loe
-sẹ
 sạm
-xái
-quạy
-nỡm
 tráp
 hua
-khin
 trành
 nứa
 dừ
-bẻo
 nhem
 huê
-nống
 guộc
 đượm
 hoét
-nghẻo
 ườn
 ríu
 nôm
@@ -18531,7 +18421,6 @@ lộ thiên
 thoạt đầu
 chăn chiên
 thợ kim hoàn
-long nhong
 sấy tóc
 sau đại học
 mê tít
@@ -18697,7 +18586,6 @@ cơ đồ
 kiến bò
 ném đá giấu tay
 bặm trợn
-phè phỡn
 bổ trợ
 từ nguyên
 thần hồn
@@ -18722,7 +18610,6 @@ phòng the
 đinh ốc
 cao vút
 thắt lưng buộc bụng
-mếch lòng
 đai ốc
 hộ thân
 mấy mươi
@@ -18820,7 +18707,6 @@ rất mực
 tái mét
 lao tâm khổ tứ
 quan tư
-que cời
 cơ nhỡ
 chú dẫn
 cáo lỗi
@@ -18922,7 +18808,6 @@ bươi
 ề
 tồ
 đoàng
-đoảng
 xống
 vối
 gường
@@ -18937,15 +18822,12 @@ chầy
 doa
 kháo
 xụp
-xỏa
 giồng
-xoàm
 hổm
 cộp
 rõi
 lụng
 móm
-nhẳng
 bưa
 sấn
 thàm
@@ -18959,15 +18841,10 @@ quịt
 lức
 bệu
 bư
-hụp
 ngau
-ịt
-bòm
-xuổng
 thõng
 oe
 váp
-nhía
 khuỵu
 vồn
 nguồi
@@ -18976,9 +18853,7 @@ múp
 diết
 gậm
 xòa
-đử
 gạn
-tẻo
 ngồng
 tru tréo
 gặng hỏi
@@ -19057,7 +18932,6 @@ trưởng tộc
 bừng bừng
 đánh võng
 rờn rợn
-bắt chẹt
 ăn bận
 tản mác
 cùng tận
@@ -19136,7 +19010,6 @@ lặng yên
 li thân
 bập bùng
 nhóm họp
-quang quác
 tiền thân
 hao hao
 thành quách
@@ -19151,7 +19024,6 @@ sơn mài
 vỡ lẽ
 xe nôi
 thóc lúa
-gièm pha
 vỏn vẹn
 cận đại
 quy tụ
@@ -19354,7 +19226,6 @@ một công đôi việc
 chằm chặp
 hỗn hào
 mạo nhận
-quàng quạc
 trùm chăn
 giày xéo
 đòn tay
@@ -19510,54 +19381,39 @@ rim
 nót
 đon
 dõng
-giờn
 nhảu
 xúm
 bứng
 lứt
 bợt
-nghí
 rượi
 soong
-díp
-ọi
 rở
 rưng
 mèng
-đún
 nì
 sồng
 lòm
 vọ
 tòm
 nhướng
-ngàu
 xẩm
-giú
 róng
 xếch
 kẻng
 ngoác
-nhắp
 tém
 ươn
 òi
 lườn
-giằn
 ngoải
-nhần
 cẫn
-hỗng
 toản
-dướng
 ngót
 rù
 tỉm
-trổng
-nghẹo
 xùi
 xờ
-chiếp
 chím
 liệp
 điệm
@@ -19569,7 +19425,6 @@ lũi
 mão
 trầu
 khắng
-toong
 thoắng
 tầy
 gạt gẫm
@@ -19664,7 +19519,6 @@ máu khô
 điểm báo
 điện toán
 ngã lòng
-vọp bẻ
 đóng đô
 dựng tóc gáy
 bách thanh
@@ -19693,11 +19547,9 @@ lệnh lang
 tự tư tự lợi
 vô thanh
 thợ nề
-tòn ten
 vòm trời
 màn bạc
 tốt tiếng
-bù loong
 đá quả bóng
 hèn yếu
 gương sáng
@@ -19797,7 +19649,6 @@ quân bình
 gà sao
 thực hư
 áo cánh
-xàm xỡ
 nói lái
 đỏ ngầu
 sâu lắng
@@ -19889,7 +19740,6 @@ chế phẩm
 thọ giáo
 thất phu
 chất kết dính
-nhảy cỡn
 cầm cập
 nói khéo
 đô úy
@@ -19993,7 +19843,6 @@ huyết chiến
 nhảy chân sáo
 sẽ sàng
 dép lê
-xoàng xĩnh
 học thuật
 so đo
 khai khoáng

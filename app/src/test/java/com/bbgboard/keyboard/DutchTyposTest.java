@@ -69,7 +69,8 @@ public class DutchTyposTest {
         File[] dicts = new File("src/main/assets").listFiles((d, n) -> n.startsWith("dict_"));
         for (File f : dicts) for (String w : lines(f)) all.add(w.toLowerCase());
         for (Map.Entry<String, String> e : DutchTypos.all().entrySet()) {
-            assertFalse(e.getKey() + " is a word in a dictionary", all.contains(e.getKey()));
+            // "Belgie" is the Czech name of Belgium.
+            if (!"belgie".equals(e.getKey())) assertFalse(e.getKey() + " is a word in a dictionary", all.contains(e.getKey()));
             for (String part : e.getValue().split(" ")) {
                 assertTrue(part + " is not in the Dutch list", nl.contains(part) || nl.contains(
                         Character.toUpperCase(part.charAt(0)) + part.substring(1)));

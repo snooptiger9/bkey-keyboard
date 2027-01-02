@@ -6498,6 +6498,7 @@ feladom
 keresed
 eredetű
 pisztolyt
+Bulgária
 minimális
 ügyét
 termékek
@@ -6898,6 +6899,7 @@ esnek
 vitát
 öcsi
 munkatársa
+Belgrád
 reggelit
 tényt
 szálloda
@@ -7052,7 +7054,6 @@ alakulnak
 britek
 bál
 jövőbe
-miattad
 meztelenül
 lakó
 érzések
@@ -7698,6 +7699,7 @@ fájl
 szállás
 formáját
 ördögi
+Malajzia
 táblát
 párhuzamos
 rendezvény
@@ -8098,6 +8100,8 @@ szedjük
 helyszíne
 átadta
 partnere
+Monaco
+Izland
 megvette
 legbelül
 ajándéka
@@ -8898,6 +8902,7 @@ pókember
 tevékenységet
 felébred
 államtitkár
+Chile
 hiányában
 rokon
 lehetőséged
@@ -9698,6 +9703,11 @@ válunk
 házzal
 illatát
 portugál
+Marokkó
+Tokió
+Afganisztán
+Kuba
+Kijev
 közepébe
 jelezte
 elmélete
@@ -10279,7 +10289,6 @@ gyász
 hegyre
 háborúnak
 prémium
-tévedsz
 merénylet
 nevetek
 sarki
@@ -11207,7 +11216,6 @@ hajtani
 erősebbek
 úszik
 túléli
-nyugton
 sztárok
 szobák
 vándor
@@ -11232,7 +11240,6 @@ mókus
 verték
 fentről
 inspiráló
-mondhatnék
 fülébe
 verziót
 kritikát
@@ -11525,7 +11532,6 @@ rúgni
 tulajdonságai
 elfogadják
 kőkemény
-öné
 fekszel
 lezárni
 dobok
@@ -11712,7 +11718,6 @@ jeget
 vízesés
 változatosság
 műsorában
-apámnak
 molekuláris
 község
 elvégezte
@@ -12125,7 +12130,6 @@ kötnek
 összeállt
 figyelmem
 bukkan
-szerencséd
 tulajdonosok
 maradványait
 italok
@@ -12359,7 +12363,6 @@ kivette
 eldöntötte
 elviszik
 őrt
-italra
 rendőrséggel
 szájából
 zombik
@@ -12498,6 +12501,7 @@ ajánlok
 hajamat
 gondoltok
 elvett
+Jeruzsálem
 díjra
 összefügg
 megszületik
@@ -13002,7 +13006,6 @@ rak
 mezőt
 szentély
 fogai
-lefeküdni
 közületek
 ütemben
 kicsinek
@@ -14098,6 +14101,7 @@ legjobbja
 videóra
 kattints
 rendszernek
+Bukarest
 bolgár
 dallam
 erősödik
@@ -14388,7 +14392,6 @@ mérgezett
 szereplője
 vallomását
 felmegy
-önről
 beszédes
 ellenzi
 különbséggel
@@ -14546,7 +14549,6 @@ kifogást
 ceremónia
 hazám
 hallható
-visszajönni
 találmány
 kinéz
 puma
@@ -14679,7 +14681,6 @@ tetejét
 védje
 lep
 vízvezeték
-segítenie
 csapathoz
 látomás
 tartóztatták
@@ -15064,7 +15065,6 @@ nyakunkon
 elolvasta
 készítésű
 költött
-beszélnie
 bizonytalanság
 lélegzetelállító
 küldjék
@@ -15078,7 +15078,6 @@ vezetését
 álca
 szilikon
 elénk
-üljünk
 káoszt
 nemmel
 igazgatóhelyettes
@@ -15196,7 +15195,6 @@ testvérei
 lezárás
 gyümölcsök
 kockás
-gondod
 hangyák
 tulajdonát
 lámpákat
@@ -15298,6 +15296,8 @@ kerékpáros
 felszáll
 mágiát
 próbálkozni
+Guinea
+Ciprus
 hasra
 fordulóban
 spanyolok
@@ -15314,7 +15314,6 @@ hölgyeket
 gombok
 leggyönyörűbb
 baljós
-súgja
 festés
 felügyeli
 fegyvertelen
@@ -15478,7 +15477,6 @@ csapos
 megjegyezte
 bérelte
 feltételezi
-kinyitom
 kapukat
 betűt
 vágj
@@ -15655,7 +15653,6 @@ atombomba
 kollekció
 fotózni
 bántak
-mindkettőnk
 megtelt
 gyalázatos
 közösségek
@@ -15724,7 +15721,6 @@ ugyanarról
 fényre
 vízhez
 létra
-bámul
 anyánk
 szolgálata
 csontváz
@@ -15764,7 +15760,6 @@ településen
 tehenek
 úszott
 megtalálása
-észhez
 érintés
 megszökik
 megszereztük
@@ -15938,7 +15933,6 @@ elküldték
 tapasztaltam
 kombinációja
 komment
-irántam
 nyerhetsz
 gumit
 húzom
@@ -16008,7 +16002,6 @@ felséges
 mászik
 választásokat
 hullámokat
-merj
 lágyan
 felkavaró
 fontosságát
@@ -16098,6 +16091,7 @@ kivárni
 felület
 magatok
 jövőbeni
+Pakisztán
 felejtsék
 marsi
 lehetnének
@@ -16207,7 +16201,6 @@ agyamat
 magazint
 mélyére
 építettem
-higgyék
 rendelj
 rátaláltam
 válaszra
@@ -16299,7 +16292,6 @@ honlapja
 kikapcsolódás
 szomorúan
 kódját
-idődet
 elítéltek
 élvezik
 merényletet
@@ -16330,7 +16322,6 @@ koalíció
 katasztrófát
 megkérni
 kezelési
-töröld
 technikával
 egyeznek
 kellően
@@ -16399,7 +16390,6 @@ elkövetkezendő
 értse
 focista
 epres
-fontosat
 meghallottam
 pelenka
 reggelen
@@ -16445,12 +16435,10 @@ károsodás
 beszámolója
 professzora
 részletekkel
-hagyná
 válaszolnak
 kiszáll
 motorokat
 rettegés
-hagyok
 költöztem
 rögzíteni
 korunkban
@@ -16660,7 +16648,6 @@ mezőgazdaság
 múltból
 célszerű
 elvégzése
-kocsihoz
 környezetében
 gabona
 csel
@@ -16713,7 +16700,6 @@ bányász
 keltek
 bírák
 jellemzői
-imádkoztam
 egyikben
 mennyiséget
 fodor
@@ -16725,7 +16711,6 @@ szexre
 megígéri
 nyúltam
 alkalmazza
-viselem
 ellenfelek
 bevásárlóközpont
 valót
@@ -16794,7 +16779,6 @@ művét
 apránként
 kérdőre
 eljövendő
-leveszem
 ikon
 haditengerészeti
 légkondi
@@ -16973,7 +16957,6 @@ munkái
 dalom
 odaadja
 felhozni
-öltönyt
 ragasztó
 többségük
 elgondolkodtam
@@ -16995,7 +16978,6 @@ lenyűgözött
 látogass
 kamerája
 helyemre
-fánkot
 dolgozza
 felelőssé
 dobozokat
@@ -17298,6 +17280,8 @@ elfogta
 gondolatát
 mostoha
 könyvről
+Thaiföld
+Luxemburg
 fenntartott
 törődni
 mozikban
@@ -17345,7 +17329,6 @@ hozzáférhető
 örökségét
 futamon
 csörög
-akarj
 hétkor
 házánál
 hirdetések
@@ -17365,7 +17348,6 @@ sétálunk
 polip
 vészhelyzeti
 egyetértenek
-csinálnia
 elfogad
 jellege
 erdőn
@@ -17400,7 +17382,6 @@ bekezdés
 gyűjtöttek
 ünnepélyesen
 lakások
-szépfiú
 tüze
 meggondolja
 ilyesmiről
@@ -17607,7 +17588,6 @@ lógnak
 kőbe
 mindörökre
 munkáit
-vigyenek
 egyenruhában
 erőfeszítést
 viccnek
@@ -17654,7 +17634,6 @@ legelején
 országát
 választottuk
 hasát
-szerezzük
 szállodai
 megemlítette
 országra
@@ -17698,6 +17677,7 @@ szurkoló
 érdemelnek
 igennel
 fedezett
+Argentína
 humora
 lemeze
 elhagyjuk
@@ -17820,7 +17800,6 @@ régebb
 múltunk
 bandita
 megismeri
-egészről
 fészket
 ragadni
 udvarán
@@ -17912,7 +17891,6 @@ lehettünk
 államfő
 utazol
 átadják
-őröket
 kerekasztal
 fizetned
 kalandra
@@ -17950,7 +17928,6 @@ kikkel
 égetni
 hiányzom
 láthassa
-golyóálló
 mostam
 fizetését
 környezetvédelem
@@ -17973,7 +17950,6 @@ reményben
 megosztja
 rontott
 irodalmat
-átjött
 megrázta
 karantén
 mondjunk
@@ -18073,7 +18049,6 @@ barbárok
 celeb
 bankkártya
 papnak
-alagsorban
 elterelni
 szoknyát
 szerepére
@@ -18098,8 +18073,8 @@ méltóságos
 sorában
 értékei
 érmet
+Észtország
 emelték
-haverja
 özvegye
 nyomtam
 termett
@@ -18271,7 +18246,6 @@ megegyezni
 állítható
 sertés
 dicsőséget
-kapcsolatunkat
 unalom
 tudattal
 imádnak
@@ -18279,7 +18253,6 @@ előrehaladott
 szokásosnál
 munkaidő
 közelebbi
-terápiára
 igazolványt
 ártatlannak
 válla
@@ -18440,7 +18413,6 @@ változatban
 múmia
 műszerek
 képlet
-üzletnek
 kiütötte
 kívánságát
 spagetti
@@ -18530,7 +18502,6 @@ indokolatlan
 harcost
 üzletét
 vehetünk
-repülőre
 fogadjon
 elhozni
 pihenek
@@ -18646,7 +18617,6 @@ válási
 ajkak
 korlátolt
 kanyarban
-különlegeset
 tervének
 biztosabb
 épületen
@@ -18673,7 +18643,6 @@ otthagyja
 ígér
 pénzen
 lakóit
-rongy
 munkásokat
 kezelnek
 reménykedem
@@ -18730,7 +18699,6 @@ hatásköre
 osztályos
 kontrollálni
 távollétében
-farmot
 lencse
 kötelezettség
 analízis
@@ -18749,7 +18717,6 @@ falusiak
 kertje
 repedés
 kellékek
-kilences
 bőrönd
 igazolják
 képességeket
@@ -18831,7 +18798,6 @@ elvágta
 logisztikai
 széllel
 megcsalt
-mentség
 szerviz
 dimenzió
 megragadni
@@ -19000,7 +18966,6 @@ külvilág
 fizetése
 tehenet
 tragédiát
-szállítmányt
 malom
 táskák
 hamvait
@@ -19076,13 +19041,11 @@ megelőzi
 fizették
 fogyasztása
 napomat
-felfordulás
 vesztették
 ölelni
 ellátásra
 öltözik
 azonosított
-háromkor
 programozás
 határai
 hazáig
@@ -19120,7 +19083,6 @@ elméjét
 csónakban
 ablakból
 legszörnyűbb
-elkap
 alattunk
 lime
 elejéről
@@ -19128,7 +19090,6 @@ tanácsban
 barátaik
 térünk
 dedikált
-kedvesebb
 torz
 visszautasítja
 szintjére
@@ -19169,7 +19130,6 @@ meggyőződése
 időmérő
 találkozzanak
 táncoltunk
-leülök
 ismételje
 csapadék
 integrált
@@ -19190,7 +19150,6 @@ amelyekre
 váljanak
 játszották
 helyezzék
-nővért
 manipulálni
 bármerre
 megítélése
@@ -19203,7 +19162,6 @@ tartóztattak
 érzékeli
 nyugatról
 építőipari
-egyezés
 késztet
 hírnök
 lakoma
@@ -19238,7 +19196,6 @@ rázni
 hagyományokat
 vírusok
 felmenni
-meghallgatást
 szubjektív
 elnyomás
 tőzsdén
@@ -19249,7 +19206,6 @@ eltemették
 gyermeki
 képezték
 fenekét
-kezdjék
 keresésére
 szívük
 csomagban
@@ -19298,6 +19254,9 @@ irónia
 megcsúszott
 megtartjuk
 türelmét
+Málta
+Panama
+Kolumbia
 gondokat
 érződik
 ágyút
@@ -19368,7 +19327,6 @@ vadászott
 rohamosan
 dia
 fiúról
-csatlakoztam
 fertőzöttek
 feneked
 ingem
@@ -19400,7 +19358,6 @@ plébánia
 szenzorok
 rusnya
 méternél
-futunk
 koncertek
 találkozhat
 ásott
@@ -19425,7 +19382,6 @@ működteti
 menyasszonyt
 kicsinyes
 olimpikon
-döntsd
 megbecsült
 apjához
 visszatérhet
@@ -19605,7 +19561,6 @@ termékei
 tizenkilenc
 antibiotikum
 leírva
-barátra
 ismétlés
 kapás
 meggyőzött
@@ -19655,7 +19610,6 @@ színpadot
 napjait
 bérlet
 felújítása
-balek
 felkelő
 egymásért
 rangot
@@ -19790,7 +19744,6 @@ borsó
 erősített
 aljára
 bejut
-hited
 lóerős
 többivel
 okuk
@@ -19889,7 +19842,6 @@ törő
 reménnyel
 sorsra
 angyalt
-pardon
 letölthető
 megtévesztő
 időkből
@@ -19929,7 +19881,6 @@ magukba
 kivesszük
 könyvei
 kinéztem
-egészhez
 veszedelmes
 kevesek
 tabu
@@ -19957,7 +19908,6 @@ szerződéseket
 veréb
 elolvassa
 ittak
-elmondhatja
 erkölcsös
 diplomás
 bolygója
@@ -19981,7 +19931,6 @@ beleegyezése
 halálozási
 magabiztosan
 hosszúak
-öntelt
 megérzi
 ösvényt
 feltörték
@@ -19998,3 +19947,54 @@ részhez
 irányításával
 teve
 figyelme
+Bahrein
+Litvánia
+Peru
+Salvador
+Athén
+Lettország
+Szingapúr
+Venezuela
+Indonézia
+Montenegró
+Albánia
+Algéria
+Szöul
+Amszterdam
+Haiti
+Kairó
+Mali
+Kenya
+Zágráb
+Kazahsztán
+Moldova
+Líbia
+Madagaszkár
+Grúzia
+Jamaica
+Tunézia
+Vietnám
+Bolívia
+Hongkong
+Uruguay
+Azerbajdzsán
+Nigéria
+Tajvan
+Koszovó
+Kambodzsa
+Libanon
+Szudán
+Jordánia
+Havanna
+Belize
+Liechtenstein
+Katar
+Dominika
+Palesztina
+Szófia
+Andorra
+Ecuador
+Guatemala
+Mongólia
+Koppenhága
+Uganda

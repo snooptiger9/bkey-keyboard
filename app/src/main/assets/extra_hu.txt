@@ -18048,7 +18048,6 @@ mumbai
 hari
 falcon
 maxi
-panama
 petit
 roller
 idol
@@ -18107,13 +18106,11 @@ barba
 kongó
 charleston
 levente
-mali
 európán
 centerben
 koránt
 genezis
 tapsi
-ciprus
 dara
 proxy
 beagle
@@ -18126,7 +18123,6 @@ zeppelin
 jónás
 bori
 moll
-havanna
 opus
 tahiti
 curie
@@ -18166,7 +18162,6 @@ oki
 merlot
 hertz
 pataki
-szófia
 káli
 leander
 popper
@@ -18331,7 +18326,6 @@ pin
 jer
 fos
 fin
-haiti
 log
 khm
 biz
@@ -18748,7 +18742,6 @@ gabi
 mercy
 virginiában
 pál
-pakisztán
 taylort
 nickkel
 adolf
@@ -18778,7 +18771,6 @@ pennsylvania
 stokes
 lexi
 laurát
-tokió
 hitlert
 johanna
 niki
@@ -18841,7 +18833,6 @@ kínát
 sayid
 herrmann
 illinois
-afganisztán
 kevinnel
 hamlet
 mira
@@ -18874,7 +18865,6 @@ szíriában
 roth
 vasquez
 thomast
-kuba
 emmával
 istván
 rómából
@@ -18890,7 +18880,6 @@ manchester
 roberta
 zoltán
 morse
-salvador
 mayer
 alzheimer
 jamesnek
@@ -18970,7 +18959,6 @@ rainer
 houstonban
 dániában
 lima
-szöul
 alabama
 augustus
 klaust
@@ -19003,7 +18991,6 @@ firenze
 medina
 jimmynek
 taylorral
-jeruzsálem
 lindát
 marsot
 kolumbusz
@@ -19062,7 +19049,6 @@ brazíliába
 évát
 pennsylvaniában
 csipkerózsika
-kolumbia
 berta
 ferrarit
 simonnal
@@ -19075,7 +19061,6 @@ horton
 field
 teri
 velencébe
-amszterdam
 georgiában
 haas
 hauser
@@ -19125,7 +19110,6 @@ taylornak
 máté
 vlagyimir
 nobel
-vietnám
 kansasben
 microsoft
 pekingben
@@ -19239,7 +19223,6 @@ sanghajban
 kínának
 ginát
 timesban
-argentína
 ulrich
 beatrix
 vietnámba
@@ -19247,7 +19230,6 @@ fontaine
 koppenhágában
 hampshire
 gruber
-peru
 mihail
 alexandria
 lau
@@ -19307,7 +19289,6 @@ leone
 zsuzsanna
 volvo
 leónak
-kenya
 marika
 leóval
 venezuelában
@@ -19348,7 +19329,6 @@ himalája
 brandi
 jemenben
 disneyland
-izland
 frey
 lindának
 hirsch
@@ -19405,7 +19385,6 @@ aida
 guinness
 hartmann
 barcelona
-chile
 boeing
 barbarát
 williamnek
@@ -19492,7 +19471,6 @@ héra
 frankfurtban
 starknak
 tomhoz
-jamaica
 izlandra
 argentínába
 portugáliában
@@ -19522,7 +19500,6 @@ michaelről
 disneylandben
 kolumbiából
 trója
-thaiföld
 jenniferrel
 vermontba
 mozartot
@@ -19553,7 +19530,6 @@ szomáliában
 wilsonnak
 péternek
 alexandriában
-athén
 isztambulba
 millernek
 júliát
@@ -19583,7 +19559,6 @@ teheránban
 jézusra
 yorktól
 massachusettsben
-monaco
 dániába
 jézusban
 ré
@@ -19666,7 +19641,6 @@ racine
 sámson
 intel
 ft
-szingapúr
 hindenburg
 koch
 liverpoolban
@@ -19727,7 +19701,6 @@ schrödinger
 bagdadba
 líbiában
 damaszkuszban
-palesztina
 twittert
 clevelandbe
 gerda
@@ -19761,7 +19734,6 @@ paz
 chevrolet
 németországgal
 németországnak
-marokkó
 tibet
 verona
 vietnámból
@@ -19783,7 +19755,6 @@ clemens
 mach
 washingtonnal
 floridát
-venezuela
 marshallnak
 caruso
 paulina
@@ -19841,7 +19812,6 @@ trumpnak
 coloradóba
 simpsont
 nickről
-kambodzsa
 molotov
 georgetownban
 alexre
@@ -19863,7 +19833,6 @@ guerra
 vatikánt
 rodolfo
 belgiumba
-kairó
 edinburgh
 connecticutba
 vancouverbe
@@ -19896,7 +19865,6 @@ holmest
 nevadába
 bismarck
 rómától
-líbia
 adrienne
 forddal
 proust
@@ -19958,8 +19926,6 @@ indianába
 rafaelt
 malajziában
 jordániában
-tajvan
-madagaszkár
 bejrútba
 natália
 ázsiát
@@ -19983,7 +19949,6 @@ hummer
 maryről
 kopernikusz
 fitzet
-hongkong
 hannal
 jamaicában
 oli
@@ -20009,7 +19974,6 @@ emmáról
 ottó
 benedek
 alfonz
-nigéria
 heródes
 párizstól
 bulgáriában
@@ -20065,7 +20029,6 @@ rolandot
 interpolnál
 bahamák
 európának
-indonézia
 abelt
 münchenbe
 grönlandon
@@ -20084,7 +20047,6 @@ jánost
 mónika
 colombo
 beethovent
-algéria
 reiner
 nickre
 lilla
@@ -20104,7 +20066,6 @@ nicaraguában
 londonnak
 beát
 netflixen
-bolívia
 marcóval
 dicknek
 lolának
@@ -29287,3 +29248,77 @@ testvérre
 érzetem
 meghallok
 tűzz
+miattad
+tévedsz
+fánkot
+leveszem
+nyugton
+mondhatnék
+öné
+apámnak
+szerencséd
+italra
+lefeküdni
+önről
+visszajönni
+segítenie
+beszélnie
+üljünk
+gondod
+súgja
+kinyitom
+mindkettőnk
+bámul
+észhez
+irántam
+merj
+higgyék
+idődet
+töröld
+fontosat
+hagyná
+hagyok
+kocsihoz
+imádkoztam
+viselem
+öltönyt
+akarj
+csinálnia
+szépfiú
+vigyenek
+szerezzük
+egészről
+őröket
+golyóálló
+átjött
+alagsorban
+haverja
+kapcsolatunkat
+terápiára
+üzletnek
+repülőre
+különlegeset
+rongy
+farmot
+kilences
+mentség
+szállítmányt
+felfordulás
+háromkor
+elkap
+kedvesebb
+leülök
+nővért
+egyezés
+meghallgatást
+kezdjék
+csatlakoztam
+futunk
+döntsd
+barátra
+balek
+hited
+pardon
+egészhez
+elmondhatja
+öntelt

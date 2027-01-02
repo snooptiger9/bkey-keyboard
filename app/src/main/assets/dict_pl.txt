@@ -2498,6 +2498,14 @@ zaszczyt
 ostatniego
 lesie
 okropnie
+Warszawie
+Warszawy
+Polską
+Polskę
+Ukrainy
+Ukrainie
+Syrii
+Ukraina
 Warszawa
 wakacje
 aresztowany
@@ -2898,6 +2906,8 @@ zapraszam
 pokaz
 służby
 czerwone
+Węgry
+Hiszpania
 takimi
 poniedziałek
 zwierząt
@@ -3074,7 +3084,6 @@ miejscem
 powiedziałbym
 zechce
 zapewniam
-szeryfie
 tekst
 następna
 ślad
@@ -3298,6 +3307,10 @@ typ
 choroby
 poradzisz
 obóz
+Tokio
+Brukseli
+Rosją
+Portugalii
 zaskoczony
 ukrywa
 dało
@@ -3644,7 +3657,6 @@ trzeciej
 ostatecznie
 wspaniałą
 ziemią
-draniu
 oddzwonię
 gorące
 morze
@@ -3698,6 +3710,13 @@ wchodź
 zabicie
 kazałem
 powiedziano
+Chile
+Serbii
+Białoruś
+Australia
+Indie
+Belgii
+Danii
 przyjęciu
 wrogiem
 nadzieja
@@ -4098,8 +4117,10 @@ jadą
 zwolniony
 data
 uczynić
+Holandia
+Peru
+Szwecja
 ochoty
-komandorze
 mięsa
 emocje
 pomogła
@@ -4498,6 +4519,11 @@ rozmawiałaś
 wracają
 krótkie
 wszelki
+Austrii
+Grecja
+Turcja
+Izraelu
+Rumunii
 prochy
 pilot
 pocałuj
@@ -4602,7 +4628,6 @@ kolejnym
 stały
 podłogę
 kryzys
-złaź
 szczycie
 prowadzą
 pizzę
@@ -4898,6 +4923,14 @@ kolejnej
 mieszkają
 katastrofa
 terytorium
+Rosję
+Słowacji
+Kanada
+Czechy
+Argentyny
+Gruzji
+Brazylia
+Finlandii
 walcz
 ruszajcie
 starałem
@@ -5388,7 +5421,6 @@ należało
 wygrasz
 menu
 brudne
-dziecinko
 ufa
 amerykanów
 najwyżej
@@ -6051,7 +6083,6 @@ walczymy
 pozycja
 pracowałeś
 głosów
-zbliżaj
 waszyngtonie
 wieków
 bylibyśmy
@@ -6167,7 +6198,6 @@ owoce
 marne
 Indii
 gazetę
-sprowadź
 pokazują
 odejdziesz
 szukaliśmy
@@ -6498,6 +6528,13 @@ właściwym
 przypominasz
 dzisiejszych
 drewna
+Ukrainę
+Wenezueli
+Iran
+Słowacja
+Bułgarii
+Islandii
+Madryt
 żołądek
 życzy
 włamał
@@ -6619,12 +6656,10 @@ ogniu
 włos
 faktu
 braciszku
-gliniarzy
 złożył
 spędziłam
 trafiła
 pomyślą
-wynoście
 staruszku
 zachodzie
 mięśnie
@@ -6751,7 +6786,6 @@ małpy
 dolary
 głupich
 dystans
-wezwę
 ciekaw
 dowiedzieli
 monsieur
@@ -6794,8 +6828,6 @@ listu
 wpuścić
 prócz
 sprawdził
-stójcie
-komendancie
 opuści
 żartuj
 pozbądź
@@ -6860,7 +6892,6 @@ ręcznik
 budowy
 opowiada
 kupi
-przyniosłeś
 spóźniony
 gatunku
 ogłosić
@@ -6898,6 +6929,17 @@ utrzymuje
 placu
 sweter
 stosunki
+Portugalia
+Gwinei
+Irlandia
+Norwegia
+Szwajcaria
+Chorwacji
+Indonezji
+Dominika
+Iranu
+Litwie
+Palestyny
 mężowi
 zostawmy
 kierownik
@@ -6947,7 +6989,6 @@ chłopakami
 noszą
 gwarantuję
 upadł
-zastrzelę
 przybędzie
 sprawdzałem
 nieszczęście
@@ -7408,7 +7449,6 @@ sztuce
 daty
 materiałów
 kliniki
-dopilnuję
 spłacić
 ćwiczeń
 zębami
@@ -7483,7 +7523,6 @@ wybrali
 przewodniczący
 ostrze
 Australii
-senatorze
 zapomnijmy
 par
 działu
@@ -7548,7 +7587,6 @@ granicą
 graczy
 krowa
 zrozumiałaś
-przyjechałaś
 rozmawialiście
 zgubiłeś
 rowerze
@@ -7583,7 +7621,6 @@ piąty
 zabrzmiało
 porwać
 raporcie
-pospieszcie
 zrzucić
 wygodne
 ósmej
@@ -7684,7 +7721,6 @@ odbierasz
 porucznika
 zdobądź
 nieprzytomny
-wydostaniemy
 błędem
 sędzio
 aktorką
@@ -7708,7 +7744,6 @@ napraw
 lordzie
 baba
 opcja
-odsuńcie
 synowie
 odesłać
 lokal
@@ -7778,7 +7813,6 @@ ziom
 klątwa
 koszulki
 pięknym
-zadzwoniłaś
 podejrzenia
 przejmuję
 pomieszczeniu
@@ -7820,7 +7854,6 @@ językiem
 stracili
 operacje
 kredyt
-odpręż
 stopniu
 publiczne
 zwiększyć
@@ -7927,7 +7960,6 @@ przeniósł
 miasteczka
 uznał
 komisarzu
-siadajcie
 módl
 posiadłość
 przywiózł
@@ -8098,6 +8130,19 @@ kwietnia
 bliskich
 ryj
 narodzin
+Rumunia
+Egipt
+Chorwacja
+Armenii
+Kuby
+Iranie
+Nepalu
+Finlandia
+Litwa
+Konga
+Argentyna
+Argentynie
+Litwy
 ożenił
 mroku
 okłamywać
@@ -8155,7 +8200,6 @@ wojowników
 samochodowy
 reakcję
 ujdzie
-zjeżdżaj
 skrzynki
 bawiliśmy
 opony
@@ -8731,7 +8775,6 @@ wejściem
 wyśle
 wsiąść
 żadną
-paniusiu
 zepsuty
 wypada
 zarabiam
@@ -8783,7 +8826,6 @@ mężu
 omal
 dżentelmen
 skoncentrować
-pozwoliłaś
 imion
 sierpnia
 zapis
@@ -8898,6 +8940,21 @@ piątkę
 cmentarzu
 otóż
 dotarła
+Belgia
+Warszawę
+Austria
+Bułgaria
+Katar
+Warszawą
+Praga
+Francją
+Kazachstanu
+Kijów
+Francję
+Syria
+Watykan
+Algierii
+Nigerii
 pracujecie
 muzyką
 gliniarza
@@ -9041,7 +9098,6 @@ zdesperowany
 księżniczki
 przysłała
 detektywi
-sprowadzę
 style
 samodzielnie
 praktyki
@@ -9055,7 +9111,6 @@ rzekomo
 domyślić
 kursu
 postąpić
-wypuśćcie
 przeznaczone
 idiotów
 ech
@@ -9098,7 +9153,6 @@ szczęściem
 odmiany
 wyszły
 piątka
-zabiliśmy
 autopsji
 wrzuć
 nauczyłaś
@@ -9256,7 +9310,6 @@ budowę
 zatrzymałem
 traktował
 hrabia
-zaprowadzę
 damą
 nazwałem
 chwilach
@@ -9275,7 +9328,6 @@ zniszczyła
 uciekam
 przysłali
 zwolniona
-kapujesz
 przygotowane
 wąsy
 gwałtu
@@ -9361,7 +9413,6 @@ kochaliśmy
 zabijał
 kiepskie
 uśmiecha
-przyprowadziłeś
 atakiem
 podzielimy
 wesela
@@ -9662,7 +9713,6 @@ równa
 dziwną
 czułaś
 niszczyć
-spłukany
 podatków
 utrzyma
 sprawdzają
@@ -9672,7 +9722,6 @@ stanowisku
 oddamy
 bierzmy
 chłopcami
-dorwiemy
 wypił
 przywiozłem
 urodzi
@@ -9698,6 +9747,7 @@ podróże
 yorku
 student
 straże
+Mołdawii
 wybierzesz
 porwana
 zamknięcie
@@ -9759,7 +9809,6 @@ wierzycie
 lwa
 amerykańska
 pokazałem
-zawołam
 ścieżką
 pieśń
 zdecydowałeś
@@ -9909,7 +9958,6 @@ przybywa
 upadła
 wioskę
 wyjazdem
-przybyłeś
 przywieźć
 godne
 bunt
@@ -10003,7 +10051,6 @@ szefowa
 wrócicie
 najważniejszą
 kumam
-rządzisz
 godność
 wadze
 śpiewał
@@ -10058,7 +10105,6 @@ ptaszek
 umiejętność
 podobieństwo
 zabici
-strzelajcie
 szybkiego
 telegram
 kotów
@@ -10098,6 +10144,7 @@ dostawa
 dachem
 zawiodę
 pragną
+Hongkongu
 zamierzał
 konsekwencji
 obecnej
@@ -10175,7 +10222,6 @@ ulgę
 zapisane
 umyj
 cenie
-pośpieszcie
 łodzie
 widokiem
 rozkład
@@ -10183,7 +10229,6 @@ zawrzeć
 znanym
 haju
 agresywny
-spluwę
 zawiódł
 przygotowanie
 lądowanie
@@ -10316,7 +10361,6 @@ prywatną
 oparciu
 spieszy
 spalony
-palantem
 szczere
 przeczytał
 przyczyn
@@ -10326,7 +10370,6 @@ zaczynając
 dawne
 ustawione
 zatoki
-aresztuję
 cierpliwy
 rozmawiacie
 obudziła
@@ -10385,7 +10428,6 @@ biurem
 wierzyłam
 Chrystus
 kocie
-przyprowadziłem
 bielizny
 faza
 napięcia
@@ -10412,7 +10454,6 @@ fryzura
 słoneczny
 rozwodzie
 rzucam
-utknęliśmy
 jeziorze
 homo
 systemem
@@ -10433,7 +10474,6 @@ nocnym
 posiedzieć
 obrońca
 silnym
-dopilnuj
 wyborem
 wyjaśnijmy
 długim
@@ -10498,6 +10538,8 @@ drobnych
 okupu
 ostrzeżenia
 trzeźwy
+Tunezji
+Watykanu
 tysiąca
 obowiązku
 negocjacji
@@ -10521,7 +10563,6 @@ zmniejszyć
 maszyną
 szeregu
 niewielkie
-admirale
 przeszłam
 ciężarem
 wypijmy
@@ -10542,7 +10583,6 @@ bywało
 rachunków
 baczność
 patrzyłam
-zabawimy
 kancelarii
 ugryzł
 rozpada
@@ -10584,7 +10624,6 @@ tatusiem
 rozsądne
 pierś
 zrujnować
-zdejmuj
 pomylił
 kazałaś
 szufladzie
@@ -10639,7 +10678,6 @@ przeprosin
 obejrzymy
 asystenta
 kochankiem
-powstrzymamy
 wzgórzu
 wyjątek
 mózgi
@@ -10721,7 +10759,6 @@ poda
 doskonałym
 samotnym
 ambasady
-opuściłeś
 sprawcy
 przeciek
 nada
@@ -10808,7 +10845,6 @@ tańczę
 zamknęła
 wymyśliłeś
 federalny
-kapralu
 rani
 uczuciach
 bliskim
@@ -10855,7 +10891,6 @@ zwróci
 ryżu
 sędziów
 wyższe
-zastrzelisz
 miękkie
 kabel
 rozwija
@@ -10898,6 +10933,13 @@ zieloną
 podają
 narażać
 przepadł
+Haiti
+Boliwii
+Etiopii
+Libii
+Ukrainą
+Serbia
+Malezji
 kosztował
 potraficie
 ogarnąć
@@ -10917,11 +10959,9 @@ wystawił
 przeszkód
 chirurga
 cholerstwo
-krwawisz
 kłótnia
 zaoferowania
 pisz
-kapuję
 monitoringu
 obserwuję
 zdolni
@@ -10938,7 +10978,6 @@ obecnych
 polecam
 Niemców
 pułapce
-palancie
 fizyczne
 dopasować
 ćwierć
@@ -11141,7 +11180,6 @@ czekałeś
 gotówka
 łatwizna
 użyto
-zaczekamy
 młodo
 benzyny
 rzędzie
@@ -11204,7 +11242,6 @@ czyżbyś
 odwdzięczyć
 podejrzani
 silniejsze
-powstrzymaj
 grosz
 szkód
 samolubny
@@ -11370,7 +11407,6 @@ zdołał
 odwyk
 śmiertelny
 mogłybyśmy
-spocznij
 zdążył
 wiadomością
 stworzone
@@ -11383,7 +11419,6 @@ ciężkim
 artykuły
 reguł
 skontaktuj
-dowodzę
 płyniemy
 wyciąga
 uczciwa
@@ -11423,7 +11458,6 @@ opuścili
 paznokci
 bójki
 niezłym
-zaprowadź
 przejechał
 piorun
 ukarany
@@ -11546,7 +11580,6 @@ bliznę
 wstąpić
 dostawę
 widziana
-wyjdźmy
 świąteczne
 Kanadzie
 majtek
@@ -11558,7 +11591,6 @@ tworząc
 przyjęli
 brzmieć
 oświadczył
-powstrzymasz
 przekonam
 grafik
 stroje
@@ -11665,7 +11697,6 @@ nadajesz
 porwano
 skarby
 pakt
-glinami
 hasła
 rosyjski
 przerywać
@@ -11698,6 +11729,11 @@ liderem
 szwy
 pseudonim
 zdrowego
+Urugwaju
+Kolumbia
+Seulu
+Kenii
+Palestynie
 jakakolwiek
 jadłaś
 autostrady
@@ -11790,7 +11826,6 @@ realne
 proponuje
 przystani
 najbliższy
-pobierzemy
 czuły
 lokalu
 maszyn
@@ -11853,7 +11888,6 @@ przechodził
 seria
 świętą
 opowiadała
-gliniarzem
 sanktuarium
 zwane
 zwrotu
@@ -11930,12 +11964,10 @@ producentem
 podaję
 czwartym
 pocałunku
-walczyłeś
 zachowuję
 obsesja
 kotem
 ira
-powiadomię
 mrówki
 karą
 przyjaciółce
@@ -11963,7 +11995,6 @@ nadchodzę
 gitarę
 zrelaksuj
 porozmawia
-diaska
 mocz
 odpowiedziałeś
 popularna
@@ -11984,7 +12015,6 @@ rysunki
 pistoletem
 miękki
 zdzira
-draniem
 norma
 rycerz
 barem
@@ -12098,6 +12128,9 @@ przypomniał
 liczymy
 gimnazjum
 partnerka
+Wenezuela
+Kongu
+Gwatemali
 ruchem
 prezesa
 wyłączył
@@ -12115,14 +12148,12 @@ zwycięzcy
 przewodnik
 uczuciem
 uczyła
-polecaj
 słodziutka
 informator
 przysięga
 kiblu
 stracone
 przemysł
-pobraliśmy
 dżentelmenem
 rozmiarów
 czyn
@@ -12193,7 +12224,6 @@ niebezpieczni
 dekady
 wyzwaniem
 brałam
-wycofaj
 elektryczny
 bezpiecznego
 potrzebowałeś
@@ -12255,7 +12285,6 @@ sądził
 osioł
 padło
 ogromnym
-dowiedzmy
 sumieniu
 anonimowy
 ośrodka
@@ -12272,7 +12301,6 @@ kosmicznej
 istniała
 politycznych
 świetnego
-usiądźmy
 puchar
 uświadomiłem
 nadają
@@ -12368,7 +12396,6 @@ spięty
 mafia
 monet
 światy
-pomówmy
 gruncie
 potrzeb
 czystym
@@ -12397,7 +12424,6 @@ bronisz
 zbliżenie
 zebrał
 kłamałeś
-kowboju
 uboczne
 zdrowych
 sprzedawcą
@@ -12406,7 +12432,6 @@ diamentów
 spędziłeś
 przeciwnikiem
 dureń
-opiekuj
 wyprowadził
 zgłosiła
 liścik
@@ -12471,7 +12496,6 @@ wojskowego
 biedak
 magiczna
 utalentowany
-uratuję
 zastępstwo
 kobiece
 farma
@@ -12498,6 +12522,11 @@ wpisać
 miliard
 stolika
 cholernych
+Angola
+Zimbabwe
+Estonii
+Pakistanie
+Kambodży
 poezji
 zalety
 telewizora
@@ -12506,7 +12535,6 @@ spojrzała
 stworzyła
 wspólników
 przemówić
-przystojniaku
 właściciele
 bogactwa
 romantycznie
@@ -12551,7 +12579,6 @@ nagrywać
 żeni
 zmuszeni
 nastolatka
-wielkoludzie
 używali
 grozić
 skorzystam
@@ -12588,7 +12615,6 @@ radzą
 złożone
 sprawdzisz
 zadałem
-najście
 interesującego
 przeżycia
 terrorystą
@@ -12708,7 +12734,6 @@ wykończony
 wyprowadź
 etat
 przeżyli
-chwilunia
 amerykańską
 otacza
 fotelu
@@ -12727,7 +12752,6 @@ ewolucji
 zablokowane
 występować
 wieje
-wykorzystałeś
 słoń
 północna
 przedstawieniu
@@ -12773,7 +12797,6 @@ zabrało
 odeszły
 spisku
 biżuterii
-sprowadziłeś
 zamówię
 przerażająca
 worki
@@ -12898,6 +12921,11 @@ tablicę
 sprowadzi
 przyjazd
 gapi
+Maroko
+Kongo
+Budapeszt
+Bruksela
+Maroka
 sosu
 przysiąc
 przekonałem
@@ -12928,7 +12956,6 @@ bramie
 kładź
 siłownię
 mieszkałam
-dokończymy
 grozisz
 zapomnieliśmy
 trzymałam
@@ -13117,7 +13144,6 @@ zatrudniłem
 srebra
 wypuszczę
 konfliktu
-zawróć
 wybierają
 lokalnej
 biznesmenem
@@ -13165,7 +13191,6 @@ zdecydowali
 ostateczne
 wyrównać
 sprawdzasz
-ucisz
 fantazja
 używanie
 tyczy
@@ -13256,19 +13281,16 @@ odnalazłem
 oparte
 palenia
 smoki
-osłaniaj
 przekupić
 bagażnik
 bohaterami
 pytałaś
 kombinezon
-wydostanę
 mroczny
 wzgląd
 chłodno
 kwestią
 zielonej
-uzgodniliśmy
 paszporty
 ćwiczenie
 sektora
@@ -13297,7 +13319,21 @@ obawiałem
 uszami
 nawyk
 zdezorientowany
-zabawmy
+Malta
+Wietnam
+Angoli
+Watykanie
+Mińsku
+Islandia
+Azerbejdżanu
+Izraelem
+Jordanii
+Paragwaju
+Filipiny
+Portoryko
+Madagaskaru
+Singapur
+Somalii
 opowiadanie
 dzwońcie
 upał
@@ -13586,7 +13622,6 @@ budynkiem
 liter
 finansowych
 niezwłocznie
-zastrzeliłem
 martwimy
 organizację
 uroku
@@ -13598,7 +13633,6 @@ zadawał
 schowku
 uprawiał
 pasji
-przyprowadźcie
 gracza
 czyjegoś
 gwiezdna
@@ -13687,7 +13721,6 @@ spieszę
 rabunek
 skrzynia
 pacjentami
-spisałaś
 demokracji
 siódmy
 głupot
@@ -13708,13 +13741,11 @@ obrażać
 prościej
 odłóżcie
 upadnie
-zabiłby
 pozbycie
 alei
 kibla
 samem
 komplikacje
-trzymałeś
 szpitale
 ubiegłym
 skłonności
@@ -13728,13 +13759,10 @@ poświęciłem
 heroina
 tanio
 przekonanie
-podejdźcie
-przyjechaliście
 przywódców
 leniwy
 nazwiemy
 warsztat
-zwariowałem
 znajomą
 odnaleziono
 ograniczyć
@@ -13797,9 +13825,6 @@ słuchamy
 zawiedziony
 przeczytałeś
 wyzwaniu
-skoczymy
-przyślę
-połóżcie
 cholerni
 szczegółami
 studentką
@@ -13881,7 +13906,6 @@ presję
 wzięcia
 brzemię
 pomyłki
-dostarczę
 skierować
 przenoszą
 dziewictwo
@@ -13930,7 +13954,6 @@ rundę
 wpadać
 formalnie
 zapisałem
-zmuszę
 popraw
 krzyża
 wydostanie
@@ -13976,7 +13999,6 @@ założymy
 urazić
 przeniosła
 długów
-obiecasz
 ukrywanie
 swemu
 biednej
@@ -14040,7 +14062,6 @@ położyłem
 srebro
 wystrzelić
 monetę
-postąpiłeś
 argumenty
 umarłeś
 studiu
@@ -14098,6 +14119,9 @@ strzeż
 fajnych
 plemieniu
 wykorzystujesz
+Madagaskar
+Libanu
+Madrytu
 ustalimy
 obwinia
 najmniejszego
@@ -14111,7 +14135,6 @@ pęknięcie
 antybiotyki
 zmuszona
 katastrofą
-gniewasz
 zaręczeni
 dilera
 bagażu
@@ -14122,7 +14145,6 @@ wysłane
 konkretny
 pojedynku
 kosztowała
-gubernatorze
 założenia
 odwiedzał
 żądanie
@@ -14134,7 +14156,6 @@ sedno
 podejrzanie
 powitajmy
 zgłaszam
-rzuciłaś
 fotografii
 wzorem
 sekretne
@@ -14326,7 +14347,6 @@ trapi
 wodzu
 futro
 aborcji
-wynosimy
 objąć
 wymyka
 wymagało
@@ -14406,7 +14426,6 @@ zwolni
 pocisku
 upaść
 uzbrojonych
-zgódź
 windę
 masażu
 zejdźcie
@@ -14565,7 +14584,6 @@ ziomek
 absolutną
 chronisz
 wspomnę
-zawieź
 marzeniami
 zobaczyłaś
 popiera
@@ -14599,8 +14617,6 @@ niszczysz
 sosie
 aktualna
 niewłaściwym
-przeszukaliśmy
-spluwy
 śliczną
 otoczeni
 zmieniliśmy
@@ -14614,7 +14630,6 @@ mądrzy
 budzisz
 naturalnych
 złamiesz
-wsiadajcie
 przemówił
 kontroluję
 porywacze
@@ -14672,7 +14687,6 @@ odwiedzę
 samiec
 doprowadziła
 schroniska
-dziwakiem
 dziwek
 kompas
 paradę
@@ -14716,7 +14730,6 @@ reagują
 pozbędziesz
 sprzeczne
 premierze
-przywiozłeś
 puścisz
 przeprowadza
 ciut
@@ -14740,7 +14753,6 @@ efektów
 prawniczej
 przywróci
 zadzierać
-pastorze
 przejściu
 testamentu
 napastnika
@@ -14758,7 +14770,6 @@ ucierpi
 nożnej
 teście
 chaty
-dowodzisz
 naziści
 odnajdziemy
 posłucham
@@ -14788,7 +14799,6 @@ adresem
 umówiłem
 zgon
 słuchania
-sprowadziłem
 tematy
 zawodnicy
 wnuczka
@@ -14824,7 +14834,6 @@ Rzymianie
 młodzieniec
 czaszka
 biegów
-ufałem
 fotograf
 umarło
 przyjmujesz
@@ -14898,6 +14907,11 @@ brzmią
 organizmie
 prośbą
 prawu
+Pakistan
+Afganistan
+Bangladeszu
+Pragi
+Mińska
 otoczeniu
 zakładów
 żywej
@@ -14908,7 +14922,6 @@ odrzuca
 akceptuję
 aktora
 złotego
-sprowadźcie
 literatury
 głodne
 którymś
@@ -15213,7 +15226,6 @@ konkretne
 radzimy
 wskaże
 produkuje
-zgodziłaś
 chronią
 młot
 bawełnę
@@ -15296,7 +15308,6 @@ poparcia
 podwórko
 rozluźnić
 kombinuje
-urządzimy
 kochankami
 domowego
 szesnaście
@@ -15329,7 +15340,6 @@ smutną
 wymagania
 form
 przeciwbólowe
-wezwałeś
 konferencyjnej
 zarządzania
 starając
@@ -15338,8 +15348,6 @@ całujesz
 równy
 hawajach
 zabiłbym
-zaczeka
-skrzywdziłem
 służącą
 zrozumieliśmy
 gniewem
@@ -15377,7 +15385,6 @@ laser
 wyjedź
 wynająłem
 diler
-spóźniliśmy
 odczuwasz
 zaliczkę
 porozumieć
@@ -15414,7 +15421,6 @@ remont
 chusteczkę
 uboczu
 biżuteria
-zamierzałeś
 spóźnił
 polityczny
 trawnik
@@ -15444,7 +15450,6 @@ różnie
 węzłów
 zapłaciłam
 najpiękniejsze
-ożenisz
 podejmę
 szkielet
 metafora
@@ -15456,7 +15461,6 @@ pakiet
 farbę
 ołtarza
 szanują
-zaatakujemy
 starcze
 odkryto
 porządne
@@ -15475,7 +15479,6 @@ podzielę
 podekscytowani
 próbujecie
 pobrali
-namierzyliśmy
 menadżerem
 latający
 panikować
@@ -15610,7 +15613,6 @@ ułożyło
 powitajcie
 aspirynę
 producenci
-zatańczmy
 tyka
 milczenia
 powiedziałaby
@@ -15698,6 +15700,19 @@ wyciągnąłeś
 stuknięta
 kury
 leżysz
+Tajlandia
+Kataru
+Jerozolimy
+Fidżi
+Kazachstan
+Kazachstanie
+Nikaragui
+Wilnie
+Libanie
+Maroku
+Senegalu
+Turcją
+Kosowie
 dzieł
 dorośniesz
 spytałam
@@ -15774,7 +15789,6 @@ stodoły
 kanapy
 wrzeszczeć
 chodniku
-wylatujesz
 piątą
 czeku
 maj
@@ -15786,7 +15800,6 @@ urządza
 kwaterze
 przystań
 desce
-kontynuujmy
 królewskiego
 odpadł
 filozofii
@@ -15890,7 +15903,6 @@ pobicie
 obydwa
 grzebać
 honorowy
-zwiać
 strat
 prasą
 szafa
@@ -15917,7 +15929,6 @@ lotem
 bawiłaś
 zwyczaje
 okaz
-kontynuujcie
 doktorat
 ogarnij
 zaginione
@@ -16026,7 +16037,6 @@ losem
 głęboką
 dowódcę
 dotarłeś
-rozwal
 nacięcie
 pozabijać
 zorganizował
@@ -16085,7 +16095,6 @@ przesadziłem
 gościć
 piłam
 pogrywa
-tatuśku
 zostałby
 latające
 kiełbaski
@@ -16098,6 +16107,23 @@ leżało
 wymioty
 uderzę
 rządzie
+Gruzja
+Panamie
+Sztokholmie
+Estonia
+Tanzanii
+Panama
+Kubę
+Panamy
+Albanii
+Ekwadoru
+Japonię
+Sudanu
+Kosowa
+Wilno
+Wiedeń
+Singapuru
+Sarajewie
 wypas
 krzyku
 gwiezdnych
@@ -16111,7 +16137,6 @@ entuzjazm
 niesamowitym
 traktat
 Wenecji
-przywieź
 ustawił
 psychologiem
 pracownikami
@@ -16119,7 +16144,6 @@ gonił
 śladem
 cudnie
 Afryka
-zniknąłeś
 rozpacz
 którąś
 przestaniemy
@@ -16217,7 +16241,6 @@ zawiesić
 fałszywego
 połknął
 martwiliśmy
-opuśćcie
 szpiegować
 startować
 ćpun
@@ -16266,7 +16289,6 @@ opuściłam
 karaluchy
 wykazał
 wykryć
-rozłącz
 pol
 niepokoju
 mucha
@@ -16390,7 +16412,6 @@ nić
 uzależniona
 obsługę
 krytyczny
-śledziłeś
 ogromnego
 wstałem
 ukończył
@@ -16536,7 +16557,6 @@ odebrali
 zaufał
 szczerą
 popełniliśmy
-laleczko
 oczekuj
 standardowe
 żartował
@@ -16557,7 +16577,6 @@ wkładasz
 ciemku
 oskarżeń
 niepodległości
-chronię
 przejrzyj
 sofie
 wracałem
@@ -16578,7 +16597,6 @@ znajdować
 księciu
 trik
 rządów
-obudziłaś
 komiksy
 odpowiedziałaś
 cukrem
@@ -16592,7 +16610,6 @@ obserwacją
 płazem
 zdasz
 czternaście
-ochronię
 pokonałem
 cholercia
 skazana
@@ -16692,18 +16709,15 @@ zegarki
 wyklucza
 ustawę
 kłopotliwe
-oszukałeś
 zapewnił
 protokoły
 honory
 latka
 okropnych
 kije
-fiucie
 podpalenie
 dostawca
 wychowanie
-złapcie
 oddzielić
 zignoruj
 znajdował
@@ -16748,7 +16762,6 @@ nowinę
 zbudujemy
 spektakl
 zimnego
-złościsz
 przyjazny
 spalona
 przynęta
@@ -16821,7 +16834,6 @@ grzyby
 wyprzedaży
 zmieniał
 memu
-chłopczyku
 skuteczne
 ewakuację
 przedsięwzięcie
@@ -16833,7 +16845,6 @@ medycynie
 niewolnik
 rodzajów
 odmówiłem
-kupo
 zdrową
 cierpliwa
 zwie
@@ -16887,13 +16898,10 @@ interesem
 popełniają
 przejrzałam
 nastąpić
-powąchaj
 powstrzymywać
 sparaliżowany
-wpakowałeś
 rysować
 reportaż
-przyjąłeś
 ciągłym
 zawiedź
 przestępczość
@@ -16919,7 +16927,6 @@ poziomy
 nieznana
 zatrzymujemy
 przepiękna
-okłamałam
 włochy
 sporcie
 przydatny
@@ -16938,7 +16945,6 @@ zakłopotanie
 odkryją
 buntu
 sonda
-papierkową
 przenieś
 kici
 przyjrzyjmy
@@ -16952,7 +16958,6 @@ siatki
 przesłuchiwać
 zobowiązanie
 powiększyć
-zająłeś
 przygnębiające
 ciosy
 rycerzem
@@ -16998,7 +17003,6 @@ telefoniczną
 procentach
 intuicja
 fakcie
-oprowadzę
 doby
 murem
 uprzejma
@@ -17028,11 +17032,9 @@ królowie
 ćwiczyłem
 zamienię
 żyłę
-kapitański
 namiary
 mechanika
 kradł
-wyświadczyć
 zachwyceni
 sierocińca
 zarządzać
@@ -17045,7 +17047,6 @@ wita
 pogodzie
 powstrzymało
 mocniejszego
-wyrzuciłeś
 pozwalamy
 stosunków
 wylądujemy
@@ -17058,7 +17059,6 @@ pukać
 samoobrona
 przygotowywać
 internetowej
-opiekuję
 istny
 nieprzyjemnie
 przystojnego
@@ -17102,10 +17102,8 @@ zjednoczyć
 bzika
 pentagonu
 pijakiem
-paniczu
 podjęła
 świetnej
-aresztujemy
 porównania
 zaręczony
 czasopisma
@@ -17128,7 +17126,6 @@ kosmicznych
 krwawienia
 pozwoliło
 przekonani
-wypuścisz
 patrzyć
 pigułkę
 mamusię
@@ -17149,12 +17146,10 @@ przeniosłem
 pożywienie
 obcej
 stosować
-wypuścimy
 szczepionki
 siódma
 przygotowała
 wykorzystałem
-przestraszyłaś
 graty
 wyczerpana
 wystąpił
@@ -17235,7 +17230,6 @@ turbo
 odezwać
 czynnik
 tuńczyka
-odpuścisz
 wystrzelił
 dozorca
 zaprosili
@@ -17267,7 +17261,6 @@ wykorzystanie
 kielich
 zamieszani
 uczyniła
-niepokoję
 artysty
 brytyjskiej
 moralne
@@ -17275,7 +17268,6 @@ wolałabyś
 pękła
 artefakt
 nowemu
-tęskniłeś
 darmową
 trzęsienia
 niebieskiej
@@ -17332,7 +17324,6 @@ młotkiem
 zawszę
 zrezygnowałem
 odpłacić
-poślubisz
 ósma
 kubki
 uświadomiłam
@@ -17408,7 +17399,6 @@ limuzyny
 niewiarygodny
 skrzyżowaniu
 głupotę
-opuściłaś
 zastępczej
 samica
 wysp
@@ -17454,7 +17444,6 @@ ukończenia
 handluje
 wspominałeś
 pracowity
-znikniesz
 molo
 autorstwa
 odmowy
@@ -17532,7 +17521,6 @@ ratowania
 odwróci
 narysować
 dogonić
-zadzwońmy
 ominie
 przewrócił
 podręcznik
@@ -17557,13 +17545,11 @@ kolorowe
 uzbrojenie
 wyrzuci
 dokonaliśmy
-twardzielu
 strzelców
 połączy
 zjedliśmy
 badał
 chemię
-nawaliłem
 siódmym
 perły
 widujemy
@@ -17573,7 +17559,6 @@ nieodpowiednie
 dawali
 zepsułeś
 luna
-wznieśmy
 uzasadnione
 głąbie
 antenę
@@ -17595,7 +17580,6 @@ napędu
 napisany
 wściekł
 sypialnie
-furgonetkę
 zapominają
 dyskusja
 szybie
@@ -17610,7 +17594,6 @@ kurier
 zawiezie
 potrzebowałaś
 krzycząc
-zgrywaj
 chwycił
 chemikalia
 pomocnika
@@ -17635,7 +17618,6 @@ zapraszasz
 wzdycha
 niewybaczalne
 inwazja
-gapicie
 oświetlenie
 jechali
 użyciem
@@ -17653,7 +17635,6 @@ musiałaby
 polubi
 barbaro
 modli
-przymierz
 przywileje
 narzekał
 zjawia
@@ -17699,8 +17680,6 @@ ostrą
 mężowie
 przyjaciółek
 robale
-zawiadom
-wezwiemy
 muszce
 ambicji
 granaty
@@ -17774,10 +17753,8 @@ winisz
 puszczajcie
 kolumny
 dopuszczę
-łajdaku
 niechętnie
 modele
-naczelniku
 uprawiasz
 markiem
 moneta
@@ -17820,10 +17797,8 @@ gnoja
 ułatwia
 zamachem
 zaginęło
-pozwę
 drzewko
 żagle
-obwiniasz
 otwartej
 głębokości
 kapsuły
@@ -17837,7 +17812,6 @@ całkowitej
 wersją
 produktu
 szafę
-sprawiłem
 międzynarodowych
 fasola
 dzielnie
@@ -17880,7 +17854,6 @@ francuzów
 otoczona
 rozproszyć
 architektem
-zabierajmy
 zaakceptuje
 zbiega
 nastolatkiem
@@ -17891,7 +17864,6 @@ wykonaniu
 wynajęła
 kampusu
 naturalną
-nalegasz
 naokoło
 tępym
 myśmy
@@ -17965,7 +17937,6 @@ określenia
 zasnąłem
 jakież
 kontrolujesz
-uderzymy
 niemalże
 wada
 rozpoczynam
@@ -17992,7 +17963,6 @@ zepsuło
 należycie
 ostatecznego
 odszkodowania
-pobiłeś
 kupiec
 przyjmują
 przytrafić
@@ -18067,7 +18037,6 @@ wypożyczalni
 ciąć
 zorientowałem
 dotarłam
-podwózkę
 pożądania
 moralność
 tabletkę
@@ -18122,7 +18091,6 @@ oszukuję
 zasługujemy
 narzucać
 zmarłej
-zdzirą
 kapeli
 odezwała
 rezygnacji
@@ -18384,7 +18352,6 @@ uśmiechaj
 śledztwem
 sprawisz
 wystaw
-rozdzielimy
 opróżnić
 zapiski
 wyprowadzę
@@ -18419,7 +18386,6 @@ przychodzili
 łbie
 oceniam
 żadnemu
-sprzeczkę
 oddziałem
 opóźnienia
 wio
@@ -18432,7 +18398,6 @@ nieszkodliwy
 dokona
 niecierpliwością
 zrujnuje
-wykrywam
 amerykanami
 zespołów
 życzymy
@@ -18450,9 +18415,7 @@ zawór
 impulsy
 wylądowałem
 paść
-zapytałaś
 darmowa
-autopsję
 wystraszony
 śmierdzą
 początki
@@ -18498,16 +18461,22 @@ listach
 gospodarza
 delfiny
 wybucha
+Azerbejdżan
+Czad
+Togo
+Urugwaj
+Indonezja
+Budapesztu
+Samoa
+Jerozolimie
 awarii
 ostrzał
 przywitajcie
 pochodnie
 składnik
-przegapiliśmy
 urodziło
 braciszka
 baz
-odeślij
 szykują
 chociażby
 plecaku
@@ -18524,7 +18493,6 @@ korporacje
 miski
 gol
 równowaga
-wynoszę
 oczywista
 dowiaduję
 skuter
@@ -18618,7 +18586,6 @@ umówił
 podziękowanie
 skrzydełka
 przebija
-spanikowałem
 wypalić
 perspektywa
 pacjentkę
@@ -18629,7 +18596,6 @@ mniejszości
 sygnałów
 zdrajcę
 uznasz
-popracuję
 elementem
 opierając
 uczyniłeś
@@ -18651,7 +18617,6 @@ przemówi
 milutki
 spowodowany
 założy
-wymknęło
 kaleką
 zbliżył
 znudzi
@@ -18687,7 +18652,6 @@ pojawienie
 oczywisty
 polach
 szalik
-funkcjonariuszu
 kilometra
 pastorem
 zdeterminowany
@@ -18735,7 +18699,6 @@ tutejszych
 użyta
 magazynów
 zwyczajna
-zdobyłaś
 właścicielka
 rozchodzą
 posadzić
@@ -18778,7 +18741,6 @@ króliczku
 niedostępny
 biegał
 nastawiony
-zabierzecie
 teraźniejszości
 znaczę
 nagrałem
@@ -18861,11 +18823,9 @@ udawałam
 wzywać
 męskim
 zaproponowałem
-strzelisz
 pochwały
 metodą
 dilerów
-pocałowałeś
 frontowe
 łączę
 odmienić
@@ -18887,7 +18847,6 @@ wyczyść
 zarobi
 zmuszał
 klas
-pocałujesz
 najtrudniejsze
 zagadką
 zwolniła
@@ -18983,7 +18942,6 @@ jeśliby
 rangą
 boki
 pogoń
-przyjdziecie
 swobody
 reszka
 uprawiam
@@ -19014,7 +18972,6 @@ odnalazła
 przybyły
 ukrytą
 munduru
-żenię
 końmi
 alfons
 położenia
@@ -19051,11 +19008,9 @@ legendę
 dalekiego
 wyroki
 monitorować
-wściekasz
 piekielny
 tancerzem
 córeczko
-załatwiliśmy
 błogosław
 popełnili
 mądrala
@@ -19069,7 +19024,6 @@ wywiadów
 wyłącza
 wywiady
 szal
-zerwaliście
 marnujemy
 donieść
 tarcza
@@ -19108,10 +19062,8 @@ wiewiórki
 sumieniem
 zapytamy
 lusterko
-zatrudniłeś
 noży
 zdawał
-przysięgasz
 pochłonie
 jedyni
 nałóg
@@ -19127,7 +19079,6 @@ złożona
 wkraczamy
 lodowej
 usłyszałaś
-chińszczyznę
 nieznajomym
 zatrudnienie
 miłosierdzie
@@ -19186,7 +19137,6 @@ zbliżysz
 składu
 mylicie
 łonie
-zbierajmy
 znanej
 kwestionować
 filtr
@@ -19217,7 +19167,6 @@ poprowadził
 załodze
 poprawił
 zawodowych
-eminencjo
 zaszłam
 unikam
 zarządzie
@@ -19235,7 +19184,6 @@ interesuję
 teorią
 imprezować
 narkotykowy
-pokonałeś
 jasną
 biodro
 czerwiec
@@ -19275,7 +19223,6 @@ podziały
 talenty
 przeszkadzają
 plastikowe
-twardzielem
 szynka
 wiceprezydenta
 przeczytała
@@ -19283,7 +19230,6 @@ obejrzyjmy
 autorem
 interesującą
 instytucie
-zaśpiewasz
 ratunkowe
 trafiły
 oczekiwań
@@ -19303,7 +19249,6 @@ korzystał
 obliczeń
 zabójcza
 wołanie
-ocknij
 nadmiar
 skłonność
 sojuszników
@@ -19315,7 +19260,6 @@ samoobronie
 dziadkowie
 strażnikami
 cienka
-morderczynią
 sceną
 wół
 treść
@@ -19368,14 +19312,12 @@ balkon
 wsadziłem
 uciekły
 poetą
-wykończ
 ryzykujemy
 wylądowała
 poślubną
 ćwiczy
 napełnić
 zamawiał
-strzelałeś
 mocami
 testamencie
 stosie
@@ -19399,7 +19341,6 @@ wyeliminowany
 zawieszenia
 śniadaniem
 wyskoczyło
-dokądś
 gościnność
 funty
 mgle
@@ -19431,7 +19372,6 @@ wspomnieniami
 zachowasz
 tatusiowi
 danej
-zastrzelą
 Monachium
 scenariuszu
 wsiada
@@ -19463,7 +19403,6 @@ oskarżył
 nieśmiertelność
 sekretem
 zupełności
-brykę
 zakończony
 bywał
 tarczę
@@ -19473,7 +19412,6 @@ raną
 wystraszyłem
 frytek
 utrudnia
-zwiąż
 nadzwyczaj
 operze
 francuskich
@@ -19489,7 +19427,6 @@ zaprojektowane
 rozgrzać
 dorwie
 duchowe
-odetnę
 uliczny
 brzegi
 pliku
@@ -19540,7 +19477,6 @@ miejscowe
 przeprowadzi
 nędzne
 poruszył
-przybyliście
 nawalił
 imprezach
 magicznych
@@ -19625,7 +19561,6 @@ twemu
 wziąłbym
 daleki
 zewnętrzny
-złożyłeś
 wielokrotne
 pożyczyłam
 dystansu
@@ -19647,15 +19582,12 @@ popełniono
 skuteczny
 nałóż
 opaski
-zepsułem
-popracujemy
 dorastają
 poszukiwaniach
 śmiertelną
 orzechów
 aktualny
 ziem
-zaczęliście
 żyda
 oberwać
 napadli
@@ -19863,11 +19795,9 @@ alfonsem
 dzielenie
 umierała
 naukowym
-przyprowadzi
 środkami
 poślę
 przesyłki
-spluwa
 usłyszenia
 udanej
 społeczeństwu
@@ -19881,7 +19811,6 @@ populacja
 kryminalistą
 zdesperowani
 limuzynę
-doprowadzasz
 nacieszyć
 angielskiej
 szafka
@@ -19964,3 +19893,108 @@ polisy
 pływanie
 skłonna
 talii
+Tajwan
+Tajwanie
+Gwinea
+Tunezja
+Moskwą
+Liban
+Luksemburg
+Monako
+Kubą
+Jamajki
+Turcję
+Uzbekistanu
+Łotwa
+Senegal
+Sudanie
+Zambii
+Armenia
+Mozambiku
+Panami
+Wilna
+Malawi
+Cypr
+Hongkong
+Sudan
+Mińsk
+Brazylią
+Kamerunu
+Łotwy
+Nigeria
+Kostaryki
+Dominikanie
+Iranem
+Ekwador
+Moskwę
+Burundi
+Kenia
+Kanadą
+Litwę
+Sztokholmu
+Boliwia
+Oman
+Paragwaj
+Somalia
+Ghany
+Jemenie
+Tokiem
+Słowenia
+Grecję
+Brunei
+Malezja
+Hiszpanię
+Hondurasu
+Teheranie
+Mołdawia
+Japonią
+Kirgistanu
+Szwecją
+Ugandy
+Jemenu
+Egiptem
+Słowenii
+Tajwanu
+Lizbonie
+Nepal
+Palestyna
+Azerbejdżanie
+Danią
+Liberii
+Namibii
+Hawanie
+Jordania
+Etiopia
+Niger
+Kuwejt
+Kosowo
+Libia
+Albania
+Jamajka
+Ateny
+Kostaryka
+Algieria
+Teheran
+Lizbona
+Honduras
+Jemen
+Bangladesz
+Gwatemala
+Kamerun
+Czarnogóra
+Uzbekistan
+Malediwy
+Jerozolima
+Kair
+Barbados
+Tonga
+Kambodża
+Belgrad
+Ghana
+Tanzania
+Uganda
+Laos
+Duszanbe
+Bahrajn
+Seszele
+Kirgistan

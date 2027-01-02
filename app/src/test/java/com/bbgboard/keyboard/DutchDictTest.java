@@ -39,7 +39,8 @@ public class DutchDictTest {
             for (int i = 0; i < w.length(); i++) {
                 char c = w.charAt(i);
                 boolean ok = lower.indexOf(c) >= 0
-                        || (i == 0 && lower.indexOf(Character.toLowerCase(c)) >= 0);
+                        || (i == 0 && lower.indexOf(Character.toLowerCase(c)) >= 0)
+                        || w.startsWith("IJ") && i == 1;
                 assertTrue(w, ok);
             }
         }

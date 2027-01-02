@@ -2498,6 +2498,10 @@ yüzü
 kokusu
 cam
 açıklama
+Kıbrıs
+Irak
+Azerbaycan
+Londra
 Ankara
 değişiklik
 kafası
@@ -3698,6 +3702,9 @@ görürsün
 istemezdim
 gideceğini
 kaçmaya
+Ukrayna
+Kudüs
+Avusturya
 kıyafet
 bulamıyorum
 ordusu
@@ -4498,6 +4505,9 @@ masada
 duyarım
 sokaklarda
 kanıtlar
+İsviçre
+Kazakistan
+Belçika
 diyoruz
 ediliyor
 ikisinin
@@ -5698,6 +5708,9 @@ negatif
 aya
 evdeki
 keçi
+Moskova
+Bulgaristan
+Romanya
 getirdik
 ümit
 açılış
@@ -6098,6 +6111,10 @@ selamlar
 uyandım
 fikriniz
 gelirsin
+Pakistan
+Polonya
+İrlanda
+Libya
 gençlik
 anlatın
 atarım
@@ -6898,6 +6915,13 @@ yerimi
 yemeyi
 evlerine
 talihsiz
+Lefkoşa
+Ermenistan
+Afganistan
+Küba
+Macaristan
+Portekiz
+Malta
 içe
 içmem
 yapmışlar
@@ -7698,6 +7722,10 @@ tilki
 aldığında
 istemişimdir
 düşüncelerini
+Gürcistan
+Vietnam
+Danimarka
+Norveç
 aksini
 defolup
 ayrılıyorum
@@ -9298,6 +9326,7 @@ katıldım
 salon
 değişmez
 yerinizde
+Lübnan
 ilişkinin
 yapmayacağız
 kurdun
@@ -9698,6 +9727,7 @@ içti
 devletleri
 serum
 değecek
+Kosova
 rehber
 rezervasyon
 desin
@@ -10098,6 +10128,13 @@ beyninin
 restorana
 versiyonu
 tazminat
+Finlandiya
+Sırbistan
+Karadağ
+Ürdün
+Hırvatistan
+Tayland
+Tunus
 bot
 beyazlar
 teorik
@@ -10898,6 +10935,8 @@ beleş
 duymaz
 gönderme
 dönmez
+Cezayir
+Kırgızistan
 çim
 belirlemek
 uyuya
@@ -11698,6 +11737,12 @@ düzgünce
 milyonlar
 sayılar
 cephane
+Özbekistan
+Kiev
+Kolombiya
+Malezya
+Vatikan
+Atina
 çalışmamız
 organları
 yapmazsın
@@ -12498,6 +12543,10 @@ hissederim
 bakacaksın
 uzanıp
 düello
+Endonezya
+Kuveyt
+Singapur
+Somali
 acelesi
 istiyorsam
 izah
@@ -12898,6 +12947,7 @@ taşınmış
 aran
 pencereye
 çantanın
+Brüksel
 gölde
 kararsız
 kasanın
@@ -13228,7 +13278,6 @@ bulunuyoruz
 oturuyoruz
 baksan
 bitmesi
-balosu
 yatağının
 denizden
 takan
@@ -13279,7 +13328,6 @@ yarının
 buyum
 başardınız
 rafa
-çevirdin
 tanıyordu
 mezarlık
 atlattık
@@ -13298,6 +13346,7 @@ durduğu
 farklısın
 sürüyorum
 ikide
+Bakü
 isminizi
 patlamanın
 kalksın
@@ -13698,6 +13747,7 @@ aşıksın
 öğretir
 ayrıldınız
 bakmasını
+Türkmenistan
 çantaları
 yakalar
 form
@@ -14002,7 +14052,6 @@ tarafım
 güller
 esaslı
 tuttuk
-kaybedeceğiz
 sundu
 kesen
 mermiler
@@ -14630,7 +14679,6 @@ doldurdum
 vurulan
 kazanıp
 yapmayacağını
-yapacağıma
 tutamaz
 evinizi
 tatbikat
@@ -14756,7 +14804,6 @@ boğulma
 tatiller
 süs
 tanesine
-arabanız
 akım
 çevresindeki
 kubbe
@@ -14836,7 +14883,6 @@ sözlerimi
 satmayı
 mezarlığa
 olduğumun
-götüreceğini
 planlama
 eksikti
 oyu
@@ -14898,6 +14944,8 @@ değin
 bronz
 mektupta
 harekat
+İzlanda
+Nijerya
 istemiştir
 eyaletin
 havuzun
@@ -15298,6 +15346,9 @@ olmakta
 girmedim
 yendim
 kadınsı
+Arnavutluk
+Litvanya
+Slovenya
 smokin
 suni
 anlayabiliyor
@@ -15336,7 +15387,6 @@ elimle
 köpekle
 yazarsın
 yakmış
-açıklamam
 daldı
 baktınız
 dedikoducu
@@ -15698,6 +15748,8 @@ parasının
 kayıtlarda
 kontrolünde
 diledi
+Şili
+Venezuela
 yaşamam
 atalarımız
 vücudundan
@@ -15745,7 +15797,6 @@ gerekirken
 kullandınız
 kızımızı
 sallayarak
-programım
 hücresi
 istediğinin
 tanrılara
@@ -15921,7 +15972,6 @@ nutuk
 tonu
 tuvaletinde
 yeniyim
-kalktın
 isteyin
 sezonun
 oluşturdu
@@ -15945,7 +15995,6 @@ dikkatimizi
 bakmışsın
 kapıdaki
 döndükten
-görebildiğim
 seçici
 izleriz
 gösterim
@@ -16031,7 +16080,6 @@ gömüldü
 yanlısı
 olmayacağı
 kaçıyorlar
-çevirdiğini
 sokarım
 kamaştırıcı
 atamazsın
@@ -16098,6 +16146,7 @@ hapishanesinde
 ulaşması
 düşünmeyin
 yanda
+Slovakya
 dondurulmuş
 stüdyoya
 yapmamam
@@ -16284,7 +16333,6 @@ uğursuzluk
 civardaki
 taşımaya
 trafiğe
-özleyeceğiz
 melekleri
 kapattık
 olaydı
@@ -16435,7 +16483,6 @@ oluyordum
 birleştir
 kılar
 işlemek
-inanayım
 tanıtmak
 sevmediğimi
 çişim
@@ -16452,7 +16499,6 @@ meselenin
 deliğine
 üretmek
 düşürmeye
-zahmetine
 vermiyorsunuz
 çalıştığına
 heteroseksüel
@@ -16498,6 +16544,9 @@ dönüşecek
 dokunmaya
 taktiği
 bakanım
+Prag
+Etiyopya
+Kenya
 yetkin
 okuldayken
 sonum
@@ -16567,7 +16616,6 @@ kararına
 prosedürü
 boşluğa
 yazılan
-mücevherleri
 yarısının
 gelirsiniz
 ekledim
@@ -16599,7 +16647,6 @@ haldeyken
 olsana
 babanızı
 kıymetini
-giymem
 göstermeliyiz
 nede
 yapamadı
@@ -16831,7 +16878,6 @@ geçtiniz
 göremem
 etmeyiz
 kontrolün
-gösteriden
 üniversitenin
 kaçınmak
 geveze
@@ -16870,7 +16916,6 @@ karakol
 yakalanmak
 sımsıkı
 değerlendirmek
-çıkarabiliriz
 atların
 damarı
 sonuçlara
@@ -17111,7 +17156,6 @@ sinirlisin
 karşılamaya
 seçtiler
 dersimi
-saklandığını
 uygundur
 konumuna
 bulsan
@@ -17298,6 +17342,7 @@ spreyi
 içeceği
 uçuşlar
 röportajı
+Tayvan
 rahatlamış
 aslını
 özet
@@ -17325,7 +17370,6 @@ saplanmış
 bozuluyor
 acıları
 yayılır
-ortağının
 operasyona
 yapabileceklerini
 obje
@@ -17379,7 +17423,6 @@ masadaki
 edeceğimizi
 rahatlatıyor
 çalıştıkları
-hemfikiriz
 mesut
 söylese
 anlayacağız
@@ -17829,7 +17872,6 @@ sığınağı
 gösteride
 ajans
 denmez
-hoşlarına
 minimum
 koyduğun
 aldatan
@@ -18315,7 +18357,6 @@ taviz
 medeniyet
 eğilimi
 inanmıştım
-arkadaşımdır
 ayırdı
 yatmayı
 subaylar
@@ -18498,6 +18539,8 @@ hazırlıklar
 vermeyiz
 kapılmış
 kırılır
+Bangladeş
+Peru
 yaşıyorduk
 yatırın
 hapishanenin
@@ -18782,7 +18825,6 @@ uzaklaşmış
 paylaşmayı
 belgesini
 zorlukla
-edeceğime
 gölgesinde
 çakma
 manzaralı
@@ -18898,6 +18940,8 @@ tecrübem
 girişinde
 çukurda
 sesiyle
+Belgrad
+Lüksemburg
 istediklerimi
 gelmediği
 enerjinin
@@ -18975,7 +19019,6 @@ kaldığınız
 besleyen
 suyum
 tavuklu
-aptala
 bekleyerek
 şarjı
 ortaklığı
@@ -19352,7 +19395,6 @@ rengin
 ödenecek
 koridordan
 çimento
-dağıtırım
 videoları
 tipleri
 nazaran
@@ -19361,7 +19403,6 @@ kıyısına
 yaymak
 saki
 hastalığının
-düşeceğim
 kuzgun
 tutum
 açacağını
@@ -19661,7 +19702,6 @@ diskalifiye
 koşuyorum
 kurtulması
 arkadaşınızı
-gelebilirler
 şanssızlık
 gelmişim
 kitaptaki
@@ -19698,6 +19738,7 @@ dağıtan
 tayfa
 kahvemi
 açamıyorum
+Belarus
 denemeden
 şoförün
 muş
@@ -19818,7 +19859,6 @@ yemeğinin
 pazarda
 rolünde
 taşıyın
-tutarsın
 çekilmesini
 kumandayı
 botları
@@ -19946,7 +19986,6 @@ parktaki
 dışkı
 atsın
 şehirli
-olmuştun
 avluda
 atlas
 açılmasını
@@ -20098,6 +20137,12 @@ kıyafetle
 kırın
 gürültüyü
 karıştırıp
+Estonya
+Filipinler
+Bahreyn
+Letonya
+Dakka
+Seul
 sızıp
 sofistike
 koymadım
@@ -20337,7 +20382,6 @@ filmlerin
 havalara
 saldırır
 çarpması
-uçuyoruz
 kovanı
 zihnimi
 basarım
@@ -20423,7 +20467,6 @@ vurmayın
 caddeden
 bereket
 beceri
-beyefendiye
 üstsüz
 bitkilerin
 ağırlığında
@@ -20433,7 +20476,6 @@ bulmuyor
 rastlanan
 kartınız
 dökülmüş
-bulamazsan
 holding
 ekipmanları
 çekersen
@@ -20611,7 +20653,6 @@ tabir
 yarıştan
 kırılacak
 yurdu
-açarsan
 deliğini
 sunmaya
 çıkaracağını
@@ -21370,7 +21411,6 @@ sağlığım
 mutasyona
 kaybedince
 rüzgarlı
-farkındasınız
 kusuru
 koşulda
 uyuyup
@@ -21533,7 +21573,6 @@ efendileri
 deneyleri
 içeyim
 indik
-söylediğinin
 çayın
 görürdü
 malların
@@ -21563,7 +21602,6 @@ zurna
 hastalıkta
 güldürme
 kazasından
-hıyarın
 kararıyor
 paraşütle
 kalmaları
@@ -21603,7 +21641,6 @@ reklamlar
 faal
 vadiye
 sorduğu
-kırılmıştı
 edenin
 batıdan
 başkanına
@@ -21642,7 +21679,6 @@ zihnimde
 yıkayıp
 kılavuzu
 uğraşmam
-koyman
 gizlemeye
 kapakları
 kumsal
@@ -21653,7 +21689,6 @@ projesini
 polisini
 hiper
 avantajlı
-uyduruyor
 bulunup
 olmayalım
 şehirlerde
@@ -21698,6 +21733,8 @@ maymunun
 değişimin
 iadesi
 ifadesine
+Moğolistan
+Umman
 kıyısı
 sormuştu
 uçaktaki
@@ -21761,7 +21798,6 @@ solunda
 federasyonu
 küller
 gizemini
-koyamazsın
 servisine
 doğasını
 arıları
@@ -21793,7 +21829,6 @@ porselen
 okuduğu
 durduğum
 seçerdim
-pişirdim
 gerekçesi
 yazdınız
 müdürünün
@@ -21848,7 +21883,6 @@ toprakların
 tart
 yatağından
 tedavisine
-övgüyü
 kovalıyor
 açarsın
 dakikayı
@@ -21871,7 +21905,6 @@ tatlıya
 kuvvetlerinin
 affetsin
 açılmak
-konuştuğumda
 bataklığa
 yapsaydı
 asılmış
@@ -21922,13 +21955,11 @@ yanayım
 gezisinde
 dizini
 içkinin
-galon
 atardı
 seçen
 değmemiş
 kaydet
 kokunu
-almazsan
 pilotun
 mecburen
 jakuzi
@@ -22498,6 +22529,10 @@ dinlemeyin
 taslağı
 yeminini
 meblağ
+Moldova
+Uruguay
+Üsküp
+Kopenhag
 kahya
 boğazında
 izlerdim
@@ -22686,7 +22721,6 @@ görüşmeden
 öcü
 oynardı
 dönek
-kaçakçısı
 ole
 kirası
 bıraksam
@@ -22861,14 +22895,12 @@ başlatalım
 yazıya
 çıksam
 seçildim
-partiydi
 siniri
 zarfın
 doğurur
 tamda
 bedensel
 sanata
-cadıların
 gözlüğünü
 konuştuğunuz
 taşıyoruz
@@ -23298,6 +23330,8 @@ içerikli
 bülbül
 tahsil
 üçünün
+Budapeşte
+Sofya
 çocuğusun
 donanım
 gövdesi
@@ -23585,7 +23619,6 @@ operasyonda
 halimden
 bihaber
 dilinin
-geçmezdi
 kalacağı
 provası
 çüş
@@ -23624,7 +23657,6 @@ kapanık
 ormanlar
 lisansını
 akü
-uzaktalar
 yaptıklarında
 davranışın
 sorularına
@@ -23640,7 +23672,6 @@ sevindi
 dişlerinin
 dinar
 hatırlayan
-yeğenimin
 unutmaz
 çıkıyormuş
 seversiniz
@@ -23778,7 +23809,6 @@ masaları
 azaltır
 pırlanta
 etraflıca
-tuttunuz
 çözülmesi
 vazgeçmedim
 taşıyıp
@@ -23806,7 +23836,6 @@ kurarak
 gerçekleşmedi
 suçlarından
 yatırdı
-yaptıklarımızı
 deliğinin
 kağıttan
 yalvar
@@ -24038,14 +24067,12 @@ balkonda
 çalmaz
 uykumda
 düşünceyi
-koordinatlarını
 başlamışken
 karşındaki
 girdiğinden
 kullanmıştı
 kapılardan
 göndermesini
-etseydin
 fotoğraflarına
 kıldı
 stadyumu
@@ -24098,6 +24125,8 @@ ihtişamlı
 değişeceğini
 kurmuşlar
 kaslar
+Varşova
+Beyrut
 dolduran
 eteğini
 yarayacaktır
@@ -24366,7 +24395,6 @@ uyursun
 milyonun
 beğendiğim
 kılıf
-kaçakçı
 görünmezlik
 aktivitesi
 yetkililerin
@@ -24684,7 +24712,6 @@ taşımış
 kasların
 parmakla
 etrafınıza
-morluk
 çalışmışlar
 uyguluyorum
 yükselme
@@ -24910,7 +24937,6 @@ hantal
 gidecekmiş
 testten
 tepelere
-matador
 ayarlamalar
 dağılır
 batacak
@@ -24943,3 +24969,32 @@ sonlandırmak
 taban
 kalmamıştır
 atlayış
+Bolivya
+Tiflis
+Saraybosna
+Uganda
+Lizbon
+Riyad
+Kamboçya
+Bükreş
+Gana
+Senegal
+Taşkent
+Tacikistan
+Nepal
+Jamaika
+Tanzanya
+Madagaskar
+Guatemala
+Haiti
+Angola
+Zambiya
+Ekvador
+Kamerun
+Paraguay
+Laos
+Maldivler
+Fiji
+Nijer
+Honduras
+Ruanda

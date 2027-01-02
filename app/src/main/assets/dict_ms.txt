@@ -2498,6 +2498,15 @@ pemerintah
 penulis
 renang
 penggera
+Rusia
+Israel
+Pakistan
+Finland
+Mexico
+Mesir
+Sepanyol
+Yaman
+Itali
 kuala
 realiti
 tumpukan
@@ -2898,6 +2907,11 @@ dipukul
 pemusnah
 yalah
 sakiti
+Jordan
+Turki
+Syria
+Iraq
+Palestin
 memberitahunya
 beroperasi
 dicipta
@@ -3298,6 +3312,8 @@ seharian
 sampingan
 membatalkan
 teras
+Monaco
+Afghanistan
 jantungnya
 individu
 lemak
@@ -3698,6 +3714,9 @@ pendaftaran
 memesan
 terjemahan
 jubah
+Vietnam
+Kanada
+Colombia
 gedung
 tugasnya
 halnya
@@ -4098,6 +4117,8 @@ cabar
 rusuk
 mekanik
 sebarkan
+Brazil
+Brunei
 rangka
 dipakai
 lancarkan
@@ -4898,6 +4919,11 @@ malukan
 diisi
 pelukis
 kehidupannya
+Albania
+Belgium
+Switzerland
+Iran
+Taiwan
 deria
 buruh
 perosak
@@ -5298,6 +5324,12 @@ secantik
 wajib
 karakter
 mengutuk
+Georgia
+Ireland
+Poland
+Chad
+Tonga
+Greece
 godaan
 mimpiku
 serentak
@@ -5698,6 +5730,11 @@ susahkan
 suri
 menyedut
 kepuasan
+Romania
+Bulgaria
+Kuwait
+Libya
+Nigeria
 mengungkapkan
 mineral
 tawar
@@ -6098,6 +6135,8 @@ narkotik
 bertuahnya
 peroleh
 dimasak
+Chile
+Austria
 kamilah
 berborak
 rakyatnya
@@ -6498,6 +6537,9 @@ persalinan
 belut
 gerai
 meluas
+Bolivia
+Peru
+Argentina
 mancis
 rasalah
 diramalkan
@@ -6898,6 +6940,9 @@ belaka
 spa
 penghibur
 dibenci
+Sweden
+Nepal
+Portugal
 digugurkan
 muziknya
 fiksyen
@@ -7298,6 +7343,11 @@ bertali
 keampunan
 terancang
 memburunya
+Kiev
+Kaherah
+Hungary
+Qatar
+Serbia
 fungsinya
 pendakian
 perundingan
@@ -7698,6 +7748,10 @@ keagungan
 meneruskannya
 bersyukurlah
 usik
+Ukraine
+Armenia
+Guatemala
+Mongolia
 didatangi
 disebutkan
 manipulasi
@@ -8098,6 +8152,9 @@ solat
 kredibiliti
 kerjayanya
 mengurat
+Norway
+Panama
+Iceland
 guaman
 ditegakkan
 ayamnya
@@ -8498,6 +8555,7 @@ sarat
 arked
 ucapannya
 bersentuhan
+Sudan
 menghulurkan
 mengambang
 komplikasi
@@ -8898,6 +8956,11 @@ memulangkan
 bawaan
 kebijakan
 anjakan
+Uzbekistan
+Zambia
+Namibia
+Kathmandu
+Somalia
 birokrasi
 diklasifikasikan
 berbayar
@@ -9298,6 +9361,12 @@ belenggu
 interaksi
 kangkang
 biokimia
+Jamaica
+Guinea
+Bahrain
+Oman
+Vanuatu
+Croatia
 berkuat
 menabrak
 tropika
@@ -9698,6 +9767,7 @@ rapatnya
 kalungan
 seindah
 ukurannya
+Denmark
 kasur
 penentangan
 beribadah
@@ -10098,6 +10168,10 @@ bersenjatakan
 mencampurkan
 signifikan
 usai
+Ethiopia
+Rwanda
+Tanzania
+Uganda
 ditutupi
 bersolek
 dihilangkan
@@ -10498,6 +10572,7 @@ menyuap
 berperisai
 seketul
 kemboja
+Ecuador
 kupas
 kerusuhan
 kuak
@@ -10898,6 +10973,9 @@ sangkal
 tarif
 melonggarkan
 bertempat
+Belarus
+Laos
+Bahamas
 melampirkan
 jarakkan
 menjarah
@@ -11298,6 +11376,10 @@ paduan
 kasihnya
 bahumu
 guli
+Haiti
+Senegal
+Venezuela
+Kosovo
 utiliti
 bangsanya
 ditandingi
@@ -12498,6 +12580,16 @@ bercirikan
 mendahulukan
 elektrolit
 pendiri
+Fiji
+Nicaragua
+Tunisia
+Bangladesh
+Bhutan
+Djibouti
+Lubnan
+Mali
+Maldives
+Damsyik
 modem
 membentang
 wewenang
@@ -13079,7 +13171,6 @@ kuyup
 mencincang
 mencabutnya
 menebak
-menyetir
 muatkan
 menyangkalnya
 usiaku
@@ -13124,7 +13215,6 @@ iramanya
 kopinya
 gerakkannya
 rantainya
-meninju
 memerhatikannya
 runsing
 menghampirinya
@@ -13136,11 +13226,9 @@ tibalah
 lajukan
 separuhnya
 mengaturnya
-keganjilan
 kotornya
 bayangannya
 kuburkan
-menidurinya
 hayunan
 gambarannya
 tindakanmu
@@ -13156,7 +13244,6 @@ suasananya
 rengekan
 prosedurnya
 mengaktifkannya
-hadang
 sambutlah
 pandunya
 rahasianya
@@ -13166,7 +13253,6 @@ penyembelih
 tingkapnya
 pengadu
 memuakkan
-keriut
 memanfaatkannya
 romantiknya
 ketahuinya
@@ -13184,7 +13270,6 @@ menurunkannya
 kecantikanmu
 penampungan
 cukupkah
-menepi
 sajikan
 kelui
 sewakan
@@ -13203,7 +13288,6 @@ merunsingkan
 menentukannya
 ketikanya
 tengoknya
-kemudikan
 dineutralkan
 akuinya
 cemburukan
@@ -13211,7 +13295,6 @@ pembendungan
 relakslah
 mesejnya
 tonik
-interkom
 jeriji
 platnya
 menyatakannya
@@ -13253,7 +13336,6 @@ bantunya
 menikahkan
 mengiranya
 kemahuannya
-penjinak
 mengghairahkan
 ruangannya
 dipukau
@@ -13272,10 +13354,8 @@ menggonggong
 penyuntik
 meracau
 anggarkan
-pengait
 menjahitnya
 ditinggalkannya
-penyendiri
 ingati
 calarkan
 pertingkatkan
@@ -13308,7 +13388,6 @@ ubahnya
 cubanya
 sarungkan
 membelanya
-baret
 menampal
 mengobrol
 keremajaan
@@ -13325,11 +13404,9 @@ menerkam
 mendukungnya
 ranapkan
 secubit
-peredam
 laburkan
 tantang
 mengambilkan
-pemalsu
 penyumbat
 memesannya
 labelnya
@@ -13377,7 +13454,6 @@ meracun
 menantinya
 petinya
 tertusuk
-memprogramkan
 menenangkannya
 perlahankannya
 cedok
@@ -13393,7 +13469,6 @@ akukah
 sediakannya
 kejutannya
 kisahku
-mencelarukan
 pengorbanannya
 kosongnya
 menyeberanginya
@@ -13429,7 +13504,6 @@ tetesan
 pengintaian
 katalah
 menundanya
-kurcaci
 pelayannya
 permudahkannya
 penghalau
@@ -13463,8 +13537,6 @@ berbaiklah
 bagaimanalah
 menemuramah
 kecantikanku
-bertahu
-gelatuk
 semprotan
 penebang
 ajarnya
@@ -13473,12 +13545,10 @@ manfaatkannya
 landasannya
 pelatihnya
 kasutku
-renjat
 terokai
 kreditnya
 memarahinya
 termos
-penyerbu
 kecap
 hanyir
 gemari
@@ -13495,7 +13565,6 @@ dinginnya
 kelelawar
 ketel
 merasuki
-lambungan
 mengecek
 kurangkannya
 harijadinya
@@ -13506,7 +13575,6 @@ kerlipan
 benderanya
 melolong
 rolet
-pencium
 memperbetulkan
 rawatannya
 warisi
@@ -13530,7 +13598,6 @@ jurubahasa
 menggari
 mengkajinya
 potongannya
-bersut
 kesumat
 selami
 nasihatnya
@@ -13548,7 +13615,6 @@ direktori
 catnya
 menantuku
 tampalkan
-diskru
 mengabadikan
 melibas
 rendaman
@@ -13587,7 +13653,6 @@ sawi
 menidurkan
 bergemerincing
 penggelek
-kloroform
 kesali
 lakonannya
 memulangkannya
@@ -13619,7 +13684,6 @@ binasakan
 keanggunan
 kebangkitannya
 peranginan
-perengus
 gelincir
 tetamunya
 dicop
@@ -13633,7 +13697,6 @@ merapikan
 digeledah
 pelannya
 bergemerlapan
-mengerjai
 menghendap
 tewaskannya
 kepulangannya
@@ -13662,7 +13725,6 @@ campakkannya
 kebunnya
 merekah
 memperkatakannya
-terpintar
 menyogok
 terbelakang
 bantalan
@@ -13713,7 +13775,6 @@ lawati
 mendesis
 anggar
 pengampu
-pemeras
 dibasahi
 mengitari
 menewaskannya
@@ -13724,7 +13785,6 @@ toreh
 penggeledahan
 membelenggu
 tega
-pemenggalan
 mengerat
 bayimu
 misiku
@@ -13732,13 +13792,10 @@ penyembahan
 hasilkannya
 menuduhnya
 terpaut
-tertikam
 enaknya
 kelirukan
-pembual
 semu
 dikit
-kebumikannya
 memperkukuhkan
 menyodok
 lesennya
@@ -13750,11 +13807,9 @@ ditaruh
 diperdebatkan
 membelit
 mengubatinya
-sulang
 menguraikan
 kedut
 penyenggaraan
-berciut
 tendangannya
 jawatannya
 ketakutannya
@@ -13774,7 +13829,6 @@ neutralkan
 kucupan
 penghantarannya
 jubin
-pemahat
 pelukannya
 dokumentasi
 ujud
@@ -13782,7 +13836,6 @@ pendeknya
 kemalasan
 urutannya
 langsaikan
-lisut
 sesalan
 topografi
 bisinglah
@@ -13862,7 +13915,6 @@ nadanya
 organnya
 erotik
 membandingkannya
-hoverkraf
 menghentak
 disinari
 leteran
@@ -13903,12 +13955,10 @@ menyelimuti
 berselera
 hiaskan
 lawatannya
-magma
 payungnya
 kelemahanmu
 tindik
 menjauhinya
-berkencing
 dosnya
 pertukangan
 singgung
@@ -13934,7 +13984,6 @@ ketidakmampuan
 racuni
 melahirkannya
 tambat
-bandulan
 tapaknya
 termengah
 diragut
@@ -13946,13 +13995,11 @@ pemijak
 ledak
 bergunanya
 kecemburuan
-diteka
 berhabuk
 gasolin
 panorama
 diremehkan
 kekuasaanku
-pantomim
 kecualikan
 porselin
 suntingan
@@ -13982,7 +14029,6 @@ ketuat
 sumbunya
 automatiknya
 memperlahankannya
-dengungan
 dirakamkan
 memperjudikan
 sepahkan
@@ -14012,7 +14058,6 @@ kehairanan
 kompos
 teraniaya
 kecacatannya
-selinap
 mengheretnya
 memaksimumkan
 kejarkan
@@ -14043,7 +14088,6 @@ halangannya
 betah
 mengajuk
 lampirkan
-perengkuh
 silangkan
 ketiadaannya
 berselerakan
@@ -14056,7 +14100,6 @@ tukarnya
 merisaukannya
 polong
 mindaku
-serombong
 memutus
 bersungut
 bertanyalah
@@ -14070,7 +14113,6 @@ adakannya
 berkerusi
 warak
 artritis
-menggelepar
 persediaannya
 pneumonia
 menyuluh
@@ -14094,7 +14136,6 @@ salahkannya
 meratapinya
 ruas
 tolaknya
-mengewap
 dimanjakan
 pemukulan
 mencalarkan
@@ -14145,7 +14186,6 @@ kalahlah
 pembukaannya
 mendaratkannya
 strateginya
-mengilap
 pigmen
 menyakat
 risaunya
@@ -14187,7 +14227,6 @@ menggendong
 penampan
 balingnya
 disayanginya
-menyadap
 menganalisisnya
 pencukur
 meratah
@@ -14202,7 +14241,6 @@ perbualannya
 kagumnya
 pangkuannya
 traumatik
-setugasnya
 terharunya
 berubahlah
 memudahkannya
@@ -14235,14 +14273,12 @@ getarannya
 mulianya
 pegawainya
 kenalannya
-talkum
 ancamannya
 jela
 bertangguh
 selimutkan
 sembuhkannya
 diharungi
-perjaka
 kempis
 dengari
 membasuhnya
@@ -14277,7 +14313,6 @@ terberat
 pengirimnya
 terperuk
 imigrasi
-dedahan
 dibawanya
 ditimbang
 singkirkannya
@@ -14285,7 +14320,6 @@ menyumbat
 menyibukkan
 membelanjakannya
 menukarkannya
-sentakan
 menjebak
 kudapan
 nasinya
@@ -14298,7 +14332,6 @@ tulisnya
 meminatinya
 penghitung
 akrobatik
-dius
 merias
 muhibah
 menggeser
@@ -14341,7 +14374,6 @@ jurnalnya
 berdinding
 menyunting
 tontonnya
-penjarah
 sefahaman
 ruangnya
 penggunaannya
@@ -14467,7 +14499,6 @@ pamit
 lelabah
 khidmatnya
 kuahnya
-pesongkan
 disembur
 diperhitungkan
 pembuktian
@@ -14491,7 +14522,6 @@ unitnya
 bertumbuh
 pesisiran
 menggumam
-meringkik
 tenunan
 peribadiku
 suruhnya
@@ -14507,7 +14537,6 @@ tercengang
 dicalonkan
 membungkam
 sekuatnya
-bersendawa
 bertoleransi
 ditambat
 diolah
@@ -14524,7 +14553,6 @@ keringanan
 sekelumit
 berperisa
 belai
-picik
 bengkelnya
 hariannya
 jelitawan
@@ -14559,7 +14587,6 @@ lenyaplah
 kekallah
 pipiku
 seutas
-menyetel
 mengetap
 kemasnya
 didail
@@ -14572,7 +14599,6 @@ saingannya
 dilimpahi
 kekaburan
 bayak
-spektrometer
 menghindarkan
 kesedihanmu
 piket
@@ -14607,13 +14633,10 @@ berpintal
 kurungannya
 merestuinya
 merancangkannya
-trengkas
-memar
 usungan
 aising
 ketamadunan
 mengasyikkan
-trombon
 disalibkan
 jeling
 dibereskan
@@ -14635,12 +14658,9 @@ dilawati
 benarkanlah
 langsungkan
 juaranya
-penyadap
 sentuhannya
-bazuka
 labelkan
 tergilakan
-mengesalkan
 sangkarnya
 mengurai
 kaligrafi
@@ -14655,7 +14675,6 @@ bersukacita
 pengisytiharan
 memangkas
 garangnya
-penerjunan
 sekembalinya
 pinjamannya
 khusyuk
@@ -14663,17 +14682,13 @@ jubahnya
 diperalatkan
 angkatkan
 langsai
-ampere
 mohonlah
 jurulatihnya
-katup
-rayapan
 fotostat
 albumnya
 sekerjanya
 pemendapan
 bersependapat
-meretakkan
 sodok
 menamai
 beruntunglah
@@ -14684,7 +14699,6 @@ merompaknya
 kejiwaan
 menunggangi
 sunyinya
-mengumpannya
 sedarinya
 menekanya
 penamatan
@@ -14693,23 +14707,19 @@ termostat
 pesimis
 keperluanmu
 diawet
-berdekat
 nasionalis
 menangguh
 selemah
 seranah
 penjualnya
-selerakkan
 nurseri
 kelucuan
-menciut
 cabuk
 anggukan
 tegangan
 mempraktikkan
 alkimia
 destinasinya
-lopek
 persahabatannya
 pengorek
 mendiagnosis
@@ -14788,7 +14798,6 @@ sekerat
 akibatkan
 belatuk
 simposium
-bikar
 terjah
 tiak
 angkatannya
@@ -14804,7 +14813,6 @@ menyental
 menyabung
 kongsilah
 kempennya
-sepana
 tercirit
 kehitaman
 menasihatinya
@@ -14813,7 +14821,6 @@ landai
 lagun
 minatnya
 peraih
-julurkan
 mencakup
 bangkitkannya
 kehebohan
@@ -14897,7 +14904,6 @@ khasiatnya
 firasatku
 kosmos
 mengarahnya
-renggut
 jurupandu
 tulangku
 menyentap
@@ -14907,7 +14913,6 @@ bonetnya
 percutiannya
 menyombong
 bergesel
-dedalu
 senasib
 gantungkannya
 mencangkul
@@ -14930,7 +14935,6 @@ tompokan
 bunyian
 pengeras
 mengeram
-misilnya
 fiskal
 gundah
 brosur
@@ -14947,12 +14951,9 @@ dipercayainya
 pengembaraannya
 dieksploitasi
 amati
-biliard
-pemukulnya
 prinsipku
 berlampu
 kelantangan
-pemenggal
 kenalinya
 berkelipan
 ingkari
@@ -14963,7 +14964,6 @@ layakkah
 bilas
 haramkan
 bersuhu
-mengapitnya
 contohi
 kepakarannya
 pujuklah
@@ -15002,14 +15002,11 @@ eksperimennya
 musnahlah
 pecahnya
 autoriti
-topang
 induksi
 ditumbuhi
-pusarannya
 keperwiraan
 menyeringai
 mengebumikannya
-menepilah
 menyangkanya
 kerut
 susuri
@@ -15019,7 +15016,6 @@ perca
 imaginasiku
 olahragawan
 skuba
-pencekik
 melancarkannya
 senduk
 persekitarannya
@@ -15029,7 +15025,6 @@ lamban
 damaikan
 bilangannya
 menguncup
-sepina
 asbak
 rimas
 keintiman
@@ -15056,7 +15051,6 @@ terkepit
 menjulurkan
 penolak
 supnya
-pembetungan
 mencadangkannya
 terpelanting
 dijalani
@@ -15091,7 +15085,6 @@ menyesuaikannya
 acah
 mengusutkan
 masaknya
-penyebat
 bersisik
 penyangkut
 kekaisaran
@@ -15144,7 +15137,6 @@ dibelikan
 kekurangannya
 mengetik
 sukarkan
-pengurungan
 sesukanya
 diperlukannya
 garisannya
@@ -15161,14 +15153,12 @@ dimakannya
 menempuhinya
 kendi
 menghempap
-cakapan
 mengusiknya
 terkekeh
 kendiri
 dinampak
 keriuhan
 memperlakukannya
-kudisan
 menaipnya
 pendiangan
 bersilih
@@ -15191,7 +15181,6 @@ rahimnya
 disikat
 rangkanya
 karutlah
-mencurigainya
 pukang
 membataskan
 dihentak

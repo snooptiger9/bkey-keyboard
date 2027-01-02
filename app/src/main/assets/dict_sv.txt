@@ -2498,6 +2498,11 @@ skorna
 schyst
 led
 sämre
+Norge
+Syrien
+Storbritannien
+Köpenhamn
+Thailand
 Helsingfors
 förhör
 älskat
@@ -2898,6 +2903,8 @@ gjord
 jodå
 spanska
 roman
+Ungern
+Nederländerna
 enklare
 krossade
 ögonblicket
@@ -3298,6 +3305,9 @@ slösar
 ägde
 lyssnat
 nyheten
+Nordkorea
+Rumänien
+Sydafrika
 vampyrer
 läppar
 räknade
@@ -3698,6 +3708,7 @@ klienter
 utväg
 trycket
 sexuellt
+Bryssel
 amerikanerna
 bakgrund
 informera
@@ -4098,6 +4109,7 @@ sid
 usch
 förväg
 lila
+Saudiarabien
 förnekar
 bokat
 fästman
@@ -4898,6 +4910,13 @@ bruna
 kass
 störd
 garanterar
+Kenya
+Tjeckien
+Palestina
+Marocko
+Malta
+Estland
+Kroatien
 sög
 begravd
 säsongen
@@ -5698,6 +5717,17 @@ brådska
 startat
 avsked
 århundraden
+Kuba
+Somalia
+Sydkorea
+Singapore
+Prag
+Chile
+Colombia
+Pakistan
+Argentina
+Venezuela
+Litauen
 gemensamma
 värdefulla
 clown
@@ -6498,6 +6528,8 @@ skryta
 kompanjon
 tätt
 meters
+Libanon
+Bulgarien
 bönder
 sinnet
 cykla
@@ -6898,6 +6930,12 @@ skon
 hotat
 låsta
 syndare
+Wien
+Etiopien
+Mali
+Eritrea
+Hongkong
+Monaco
 städat
 butler
 stigen
@@ -7298,6 +7336,8 @@ löper
 former
 fristad
 rår
+Cypern
+Libyen
 därav
 flickvänner
 drinken
@@ -7637,7 +7677,6 @@ gentlemän
 illusion
 fingeravtrycken
 vrider
-häråt
 elektrisk
 kläm
 sporten
@@ -7699,6 +7738,10 @@ anonyma
 restauranger
 närmre
 förolämpning
+Serbien
+Nigeria
+Georgien
+Indonesien
 noggrann
 transporten
 tjockis
@@ -7764,7 +7807,6 @@ presentation
 mystiskt
 portarna
 formeln
-mordroteln
 vingarna
 trådar
 ställs
@@ -8100,6 +8142,11 @@ skapelse
 utställning
 bedra
 premiärminister
+Peru
+Filippinerna
+Lettland
+Malaysia
+Luxemburg
 efterbliven
 opera
 danska
@@ -8257,7 +8304,6 @@ viljan
 nedåt
 improvisera
 fallskärm
-tjallade
 fåtal
 kvävs
 volymen
@@ -8763,7 +8809,6 @@ svält
 tystare
 ingens
 avfall
-påkarna
 dagboken
 rakar
 sexliv
@@ -8902,6 +8947,12 @@ inställt
 förråder
 döms
 trakasserier
+Bangladesh
+Kazakstan
+Kosovo
+Grönland
+Panama
+Qatar
 rackare
 fritid
 mannarna
@@ -9249,7 +9300,6 @@ uråldriga
 förflyttad
 marker
 övade
-rymling
 lämnad
 svärmor
 sas
@@ -9410,7 +9460,6 @@ fransmän
 överför
 missil
 bearbeta
-utbringa
 ödslar
 våfflor
 båge
@@ -9593,7 +9642,6 @@ uppståndelse
 brytas
 bägaren
 korridor
-stjärndatum
 kineser
 marscherar
 såldes
@@ -9806,7 +9854,6 @@ tåla
 månadens
 leendet
 oense
-utrym
 pennor
 fördomar
 lyste
@@ -10061,7 +10108,6 @@ försiktighet
 regionen
 avbrott
 kurragömma
-motgiftet
 league
 tröttna
 rensade
@@ -10103,6 +10149,11 @@ revir
 butiker
 synts
 lögnerna
+Tanzania
+Aten
+Bagdad
+Taiwan
+Jemen
 strypt
 talesätt
 komplex
@@ -10244,7 +10295,6 @@ provocera
 statistik
 tillägget
 attityden
-vicesheriff
 ströp
 skörda
 omväg
@@ -10458,7 +10508,6 @@ hemmafru
 förödmjuka
 sonden
 meddelat
-handbojorna
 sänkt
 pinnen
 sinom
@@ -10741,7 +10790,6 @@ hån
 journalisten
 uppdaterad
 rutt
-lögnhals
 experten
 grekerna
 klorna
@@ -10905,6 +10953,8 @@ förlitar
 spionerade
 fantiserar
 amiralen
+Kambodja
+Slovakien
 generositet
 hingst
 höjdpunkt
@@ -11026,7 +11076,6 @@ omkom
 bearbetning
 riddaren
 espresso
-satmara
 involverar
 arrangerat
 kalendern
@@ -11272,7 +11321,6 @@ ljuvlig
 otacksamma
 omringat
 optimistisk
-vålnaderna
 voodoo
 mållinjen
 knäppgök
@@ -11307,6 +11355,19 @@ genomsöka
 aptiten
 mustaschen
 naturbegåvning
+Warszawa
+Guatemala
+Jordanien
+Lissabon
+Nepal
+Uganda
+Bahamas
+Belarus
+Jamaica
+Slovenien
+Tunisien
+Kiev
+Belgrad
 tjockare
 psykologisk
 ämbete
@@ -11477,7 +11538,6 @@ uppmuntrade
 äventyrar
 västkusten
 stridsvagn
-ohövlig
 kåk
 hajarna
 kikare
@@ -11640,7 +11700,6 @@ frekvensen
 övertygar
 insamling
 handeln
-distriktsåklagaren
 japaner
 högste
 levererat
@@ -11654,7 +11713,6 @@ förvandlats
 pickupen
 blyga
 primära
-häktningsorder
 talman
 miljonen
 patent
@@ -11993,7 +12051,6 @@ skatteverket
 nedräkning
 mottagaren
 dykare
-kemtvätten
 flödar
 pajer
 skickligt
@@ -12107,6 +12164,8 @@ ultraljud
 curry
 ynkliga
 funktioner
+Ghana
+Kairo
 guvernörens
 lejde
 rastlös
@@ -12456,7 +12515,6 @@ metamfetamin
 reservatet
 livnär
 messa
-handklovarna
 handikapp
 diskussioner
 påmind
@@ -12508,6 +12566,9 @@ magnifik
 kackerlacka
 pausen
 tvärt
+Sudan
+Zimbabwe
+Teheran
 stalker
 flå
 belastning
@@ -12694,7 +12755,6 @@ labyrinten
 utomjordiskt
 lotta
 mästerskapet
-sheriffens
 rapporteras
 fastbunden
 passat
@@ -12814,7 +12874,6 @@ baddräkt
 svaranden
 bowla
 sparks
-skolbalen
 utvärdera
 servetter
 upphetsande
@@ -12908,6 +12967,10 @@ montera
 småpengar
 slående
 pro
+Bolivia
+Haiti
+Kuwait
+Moldavien
 genomgår
 förutsägbar
 skyttar
@@ -13232,7 +13295,6 @@ skadestånd
 vildsvin
 underkläderna
 inspektera
-husrannsakningsorder
 magsår
 bestiga
 syrgas
@@ -13309,6 +13371,9 @@ forum
 beundransvärt
 frånskild
 försenat
+Algeriet
+Albanien
+Uruguay
 anse
 tarmar
 enskild
@@ -13395,7 +13460,6 @@ referens
 sands
 törstiga
 definitionen
-knäppis
 svullna
 arkitektur
 grillfest
@@ -13452,7 +13516,6 @@ diktator
 alligator
 spagetti
 fjärrkontroll
-tajmning
 schizofreni
 kicken
 hövdingen
@@ -13565,7 +13628,6 @@ kvick
 sponsorer
 uppskattad
 förhört
-tjallat
 smörjan
 åtagande
 reserverad
@@ -13660,7 +13722,6 @@ skina
 okunskap
 tecknat
 magnetröntgen
-statsåklagaren
 reva
 torsdagar
 formade
@@ -13829,7 +13890,6 @@ hjärtas
 reko
 trasor
 urnan
-kraftfältet
 signalement
 nattskiftet
 porslin
@@ -14026,7 +14086,6 @@ incidenter
 impulser
 kilometers
 upphov
-telefonsignal
 troféer
 fotograferade
 scarf
@@ -14129,7 +14188,6 @@ maskot
 evakueras
 tråkmåns
 hämtad
-detonatorn
 fyllan
 respektlöst
 insulin
@@ -14151,7 +14209,6 @@ stucken
 gudinnan
 kalaset
 traditionellt
-polisbricka
 makalös
 tillåtit
 muslimska
@@ -14272,7 +14329,6 @@ designat
 fallande
 hårstrån
 oron
-skrothög
 långe
 resurserna
 eleganta
@@ -14392,7 +14448,6 @@ accepterad
 ansvarige
 dubbelmord
 tidsålder
-bluffade
 hushåll
 raderna
 traktor
@@ -14424,7 +14479,6 @@ klasskamrater
 antennen
 skonar
 dystert
-kommendörens
 förbjudit
 utvecklad
 fetto
@@ -14514,6 +14568,9 @@ lejd
 huva
 mutant
 behandlingar
+Armenien
+Rwanda
+Ecuador
 omogen
 smitit
 ribban
@@ -14551,7 +14608,6 @@ utrotning
 mottaglig
 livsuppehållande
 onsdagar
-fårskalle
 klubbhuset
 knytnäve
 svampen
@@ -14597,7 +14653,6 @@ konstnärliga
 avancerar
 ohyfsad
 lava
-luftslussen
 förödmjukade
 hacker
 fortsatta
@@ -14646,7 +14701,6 @@ underrättelser
 viola
 huvudkontor
 pack
-narkotikaroteln
 rumskamrater
 ordval
 oväsentligt
@@ -14735,7 +14789,6 @@ exklusivt
 mjau
 skrikit
 slutna
-evakuerar
 vaksamma
 munter
 kamouflage
@@ -14752,13 +14805,11 @@ ruttnande
 sömnlös
 genomtänkt
 kejserliga
-förblödde
 twist
 lotteriet
 välvilja
 strategin
 samtala
-lokalpolisen
 framkallar
 tillåten
 rot
@@ -14789,7 +14840,6 @@ blundade
 ter
 förstärkningen
 kumpaner
-obduktionsrapporten
 synpunkter
 nordost
 gissningar
@@ -14882,7 +14932,6 @@ instrumenten
 jordbävningen
 sjal
 förblindad
-missfostret
 dubblar
 förtjusta
 mix
@@ -14932,3 +14981,20 @@ olöst
 förfalskat
 lovet
 festerna
+Damaskus
+Madagaskar
+Montenegro
+Gambia
+Honduras
+Laos
+Mongoliet
+Guinea
+Namibia
+Barbados
+Angola
+Uzbekistan
+Niger
+Nicaragua
+Sydsudan
+Bahrain
+Senegal

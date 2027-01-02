@@ -2498,6 +2498,8 @@ victory
 rick
 stood
 kicked
+Israel
+Jordan
 disgusting
 palace
 neighborhood
@@ -2898,6 +2900,8 @@ detail
 pink
 fellas
 background
+Georgia
+Victoria
 garbage
 panic
 minds
@@ -6098,6 +6102,7 @@ missiles
 razor
 corners
 frightening
+Chad
 rains
 mutant
 whereas
@@ -7618,7 +7623,6 @@ yuan
 understandable
 banner
 academic
-thuds
 publicly
 orphans
 pearls
@@ -7709,7 +7713,6 @@ priceless
 rocking
 commanding
 relaxing
-clatters
 packs
 parlor
 cabbage
@@ -8375,7 +8378,6 @@ cocoa
 perception
 targeting
 thudding
-blares
 dense
 pinned
 nod
@@ -9754,7 +9756,6 @@ nearer
 audible
 bmw
 communion
-whinnies
 Hindu
 sphere
 renaissance
@@ -10194,7 +10195,6 @@ slime
 oddly
 badger
 bruised
-attaboy
 eyeballs
 institutions
 panama
@@ -10914,7 +10914,6 @@ pooh
 starship
 spades
 fumes
-cawing
 aluminum
 squeak
 drafted
@@ -11200,7 +11199,6 @@ cruising
 violently
 tile
 ashtray
-neighing
 zones
 donut
 spoilt
@@ -11557,7 +11555,6 @@ buggy
 Kristina
 denies
 tally
-neighs
 unusually
 Tibet
 fez
@@ -11706,6 +11703,7 @@ eww
 reopen
 camels
 tux
+Azerbaijan
 depended
 whine
 axis
@@ -13011,7 +13009,6 @@ rewarding
 recession
 brands
 firearm
-squawks
 Ukrainian
 infectious
 morrow
@@ -13371,7 +13368,6 @@ outgoing
 penniless
 weaken
 wrongly
-whirs
 patiently
 birch
 incompetence
@@ -13455,7 +13451,6 @@ Palestinian
 floss
 hap
 maw
-shushing
 carnage
 rapper
 Poole
@@ -13709,7 +13704,6 @@ solace
 gladiator
 chapters
 foxy
-whinnying
 scuba
 deprive
 reckons
@@ -13747,7 +13741,6 @@ unimaginable
 stimulate
 incriminating
 Jap
-clangs
 fanatic
 surreal
 sewage
@@ -14288,7 +14281,6 @@ nostalgic
 Lon
 leprechaun
 Zulu
-dinging
 hoof
 timetable
 transmissions
@@ -15299,7 +15291,6 @@ annoys
 wards
 dimensional
 reverence
-belches
 hooligans
 lavatory
 cabbie
@@ -15313,6 +15304,7 @@ willpower
 Sicilian
 bewitched
 cannonball
+Caracas
 aorta
 sidelines
 candies
@@ -15322,7 +15314,6 @@ aqua
 hydraulic
 Pulitzer
 trucker
-clinks
 pooped
 calculus
 tau
@@ -15430,7 +15421,6 @@ java
 seasick
 populations
 flips
-mooing
 cabins
 pang
 presumptuous
@@ -15630,7 +15620,6 @@ replay
 Tibetan
 daycare
 abuses
-righto
 programmes
 snout
 rein
@@ -15716,6 +15705,7 @@ demonstrating
 overflowing
 censorship
 bestowed
+Guyana
 shuddering
 pathological
 silhouette
@@ -15884,7 +15874,6 @@ repression
 arithmetic
 dramas
 subsequently
-clanks
 renewal
 shocker
 interval
@@ -16517,6 +16506,9 @@ logistics
 dieter
 rampant
 Whitehall
+Paraguay
+Dhaka
+Ugandan
 hock
 chrome
 sandman
@@ -16546,7 +16538,6 @@ overalls
 pining
 Nazareth
 insubordination
-sputters
 slammer
 vices
 dungeons
@@ -17199,7 +17190,6 @@ overkill
 antelope
 discord
 henna
-pigsty
 aristocrats
 downstream
 undies
@@ -17619,7 +17609,6 @@ lithium
 sacrificial
 confetti
 experimented
-gurgles
 debs
 typhoid
 racers
@@ -17720,6 +17709,13 @@ circumcised
 brainless
 inherent
 maniacally
+Abuja
+Kyrgyzstan
+Bern
+Ghanaian
+Yemeni
+Bangladeshi
+Tajikistan
 reluctantly
 pellets
 abstinence
@@ -17867,7 +17863,6 @@ entrees
 nr
 lindy
 Connolly
-signorina
 duress
 bacterial
 groundbreaking
@@ -18005,7 +18000,6 @@ gourd
 freedoms
 tier
 elevate
-scatting
 barter
 godless
 crackpot
@@ -18664,7 +18658,6 @@ adapting
 pretense
 nifty
 amplified
-ninny
 seam
 cheeseburgers
 gramophone
@@ -19120,7 +19113,6 @@ avenging
 etched
 loon
 paddling
-whooshes
 tenacity
 wheelbarrow
 giveaway
@@ -19147,7 +19139,6 @@ kolkata
 clowning
 tightening
 Bakersfield
-singsong
 advisory
 fundraising
 upped
@@ -19325,6 +19316,7 @@ locator
 yielded
 turbine
 sporty
+Kyiv
 idling
 disdain
 mitts
@@ -19355,7 +19347,6 @@ bookshop
 Tc
 impotence
 muted
-unhand
 tambourine
 venerable
 doberman
@@ -19563,7 +19554,6 @@ scaffold
 instructors
 burritos
 thereof
-drat
 protestors
 lode
 tripod
@@ -20127,6 +20117,9 @@ ordnance
 gatherings
 ponce
 sapiens
+Eritrea
+Accra
+Congolese
 amputation
 bustle
 jockeys
@@ -20319,7 +20312,6 @@ cosmopolitan
 wack
 surly
 obtaining
-riffraff
 compost
 toured
 anklet
@@ -20847,7 +20839,6 @@ foundry
 wordy
 formaldehyde
 prepaid
-gesundheit
 villager
 reassurance
 outcomes
@@ -20929,6 +20920,8 @@ uri
 pandas
 incantation
 compels
+Gambia
+Liberian
 rams
 alphabetical
 Bavarian
@@ -21092,7 +21085,6 @@ referral
 invulnerable
 closeness
 bobbing
-bleats
 unwittingly
 twentieth
 sanctum
@@ -21162,7 +21154,6 @@ Kipling
 misconception
 Croatian
 accountability
-sleepyhead
 spoonful
 Heywood
 saree
@@ -21332,7 +21323,6 @@ bullpen
 collisions
 plaything
 ashram
-floozy
 inefficient
 sheath
 splattered
@@ -21428,7 +21418,6 @@ transcend
 infestation
 leach
 kidnappings
-whup
 circumcision
 rearranged
 Yonkers
@@ -21696,7 +21685,6 @@ counteract
 conundrum
 Folsom
 nervousness
-nuthouse
 egotistical
 auctioned
 eradicated
@@ -22085,7 +22073,6 @@ uncovering
 zebras
 postponing
 fraught
-skedaddle
 irreparable
 lustful
 Portsmouth
@@ -22271,7 +22258,6 @@ undetectable
 bargains
 westerns
 forbidding
-ingrate
 cheerfully
 Sakai
 gruff
@@ -22378,7 +22364,6 @@ Labrador
 seashore
 collusion
 detainees
-lowlifes
 pollute
 complicit
 thirdly
@@ -22403,7 +22388,6 @@ entails
 Gilliam
 wildebeest
 teaspoon
-splutters
 reunions
 statesman
 incorrectly
@@ -22734,7 +22718,6 @@ availability
 dawns
 indecisive
 instigated
-paining
 thoracic
 cleanest
 categorically
@@ -22807,7 +22790,6 @@ Crimea
 sanctimonious
 antiquated
 captors
-babbles
 labors
 falafel
 statutes
@@ -22998,7 +22980,6 @@ embezzled
 colliding
 pings
 tinkering
-phooey
 tempura
 littering
 babel
@@ -23006,7 +22987,6 @@ creeped
 monarchs
 tuts
 emancipated
-bellboy
 roosters
 daylights
 concocted
@@ -23134,7 +23114,6 @@ valour
 tankers
 enacted
 smoothies
-murderess
 Kristi
 mcmahon
 sissies
@@ -23175,7 +23154,6 @@ Christmastime
 whiting
 reiterate
 Dulles
-dawdle
 reliability
 sear
 bookings
@@ -23534,7 +23512,6 @@ strikers
 penchant
 dependence
 livery
-clucks
 huffing
 viciously
 schnitzel
@@ -23650,7 +23627,6 @@ whither
 babysitters
 noting
 geared
-sunup
 parr
 pulley
 fringes
@@ -23718,8 +23694,6 @@ promotes
 reminiscent
 unveiled
 choral
-pattering
-gallivanting
 bosh
 matchbox
 probate
@@ -23810,7 +23784,6 @@ thrifty
 backwoods
 catered
 formulate
-croaks
 uncooperative
 craved
 thankless
@@ -23978,7 +23951,6 @@ sinker
 incur
 decomposed
 informally
-trollop
 pandemonium
 telltale
 commissioners

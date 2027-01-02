@@ -2498,6 +2498,22 @@ allunya
 deien
 tinguin
 desconegut
+Israel
+Moscou
+Turquia
+Cuba
+Marroc
+Colòmbia
+Perú
+Síria
+Palestina
+Berlín
+Guinea
+Hongria
+Xile
+Polònia
+Iraq
+Ucraïna
 Barcelona
 ampolla
 inclús
@@ -2898,6 +2914,9 @@ curiós
 imaginat
 anterior
 expert
+Veneçuela
+Vietnam
+Geòrgia
 fang
 ep
 fletxa
@@ -3298,6 +3317,10 @@ pagaré
 treus
 passem
 compra
+Armènia
+Atenes
+Afganistan
+Tòquio
 personals
 ambaixador
 servent
@@ -3698,6 +3721,14 @@ atracció
 honestament
 jugador
 revolució
+Filipines
+Angola
+Dinamarca
+Croàcia
+Sèrbia
+Viena
+Àustria
+Cambodja
 arruïnat
 toqui
 execució
@@ -4098,6 +4129,17 @@ experts
 possessió
 salvi
 comercial
+Bulgària
+Algèria
+Irlanda
+Pakistan
+Taiwan
+Indonèsia
+Equador
+Sudan
+Islàndia
+Lituània
+Tailàndia
 marcar
 florida
 correctament
@@ -4498,6 +4540,10 @@ arruïnar
 hall
 marxis
 luxe
+Eslovènia
+Bolívia
+Finlàndia
+Letònia
 transferència
 pugueu
 pesa
@@ -4898,6 +4944,17 @@ estàtua
 mossegar
 alegre
 apareixen
+Etiòpia
+Nigèria
+Líban
+Guatemala
+Senegal
+Líbia
+Kenya
+Tunísia
+Madagascar
+Nepal
+Moçambic
 orgullosos
 butxaques
 essència
@@ -5278,7 +5335,6 @@ mínima
 alienígena
 carregant
 confieu
-vindries
 ofegar
 confusió
 robots
@@ -5298,6 +5354,7 @@ menjaré
 volat
 condemna
 queixa
+Kosovo
 col·laboracions
 cancel·lar
 cicatrius
@@ -5399,7 +5456,6 @@ burro
 bisbe
 contínuament
 gorra
-disparis
 acostumo
 examinar
 referia
@@ -5698,6 +5754,11 @@ farsa
 subministraments
 ona
 acostumada
+Azerbaidjan
+Lisboa
+Malàisia
+Romania
+Bagdad
 testament
 capellà
 subhasta
@@ -6098,6 +6159,17 @@ britànica
 caldria
 lleugerament
 camarada
+Somàlia
+Tanzània
+Iemen
+Malta
+Qatar
+Singapur
+Jamaica
+Camerun
+Damasc
+Estocolm
+Nicaragua
 enviarem
 enamorats
 exposat
@@ -6498,6 +6570,8 @@ autèntics
 melodia
 envolta
 pala
+Maurici
+Varsòvia
 regular
 enginy
 raspall
@@ -6809,7 +6883,6 @@ banyes
 pòquer
 acompanyaré
 capvespre
-casaràs
 borda
 públics
 reforç
@@ -6898,6 +6971,7 @@ ferotge
 noruec
 activar
 costums
+Uganda
 furiosa
 vaga
 beisbol
@@ -7201,7 +7275,6 @@ contactat
 consulta
 llitera
 deriva
-asseguis
 adoro
 llana
 poeta
@@ -7284,7 +7357,6 @@ informàtica
 inversors
 sestercis
 cavalca
-destruiré
 adulta
 camells
 processar
@@ -7298,6 +7370,15 @@ artificials
 acusa
 resant
 brusa
+Ghana
+Kazakhstan
+Mali
+Estònia
+Hondures
+Haití
+Kuwait
+Praga
+Copenhaguen
 vegetal
 espelma
 emprar
@@ -7739,7 +7820,6 @@ múscul
 giri
 tiri
 zones
-matareu
 apartaments
 entendria
 comoditat
@@ -8098,6 +8178,12 @@ estavellat
 preparem
 dormies
 insisteixo
+Uruguai
+Panamà
+Belgrad
+Jordània
+Alger
+Teheran
 alliberarà
 conservador
 apareixerà
@@ -8309,7 +8395,6 @@ abraçades
 reproductor
 mentia
 fonda
-odiaria
 destrossada
 potable
 camines
@@ -8498,6 +8583,7 @@ mantingueu
 kit
 immaculat
 pateixen
+Mauritània
 tasta
 assemblen
 penal
@@ -8726,7 +8812,6 @@ rarament
 operatiu
 adonaran
 espiar
-conduiré
 grogues
 penjoll
 orfes
@@ -8836,7 +8921,6 @@ barallat
 custodia
 preparo
 triangles
-maleïdament
 celebritat
 esper
 convenció
@@ -8898,6 +8982,7 @@ assetjament
 comprarem
 còlera
 perdició
+Eslovàquia
 protegeixen
 allibereu
 lluiti
@@ -9084,7 +9169,6 @@ monitor
 rodatge
 ventura
 desesperats
-gerrera
 bajanada
 roman
 suïssa
@@ -9252,7 +9336,6 @@ reservar
 correm
 aniríem
 tracti
-licita
 habituals
 denunciat
 cera
@@ -9295,9 +9378,19 @@ descobrirà
 ploren
 disgust
 revelat
-prohibeixo
 interrupció
 portats
+Montenegro
+Txad
+Bogotà
+Dublín
+Libèria
+Seül
+Luxemburg
+Zàmbia
+Bangladesh
+Gàmbia
+Uzbekistan
 aficionats
 creuran
 cito
@@ -9352,7 +9445,6 @@ volguda
 recompensat
 encisador
 trimestre
-creuries
 alfil
 arran
 hages
@@ -9698,10 +9790,10 @@ saltador
 manipulació
 aturaré
 deixareu
+Gabon
 sociòpata
 orellut
 reconciliació
-obliguis
 agafaran
 suspès
 agenollar
@@ -9743,7 +9835,6 @@ banquers
 neutralitzar
 persuasió
 durem
-casarem
 europeus
 fèieu
 obliden
@@ -9784,7 +9875,6 @@ polzades
 himne
 enganxa
 ratpenat
-acostumis
 enganyis
 ajudarem
 petjada
@@ -9951,7 +10041,6 @@ partim
 corruptes
 prescindir
 confessa
-allunyis
 llatina
 adora
 licors
@@ -10045,7 +10134,6 @@ recepcionista
 camises
 seríeu
 donaven
-atraparem
 estrets
 deixessin
 extorsió
@@ -10270,7 +10358,6 @@ rancor
 turmell
 patrullant
 creatiu
-jureu
 primogènit
 idèntics
 podrida
@@ -10498,6 +10585,8 @@ torrat
 durat
 cacauets
 desxifrar
+Benín
+Eritrea
 façana
 zebra
 cercava
@@ -10746,7 +10835,6 @@ calendari
 jungla
 elegància
 restringida
-arrencaré
 semblança
 propà
 trofeu
@@ -10793,7 +10881,6 @@ horda
 centau
 calaveres
 centrifugadora
-planeges
 majordoms
 arribessin
 eunuc
@@ -10971,7 +11058,6 @@ afavoreix
 comencés
 fugim
 higiene
-portaries
 banjo
 llegendes
 compten
@@ -11123,7 +11209,6 @@ bombeta
 arruïnant
 trobarien
 màrtirs
-bulímic
 condescendent
 maduixa
 doblers
@@ -11298,6 +11383,11 @@ elegir
 rebombori
 garfi
 atacats
+Burundi
+Bahrain
+Bahames
+Belize
+Ruanda
 gentada
 escoltarà
 adorava
@@ -11572,7 +11662,6 @@ manuals
 formularis
 histèria
 seia
-resaré
 davantera
 polonesos
 cristalls
@@ -11589,7 +11678,6 @@ bacteri
 marins
 pixant
 desitgem
-encendré
 kremlin
 postor
 esbrini
@@ -11650,7 +11738,6 @@ fiables
 barrots
 trenc
 inclinat
-trucaràs
 baluard
 rosada
 flirtejar
@@ -11783,7 +11870,6 @@ escotilla
 inexplicable
 memoritzat
 saludables
-odiaves
 banderes
 neural
 tesi
@@ -11926,9 +12012,7 @@ apreciat
 protegim
 setmanal
 aguantava
-apartis
 ganàpia
-demanaries
 provocació
 turmentat
 degudament
@@ -11997,7 +12081,6 @@ governi
 toqués
 clixé
 tragués
-mentiré
 organitzant
 blasfèmia
 confiaria
@@ -12061,7 +12144,6 @@ energètica
 vàlida
 busquin
 requereixen
-fugiré
 còmplices
 cagues
 samba
@@ -12081,7 +12163,6 @@ reconeguda
 assassinant
 setena
 essencials
-elevarem
 esponja
 humitat
 fortí
@@ -12098,6 +12179,7 @@ molles
 projectil
 vigilaré
 marejos
+Níger
 gaudeixin
 problemàtic
 iogurt
@@ -12209,7 +12291,6 @@ indiferència
 muntada
 construïm
 sancionat
-posposin
 acudeixi
 explicarem
 banquets
@@ -12337,7 +12418,6 @@ arranjat
 fotimer
 majoritàriament
 realitats
-sentissis
 perpetua
 cobrarà
 diàries
@@ -12348,7 +12428,6 @@ trucaran
 oratòria
 lluitarà
 pulmonar
-beuràs
 encoberta
 equivoqui
 aclareix
@@ -12383,7 +12462,6 @@ palleta
 gelada
 vigilin
 ràpides
-disculpis
 adonin
 grillons
 conquistar
@@ -12441,7 +12519,6 @@ entregarà
 somriuen
 acusats
 abandonats
-cuidaràs
 glaç
 miraràs
 cascada
@@ -12472,7 +12549,6 @@ incorpora
 imparable
 obtindràs
 enregistrament
-cometré
 reclutes
 comandants
 corregit
@@ -12494,10 +12570,15 @@ grua
 manifesta
 interminable
 instructor
-acceptaràs
 recuperis
 sensacionalista
 celebren
+Botswana
+Malawi
+Oman
+Xipre
+Seychelles
+Tadjikistan
 aptituds
 honora
 vesteixi
@@ -12654,7 +12735,6 @@ fantàstiques
 soviètics
 bruixota
 oral
-salvaràs
 impotència
 afectuós
 orell
@@ -13291,13 +13371,15 @@ aldees
 clavícula
 odiï
 comodí
-volaré
 acusant
 parteix
 ajust
 cedit
 reflecteix
 satànic
+Turkmenistan
+Surinam
+Mònaco
 pessimista
 presti
 satisfactori
@@ -13406,7 +13488,6 @@ fiduciari
 simbòlic
 fixes
 retalls
-solies
 tornessin
 mataven
 destil
@@ -13467,7 +13548,6 @@ distreu
 enutjada
 nyam
 denuncies
-curaré
 sermó
 embarassades
 creuades
@@ -13729,7 +13809,6 @@ diguessin
 avançament
 visat
 trencadora
-recolzaré
 atrocitat
 dics
 addictiva
@@ -13793,7 +13872,6 @@ triaria
 negociador
 multituds
 sorprenents
-aparedats
 predicció
 valls
 profecies
@@ -13944,7 +14022,6 @@ narcisista
 flirteig
 anhelo
 maleeixo
-enganxaré
 barregen
 encontre
 acadèmic
@@ -14049,7 +14126,6 @@ paraigua
 sinistres
 transporta
 peli
-serviràs
 anciana
 sostens
 carallots
@@ -14071,8 +14147,6 @@ repetides
 analitzin
 tardes
 realistes
-peguis
-somiï
 interferències
 enviessin
 impedirà
@@ -14098,6 +14172,7 @@ pastisset
 cobraràs
 anomenaria
 importem
+Liechtenstein
 ridículs
 inclinar
 oblidaria
@@ -14112,7 +14187,6 @@ mosquits
 previs
 soca
 oposar
-saltaré
 sàvies
 noietes
 òptica
@@ -14159,7 +14233,6 @@ turbulència
 Brasil
 gore
 migranya
-sobrevius
 nul
 marítim
 exercir
@@ -14291,7 +14364,6 @@ armar
 salten
 advertit
 quedarien
-cavalcarem
 fongui
 lliuraments
 quedà
@@ -14322,7 +14394,6 @@ variacions
 queixant
 cívic
 motards
-resoldré
 passaries
 cridats
 ronden
@@ -14334,7 +14405,6 @@ escorcollat
 principiant
 descarta
 llencis
-toquéssim
 furgó
 passerell
 cartutxos
@@ -14498,6 +14568,10 @@ detecta
 sangoneres
 dubteu
 operari
+Djibouti
+Paraguai
+Brunei
+Maldives
 comunicador
 consultori
 mortífer
@@ -14664,7 +14738,6 @@ invitada
 acumular
 empenyent
 encoratjador
-arreglis
 sabera
 calidesa
 dolçor
@@ -14689,7 +14762,6 @@ decents
 coartades
 tafaner
 vencedor
-mataries
 xilè
 rebutja
 aboca
@@ -14705,7 +14777,6 @@ tarima
 acumulada
 gastes
 balanceig
-destrueixes
 contingència
 operativa
 citació
@@ -14818,7 +14889,6 @@ informàtics
 discapacitats
 territoris
 consultor
-penedeixes
 consumeix
 megatones
 crucificat
@@ -14925,3 +14995,6 @@ seduït
 menysprear
 allunyés
 civilitzats
+Reykjavík
+Comores
+Micronèsia

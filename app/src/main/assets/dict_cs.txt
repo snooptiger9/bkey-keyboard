@@ -2498,6 +2498,30 @@ kosti
 zboží
 zle
 skupiny
+Česku
+Rusko
+Rusku
+Francie
+Slovensku
+Ruska
+Itálie
+Číny
+Číně
+Česka
+Rakousku
+Čína
+Londýně
+Itálii
+Vídeň
+Polsku
+Ukrajině
+Polska
+Moskvě
+Řecko
+Izrael
+Indie
+Sýrii
+Moskva
 Praha
 tvému
 třikrát
@@ -2898,6 +2922,12 @@ anglicky
 zmlkni
 vysoký
 červené
+Londýna
+Ukrajina
+Iráku
+Ukrajiny
+Londýn
+Sýrie
 poslouchám
 pošli
 díry
@@ -3298,6 +3328,13 @@ hranici
 červený
 podepsat
 novinách
+Austrálie
+Španělsko
+Izraele
+Paříže
+Švédsko
+Rakouska
+Turecko
 ctí
 zůstává
 stráže
@@ -3458,7 +3495,6 @@ dokumenty
 reakce
 sladký
 pospěšte
-nehýbej
 babi
 kurz
 posledního
@@ -3698,6 +3734,9 @@ done
 knize
 nevzpomínám
 dobrým
+Paříž
+Bruselu
+Berlíně
 pomohli
 chytili
 falešné
@@ -4031,7 +4070,6 @@ fakta
 kapsy
 whisky
 pomůžete
-inspektore
 šťastnou
 vyber
 nedostaneme
@@ -4098,6 +4136,18 @@ samo
 odstranit
 soukromé
 postaral
+Švýcarsko
+Turecku
+Chorvatsko
+Španělsku
+Japonsku
+Ruskem
+Kanada
+Maďarsko
+Prahou
+Brazílie
+Japonsko
+Moskvy
 líbil
 sil
 zeptejte
@@ -4498,6 +4548,7 @@ obrovskou
 slíbit
 věříme
 novin
+Belgie
 svobodný
 krátce
 bohové
@@ -4898,6 +4949,30 @@ bereme
 sladká
 ministr
 svobody
+Berlín
+Austrálii
+Brazílii
+Turecka
+Řecku
+Vietnamu
+Mexiku
+Kuba
+Kanadě
+Španělska
+Maďarsku
+Bulharsko
+Island
+Ukrajinu
+Afghánistánu
+Kanady
+Švýcarska
+Chorvatsku
+Berlína
+Egyptě
+Řecka
+Belgii
+Japonska
+Norsku
 sál
 vodní
 teto
@@ -5056,7 +5131,6 @@ spáchal
 jihu
 zábavný
 expert
-opovažuješ
 pozorně
 odpovězte
 neublíží
@@ -5362,7 +5436,6 @@ přeješ
 přivezl
 přesunout
 zmatená
-bastarde
 zlaté
 důležitou
 údajně
@@ -5897,7 +5970,6 @@ značka
 vytváří
 omlouváme
 mrtvou
-promluvme
 vyhodila
 hovězí
 nevěřila
@@ -6098,6 +6170,19 @@ ukázali
 nemuseli
 krizi
 týdnem
+Norsko
+Německem
+Irsku
+Mexika
+Kyjev
+Íránu
+Egypt
+Finsko
+Nizozemsko
+Egypta
+Finsku
+Chorvatska
+Pákistánu
 vyšetření
 přinesli
 stanou
@@ -6537,7 +6622,6 @@ ročně
 přečtu
 doufáme
 patřím
-slyšels
 předvést
 zadky
 zvoní
@@ -6580,7 +6664,6 @@ začínal
 tréninku
 grand
 pravidelně
-nenuť
 okolnosti
 ráj
 ztrácíme
@@ -6898,6 +6981,13 @@ zámku
 dovolí
 mobilní
 mince
+Chile
+Irsko
+Brusel
+Dánsko
+Srbsko
+Dánsku
+Maďarska
 efekt
 selhal
 napadli
@@ -7172,7 +7262,6 @@ zapsat
 důvěřovat
 posílají
 posunout
-zníš
 zmizelo
 sladkosti
 chi
@@ -7298,6 +7387,8 @@ odpal
 promluví
 narazila
 byls
+Írán
+Čínu
 úleva
 plánoval
 koš
@@ -7309,7 +7400,6 @@ připravuje
 říši
 blbečku
 naučíš
-říkals
 pokračování
 dnešním
 totožnost
@@ -7372,7 +7462,6 @@ musely
 pokušení
 muzea
 patrně
-posluž
 staneš
 kamarádem
 noví
@@ -7403,12 +7492,10 @@ brali
 úsvitu
 loajální
 stížnost
-kryjte
 vývoj
 žádáme
 rozpočet
 zóny
-žárlíš
 kněze
 ruské
 nedozví
@@ -7463,7 +7550,6 @@ taťko
 oblečený
 ulevilo
 nedají
-hni
 strýčka
 podváděl
 garáže
@@ -7563,7 +7649,6 @@ incidentu
 hrozbou
 kómatu
 sta
-nakopu
 přemýšlejte
 sledujete
 jednal
@@ -7698,6 +7783,8 @@ mrkni
 uviděla
 úmyslně
 falešnou
+Mexiko
+Islandu
 rozešel
 používáš
 sluníčko
@@ -7974,7 +8061,6 @@ mínus
 pořídit
 pětkrát
 směřuje
-vyvádíš
 nemocné
 domově
 spojil
@@ -8059,7 +8145,6 @@ pádu
 závěru
 cirkus
 spadnout
-omluvíš
 červí
 cd
 dosáhli
@@ -8098,11 +8183,18 @@ náhradu
 německé
 zničen
 místu
+Bělorusko
+Norska
+Slovinsko
+Francií
+Nizozemsku
+Singapuru
+Jeruzalém
+Vatikánu
 nezvládl
 korunu
 nazpět
 krkem
-odveď
 nepřestane
 bývalé
 nespala
@@ -8237,7 +8329,6 @@ přestěhovala
 řvát
 marka
 dračí
-nepřibližuj
 trička
 muzeum
 odlišné
@@ -8419,7 +8510,6 @@ podepište
 prohledejte
 vojenská
 polévka
-poběž
 vedli
 dálnice
 nedokážeme
@@ -8564,7 +8654,6 @@ sejfu
 panenky
 infekci
 lidičky
-juniore
 spustil
 udržuje
 tamten
@@ -8667,14 +8756,12 @@ splnil
 oproti
 makat
 nepodaří
-neopovažuj
 eso
 šťastným
 natož
 zásilku
 brouku
 nádrž
-vidělas
 přirozený
 zachráním
 vymysleli
@@ -8860,7 +8947,6 @@ zachce
 nechápe
 ústup
 dvorku
-nehni
 ležela
 otevřeně
 nenajdou
@@ -8874,7 +8960,6 @@ ohromen
 zákrok
 důstojníci
 prodávám
-děsíš
 donutí
 urazit
 příměří
@@ -8911,7 +8996,6 @@ válkou
 přivedlo
 drzost
 donesl
-odjíždíš
 komisař
 chladno
 útesu
@@ -9042,7 +9126,6 @@ výmluvy
 pušky
 nazývají
 podobě
-tumáš
 lékařský
 rentgen
 zoufalá
@@ -9211,7 +9294,6 @@ matoucí
 software
 personálu
 stádo
-prokrista
 flotila
 vozíku
 prověřil
@@ -9275,7 +9357,6 @@ zahrávat
 levné
 ochranou
 ostré
-neříkáš
 sídlo
 pointa
 tančí
@@ -9298,11 +9379,18 @@ slavnost
 zasedání
 lednici
 ptačí
+Dominika
+Srbsku
+Švédska
+Rumunsko
+Polskem
+Kyjevě
+Čínou
+Thajsku
 lodní
 holčičky
 domluvil
 polovině
-vyslechni
 rádia
 trůnu
 ženských
@@ -9355,7 +9443,6 @@ horečka
 nevinní
 pověděl
 dorazit
-postaráš
 zdrojem
 klientem
 drogový
@@ -9418,7 +9505,6 @@ ukradený
 kamarádovi
 spolku
 dodržovat
-řekls
 obor
 souladu
 nádech
@@ -9635,7 +9721,6 @@ přeskočilo
 druhých
 nezmínila
 hmoty
-nezeptáš
 vdát
 Vánoc
 oken
@@ -9698,6 +9783,12 @@ nezasloužím
 zajímavější
 milovaný
 alianci
+Kypr
+Bělorusku
+Kubě
+Estonsko
+Lotyšsko
+Běloruska
 výrobu
 pokecat
 šedesát
@@ -9718,11 +9809,9 @@ nesnažil
 kradl
 nuly
 doprovodit
-vojíne
 rodí
 komplikace
 zásilka
-admirále
 pejsek
 odpověděla
 chaosu
@@ -9762,7 +9851,6 @@ pravomoc
 tok
 uvědomuji
 doktorů
-neubližujte
 vinný
 farmy
 poslužte
@@ -9788,13 +9876,11 @@ krvavé
 tužku
 holčičí
 probírali
-kryj
 stříbro
 nadechni
 slavnostní
 růžový
 rozvést
-zatkněte
 narodili
 novinku
 odcházel
@@ -9837,7 +9923,6 @@ toaletu
 ptáček
 panny
 mnohé
-vyspi
 dvojka
 veličenstva
 hudbě
@@ -9856,7 +9941,6 @@ písmo
 soutěžit
 dokončení
 euro
-nestřílej
 tkáně
 sobecký
 výmluva
@@ -9986,7 +10070,6 @@ odděleně
 stínů
 vstříc
 závislá
-padejte
 reverend
 zvyky
 domluveno
@@ -10098,6 +10181,7 @@ pozemky
 sobecká
 uvedl
 páku
+Finska
 potvrzuje
 obrazovku
 nemocniční
@@ -10349,7 +10433,6 @@ varuji
 sedmnáct
 vyroste
 bráško
-chytej
 kmeny
 vzbudí
 krutá
@@ -10595,7 +10678,6 @@ analýza
 kupoval
 nepochybuji
 dopisů
-říkalas
 neopustí
 oč
 lahve
@@ -10747,7 +10829,6 @@ přikázal
 pěkného
 mimozemské
 slaboch
-opovažujete
 pot
 pocta
 svobodou
@@ -10785,7 +10866,6 @@ slavné
 peru
 doprostřed
 facku
-zamkni
 odhodlání
 nesl
 strašného
@@ -10857,7 +10937,6 @@ dálky
 status
 souboji
 vydržel
-slyšelas
 přejel
 látka
 božím
@@ -10898,6 +10977,22 @@ přípravu
 plýtvání
 robota
 nepřežil
+Vietnam
+Rumunska
+Rumunsku
+Tokio
+Tokiu
+Kazachstánu
+Sofie
+Gruzie
+Portugalsko
+Kypru
+Hongkongu
+Irska
+Jeruzaléma
+Argentina
+Kolumbie
+Bulharsku
 trati
 pitím
 čti
@@ -11096,7 +11191,6 @@ respektem
 prohraje
 plese
 adopci
-řeklas
 tradici
 prokletý
 neskutečné
@@ -11192,7 +11286,6 @@ přidali
 italské
 realitní
 zasáhne
-neuvěříš
 démonů
 národy
 dopadla
@@ -11285,7 +11378,6 @@ skála
 mincí
 kriminálník
 balón
-zklidni
 nedostatku
 výjimečné
 dotkla
@@ -11298,6 +11390,13 @@ odehrává
 trávník
 hovadina
 republiky
+Irák
+Kosovo
+Dánska
+Bagdádu
+Thajsko
+Varšava
+Jeruzalémě
 připadal
 zasnoubená
 prodá
@@ -11308,7 +11407,6 @@ zjevení
 piano
 úchyl
 koks
-slečinko
 chřipku
 chytla
 kapitánův
@@ -11468,7 +11566,6 @@ vyšetřovatel
 metoda
 naruby
 stály
-neubližuj
 aukci
 táhněte
 odjedeš
@@ -11505,7 +11602,6 @@ nemiloval
 radar
 nečekané
 zášť
-nezabiju
 rozchodu
 neukradl
 nepomyslel
@@ -11628,7 +11724,6 @@ přesun
 závěsy
 prohrála
 postupy
-desátníku
 raketu
 zkoumat
 teenager
@@ -11653,7 +11748,6 @@ vypustil
 technické
 chudinka
 školním
-nevzpomínáš
 posel
 objednávky
 známou
@@ -11793,7 +11887,6 @@ střelím
 utečte
 vykopli
 existoval
-starouši
 žárlí
 poradu
 kolejí
@@ -11961,7 +12054,6 @@ kámošem
 kusů
 mokré
 kouzelná
-dokonči
 nejblíž
 baterky
 okradl
@@ -11998,7 +12090,6 @@ spolupracoval
 skrytý
 nepřestal
 slaninu
-zatýkám
 aktivita
 vypadlo
 ráje
@@ -12098,6 +12189,10 @@ návrhu
 rozptýlit
 politici
 blázny
+Vatikán
+Nizozemska
+Zimbabwe
+Varšavy
 písmeno
 vyřídíme
 sousedka
@@ -12233,7 +12328,6 @@ módy
 sbalil
 předků
 znič
-nekřič
 fyzický
 parlamentu
 prospěje
@@ -12369,7 +12463,6 @@ hrubé
 žárlivost
 soudkyně
 podepíšu
-promluvíš
 vlastnil
 urychlit
 placení
@@ -12446,7 +12539,6 @@ pokoušeli
 drzý
 zbavte
 prodáno
-skrýváš
 nedovedu
 prádla
 ztrátě
@@ -12539,7 +12631,6 @@ nereaguje
 nestihl
 plným
 otvor
-sklapněte
 přivedeme
 pokračují
 netušíte
@@ -12555,7 +12646,6 @@ transportní
 agenturu
 evakuovat
 skrytá
-neobtěžuj
 baseballu
 kulturu
 vyfotil
@@ -12628,7 +12718,6 @@ autoritu
 hlubší
 much
 urážet
-vynech
 úžasní
 prachů
 policajtů
@@ -12650,7 +12739,6 @@ videohry
 nečekaně
 prostitutky
 vstoupili
-utečeš
 bitevní
 falešně
 nejdelší
@@ -12698,9 +12786,7 @@ studii
 litoval
 radit
 blues
-ničíš
 rvačka
-předstírej
 párů
 konfliktu
 vrtulníku
@@ -12736,7 +12822,6 @@ děvčátko
 nelhala
 energetické
 použiješ
-grante
 dobách
 připomínáš
 zastávce
@@ -12750,7 +12835,6 @@ hostitele
 vojska
 prvnímu
 nepokoje
-pojeďme
 zlomilo
 použita
 spokojení
@@ -12758,7 +12842,6 @@ dotáhnout
 papírů
 štěnice
 zneškodnit
-ztrať
 vnoučata
 dohlédnu
 jogurt
@@ -12780,7 +12863,6 @@ bedně
 sbírky
 zástupkyně
 hvězdami
-nezavoláš
 vyšetřuje
 oběhu
 čehokoliv
@@ -12855,7 +12937,6 @@ rozporu
 praskla
 povaha
 přátelská
-žertuju
 rytíře
 používání
 účely
@@ -12966,7 +13047,6 @@ odpovídají
 hypotéku
 dosažení
 soulu
-mizero
 uších
 fantastická
 filmové
@@ -13014,7 +13094,6 @@ umírající
 následek
 opravdoví
 odpadků
-pššt
 unie
 skotské
 národů
@@ -13040,7 +13119,6 @@ přechod
 prapor
 krasavice
 dělníci
-nasedni
 dolaru
 vesmírný
 zmatku
@@ -13124,7 +13202,6 @@ opilec
 neser
 užívání
 vyhledat
-nezastavuj
 spěchu
 výsledku
 vesmírem
@@ -13261,7 +13338,6 @@ odměny
 vycpat
 probudíš
 snadná
-neodejdeš
 nálada
 šašek
 divil
@@ -13295,7 +13371,6 @@ módě
 studenou
 vykoupat
 miláček
-neutíkej
 lil
 vynahradím
 dospět
@@ -13342,7 +13417,6 @@ genetické
 nezůstal
 knihkupectví
 šedé
-pomysli
 hlídám
 helikoptéry
 stydí
@@ -13357,7 +13431,6 @@ delikátní
 sladce
 časovou
 ústech
-krvácíš
 špička
 sloučení
 přerušení
@@ -13386,7 +13459,6 @@ talentu
 spojila
 salónu
 šíleného
-fešáku
 malování
 sporu
 patříme
@@ -13428,7 +13500,6 @@ zákusek
 očekávali
 naučíte
 pálku
-omlouváš
 utíkala
 všemohoucí
 skrýval
@@ -13467,7 +13538,6 @@ pomyslet
 jádru
 darebák
 vlastníma
-zmizni
 pecka
 monitor
 luxus
@@ -13491,7 +13561,6 @@ neshody
 oblečte
 indiány
 minula
-velvyslanče
 předpisů
 farmáři
 dopustil
@@ -13598,7 +13667,6 @@ průzkumu
 německá
 financování
 odráží
-vyklop
 skoncovat
 teroristů
 samice
@@ -13677,7 +13745,6 @@ nízká
 srazilo
 vinou
 vystavit
-rozluč
 zahraj
 loajalitu
 objednávka
@@ -13693,11 +13760,28 @@ přiblíží
 pokání
 jednoduchou
 odpojit
-tetičko
 rodné
 vid
 komunitu
 uvolnil
+Palestina
+Izraelem
+Litvě
+Jemenu
+Portugalsku
+Srbska
+Mali
+Indonésii
+Slovenskem
+Malajsie
+Českem
+Bulharska
+Libanonu
+Palestiny
+Varšavě
+Argentině
+Gruzii
+Libye
 blázince
 neudělají
 jestlipak
@@ -13729,7 +13813,6 @@ vznikla
 skrývají
 vnitra
 čelisti
-umíráš
 dodal
 talentovaný
 modlitbu
@@ -13747,11 +13830,9 @@ terčem
 závažné
 zaměřte
 stihneme
-zatlač
 plyne
 vyrobila
 letěla
-čubko
 budík
 argumenty
 četa
@@ -13779,7 +13860,6 @@ brouka
 potaz
 aplikace
 zapojení
-lituješ
 hangáru
 vesmírná
 následoval
@@ -13857,7 +13937,6 @@ vyměníme
 sud
 srovnávat
 předvádět
-krasavče
 posvátný
 píchnout
 tělocvičny
@@ -13928,7 +14007,6 @@ přenesl
 pomáháme
 jezdce
 nadporučík
-vídáš
 děcek
 protáhnout
 vánek
@@ -13966,7 +14044,6 @@ koncertě
 zajištění
 kulkou
 poklady
-staříku
 zmýlil
 viděnou
 ukázku
@@ -14084,7 +14161,6 @@ ledová
 pomalé
 manévr
 boxer
-nezkusíš
 vyložit
 maršál
 císaři
@@ -14230,7 +14306,6 @@ navštívili
 impozantní
 mrchy
 poklop
-dostals
 klepat
 popsala
 stodoly
@@ -14297,7 +14372,6 @@ zabíjíš
 korunní
 záhadou
 děsit
-zíráš
 zamyslete
 právnické
 odmítne
@@ -14314,7 +14388,6 @@ devadesát
 světel
 pozvi
 američtí
-předstíráš
 odpovědnosti
 holýma
 dvojitá
@@ -14337,7 +14410,6 @@ tornádo
 rocku
 umístil
 mučil
-neotvírej
 výhod
 ústřice
 zdech
@@ -14346,7 +14418,6 @@ průseru
 podělala
 sdílíme
 určitých
-popřemýšlej
 půli
 kamarádit
 zanechala
@@ -14448,7 +14519,6 @@ zkoušek
 vyzkoušel
 matrace
 kraje
-dotkneš
 užiju
 zakázán
 instituce
@@ -14498,6 +14568,9 @@ smazat
 výzvy
 učiní
 jackpot
+Argentiny
+Kanadou
+Kosova
 závěti
 hlídají
 jednalo
@@ -14543,7 +14616,6 @@ vínem
 ocenila
 samozřejmost
 psáno
-slíbíš
 nehýbat
 růžovou
 nesetkal
@@ -14640,11 +14712,9 @@ hasiče
 příčiny
 chytá
 obtíž
-zahráváš
 rozhlédni
 spálila
 lux
-vzbudíš
 vařila
 cizinče
 křesťan
@@ -14682,7 +14752,6 @@ zaměstnat
 přihlásila
 klape
 doutníky
-nezůstaneš
 realitou
 přivítání
 drsně
@@ -14716,7 +14785,6 @@ korun
 obléknout
 mostem
 neřeš
-prověř
 potvora
 rocková
 čára
@@ -14730,7 +14798,6 @@ nejnebezpečnější
 využíval
 pope
 zaměřili
-kryju
 zapsala
 veze
 rozpaků
@@ -14756,7 +14823,6 @@ prázdno
 vyděláme
 slušnost
 zmatení
-nepracuješ
 odjezdu
 zasloužit
 hmotu
@@ -14834,7 +14900,6 @@ bratrstvo
 tátova
 rozmysli
 ochránili
-pokoušíš
 poznámku
 třese
 jakési
@@ -14878,7 +14943,6 @@ kurzy
 dražší
 soukromých
 pověsí
-vyhýbáš
 chirurga
 sériového
 komisaře
@@ -14919,7 +14983,6 @@ falešným
 vyzývám
 nemysleli
 zbláznit
-naznačuješ
 nervový
 zkušený
 chaty
@@ -14934,13 +14997,11 @@ těžkej
 minout
 trapas
 dobrota
-podvádíš
 chutné
 dědic
 výhledem
 stručně
 strážní
-prokaž
 postačí
 sestavit
 zpovědi
@@ -14970,7 +15031,6 @@ zavedu
 produkci
 procházky
 hluchá
-zmizíš
 netvrdím
 znovuzrození
 obranné
@@ -15014,7 +15074,6 @@ neutečeš
 žárlila
 křeč
 současnost
-křičíš
 nezačala
 narazíme
 nitky
@@ -15281,12 +15340,10 @@ břímě
 natáčí
 lidským
 prodáváme
-žertujete
 římské
 narozeninový
 nevzdá
 klášter
-magore
 nejvyšším
 mívám
 plaza
@@ -15402,7 +15459,6 @@ sovětský
 větev
 striptérka
 předvádí
-nezačneš
 proklínám
 kozu
 bankovky
@@ -15439,7 +15495,6 @@ spojka
 vyžádal
 výbornou
 široký
-tajíš
 vězněm
 inspirující
 kandidáta
@@ -15537,7 +15592,6 @@ parkovat
 záře
 vzdálený
 letíš
-zatáhni
 zhoršilo
 kroužku
 drzá
@@ -15554,7 +15608,6 @@ facka
 zahraju
 roztleskávačky
 nacpat
-považuj
 těžkého
 květnu
 měřítku
@@ -15594,7 +15647,6 @@ pokazila
 domácích
 mexické
 přijedete
-přísahej
 dodavatele
 ropa
 vraždění
@@ -15638,7 +15690,6 @@ vystupuje
 bojový
 pleti
 zadržen
-obviňuješ
 zdravě
 obviní
 získají
@@ -15655,7 +15706,6 @@ polívku
 zabývá
 dokonalosti
 stěžuje
-ubližuješ
 blbe
 psycholog
 minutou
@@ -15698,6 +15748,11 @@ lůžko
 dojet
 soudním
 záminku
+Nigérie
+Tunisko
+Kanadu
+Kuby
+Tureckem
 zámoří
 čemuž
 publiku
@@ -15735,7 +15790,6 @@ nebeské
 dozoru
 vhodnou
 nevinen
-nutíš
 kovové
 dalekohled
 nároky
@@ -15745,7 +15799,6 @@ bistru
 připravenou
 obrazů
 zapnul
-nechovej
 balíčky
 týmová
 přiznejme
@@ -15781,7 +15834,6 @@ odvede
 zvykla
 chudá
 dorazily
-couro
 příchuť
 majiteli
 psychologické
@@ -15825,7 +15877,6 @@ kytku
 rodinných
 dělník
 hraním
-nezahrávej
 politickou
 odloučení
 proběhla
@@ -15883,7 +15934,6 @@ popadni
 západního
 připomněla
 pokecáme
-chráníš
 sarkasmus
 krocan
 blokuje
@@ -15920,7 +15970,6 @@ zabavili
 sklon
 kleště
 mimořádná
-povedeš
 rovni
 vyslal
 úžasných
@@ -16023,7 +16072,6 @@ rozbilo
 bistro
 reputace
 poběží
-rozvaž
 vévodkyně
 zraní
 kontejner
@@ -16048,11 +16096,9 @@ pokrytec
 teprv
 ochotní
 vynechám
-vykliďte
 pověření
 odnesli
 radnice
-starku
 babylon
 přemluvil
 svaz
@@ -16068,7 +16114,6 @@ pozoruje
 pověsil
 sloužím
 vrhnout
-nandej
 azyl
 slabinu
 sporty
@@ -16176,7 +16221,6 @@ stiskněte
 užívala
 tvůrce
 oltáři
-slezte
 obnovení
 povzdechne
 přívěs
@@ -16285,7 +16329,6 @@ práh
 vši
 tamta
 požadovat
-vyprovodím
 morfium
 superstar
 transakce
@@ -16308,7 +16351,6 @@ převzali
 podporují
 spisovatele
 angličtinu
-tlusťochu
 nejvhodnější
 společenská
 prohra
@@ -16330,7 +16372,6 @@ spokojeně
 katastrofy
 nepožádal
 dospívání
-poldou
 kometa
 vyplatit
 dějepisu
@@ -16383,7 +16424,6 @@ trpíš
 autobusy
 otvírá
 vyhnuli
-neukážeš
 otevírají
 pochyboval
 mlčí
@@ -16498,6 +16538,11 @@ vrtat
 exploduje
 zkažené
 dluhu
+Teheránu
+Albánie
+Rakouskem
+Kubu
+Thajska
 plachty
 čubka
 přikázání
@@ -16516,7 +16561,6 @@ chytnou
 založila
 obálka
 rutina
-stěhuješ
 uzlů
 vystavil
 seďte
@@ -16559,7 +16603,6 @@ moucha
 propadnu
 dokončena
 prášku
-neudělej
 zasáhli
 obálky
 tyran
@@ -16592,7 +16635,6 @@ milovaného
 sodu
 východisko
 rybář
-neumřeš
 plánuju
 zvonit
 šlapat
@@ -16702,7 +16744,6 @@ přijeďte
 pohleď
 nespravedlivé
 neprošel
-udělals
 noži
 koněm
 testech
@@ -16767,7 +16808,6 @@ vyskočí
 šmejdi
 získejte
 medvědy
-andílku
 postavena
 dobru
 výrazy
@@ -16814,7 +16854,6 @@ odporovat
 hrášek
 spolupracovali
 židovka
-pocházíš
 bundě
 rozšířil
 formace
@@ -16831,7 +16870,6 @@ posudek
 bohatého
 vysokého
 nepřijdete
-tahej
 předmětů
 významu
 vzpouru
@@ -16898,6 +16936,20 @@ cela
 celostátní
 bohatší
 výmysl
+Afghánistán
+Indonésie
+Nepálu
+Súdánu
+Venezuela
+Kosovu
+Litva
+Malta
+Budapešť
+Maďarskem
+Kazachstán
+Bolívie
+Haiti
+Kolumbii
 potkalo
 širší
 divočiny
@@ -17054,7 +17106,6 @@ manažerem
 pokles
 stvořit
 volbou
-neotáčej
 krabičky
 vyndejte
 nabídnu
@@ -17094,8 +17145,6 @@ modlíme
 dozorci
 relaxovat
 chodily
-srabe
-vzdáváš
 květ
 pošty
 neexistovala
@@ -17119,7 +17168,6 @@ rozdělil
 svobodnou
 nepoužívej
 nevinně
-vykládáš
 trenérem
 vzniklo
 dálkové
@@ -17160,7 +17208,6 @@ rostlina
 výchovu
 nevypadala
 probuďte
-promysli
 ukryté
 dílů
 mňau
@@ -17193,7 +17240,6 @@ zastihnout
 urážlivé
 postupujte
 triku
-netvař
 zahajte
 chladnou
 pólu
@@ -17234,20 +17280,17 @@ osaměle
 vyplnil
 snižuje
 vyjdi
-neopustíš
 kašle
 kulový
 okurky
 věnuje
 úřadě
-koukněme
 nahodit
 spolknout
 zdravotnictví
 tónu
 dovolení
 diváků
-napočítám
 bufetu
 ženského
 rozvědky
@@ -17298,6 +17341,14 @@ pamatovala
 plyny
 naznačil
 rozkroku
+Portugalska
+Kyjeva
+Bejrútu
+Pákistán
+Kábulu
+Singapur
+Filipíny
+Slovinsku
 přijímáme
 polární
 sobec
@@ -17316,7 +17367,6 @@ vhodnější
 čísly
 zaručeně
 směřují
-poslechneš
 délku
 dvacku
 zdánlivě
@@ -17347,7 +17397,6 @@ vykopal
 bezvýznamný
 želízka
 pokládat
-pozveš
 neříct
 pikantní
 svatyni
@@ -17396,7 +17445,6 @@ příšeru
 plenky
 velikonoční
 pozdravujte
-vypadneš
 připít
 čluny
 investici
@@ -17488,14 +17536,12 @@ vážnější
 ledvin
 křehký
 nejhloupější
-informuj
 obsadit
 předpoklad
 kouřím
 nevzdáme
 fotr
 procházejí
-neukazuj
 zpěvu
 prověřila
 zkažená
@@ -17526,7 +17572,6 @@ sestřičky
 metrem
 posedlí
 kámošů
-nesnažíš
 lékařských
 zruším
 podcenil
@@ -17540,7 +17585,6 @@ pozván
 hemží
 nevinu
 naplánovala
-tupče
 ukonči
 zatraceným
 helmy
@@ -17612,7 +17656,6 @@ dědou
 porce
 použiji
 proběhnout
-nováčku
 zásobu
 nasral
 kultu
@@ -17664,7 +17707,6 @@ rozmyšlenou
 dokořán
 spoléhá
 brambůrky
-popkorn
 porna
 řidičem
 výbuchy
@@ -17675,7 +17717,6 @@ odsuď
 vsadila
 varlata
 papírové
-nepanikař
 podali
 čínskou
 nechytí
@@ -17698,6 +17739,7 @@ zamkl
 jízdenku
 nenapsala
 desce
+Maroku
 serveru
 tulák
 polích
@@ -17716,7 +17758,6 @@ tajil
 požehnaný
 přiblížil
 hromadou
-frajere
 gringo
 jednám
 leteckou
@@ -17766,7 +17807,6 @@ vypuštění
 včela
 demo
 komplexní
-neobviňuj
 stupni
 vzad
 nepojedeš
@@ -17776,8 +17816,6 @@ přetížení
 legendu
 muka
 dramatické
-nezajdeme
-zatleskejte
 nežli
 baletu
 hrdličky
@@ -17865,7 +17903,6 @@ hnít
 opouštíš
 chvil
 přehlídce
-neházej
 prohlížel
 publika
 maraton
@@ -17873,7 +17910,6 @@ zahraje
 povzbuzení
 mezery
 desek
-zavezu
 místními
 blbí
 domovní
@@ -17941,7 +17977,6 @@ přisednout
 epizodu
 ďábelské
 použity
-nepoznáváš
 pěstounské
 charity
 běhal
@@ -18032,14 +18067,12 @@ popírá
 nelituju
 trváš
 zkoumal
-neodpovídej
 sondy
 zubaři
 instruktor
 veřejném
 přínos
 tužky
-chytíš
 vyfoť
 podrazit
 středověku
@@ -18100,7 +18133,6 @@ poprosím
 ošklivou
 páskou
 pager
-vyhrožuješ
 vysadil
 kakao
 neobyčejně
@@ -18127,7 +18159,6 @@ přistála
 německých
 vyhrožovali
 spodek
-jednáš
 nezabírá
 moudřejší
 vykopla
@@ -18172,9 +18203,7 @@ moderního
 vakcínu
 ohromená
 bláta
-kryso
 nevhodný
-odvolej
 umělý
 otázkami
 dříví
@@ -18213,9 +18242,7 @@ hlídače
 článků
 setmí
 svázat
-spěcháš
 zpanikařila
-šlapeš
 otrávila
 nedívám
 veverky
@@ -18328,7 +18355,6 @@ vzpomene
 biologická
 perverzní
 internetové
-zrůdo
 rekonstrukce
 pozoruhodný
 odpouštět
@@ -18377,7 +18403,6 @@ strejdu
 implantát
 pracovního
 praštím
-slíbils
 marihuany
 jedince
 obviněním
@@ -18415,7 +18440,6 @@ kterýkoliv
 vyrostou
 graffiti
 sváteční
-zaberte
 ušetřete
 modrým
 zastupuji
@@ -18427,14 +18451,12 @@ krvavou
 něžný
 větších
 dívkám
-číšníku
 milice
 opačné
 udržují
 napijte
 květen
 nedostalo
-spratku
 varovali
 doneslo
 tlačítka
@@ -18554,7 +18576,6 @@ britskou
 fofrem
 řídíte
 konzultant
-předej
 prospěšné
 klepe
 doklad
@@ -18639,7 +18660,6 @@ chlapák
 lir
 opravovat
 neprodal
-odjeď
 pěšák
 děckem
 uhodila
@@ -18706,7 +18726,6 @@ překročili
 bunkr
 esa
 terorismus
-podělanou
 dýchám
 podepíšeš
 leccos
@@ -18744,7 +18763,6 @@ vyzvedli
 přičemž
 pláště
 deka
-provádíš
 smiluj
 draků
 flašky
@@ -18776,7 +18794,6 @@ marihuana
 budovat
 zapnu
 císařský
-ustřelím
 doly
 polibky
 double
@@ -18790,7 +18807,6 @@ služebnictvo
 astronaut
 uchovat
 energetický
-třído
 dohodl
 sovětského
 cílové
@@ -18959,7 +18975,6 @@ tajným
 zabezpečené
 cukrem
 přestávce
-přihraj
 změřit
 pól
 nesnázích
@@ -18982,7 +18997,6 @@ balónek
 jedovaté
 skočíš
 splněna
-netlač
 přešlo
 podplatit
 spermatu
@@ -19025,7 +19039,6 @@ zázraků
 včerejšku
 hádanku
 sedmou
-miř
 obyčejného
 protijed
 počítejte
@@ -19075,7 +19088,6 @@ umělecká
 uber
 vyrábějí
 plac
-připijme
 výhry
 jógy
 skladbu
@@ -19172,7 +19184,6 @@ uklouzl
 ambulanci
 mimořádného
 popiš
-neděkuj
 vyrovnaný
 kostelní
 ztišit
@@ -19298,6 +19309,10 @@ březnu
 potvrzují
 podobnost
 mladistvé
+Bahrajnu
+Itálií
+Tokia
+Hongkong
 upírem
 trosek
 napjatá
@@ -19334,7 +19349,6 @@ rozšiřuje
 harmonie
 spadneš
 vlásek
-pohlídej
 soudruh
 vlhké
 podržím
@@ -19375,7 +19389,6 @@ zahojí
 detailu
 nestala
 pilotem
-prohledej
 farář
 inspekci
 prošvihl
@@ -19407,7 +19420,6 @@ rozhodněte
 nezměním
 ovlivňovat
 nezbavíš
-chtěls
 nesoudím
 spolkla
 hanby
@@ -19416,7 +19428,6 @@ hurikánu
 literární
 zatáhla
 krmil
-maršále
 drátě
 zbožím
 vznést
@@ -19425,11 +19436,8 @@ povinné
 zvracel
 karanténě
 péct
-nestrkej
 šeptá
 lokalizovat
-polez
-dodělej
 bažiny
 přišít
 vycházeli
@@ -19553,13 +19561,11 @@ uměle
 obchodně
 přebral
 arogance
-válíš
 skočte
 posilovně
 hráčem
 říjnu
 sloupek
-vyvádíte
 zapamatoval
 družstvo
 lví
@@ -19674,7 +19680,6 @@ přitažlivá
 nezískal
 promyšlené
 trvale
-zvedej
 nevezmou
 nemožná
 stěžovala
@@ -19712,7 +19717,6 @@ neprodleně
 spatřila
 užije
 zpětný
-skloň
 stvořila
 sklizeň
 vědecká
@@ -19724,7 +19728,6 @@ povědomí
 nakreslila
 perfektním
 nechávala
-naděješ
 civilisté
 ponížit
 skákání
@@ -19754,7 +19757,6 @@ přísahali
 farmáře
 potopila
 dovolený
-spolehni
 zatěžovat
 uhodit
 trpaslíci
@@ -19832,7 +19834,6 @@ postavené
 narazím
 kaplan
 úsvit
-zdáte
 sledováním
 ohrožen
 takovýchto
@@ -19869,7 +19870,6 @@ stěnách
 zkušenostmi
 studentem
 požádáš
-vyspíš
 automaty
 vrstvu
 nazývali
@@ -19903,7 +19903,6 @@ zapálím
 bohatě
 rozkladu
 arte
-nezeptáte
 mluvením
 neustálé
 přívod
@@ -19937,3 +19936,65 @@ Plzni
 Ostravě
 Ostrava
 češtinu
+Malajsii
+Nigérii
+Slovinska
+Nepál
+Bělehradu
+Lucembursko
+Lisabonu
+Bělehrad
+Litvy
+Arménie
+Sofii
+Moskvu
+Maroko
+Japonskem
+Lotyšsku
+Etiopie
+Maroka
+Monaku
+Albánii
+Švédskem
+Uruguay
+Monaka
+Kataru
+Káhiry
+Katar
+Ázerbájdžánu
+Venezuele
+Jordánsko
+Ukrajinou
+Omán
+Estonska
+Estonsku
+Lucembursku
+Palestině
+Španělskem
+Lotyšska
+Monako
+Malty
+Salvador
+Záhřeb
+Guinea
+Panama
+Lisabon
+Damašek
+Kodaň
+Maledivy
+Kostarika
+Alžírsko
+Helsinky
+Káhira
+Ázerbájdžán
+Keňa
+Malawi
+Libérie
+Súdán
+Libanon
+Ekvádor
+Madagaskar
+Fidži
+Moldavsko
+Tanzanie
+Belize

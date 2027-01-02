@@ -497,3 +497,10 @@ HungarianTypos.java holds common misspellings, partly written for bkey and partl
 common words typed without their marks. keytypos_hu.txt was made from the neighbours of each key on the QWERTZ
 layout. pairs_hu.txt was counted in Tatoeba, TED2020 and the subtitles. The emoji words in emoji_kw/hu.txt come from
 Unicode CLDR (Unicode License). The Hunspell dictionary was used only as a filter and is not included.
+
+Names of countries and capitals missing from the main lists were added from the Unicode CLDR locale
+data (CLDR 49, Unicode-3.0 license), only those found in the wordfreq word lists, with their case
+forms in Czech, Polish, Russian and Ukrainian. In Arabic, English and French the words for the people
+of these countries were added too. Words that are almost never used (checked against wordfreq, the
+subtitle lists and, for the smaller languages, a sample of web text) are no longer suggested: they
+moved to the extra lists, or were removed from the Hindi and Vietnamese ones.

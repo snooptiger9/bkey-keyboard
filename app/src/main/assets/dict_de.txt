@@ -2898,6 +2898,7 @@ morde
 dusche
 Mitarbeiter
 bedroht
+Niederlande
 gehöre
 befreit
 stöhnen
@@ -4498,6 +4499,7 @@ bewacht
 Vietnam
 lehren
 präsentieren
+Tschechien
 Nacken
 auflegen
 vergangen
@@ -6498,6 +6500,7 @@ ehemaligen
 einschalten
 Handschrift
 ältesten
+Liechtenstein
 Assistenten
 großartigen
 männlich
@@ -7298,6 +7301,8 @@ gewagt
 Nieren
 Zinsen
 einpacken
+Slowenien
+Slowakei
 Ballon
 verflixt
 herkam
@@ -7698,6 +7703,7 @@ blockieren
 ausschließen
 wechselt
 erforschen
+Litauen
 Scanner
 Eisenbahn
 munter
@@ -8498,6 +8504,7 @@ idiotisch
 Cocktail
 säubern
 behandelst
+Ghana
 eingepackt
 Meisterwerk
 empfindet
@@ -8898,6 +8905,9 @@ Umweg
 einberufen
 evakuiert
 Urteilsvermögen
+Georgien
+Lettland
+Estland
 ablaufen
 einzugehen
 Zwecke
@@ -9698,6 +9708,11 @@ besetzen
 sexueller
 spaßig
 kreuzen
+Mali
+Uruguay
+Katar
+Armenien
+Namibia
 Intuition
 Terrorismus
 Traditionen
@@ -10498,6 +10513,8 @@ Lebensversicherung
 Meisterschaft
 Kantine
 Bürgermeisters
+Kamerun
+Guinea
 aufgeweckt
 erkunden
 verwundbar
@@ -11698,6 +11715,7 @@ gebraten
 Zeitlang
 Cambridge
 überglücklich
+Bangladesch
 werten
 realisiert
 ungelegen
@@ -12098,6 +12116,8 @@ auffahrt
 auffressen
 katholischen
 zusammenbrechen
+Eritrea
+Montenegro
 gerechte
 Ausblick
 aufzuklären
@@ -13698,6 +13718,9 @@ Dokumentation
 distanziert
 Intimität
 dringender
+Tansania
+Ruanda
+Aserbaidschan
 selbstsicher
 dickköpfig
 verbündeter
@@ -14498,6 +14521,9 @@ Malaria
 allerletzte
 Ader
 verwischt
+Bahrain
+Niger
+Senegal
 schleudern
 verschleiern
 skrupellos
@@ -15698,6 +15724,9 @@ legendäre
 entkamen
 Zwiebel
 Investor
+Mauritius
+Myanmar
+Südsudan
 montags
 diplomatischen
 erregend
@@ -16898,6 +16927,7 @@ italienischer
 beschuldige
 angeschnallt
 Sägewerk
+Liberia
 begrenzte
 Zusammensein
 leibliche
@@ -17698,6 +17728,10 @@ Blindheit
 Melonen
 aggressiver
 gebohrt
+Tripolis
+Elfenbeinküste
+Malediven
+Usbekistan
 Heiligtum
 Samariter
 eingeht
@@ -19698,6 +19732,8 @@ beneidet
 Einträge
 schluckte
 flippen
+Angola
+Algier
 empfänglich
 erkenntlich
 Saiten
@@ -20498,6 +20534,7 @@ Hausarzt
 Diabetiker
 Immigranten
 hinzuziehen
+Oman
 Vereinbarungen
 Australier
 Sicherheitsgurt
@@ -20898,6 +20935,9 @@ robben
 gehorchst
 Kammerflimmern
 terroristische
+Togo
+Simbabwe
+Fidschi
 unternehme
 gekreuzt
 Hyäne
