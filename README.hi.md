@@ -117,21 +117,21 @@ https://github.com/user-attachments/assets/0c5aafd6-9aee-4871-a75d-3d9b72f8252d
 
 #### <img src="docs/icons/dot-green.svg" width="16" height="16" align="absmiddle" alt=""> bkey
 
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v349.apk"><img src="docs/images/badges/dl_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="44"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-v349.apk"><img src="docs/images/badges/dl_bkey_en.png" alt="bkey (APK) डाउनलोड करें" height="46"></a>
 
-<a href="https://f-droid.org/packages/com.snooptiger9.bkey/"><img src="docs/images/badges/fd_bkey.png" alt="bkey को F-Droid से पाएँ" height="44"></a>
+<a href="https://f-droid.org/packages/com.snooptiger9.bkey/"><img src="docs/images/badges/fd_bkey.png" alt="bkey को F-Droid से पाएँ" height="46"></a>
 
-<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izp_bkey.png" alt="bkey को IzzyOnDroid से पाएँ" height="44"></a>
+<a href="https://apt.izzysoft.de/fdroid/index/apk/com.snooptiger9.bkey"><img src="docs/images/badges/izp_bkey.png" alt="bkey को IzzyOnDroid से पाएँ" height="46"></a>
 
 #### <img src="docs/icons/dot-orange.svg" width="16" height="16" align="absmiddle" alt=""> Google Play के लिए bkey
 
-<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Google Play पर bkey पाएं" height="44"></a>
+<a href="https://play.google.com/store/apps/details?id=com.snooptiger9.bkey"><img src="docs/images/badges/gp_bkey.png" alt="Google Play पर bkey पाएं" height="46"></a>
 
-<a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/app_bkey.png" alt="bkey को APKPure से पाएँ" height="44"></a>
+<a href="https://apkpure.com/p/com.snooptiger9.bkey"><img src="docs/images/badges/app_bkey.png" alt="bkey को APKPure से पाएँ" height="46"></a>
 
 #### <img src="docs/icons/dot-blue.svg" width="16" height="16" align="absmiddle" alt=""> bkey Plus
 
-<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v349.apk"><img src="docs/images/badges/dl_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" height="44"></a>
+<a href="https://github.com/snooptiger9/bkey-keyboard/releases/latest/download/bkey-plus-v349.apk"><img src="docs/images/badges/dl_plus_en.png" alt="bkey Plus (APK) डाउनलोड करें" height="46"></a>
 
 > [!NOTE]
 > bkey Plus ऐप के अंदर से भी अपडेट हो सकता है (सेटिंग्स → **ऐप के बारे में और बैकअप** → **ऐप अपडेट करें**)।
