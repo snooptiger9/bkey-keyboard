@@ -509,3 +509,7 @@ pairs_ar.txt now holds about 9,000 pairs: how often two words meet was counted i
 mC4 web text (https://huggingface.co/datasets/allenai/c4, ODC-BY), pages with spoken Arabic weighing more;
 for some 35 everyday words the pairs are everyday phrases written by hand. Everyday spoken words that were
 only known (extra_ar.txt) are suggested now too, by how common they are in the same text and in wordfreq.
+
+The order of dict_en.txt and dict_ar.txt now also counts everyday use: wordfreq (data CC-BY-SA-4.0) for
+English and the same mC4 pages with spoken Arabic (ODC-BY) for Arabic. 166 dated or odd English words
+moved to extra_en.txt, known but no longer suggested.
