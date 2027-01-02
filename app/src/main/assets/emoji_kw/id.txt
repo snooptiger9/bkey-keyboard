@@ -52,6 +52,7 @@
 😮‍💨	wajah mengembuskan napas|asap|bersiul|bisikan|capek|lega|lelah|mengembuskan napas|mengerang|meniup|smiley|terengah-engah
 🤥	bohong|hidung panjang|menipu|muka|pembohong|pinokio|tipu|wajah
 🫨	wajah gemetar|bergetar|gemetar|gempa bumi|gila|kaget|panik|terkejut|wajah|wow
+🫪	wajah syok|cemas|kembung|panik|rentan|syok|terkejut
 🙂‍↔️	kepala bergeleng|geleng|tidak
 🙂‍↕️	kepala mengangguk|angguk|ya
 😤	wajah bersungguh-sungguh|asap|emosi|keki|kesal|marah|menang|muka|niat|sebal|wajah
@@ -91,6 +92,7 @@
 😴	wajah tidur|istirahat|kantuk|lelap|letih|menguap|muka|ngantuk|rehat|tidur|wajah|zzz
 🤤	ngiler|berliur|wajah
 😪	wajah mengantuk|lelah|menangis|muka|ngantuk|tidur|wajah
+🫩	wajah dengan kantung mata|habis energi|lelah|ngantuk|payah|penat
 😵	wajah pusing|capai|kecapaian|mati|muka|pusing|puyeng|sakit|wajah
 😵‍💫	wajah dengan mata berputar|bingung|mabuk|masalah|pening|pusing|puyeng|sakit kepala|spiral|teler|terhipnotis|waduh|wow
 🤐	wajah dengan mulut tertutup rapat|gerakan tutup mulut|gtm|muka|mulut|rahasia|rapat|tertutup|tutup mulut|wajah
@@ -218,8 +220,10 @@
 💯	nilai seratus|100|a+|benar|bercanda|penuh|selamat ultah|seratus|seratus poin|skor sempurna|tentunya
 💢	marah|kesel|komik|ngotot|sebel
 💥	tabrakan|duar|komik|meledak|meletus|nabrak
+🫯	awan duel|adu jotos|adu mulut|gulat|keributan|ketidaksetujuan|perdebatan|perkelahian
 💫	pusing|bintang|bintang jatuh|komik
 💦	keringat|air|ciprat|komik|olah raga
+🫟	percikan|cat|holi|noda|tumpahan
 💨	berlari|asap|kabur|kentut|komik|lari
 🕳️	lubang|lobang
 💬	balon ucapan|balon|bicara|dialog|gelembung|komik|mengetik|pesan|sms|teks|ucapan
@@ -278,6 +282,7 @@
 👥	beberapa siluet foto setengah badan|bayangan|kawan|orang|semua orang|setiap orang|siluet|teman
 🫂	orang berpelukan|halo|hangat|kasih sayang|nyaman|orang|peluk|perpisahan|rangkul|sahabat|selamat tinggal|terima kasih
 👣	jejak kaki|badan|jejak|kaki|tubuh
+🫆	sidik jari|detektif|forensik|identitas|jejak|keamanan|kriminal|misteri|petunjuk
 🧔	orang: janggut|janggut|jenggot|laki-laki|lelaki|muka|orang|pria|wajah
 👳	orang mengenakan serban|laki-laki|lelaki|orang india|pria|serban|sorban|surban|turban
 👲	orang dengan topi tionghoa|gua pi mao|laki-laki|lelaki|pria|pria bertopi cina|pria dengan topi Tionghoa|topi|topi cina
@@ -308,6 +313,7 @@
 🧞	jin|fantasi|gosok lampu|harapan|jin bertubuh manusia|keinginan|mitos|permintaan
 🧟	zombi|apokalips|halloween|horor|kiamat|mayat hidup|seram|zombie
 🧌	raksasa|dongeng|fantasi|monster
+🫈	makhluk berbulu|berbulu|bigfoot|cryptid|hutan|monster|raksasa|sasquatch|yeti
 💆	pria dipijat|perempuan|pijat|pijit|relaks|rileks|salon|santai|spa|tegang|tenang|terapi|wanita
 💇	orang potong rambut|cantik|gaya rambut|kecantikan|perempuan|potong|rambut|salon|wanita
 🚶	orang berjalan kaki|jalan|kaki|lelaki|melangkah|melenggang|pria
@@ -319,6 +325,7 @@
 🏃	orang berlari|buru-buru|cepat|kabur|kejar|lari|marathon|maraton|olahraga|pergi
 💃	wanita menari|dansa|elegan|festival|menari|perempuan|pesta|tari|wanita
 🕺	pria menari|berdansa|dansa|laki-laki|lelaki|menari|penari|pria|tango
+🧑‍🩰	penari balet|balet|penari
 🕴️	pria melayang mengenakan jas|bisnis|jas|laki-laki|lelaki|pebisnis melayang|pria
 👯	orang dengan telinga kelinci|berpesta|bestie|kelinci|kostum|kuping|penari|perempuan|pesta|sahabat|sobat|telinga
 🧖	orang di ruangan beruap|beruap|mandi|relaks|ruang uap|santai|sauna|uap
@@ -475,6 +482,7 @@
 🌱	semai|daun|muda|tanaman|tumbuhan|tunas
 🌲	pohon hijau abadi|hijau|pohon|pohon pinus|tanaman
 🌳	pohon meranggas|gugur|hijau|pohon|tanaman
+🪾	pohon tanpa daun|gersang|kekeringan|musim dingin|tandus
 🪴	tanaman pot|dalam pot|dekorasi|menanam|merawat|pot|rumah|tumbuh|tumbuhan
 🌸	sakura|bunga|mekar|musim semi|tanaman
 💮	bunga putih|bunga|kembang|putih
@@ -503,6 +511,7 @@
 🏔️	gunung dengan puncak bersalju|dingin|gunung|salju
 ⛰️	gunung
 🌋	gunung berapi|alam|erupsi|gunung|gunung api
+🛘	longsor|avalans|bahaya|bebatuan|gempa bumi|gunung|longsor lumpur|musibah
 🗻	gunung fuji|alam|fuji|gunung
 🏕️	berkemah|kemah|tenda
 🏖️	pantai dan payung|pantai|payung
@@ -578,6 +587,7 @@
 🦭	anjing laut|binatang|hewan|laut|samudra|singa
 🐳	ikan paus menyembur|binatang|hewan|laut|muka|pantai|paus|samudra|sembur|wajah
 🐋	ikan paus|binatang|hewan|laut|pantai|paus|samudra
+🫍	orca|laut|paus|samudra
 🦈	hiu|binatang|hewan|ikan
 🐊	buaya|binatang|hewan|kebun binatang
 🐅	harimau|besar|binatang|hewan|kebun binatang|kucing|macan|predator
@@ -689,6 +699,7 @@
 🧄	bawang putih|perisa
 🧅	bawang bombay|bawang|bawang bombai|perisa
 🥔	kentang|makanan|sayur|sayuran
+🫜	sayuran umbi|akar|bit|kebun|lobak|sayur|umbi
 🍠	ubi panggang|kentang|makanan|manis|panggang|ubi|ubi bakar
 🍢	oden|kebab|laut|makanan|otak-otak|sate|tempura|tusuk sate|udang
 🥐	croissant|bulan sabit|gulung|makanan|prancis|roti|sarapan
@@ -885,6 +896,30 @@
 ⏱️	stopwatch|jam
 ⏲️	penghitung waktu|jam|pewaktu
 🕰️	jam perapian|jam
+🕛	jam dua belas tepat|00|12|12.00|dua belas|jam|tepat
+🕧	jam setengah satu|12|12.30|12:30|30|dua belas|jam|jam dua belas tiga puluh|tiga puluh|waktu
+🕐	jam satu tepat|00|1|1.00|1:00|jam|satu|tepat
+🕜	jam setengah dua|1|1.30|1:30|30|jam|satu|setengah dua|tiga puluh
+🕑	jam dua tepat|00|2|2.00|2:00|dua|jam|tepat
+🕝	jam setengah tiga|2|2.30|30|dua|dua tiga puluh|jam|setengah tiga|tiga puluh
+🕒	jam tiga tepat|00|3|3.00|3:00|jam|tepat|tiga
+🕞	jam setengah empat|3|3.30|30|3:30|jam|jam tiga tiga puluh|tiga|tiga puluh|waktu
+🕓	jam empat tepat|00|4|4.00|4:00|empat|jam|tepat|waktu
+🕟	jam setengah lima|30|4|4.30|empat|empat tiga puluh|jam|setengah lima|tiga puluh
+🕔	jam lima tepat|00|5|5.00|5:00|jam|lima|tepat|waktu
+🕠	jam setengah enam|30|5|5.30|5:30|jam|jam lima tiga puluh|lima|tiga puluh|waktu
+🕕	jam enam tepat|00|6|6.00|enam|jam|pukul enam|tepat
+🕡	jam setengah tujuh|30|6|6.30|6:30|enam|jam|jam enam tiga puluh|tiga puluh|waktu
+🕖	jam tujuh tepat|00|7|7.00|7:00|jam|pukul tujuh|tepat|tujuh
+🕢	jam setengah delapan|30|7|7.30|7:30|jam|jam tujuh tiga puluh|tiga puluh|tujuh|waktu
+🕗	jam delapan tepat|00|8|8.00|8:00|delapan|jam|tepat|waktu
+🕣	jam setengah sembilan|30|8|8.30|delapan|delapan tiga puluh|jam|setengah sembilan|tiga puluh|waktu
+🕘	jam sembilan tepat|00|9|9.00|9:00|jam|sembilan|tepat
+🕤	jam setengah sepuluh|30|9|9.30|9:30|jam|jam sembilan tiga puluh|sembilan|tiga puluh|waktu
+🕙	jam sepuluh tepat|00|10|10.00|10:00|jam|sepuluh|tepat
+🕥	jam setengah sebelas|10|10.30|30|jam|sepuluh|sepuluh tiga puluh|setengah sebelas|tiga puluh|waktu
+🕚	jam sebelas tepat|00|11|11.00|11:00|jam|sebelas|tepat
+🕦	jam setengah dua belas|11|11.30|11:30|30|jam|jam sebelas tiga puluh|sebelas|sebelas tiga puluh|tiga puluh
 ⏳	jam pasir yang bergerak|jam|pasir|pewaktu|waktu
 ⌛	jam pasir|pasir|pewaktu|waktu
 📡	antena satelit|antena|piring|satelit
@@ -902,10 +937,12 @@
 📻	radio|hiburan|video
 🎷	saksofon|instrumen|musik
 🎺	trompet|instrumen|musik
+🪊	trombon|alat musik tiup logam|geser|instrumen|jazz|musik|sedih
 🪗	akordeon|alat musik|concertina|instrumen|kotak remas|musik|tuts
 🎸	gitar|instrumen|musik
 🎹	keyboard musik|instrumen|keyboard|musik|piano
 🎻	biola|instrumen|musik
+🪉	harpa|cupid|instrumen|musik|orkestra|romantis
 🪕	banjo|musik|senar
 🥁	drum|musik|stik drum
 🪘	gendang|beat|conga|drum|instrumen|irama|ketukan|panjang|ritme
@@ -1013,6 +1050,7 @@
 🔖	pembatas buku|tanda
 🏷️	label
 🪙	koin|dinar|dolar|duit|emas|euro|harta karun|kaya|logam|perak|uang
+🪎	peti harta karun|barang berharga|emas|hadiah|jarahan|kekayaan|perak|permata|uang
 📓	buku catatan|buku|catatan
 📔	buku catatan bersampul|buku|buku catatan|dekorasi|pendidikan|sampul|sekolah
 📕	buku tertutup|buku|merah|pelajaran|perpustakaan|tertutup
@@ -1062,6 +1100,7 @@
 🔨	palu|alat
 🪓	kapak|belah|kampak|kayu|potong
 ⛏️	beliung|alat|tambang
+🪏	sekop|gali|kebun|kubur|lubang|salju|taman|tanaman|tumbuhan
 ⚒️	palu dan beliung|alat|beliung|palu
 ⚙️	roda gigi|alat
 🗜️	klem|alat|pengompres|penjepit
@@ -1509,6 +1548,7 @@
 🇨🇬	bendera: kongo - brazzaville|bendera
 🇨🇰	bendera: kepulauan cook|bendera
 🇨🇵	bendera: pulau clipperton|bendera
+🇨🇶	bendera: sark|bendera
 🇨🇷	bendera: kosta rika|bendera
 🇨🇻	bendera: tanjung verde|bendera
 🇨🇼	bendera: curaçao|bendera

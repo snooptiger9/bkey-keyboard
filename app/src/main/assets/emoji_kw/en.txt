@@ -52,6 +52,7 @@
 😮‍💨	face exhaling|blow|blowing|exhale|exhaling|exhausted|face|gasp|groan|relief|sigh|smiley|smoke|whisper|whistle
 🤥	lying face|face|liar|lie|lying|pinocchio
 🫨	shaking face|crazy|daze|earthquake|face|omg|panic|shaking|shock|surprise|vibrate|whoa|wow
+🫪	distorted face|anxiety|bloated|panic|shocked|surprised|vulnerable
 🙂‍↔️	head shaking horizontally|head|horizontally|no|shake|shaking
 🙂‍↕️	head shaking vertically|head|nod|shaking|vertically|yes
 😤	face with steam from nose|anger|angry|face|feels|fume|fuming|furious|fury|mad|nose|steam|triumph|unhappy|won
@@ -91,6 +92,7 @@
 😴	sleeping face|bed|bedtime|face|good|goodnight|nap|night|sleep|sleeping|tired|whatever|yawn|zzz
 🤤	drooling face|drooling|face
 😪	sleepy face|crying|face|good|night|sad|sleep|sleeping|sleepy|tired
+🫩	face with bags under eyes|bags|bored|exhausted|eyes|face|fatigued|late|sleepy|tired|weary
 😵	face with crossed-out eyes|crossed-out|dead|dizzy|eyes|face|feels|knocked|out|sick|tired
 😵‍💫	face with spiral eyes|confused|dizzy|eyes|face|hypnotized|omg|smiley|spiral|trouble|whoa|woah|woozy
 🤐	zipper-mouth face|face|keep|mouth|quiet|secret|shut|zip|zipper|zipper-mouth
@@ -218,8 +220,10 @@
 💯	hundred points|100|a+|agree|clearly|definitely|faithful|fleek|full|hundred|keep|perfect|point|score|true|truth|yup
 💢	anger symbol|anger|angry|comic|mad|symbol|upset
 💥	collision|bomb|boom|collide|comic|explode
+🫯	fight cloud|argument|brawl|debate|disagreement|fight|ruckus|wrestle
 💫	dizzy|comic|shining|shooting|star|stars
 💦	sweat droplets|comic|drip|droplet|droplets|drops|splashing|squirt|sweat|water|wet|work|workout
+🫟	splatter|drip|holi|ink|liquid|mess|paint|spill|stain
 💨	dashing away|away|cloud|comic|dash|dashing|fart|fast|go|gone|gotta|running|smoke
 🕳️	hole
 💬	speech balloon|balloon|bubble|comic|dialog|message|sms|speech|talk|text|typing
@@ -278,6 +282,7 @@
 👥	busts in silhouette|bff|bust|busts|everyone|friend|friends|people|silhouette
 🫂	people hugging|comfort|embrace|farewell|friendship|goodbye|hello|hug|hugging|love|people|thanks
 👣	footprints|barefoot|clothing|footprint|omw|print|walk
+🫆	fingerprint|clue|crime|detective|forensics|identity|mystery|print|safety|trace
 🧔	person: beard|beard|bearded|person|whiskers
 👳	person wearing turban|person|turban|wearing
 👲	person with skullcap|Chinese|cap|gua|guapi|hat|mao|person|pi|skullcap
@@ -308,6 +313,7 @@
 🧞	genie|djinn|fantasy|jinn|lamp|myth|rub|wishes
 🧟	zombie|apocalypse|dead|halloween|horror|scary|undead|walking
 🧌	troll|fairy|fantasy|monster|tale|trolling
+🫈	hairy creature|bigfoot|cryptid|forest|giant|hairy|sasquatch|woodwose|yeti
 💆	person getting massage|face|getting|headache|massage|person|relax|relaxing|salon|soothe|spa|tension|therapy|treatment
 💇	person getting haircut|barber|beauty|chop|cosmetology|cut|groom|hair|haircut|parlor|person|shears|style
 🚶	person walking|amble|gait|hike|man|pace|pedestrian|person|stride|stroll|walk|walking
@@ -319,6 +325,7 @@
 🏃	person running|fast|hurry|marathon|move|person|quick|race|racing|run|rush|speed
 💃	woman dancing|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|salsa|tango|woman
 🕺	man dancing|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|man|salsa|tango
+🧑‍🩰	ballet dancer|ballet|dancer
 🕴️	person in suit levitating|business|levitating|person|suit
 👯	people with bunny ears|bestie|bff|bunny|counterpart|dancer|double|ear|identical|pair|party|partying|people|soulmate|twin|twinsies
 🧖	person in steamy room|day|luxurious|pamper|person|relax|room|sauna|spa|steam|steambath|unwind
@@ -475,6 +482,7 @@
 🌱	seedling|plant|sapling|sprout|young
 🌲	evergreen tree|christmas|evergreen|forest|pine|tree
 🌳	deciduous tree|deciduous|forest|green|habitat|shedding|tree
+🪾	leafless tree|bare|barren|branches|dead|drought|leafless|tree|trunk|winter|wood
 🪴	potted plant|decor|grow|house|nurturing|plant|pot|potted
 🌸	cherry blossom|blossom|cherry|flower|plant|spring|springtime
 💮	white flower|flower|white
@@ -503,6 +511,7 @@
 🏔️	snow-capped mountain|cold|mountain|snow|snow-capped
 ⛰️	mountain
 🌋	volcano|eruption|mountain|nature
+🛘	landslide|avalanche|danger|disaster|earthquake|mountain|mudslide|rocks
 🗻	mount fuji|fuji|mount|mountain|nature
 🏕️	camping
 🏖️	beach with umbrella|beach|umbrella
@@ -578,6 +587,7 @@
 🦭	seal|animal|lion|ocean|sea
 🐳	spouting whale|animal|beach|face|ocean|spouting|whale
 🐋	whale|animal|beach|ocean
+🫍	orca|marine|ocean|whale
 🦈	shark|animal|fish
 🐊	crocodile|animal|zoo
 🐅	tiger|animal|big|cat|predator|zoo
@@ -689,6 +699,7 @@
 🧄	garlic|flavoring
 🧅	onion|flavoring
 🥔	potato|food|vegetable
+🫜	root vegetable|beet|food|garden|radish|root|salad|turnip|vegetable|vegetarian
 🍠	roasted sweet potato|food|potato|roasted|sweet
 🍢	oden|food|kebab|restaurant|seafood|skewer|stick
 🥐	croissant|bread|breakfast|crescent|food|french|roll
@@ -885,6 +896,30 @@
 ⏱️	stopwatch|clock|time
 ⏲️	timer clock|clock|timer
 🕰️	mantelpiece clock|clock|mantelpiece|time
+🕛	twelve o’clock|12|12:00|clock|o’clock|time|twelve
+🕧	twelve-thirty|12|12:30|30|clock|thirty|time|twelve
+🕐	one o’clock|1|1:00|clock|one|o’clock|time
+🕜	one-thirty|1|1:30|30|clock|one|thirty|time
+🕑	two o’clock|2|2:00|clock|o’clock|time|two
+🕝	two-thirty|2|2:30|30|clock|thirty|time|two
+🕒	three o’clock|3|3:00|clock|o’clock|three|time
+🕞	three-thirty|3|30|3:30|clock|thirty|three|time
+🕓	four o’clock|4|4:00|clock|four|o’clock|time
+🕟	four-thirty|30|4|4:30|clock|four|thirty|time
+🕔	five o’clock|5|5:00|clock|five|o’clock|time
+🕠	five-thirty|30|5|5:30|clock|five|thirty|time
+🕕	six o’clock|6|6:00|clock|o’clock|six|time
+🕡	six-thirty|30|6|6:30|clock|six|thirty
+🕖	seven o’clock|0|7|7:00|clock|o’clock|seven
+🕢	seven-thirty|30|7|7:30|clock|seven|thirty
+🕗	eight o’clock|8|8:00|clock|eight|o’clock|time
+🕣	eight-thirty|30|8|8:30|clock|eight|thirty|time
+🕘	nine o’clock|9|9:00|clock|nine|o’clock|time
+🕤	nine-thirty|30|9|9:30|clock|nine|thirty|time
+🕙	ten o’clock|0|10|10:00|clock|o’clock|ten
+🕥	ten-thirty|10|10:30|30|clock|ten|thirty|time
+🕚	eleven o’clock|11|11:00|clock|eleven|o’clock|time
+🕦	eleven-thirty|11|11:30|30|clock|eleven|thirty|time
 ⏳	hourglass not done|done|flowing|hourglass|hours|not|sand|timer|waiting|yolo
 ⌛	hourglass done|done|hourglass|sand|time|timer
 📡	satellite antenna|aliens|antenna|contact|dish|satellite|science
@@ -902,10 +937,12 @@
 📻	radio|entertainment|tbt|video
 🎷	saxophone|instrument|music|sax
 🎺	trumpet|instrument|music
+🪊	trombone|brass|instrument|jazz|music|sad|slide
 🪗	accordion|box|concertina|instrument|music|squeeze|squeezebox
 🎸	guitar|instrument|music|strat
 🎹	musical keyboard|instrument|keyboard|music|musical|piano
 🎻	violin|instrument|music
+🪉	harp|cupid|instrument|love|music|orchestra
 🪕	banjo|music|stringed
 🥁	drum|drumsticks|music
 🪘	long drum|beat|conga|drum|instrument|long|rhythm
@@ -1013,6 +1050,7 @@
 🔖	bookmark|mark
 🏷️	label|tag
 🪙	coin|dollar|euro|gold|metal|money|rich|silver|treasure
+🪎	treasure chest|gem|gold|jewels|loot|money|prize|silver|valuables|wealth
 📓	notebook
 📔	notebook with decorative cover|book|cover|decorated|decorative|education|notebook|school|writing
 📕	closed book|book|closed|education
@@ -1062,6 +1100,7 @@
 🔨	hammer|home|improvement|repairs|tool
 🪓	axe|ax|chop|hatchet|split|wood
 ⛏️	pick|hammer|mining|tool
+🪏	shovel|bury|dig|garden|hole|plant|scoop|snow|spade
 ⚒️	hammer and pick|hammer|pick|tool
 ⚙️	gear|cog|cogwheel|tool
 🗜️	clamp|compress|tool|vice
@@ -1512,6 +1551,7 @@
 🇨🇬	flag: congo - brazzaville|flag
 🇨🇰	flag: cook islands|flag
 🇨🇵	flag: clipperton island|flag
+🇨🇶	flag: sark|flag
 🇨🇷	flag: costa rica|flag
 🇨🇻	flag: cape verde|flag
 🇨🇼	flag: curaçao|flag

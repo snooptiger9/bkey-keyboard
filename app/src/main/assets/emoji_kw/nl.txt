@@ -52,6 +52,7 @@
 😮‍💨	gezicht dat uitademt|blazen|fluisteren|fluiten|kreunen|naar adem snakken|opgelucht|roken|rook|smiley|uitademen|uitgeput
 🤥	liegend gezicht|gezicht|leugen|leugenaar|liegen|pinokkio
 🫨	schuddend gezicht|aardbeving|gek|gezicht|omg|paniek|schok|schudden|trillen|verbijstering|verrassing|wauw|wow
+🫪	verwrongen gezicht|geschokt|kwetsbaar|onrust|opgeblazen|paniek|verrast
 🙂‍↔️	hoofd dat horizontaal beweegt|bewegen|heen en weer|horizontaal|nee|schudden|van links naar rechts
 🙂‍↕️	hoofd dat verticaal beweegt|bewegen|instemmen|ja|knikken|op en neer|verticaal
 😤	gezicht blazend van woede|boos|gewonnen|gezicht|gezicht met stoom uit neus|kokend van woede|ontevreden|triomf|witheet|woedend|ziedend
@@ -91,6 +92,7 @@
 😴	slapend gezicht|bedtijd|dutje|gapen|gezicht|moe|slaap|slaap lekker|slapen|smiley|vermoeid|welterusten|zzz
 🤤	kwijlend gezicht|gezicht|kwijlend
 😪	slaperig gezicht|gezicht|huilen|slaap|smiley|traan
+🫩	gezicht met wallen onder de ogen|moe|slaperig|uitgeput
 😵	duizelig gezicht|dood|duizelig|gezicht|gezicht met mond open en kruisjes als ogen|smiley|ziek
 😵‍💫	gezicht met spiraalvormige ogen|dronken|duizelig|gehypnotiseerd|probleem|smiley|spiraalvormig|stoned|verward|wow
 🤐	gezicht met een rits als mond|dicht|geheim|gezicht|houden|mond|rits|rits als mond|stil|zwijg
@@ -218,8 +220,10 @@
 💯	maximumscore|100|100 punten|beste|cijfer|fantastisch|foutloos|getal|geweldig|score|top|zeker
 💢	woedesymbool|boos|cartoonesk|kwaad|ontdaan|strip|symbool|teken|woede
 💥	botsing|boem|bom|botsen|ontploffen|strip
+🫯	vechtwolk|debat|onenigheid|ruzie|tumult|vechtpartij|woordenwisseling|worsteling
 💫	duizelig|cartoonesk|ster|strip|vallende ster
 💦	zweetdruppels|druppels|spetteren|sporten|strip|water|work-out|zweet
+🫟	gespat|druppel|geknoei|gemors|holi|inkt|verf|vlek|vloeistof
 💨	wegrennen|cartoonesk|moet gaan|rennen|rook|scheet|strip|vertrokken|weg|wind
 🕳️	gat|hole
 💬	spraakballon|aan het typen|ballon|cartoonesk|dialoog|spraak|strip|tekstballon|tekstballon met puntjes
@@ -278,6 +282,7 @@
 👥	silhouet van twee personen|bff|buste|bustes in silhouet|schaduw|silhouet|vrienden
 🫂	personen in een omhelzing|bedankt|dag|hallo|knuffel|knuffelen|liefde|omhelzing|persoon|vriendschap
 👣	voetafdrukken|afdruk|blote voeten|kleding|lopen|onderweg|voetafdruk
+🫆	vingerafdruk|forensisch|identiteit|veiligheid
 🧔	persoon: baard|baard|bebaard|persoon|persoon met baard
 👳	persoon met tulband|dragen|persoon|tulband
 👲	man met chinees petje|gua pi mao|hoed|man|man met chinese hoed|persoon|petje
@@ -308,6 +313,7 @@
 🧞	geest in de fles|aladin|djinn|fantasie|geest|lamp|mythe|sprookje|wens
 🧟	zombie|eng|halloween|horror|levende doden|lopende dode|monster|ondode
 🧌	trol|fantasie|monster|trollen
+🫈	harig wezen|bigfoot|cryptide|harig|reus|sasquatch|wildeman|woud|yeti
 💆	persoon die hoofdmassage krijgt|gespannen|gezicht|gezichtsmassage|hoofdpijn|massage|ontspannen|persoon|relaxen|salon|spa|spanning
 💇	persoon die wordt geknipt|beauty|beroep|haar knippen|kapper|kapsalon|kapsel|kapster|salon|schaar|schoonheid
 🚶	voetganger|lopen|persoon|slenteren|stappen|struien|wandelaar|wandelen
@@ -319,6 +325,7 @@
 🏃	hardloper|hardlopen|hollen|joggen|man|marathon|persoon|rennen|snel|sport
 💃	dansende vrouw|dansen|dansende vrouw met rode jurk|danseres|elegant|feest|flamenco|persoon|salsa|tango|vrouw
 🕺	dansende man|dansen|disco|feest|festival|flamenco|man|persoon|salsa|tango
+🧑‍🩰	balletdanser|ballet|danser
 🕴️	zwevende man in pak|pak|persoon|zaken|zwevend
 👯	mensen met konijnenoren|bestie|bff|dansen|danser|danseressen|feesten|konijnenoor|konijnenoren|meisje|personen|tweeling|vriendinnen|vrouw
 🧖	persoon in ruimte vol stoom|hamam|ontspannen|persoon in stomende ruimte|relaxen|sauna|stoombad|stoomcabine|stoomruimte
@@ -475,6 +482,7 @@
 🌱	zaailing|jong|plant|spruit|stekje
 🌲	naaldboom|boom|bos|dennenboom|kerst
 🌳	loofboom|boom|bos|groen|habitat|verliezen
+🪾	boom zonder bladeren|boom|boomstam|dood|droogte|hout|kaal|leeg|takken|winter|zonder bladeren
 🪴	potplant|decor|groeien|huis|plant|pot|verzorgen
 🌸	kersenbloesem|bloem|bloesem|kers|lente|plant|voorjaar
 💮	witte bloem|bloem|wit
@@ -503,6 +511,7 @@
 🏔️	berg met besneeuwde toppen|berg|koud|sneeuw
 ⛰️	berg
 🌋	vulkaan|berg|lava|magma|natuur|vulkaanuitbarsting
+🛘	aardverschuiving|aardbeving|berg|gevaar|lawine|modderlawine|ramp|stenen
 🗻	berg fuji|Fuji|berg|fuji|natuur|vulkaan
 🏕️	kamperen|camping|tent
 🏖️	strand met parasol|parasol|strand
@@ -578,6 +587,7 @@
 🦭	zeehond|dier|leeuw|oceaan|zee
 🐳	spuitende walvis|dier|gezicht|oceaan|spuitend|strand|walvis
 🐋	walvis|dier|oceaan|strand
+🫍	orka|oceaan|walvis|zee
 🦈	haai|dier|vis
 🐊	krokodil|dier|dierentuin
 🐅	tijger|dier|dierentuin|groot|kat|roofdier
@@ -689,6 +699,7 @@
 🧄	knoflook|smaakmaker
 🧅	ui|smaakmaker
 🥔	aardappel|groente|voedsel
+🫜	knol|biet|groente|raap|tuin|wortel
 🍠	gepofte zoete aardappel|aardappel|eten|gepoft|zoet
 🍢	oden|eten|kebab|restaurant|spies|stokje|zeevruchten
 🥐	croissant|brood|eten|frans|ontbijt|voedsel
@@ -885,6 +896,30 @@
 ⏱️	stopwatch|klok|timer
 ⏲️	keukenwekker|klok|kookwekker|timer
 🕰️	klok|pendule|staande klok|tijd
+🕛	twaalf uur|00|12|12:00|klok|tijd|twaalf|uur
+🕧	half één|00:30|12|12:30|30|dertig|klok|tijd|twaalf|uur
+🕐	één uur|00|01:00|1|13:00|1:00|klok|tijd|uur|één
+🕜	half twee|1|13:30|1:30|30|dertig|een|klok|tijd|één
+🕑	twee uur|00|02:00|14:00|2|2:00|klok|tijd|twee|uur
+🕝	half drie|14:30|2|2:30|30|dertig|klok|tijd|twee
+🕒	drie uur|00|03:00|15:00|3|3:00|drie|klok|tijd|uur
+🕞	half vier|15:30|3|30|3:30|dertig|drie|klok|tijd
+🕓	vier uur|00|04:00|16:00|4|4:00|klok|tijd|uur|vier
+🕟	half vijf|16:30|30|4|4:30|dertig|klok|tijd|vier
+🕔	vijf uur|00|05:00|17:00|5|5:00|klok|uur|vijf
+🕠	half zes|05:30|17:30|30|5|5:30|dertig|klok|tijd|vijf
+🕕	zes uur|00|06:00|18:00|6|6:00|klok|tijd|uur|zes
+🕡	half zeven|06:30|18:30|30|6|6:30|dertig|klok|tijd|zes
+🕖	zeven uur|00|07:00|19:00|7|7:00|klok|tijd|uur|zeven
+🕢	half acht|07:30|19:30|30|7|7:30|dertig|klok|tijd|zeven
+🕗	acht uur|00|08:00|20:00|8|8:00|acht|klok|tijd|uur
+🕣	half negen|08:30|20:30|30|8|8:30|acht|dertig|klok|tijd
+🕘	negen uur|00|09:00|21:00|9|9:00|klok|negen|tijd|uur
+🕤	half tien|09:30|21:30|30|9|9:30|dertig|klok|negen|tijd
+🕙	tien uur|00|10|10:00|22:00|klok|tien|tijd|uur
+🕥	half elf|10|10:30|22:30|30|dertig|klok|tien|tijd
+🕚	elf uur|00|11|11:00|23:00|elf|klok|tijd|uur
+🕦	half twaalf|11|11:30|23:30|30|dertig|elf|klok|tijd
 ⏳	zandloper met stromend zand|tijd|timer|zand|zandloper
 ⌛	zandloper|tijd|timer|zand
 📡	satellietschotel|antenne|communicatie|satelliet|schotel
@@ -902,10 +937,12 @@
 📻	radio|entertainment|muziek
 🎷	saxofoon|instrument|muziek|muziekinstrument|sax
 🎺	trompet|instrument|muziek|muziekinstrument
+🪊	trombone|droevig|instrument|jazz|koper|muziek|schuiven
 🪗	accordeon|bandoneon|concertina|instrument|muziek|trek|trekzak
 🎸	gitaar|instrument|muziek|muziekinstrument|strat|stratocaster
 🎹	piano|instrument|keyboard|muziek|muziekinstrument
 🎻	viool|instrument|muziek|muziekinstrument|stradivarius
+🪉	harp|cupido|instrument|liefde|muziek|orkestra
 🪕	banjo|besnaard|instrument|muziek|snaarinstrument|spelen
 🥁	trommel|drummen|drums|drumsticks|muziek|muziekinstrument|trommelen|trommelstokken
 🪘	hoge trom|beat|conga|hoog|instrument|ritme|trom
@@ -1013,6 +1050,7 @@
 🔖	bladwijzer|markering
 🏷️	label
 🪙	munt|dollar|euro|geld|goud|metaal|rijk|schat|zilver
+🪎	schatkist|buit|edelsteen|geld|goud|juwelen|kostbaarheden|prijs|rijkdom|zilver
 📓	schrift|notitieboek
 📔	versierd schrift|boek|decoratief|notitieboekje|omslag|opleiding|school|schrijven|versierd
 📕	gesloten boek|bibliotheek|boek|educatie|gesloten|lezen|onderwijs
@@ -1062,6 +1100,7 @@
 🔨	hamer|gereedschap|timmeren
 🪓	bijl|gereedschap|hakken|hout|houthakker|splijten
 ⛏️	pikhouweel|gereedschap|mijnbouw
+🪏	schop|gat|graven|schep|spade
 ⚒️	twee hamers|gereedschap|hamer|hamer en pikhouweel|hamers|pikhouweel
 ⚙️	tandwiel|gereedschap|instellingen|radertje|tandrad
 🗜️	lijmklem|bankschroef|gereedschap|samendrukken
@@ -1512,6 +1551,7 @@
 🇨🇬	vlag: congo-brazzaville|vlag
 🇨🇰	vlag: cookeilanden|vlag
 🇨🇵	vlag: clipperton|vlag
+🇨🇶	vlag: sark|vlag
 🇨🇷	vlag: costa rica|vlag
 🇨🇻	vlag: kaapverdië|vlag
 🇨🇼	vlag: curaçao|vlag

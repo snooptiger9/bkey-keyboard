@@ -52,6 +52,7 @@
 😮‍💨	cara que exhala|alleujament|exhalar|exhaust|xiulet|xiuxiueig
 🤥	cara de mentider|Pinotxo|cara|mentider|nas
 🫨	cara que tremola|cara|caram|pànic|sorpresa|terratrèmol|tremolar|tremolor|vibració|vibrar|xoc
+🫪	cara distorsionada|ansietat|inflamat|pànic|sorprès|vulnerable|xoc
 🙂‍↔️	cap que tremola horitzontalment|negació|no|tremolar|tremolor
 🙂‍↕️	cap que tremola verticalment|afirmació|sí|tremolar|tremolor
 😤	cara que treu fum del nas|cara|enfadada|enfadat|enrabiada|enrabiat|fum|furiosa|furiós|fúria|infeliç|ira|nas|sentiments
@@ -91,6 +92,7 @@
 😴	cara de dormir|badall|badallar|becaina|bona nit|cansada|cansat|cara|cara de son|dormint|dormir|el que sigui|hora de dormir|llit|son|zz|zzz
 🤤	cara que baveja|bava|bavejant|cara
 😪	cara de son|cansada|cansat|cara|dormint|dormir|plorant|son|trist|trista
+🫩	cara ullerosa|cansament|cara que fa ulleres|esgotament|son
 😵	cara marejada|cansada|cansat|cara|malalt|malalta|marejada|marejat|mort|morta
 😵‍💫	cara amb ulls d’espiral|Déu meu|confosa|confós|espiral|hipnosi|mareig|marejada|marejat|ostres|problema|vaja
 🤐	cara amb cremallera a la boca|boca|boca tancada|callada|callat|cara|cremallera|mantenir la boca tancada|secret|silenci
@@ -218,8 +220,10 @@
 💯	100 punts|100|cent punts|cert|clarament|estic d’acord|punts|puntuació|puntuació perfecta|sens dubte|sí|veritat
 💢	símbol d’enuig|còmic|enfadada|enfadat|enuig|furiosa|furiós|malhumorada|malhumorat|símbol d’ira
 💥	col·lisió|bomba|bum|col·lidir|còmic|esclat|explotar
+🫯	núvol de baralla|baralla|batalla|debat|desacord|discussió|lluita
 💫	mareig|brillant|còmic|estel fugaç|estrella|estrelles|marejada|marejat
 💦	gotes de suor|aigua|còmic|entrenament|entrenar-se|esquitxada|gota|gotes|suor
+🫟	esquitx|holi|pintura|taca|vessament
 💨	sortir corrent|còmic|córrer|he de marxar|núvol|pet|pressa|ràpid
 🕳️	forat
 💬	bafarada de parlar|bafarada|conversa|còmic|discurs|diàleg|escrivint|missatge|parla|parlar|sms|text
@@ -278,6 +282,7 @@
 👥	silueta de bustos|amic|amics|bustos|persones|siluetes|tothom
 🫂	persones que s’abracen|abraçada|adeu|amistat|amor|gràcies|hola
 👣	petjades|caminar|cos|descalç|descalça|empremta|petja|roba|vestit
+🫆	empremta dactilar|empremta digital|forense|identitat|seguretat
 🧔	persona: barba|barba|barbut|bigoti|bigotut|persona|persona amb barba
 👳	persona amb turbant|home|home amb turbant|persona|turbant
 👲	home amb barret xinès|barret|gorra|guapimao|home|xinès
@@ -308,6 +313,7 @@
 🧞	geni|desitjos|fantasia|fregar la llàntia|geni blau|geni de la llàntia|personatge|personatge fantàstic
 🧟	zombi|esgarrifós|halloween|horror|mort|mort vivent|por|terror|terrorífic|walking dead
 🧌	trol|conte|fades|fantasia|monstre
+🫈	criatura peluda|bigfoot|bosc|gegant|ieti|monstre|pelut|pèl|sasquatch
 💆	persona que rep un massatge al cap|bellesa|calmar|cara|mal de cap|massatge|massatge de cap|massatge facial|persona|persona que rep un massatge facial|relax|relaxació|relaxant|saló|spa|tensió
 💇	persona que es talla els cabells|bellesa|cabells|cara|perruqueria|persona|persona a la perruqueria|tallada de cabells|tallar els cabells|tallat de cabells
 🚶	persona que camina|caminada|caminar|home|home que camina|noi|passeig|passejada|passejar|passejar xino-xano|persona|persona caminant|vianant
@@ -319,6 +325,7 @@
 🏃	persona que corre|corredor|corredora|corrent|cursa|esport|marató|persona|pressa|ràpid|ràpida|velocitat
 💃	dona que balla|ballant|ballarina|dansa|dona|elegant|festiva|flamenc|flamenca|ritme|salsa|talent|tango
 🕺	home que balla|ball|ballant|ballem|dansa|disco|elegant|flamenc|home|música|ritme|salsa|talent|tango
+🧑‍🩰	ballarí de ballet|ballarí|ballet
 🕴️	home de negocis que levita|home|home amb vestit de negocis que levita|levitar|negocis|vestit
 👯	persones que ballen disfressades|amigues|ballarines|bessones|conillet|conilletes|dansaires|dobles|dones|dones idèntiques|dues dones|dues noies|festa|germanes|noies idèntiques|orelles de conill|orelletes de conill|parella|persones
 🧖	persona a la sauna|bany de vapor|persona|persona en un bany de vapor|persona en una sauna|relaxació|sauna|spa|vapor
@@ -475,6 +482,7 @@
 🌱	brot|jove|nou|planta|plançó
 🌲	arbre de fulla perenne|arbre|arbre de Nadal|avet|bosc|fulla perenne|perenne|pi
 🌳	arbre de fulla caduca|arbre|bosc|caduc|caiguda de fulles|hàbitat|verd
+🪾	arbre sense fulles|caiguda de la fulla|fulla caduca|hivern|sequera
 🪴	planta amb test|casa|créixer|decoració|planta|test
 🌸	flor de cirerer|cirerer|flor|florir|planta|primavera
 💮	flor blanca|blanca|flor
@@ -503,6 +511,7 @@
 🏔️	muntanya amb neu al cim|fred|muntanya|muntanya nevada|neu
 ⛰️	muntanya
 🌋	volcà|erupció|muntanya|natura
+🛘	esllavissada|allau|desastre|devessall|muntanya|perill|roques|terratrèmol
 🗻	mont fuji|Fuji|mont|muntanya|natura
 🏕️	acampada|campament|càmping
 🏖️	platja amb para-sol|para-sol|platja
@@ -578,6 +587,7 @@
 🦭	foca|animal|lleó marí|oceà
 🐳	balena que treu aigua|aigua|animal|balena|cara|oceà|platja|sortir a raig
 🐋	balena|animal|oceà|platja
+🫍	orca|animal|balena|marí|oceà
 🦈	tauró|animal|peix
 🐊	cocodril|animal|animals|zoo
 🐅	tigre|animal|animals|depredador|gran felí|zoo
@@ -689,6 +699,7 @@
 🧄	all|aromatitzant|cabeça d’alls|condiment
 🧅	ceba|aromatitzant|condiment
 🥔	patata|hortalissa|menjar|tubercle
+🫜	tubercle|arrel|hort|rave|remolatxa|verdura
 🍠	moniato rostit|dolç|menjar|moniato|rostit
 🍢	broqueta de marisc|broqueta|kebab|marisc|menjar|oden|pal|restaurant
 🥐	croissant|brioixeria|francès|menjar|pa
@@ -885,6 +896,30 @@
 ⏱️	cronòmetre|hora|rellotge
 ⏲️	temporitzador|rellotge
 🕰️	rellotge de taula|hora|rellotge|rellotge de sobretaula|taula
+🕛	les dotze en punt|00.00|12|12.00|dotze|en punt|hora|rellotge
+🕧	dos quarts d’una|00.30|12.30|dos quarts|hora|rellotge
+🕐	la una en punt|1|1.00|13|13.00|en punt|hora|rellotge
+🕜	dos quarts de dues|1.30|13.30|dos quarts|hora|rellotge|una
+🕑	les dues en punt|14|14.00|2|2.00|dues|en punt|hora|rellotge
+🕝	dos quarts de tres|14.30|2.30|dos quarts|dues|hora|rellotge|tres
+🕒	les tres en punt|15|15.00|3|3.00|en punt|hora|rellotge|tres
+🕞	dos quarts de quatre|15.30|3.30|dos quarts|hora|rellotge
+🕓	les quatre en punt|16|16.00|4|en punt|hora|quatre|rellotge
+🕟	dos quarts de cinc|16.30|4.30|dos quarts|hora|rellotge
+🕔	les cinc en punt|17|17.00|5|5.00|cinc|en punt|hora|rellotge
+🕠	dos quarts de sis|17.30|5.30|dos quarts|hora|rellotge
+🕕	les sis en punt|18|18.00|6|6.00|en punt|rellotge|sis
+🕡	dos quarts de set|18.30|6.30|dos quarts|hora|rellotge
+🕖	les set en punt|19|19.00|7|7.00|en punt|hora|rellotge|set
+🕢	dos quarts de vuit|19.30|7.30|dos quarts|hora|rellotge
+🕗	les vuit en punt|20|20.00|8|en punt|hora|rellotge|vuit
+🕣	dos quarts de nou|20.30|8.30|dos quarts|hora|rellotge
+🕘	les nou en punt|21|21.00|9|9.00|en punt|hora|nou|rellotge
+🕤	dos quarts de deu|21.30|9.30|dos quarts|hora|rellotge
+🕙	les deu en punt|10|10.00|22|22.00|deu|en punt|hora|rellotge
+🕥	dos quarts d’onze|10.30|22.30|dos quarts|hora|rellotge
+🕚	les onze en punt|11|11.00|23|en punt|hora|onze|rellotge
+🕦	dos quarts de dotze|11.30|23.30|dos quarts|hora|rellotge
 ⏳	rellotge amb sorra que cau|ampolleta|hores|només es viu una vegada|rellotge|rellotge de sorra|rellotge d’arena|rellotge d’arena que cau|sorra|temporitzador
 ⌛	rellotge de sorra|rellotge|rellotge d’arena|sorra|temporitzador
 📡	antena de satèl·lit|antena|ciència|contacte|extraterrestres|plat|satèl·lit
@@ -902,10 +937,12 @@
 📻	ràdio|entreteniment
 🎷	saxofon|instrument|música|saxo|saxòfon
 🎺	trompeta|instrument|música|vent
+🪊	trombó|instrument|jazz|metall|música|tristesa|vent
 🪗	acordió|concertina|instrument|música
 🎸	guitarra|Stratocaster|corda|instrument|música|rock
 🎹	teclat musical|instrument|música|piano|teclat
 🎻	violí|corda|instrument|música
+🪉	arpa|amor|cupido|instrument|música|orquestra
 🪕	banjo|corda|de corda|música
 🥁	tambor|baquetes|música|timbal
 🪘	conga|instrument|percussió|ritme|timbal
@@ -1013,6 +1050,7 @@
 🔖	punt de llibre|marcador|punt
 🏷️	etiqueta
 🪙	moneda|diners|dòlar|euro|metall|or|plata|ric|tresor
+🪎	bagul del tresor|bagul|botí|diners|gemma|joies|or|plata|premi|riquesa
 📓	llibreta|quadern
 📔	quadern amb coberta decorativa|coberta|coberta decorativa|educació|escola|escriptura|llibre|llibreta|quadern
 📕	llibre tancat|educació|llibre|tancat
@@ -1062,6 +1100,7 @@
 🔨	martell|eina|reforma de la llar|reparacions
 🪓	destral|clivellar|cop de destral|llenya|tallar
 ⛏️	pic|eina|martell|mineria
+🪏	pala|cavar|forat
 ⚒️	martell i pic|eina|martell|pic
 ⚙️	engranatge|eina|marxa
 🗜️	serjant|cargol de banc|cargol d’aplacar|cargol d’estrènyer|compressió|eina
@@ -1512,6 +1551,7 @@
 🇨🇬	bandera: congo - brazzaville|bandera
 🇨🇰	bandera: illes cook|bandera
 🇨🇵	bandera: illa clipperton|bandera
+🇨🇶	bandera: sark|bandera
 🇨🇷	bandera: costa rica|bandera
 🇨🇻	bandera: cap verd|bandera
 🇨🇼	bandera: curaçao|bandera

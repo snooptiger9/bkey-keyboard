@@ -52,6 +52,7 @@
 😮‍💨	față care expiră|emoție|epuizat|expirare|fluierat|oftat|respirație|răsuflare|smiley|suflu|ușurare|șoptit
 🤥	fața mincinoasă|față|mincinos|minciună|pinocchio
 🫨	față zgâlțâită|cutremur|față|surpriză|vibrație|zgâlțâit|șoc
+🫪	față distorsionată|anxietate|balonat|balonată|panică|suprins|suprinsă|vulnerabil|vulnerabilă|șocat|șocată
 🙂‍↔️	cap care se clatină pe orizontală|cap clătinându-se orizontal|clătinat din cap|dând din cap a negație|negativ|nu
 🙂‍↕️	cap care se clatină pe verticală|afirmativ|cap clătinându-se vertical|clătinat din cap|da|dând din cap afirmativ
 😤	față care scoate fum pe nări|aburi|enervare|față|fum|furie|furios|nefericit|nervi|nervos|nări|sentiment|supărare|supărat|triumf|victorie
@@ -91,6 +92,7 @@
 😴	față adormită|culcare|căscat|față|mda|mă rog|noapte bună|oboseală|obosit|ora de culcare|pat|plictiseală|sforăit|somn|somn ușor|somnic|somnoros|să zicem|zzzz
 🤤	față care salivează|față|salivare|salivează|salivă
 😪	față somnoroasă|adormit|doarme|față|obosit|plânge|plâns|plânset|somn|somnoros|trist
+🫩	față cu cearcăne|adormit|epuizare|epuizat|extenuare|extenuat|față cu pungi sub ochi|oboseală|obosit
 😵	față amețită|amețeală|amețit|bolnav|față|moarte|mort|obosit|ochi în formă de x|rupt|rău|sentiment
 😵‍💫	față cu ochi în spirală|amețeală|amețit|emoție|hipnotizat|omg|problemă|smiley|spirală|uau
 🤐	față cu fermoar la buze|buze|față|fermoar|gura mică|gură|nu zic nimic|secret|tăcere|îmi țin gura|ține gura
@@ -218,8 +220,10 @@
 💯	o sută de puncte|100|adevărat|clar|complet|corect|de acord|exact|maxim|notă|notă maximă|scor|scor perfect|soto|suntă-n sută|sută la sută
 💢	simbol mânie|bandă desenată|benzi desenate|comic|desen|desene|furie|furios|semn al furiei|simbol furie|supărare|supărat
 💥	coliziune|a exploda|bandă desenată|benzi desenate|bombă|bum|ciocnire|comic|desen|desene|explozie|impact|izbitură|lovitură
+🫯	nor de bătaie|bătaie|ceartă|dezacord|luptă|scandal|tărăboi|wrestling
 💫	amețit|amețeală|bandă desenată|benzi desenate|comic|desene|stea căzătoare|stele|steluțe|strălucire|strălucitor
 💦	picături de transpirație|amuzant|apă|bandă desenată|benzi desenate|comic|desene|efort|picături|picătură|sală|sport|stropi|stropit|sudoare|transpirație
+🫟	împroșcare|holi|pată|stropi|vopsea|vărsa
 💨	ștergând-o rapid|alergare|am șters-o|bandă desenată|dispar|dispărut|dus|fug|fugă|fum|grabă|nor|nor de praf|praf|pârț|rapid|viteză|vânt
 🕳️	gaură|groapă|hău
 💬	balon de dialog|balon|bandă desenată|comic|desen|dialog|discuție|mesaj|scriere|sms|text|vorbire
@@ -278,6 +282,7 @@
 👥	siluete busturi|amici|bust|oameni|prieten|siluetă|toată lumea
 🫂	persoane îmbrățișate|adio|iubire|la revedere|mulțumesc|persoană|prietenie|salut|îmbrățișare
 👣	urme de pași|desculț|haine|pe drum|picioarele goale|talpă|urmă
+🫆	amprentă|criminalistică|identitate|investigație|siguranță
 🧔	bărbat cu barbă|barbă|bărbat|bărbos|persoană|persoană cu barbă|păros
 👳	persoană cu turban|persoană|turban
 👲	bărbat cu bonetă chinezească|bonetă|bărbat|bărbat cu căciulă chinezească|bărbat cu pălărie chinezească|china|căciulă|gua pi mao|pălărie
@@ -308,6 +313,7 @@
 🧞	duh|djinn
 🧟	zombi|morți vii|strigoi
 🧌	trol|basm|fantezie|monstru|poveste
+🫈	creatură păroasă|bigfoot|criptid|gigant|pădure|păros|sasquatch|yeti
 💆	persoană care primește un masaj facial|durere de cap|față|masaj|masaj facial|persoană care primește un masaj|relaxare|salon|spa|tensiune|terapie|tratament
 💇	persoană care se tunde|coafat|coafor|femeie care se tunde|foarfecă|frizerie|frumusețe|păr|salon|stil|tuns|tunsoare
 🚶	persoană care merge|agale|bărbat care merge|deplasare|drumeție|la pas|merge|mers|pe jos|persoană|pieton|plimbare|ritm
@@ -319,6 +325,7 @@
 🏃	persoană care aleargă|alergare|cursă|fugă|grabă|grăbește-te|maraton|persoană|rapid|repede|sport|vin|viteză
 💃	dansatoare|dans|dansator|elegant|femeie|festiv|flamenco|hai la dans|pasiune|persoană|ritm|salsa|tango
 🕺	dansator|bărbat|bărbat care dansează|dans|elegant|femeie|festiv|flamenco|hai la dans|ritm|salsa|tango
+🧑‍🩰	balerin sau balerină|balet|dansatoare|dansator
 🕴️	persoană în costum, levitând|afaceri|costum|om de afaceri|persoană|persoană la costum|persoană la costum, levitând|persoană în costum, care levitează|persoană în costum, care plutește
 👯	persoane care poartă urechi de iepuraș|bff|dans|dansatoare|distracție|fete petrecărețe|gemene|identice|la fel|pereche|petrecere|suflete pereche|urechi de iepuraș
 🧖	persoană în saună|baie de aburi|baie turcească|hamam|persoană la saună|relaxare|saună
@@ -475,6 +482,7 @@
 🌱	răsad|lăstar|mugur|muguri|plantă|înmuguri
 🌲	arbore conifer|brad|conifer|copac|crăciun|pom de crăciun
 🌳	arbore foios|copac|frunze căzătoare|pădure verde
+🪾	copac desfrunzit|arid|copac fără frunze|iarnă|nefertil|neroditor|secetă|sterp
 🪴	plantă în ghiveci|casă|crește|cultiva|decor|ghiveci|plantă
 🌸	floare de cireș|cireș|floare|parfum|plantă|pom|primăvară
 💮	floare albă|floare|puritate
@@ -503,6 +511,7 @@
 🏔️	vârf de munte înzăpezit|culme|frig|munte|versant|vârf|vârf înzăpezit|zăpadă
 ⛰️	munte|masiv|pisc|stâncă|vârf
 🌋	vulcan|erupție|lavă|munte|natură
+🛘	alunecare de teren|avalanșă|cutremur|căderi de pietre|dezastru|munte|pericol|stânci
 🗻	muntele fuji|Fuji|fuji|munte|natură
 🏕️	camping|a merge cu cortul|cort|la cort
 🏖️	umbrelă pe plajă|apă|plajă|umbrelă
@@ -578,6 +587,7 @@
 🦭	focă|animal|leu de mare|ocean
 🐳	balenă împroșcând apă|animal|apă|balenă|jet|ocean|plajă
 🐋	balenă|acvatic|animal|mamifer|ocean|plajă|uriaș
+🫍	orca|balenă|marin|ocean
 🦈	rechin|animal|pește
 🐊	crocodil|animal|animale|grădina zoologică|reptilă|zoo
 🐅	tigru|animal|animal de pradă|animale|felină|grădină zoologică|sălbatic|zoo
@@ -689,6 +699,7 @@
 🧄	usturoi|aromă|condiment|cățel de usturoi|mâncare
 🧅	ceapă|aromă|condiment|mâncare
 🥔	cartof|cartofi|legume|legumă|mâncare
+🫜	legumă rădăcinoasă|gădină|legumă|nap|păstârnac|rădăcină|sfeclă|țelină
 🍠	cartof dulce copt|cartof|copt|dulce|mâncare
 🍢	frigăruie japoneză|băț|frigărui|frigăruie|fructe de mare|kebab|mâncare|oden|restaurant
 🥐	croasant|corn|cornuleț|croissant|franțuzesc|mâncare|pâine
@@ -885,6 +896,30 @@
 ⏱️	cronometru|ceas|oră|timp
 ⏲️	temporizator|ceas|cronometru
 🕰️	ceas pentru etajeră|ceas|ceas de șemineu|oră|timp
+🕛	ora douăsprezece fix|00|00:00|12|12:00|amiază|ceas|doisprezece fix|doișpe|miezul nopții|ora douăsprezece|oră|timp
+🕧	ora douăsprezece și jumătate|12:30|30|ceas|doisprezece treizeci|douăsprezece treizeci|jumate|oră
+🕐	ora unu fix|13:00|1:00|ceas|ora unu|oră|unu|unu fix
+🕜	ora unu și jumătate|1|13:30|1:30|30|ceas|jumate|oră|unu treizeci
+🕑	ora două fix|14:00|2|2:00|ceas|două|fix|ora două|oră
+🕝	ora două și jumătate|14:30|2|2:30|30|ceas|două|două treizeci|jumate|oră
+🕒	ora trei fix|15:00|3:00|ceas|ora trei|oră|trei|trei fix
+🕞	ora trei și jumătate|15:30|30|3:30|ceas|jumate|oră|trei treizeci
+🕓	ora patru fix|00|16:00|4|4:00|ceas|fix|ora patru|oră|patru
+🕟	ora patru și jumătate|16:30|30|4:30|ceas|jumate|oră|patru treizeci
+🕔	ora cinci fix|00|17:00|5|5:00|ceas|cinci|fix|ora cinci|oră
+🕠	ora cinci și jumătate|17:30|30|5|5:30|ceas|cinci|cinci treizeci|jumate|oră|timp
+🕕	ora șase fix|18:00|6|6:00|ceas|fix|ora șase|timp|șase
+🕡	ora șase și jumătate|18:30|30|6|6:30|ceas|jumate|oră|timp|treizeci|șase
+🕖	ora șapte fix|00|19:00|7:00|ceas|fix|ora șapte|oră|șapte
+🕢	ora șapte și jumătate|19:30|30|7|7:30|ceas|jumate|jumătate|oră|timp|șapte|șapte treizeci
+🕗	ora opt fix|20:00|8:00|ceas|opt|opt fix|ora opt|oră|timp
+🕣	ora opt și jumătate|20:30|30|8|8:30|ceas|jumate|opt treizeci|oră|timp|treizeci
+🕘	ora nouă fix|21:00|9:00|ceas|nouă|nouă fix|ora nouă|oră
+🕤	ora nouă și jumătate|21:30|30|9|9:30|ceas|jumate|nouă|nouă treizeci|oră|timp
+🕙	ora zece fix|00|10:00|22:00|ceas|fix|ora zece|oră|zece
+🕥	ora zece și jumătate|10|10:30|22:30|30|ceas|jumate|oră|timp|treizeci|zece
+🕚	ora unsprezece fix|11:00|23:00|ceas|ora unsprezece|oră|unsprezece|unsprezece fix
+🕦	ora unsprezece și jumătate|11|11:30|23:30|30|ceas|oră|unsprezece treizeci|unșpe|unșpe jumate
 ⏳	clepsidră cu nisip care se scurge|așteptare|clepsidră|clepsidră în care curge nisipul|cronometru|curgere|nisip|ore|temporizator|timp
 ⌛	clepsidră cu nisipul scurs|clepsidră|cronometru|nisip|temporizator|timp
 📡	antenă satelit|antenă|comunicare|contact|extratereștri|satelit|știință
@@ -902,10 +937,12 @@
 📻	radio|divertisment|tbt|video
 🎷	saxofon|instrument|jazz|muzică
 🎺	trompetă|instrument|muzică
+🪊	trombon|alămuri|culisă|instrument|jazz|muzică|suflat|trist
 🪗	acordeon|armonică|burduf|concertină|instrument|muzică
 🎸	chitară|instrument|instrument muzical|muzică|strat
 🎹	claviatură muzicală|clape|claviatură|instrument|instrument muzical|muzică|pian
 🎻	vioară|instrument|instrument muzical|muzică
+🪉	harpă|cupidon|dragoste|instrument|muzică|orchestră
 🪕	banjo|coarde|corzi|instrument|muzică|strune
 🥁	tobă|bețe de tobă|muzică
 🪘	tobă înaltă|bătaie|conga|instrument|muzică|ritm|tobă
@@ -1013,6 +1050,7 @@
 🔖	semn de carte|carte|marcator|pagină|semn
 🏷️	etichetă
 🪙	monedă|argint|aur|bani|bogăție|comoară|dolar|euro|metal
+🪎	cufăr de comori|argint|aur|bani|bijuterii|bogăție|nestemate|pradă|premiu|valori
 📓	carnet|caiet
 📔	caiet cu copertă decorativă|caiet|carnet|carte|copertă|decorațiune|educație|notițe|scriere|scris|învățământ|școală
 📕	carte închisă|carte|educație|închis|învățământ
@@ -1062,6 +1100,7 @@
 🔨	ciocan|bricolaj|construcții|cui|instrument|reparații|unealtă
 🪓	topor|despica|lemn|reteza|secure|toporișcă|tăiat
 ⛏️	târnăcop|ciocan|instrument|minerit|pământ|săpat|unealtă
+🪏	lopată|cazma|excavare|groapă|săpa|săpături
 ⚒️	ciocan și daltă|cheie|ciocan|daltă|instrument|târnăcop
 ⚙️	rotiță zimțată|instrument|roată|roată dințată|roată zimțată|rotiță|rotiță dințată|setări|zimți
 🗜️	menghină|comprimare|instrument|strânsoare|unealtă
@@ -1512,6 +1551,7 @@
 🇨🇬	steag: congo - brazzaville|steag
 🇨🇰	steag: insulele cook|steag
 🇨🇵	steag: insula clipperton|steag
+🇨🇶	steag: sark|steag
 🇨🇷	steag: costa rica|steag
 🇨🇻	steag: capul verde|steag
 🇨🇼	steag: curaçao|steag

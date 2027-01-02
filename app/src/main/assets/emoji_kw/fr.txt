@@ -52,6 +52,7 @@
 😮‍💨	visage expirant|chuchoter|découragé|déçu|expiration|exténué|fatigué|siffler|souffler|soulagement|soupir|sursaut
 🤥	visage de menteur|mensonge|menteur|pinocchio|visage|visage dont le nez s’allonge|émoticône
 🫨	visage secoué|choc|fou|omg|ouah|panique|secoué|surprenant|tremblement|tremblement de terre|vibration|étourdi
+🫪	visage déformé|anxiété|bouffi|choc|gonflé|panique|surprise|vulnérabilité
 🙂‍↔️	tête secouée horizontalement|non|secouer
 🙂‍↕️	tête secouée verticalement|hochement de tête|oui
 😤	visage avec fumée sortant des narines|colère|émoticône|énervé|fâché|mécontent|triomphe|victoire|visage
@@ -91,6 +92,7 @@
 😴	visage somnolent|bonne nuit|coucher|dormir|émoticône|endormi|fatigué|sieste|sommeil|visage|zzz
 🤤	visage qui bave|baver|délicieux|émoticône|mmh|visage
 😪	visage endormi|émoticône|fatigué|larme|pleurer|sommeil|triste|visage
+🫩	visage avec des valises sous les yeux|ensommeilé|fatigué|sommeil|épuisé
 😵	visage étourdi|émoticône|fatigué|malade|mort|tournis|visage|visage avec le tournis
 😵‍💫	visage aux yeux en spirales|confusion|étourdi|hagard|malade|nausée|ouh la la|tête qui tourne
 🤐	visage avec bouche fermeture éclair|bouche|bouche cousue|émoticône|fermeture éclair|motus|se taire|secret|visage|visage avec bouche cousue
@@ -218,8 +220,10 @@
 💯	cent points|100|cent|score
 💢	symbole de colère|BD|bande dessinée|colère|dessin|furieux
 💥	explosion|bande dessinée|bd|bombe|boum|collision|détonation|étincelles
+🫯	nuage de colère|bagarre|combat|discussion|dispute|désaccord|grabuge|lutte
 💫	étourdissement|bande dessinée|bd|étincelles|étoile|étoile filante|tournis|voir des étoiles
 💦	gouttes de sueur|bande dessinée|bd|eau|éclabousser|éclaboussures|effort|entraînement|gouttes|sueur
+🫟	éclaboussure|holi|peinture|tache
 💨	décamper|bande dessinée|bd|déguerpir|détaler|filer|fumée|nuage|partir en courant|pet|vent|vite
 🕳️	trou
 💬	bulle de parole|bande dessinée|bd|bulle|dialogue|écrire|message|sms
@@ -278,6 +282,7 @@
 👥	silhouettes de bustes|amis|bff|bustes|gens|meilleur ami|meilleure amie|meilleures amies|meilleurs amis|personnes|silhouettes|tout le monde
 🫂	étreinte|accolade|amitié|au revoir|bonjour|câlin|embrassades|gratitude|merci|personne
 👣	traces de pas|empreintes|pied|pieds|pieds nus
+🫆	empreinte digitale|dermatoglyphe|données biométriques|identité|sécurité
 🧔	personne barbue|barbe|barbu|personne avec une barbe
 👳	personne en turban|homme avec turban|oriental|personne avec turban|turban|visage
 👲	homme avec casquette chinoise|casquette mao|chapeau|homme
@@ -308,6 +313,7 @@
 🧞	génie|aladin|djinn|homme génie|lampe magique|magie|personnage|souhait|voeu|vœu
 🧟	zombie|effrayant|flippant|halloween|horreur|mort vivant|mort-vivant|personnage|peur
 🧌	troll|conte de fées|légende|monstre|mythe|troller
+🫈	créature velue|bigfoot|cryptide|forêt|géant|homme sauvage|poilu|sasquatch|yéti
 💆	personne qui se fait masser|détente|femme qui se fait masser|fermer les yeux|massage|relaxation|repos|salon|thérapie|tête|visage|zen
 💇	personne qui se fait couper les cheveux|barbier|beauté|cheveux|ciseaux|coiffure|coupe de cheveux|couper|femme qui se fait couper les cheveux|personne|salon|style
 🚶	personne qui marche|balade|en route|flâner|homme|marche|marcher|nonchalant|personne|piéton|promenade|se balader
@@ -319,6 +325,7 @@
 🏃	personne qui court|arriver|coureur|courir|course à pied|homme qui court|jogging|marathon|marathonien|pressé|rapide|sportif|vite
 💃	danseuse|danse|femme|femme qui danse|fête|flamenco|rythme|salsa|sortir danser|tango
 🕺	danseur|danse|femme|fête|flamenco|homme|homme qui danse|rythme|salsa
+🧑‍🩰	danseuse de ballet|ballerine|ballet|danse classique|danseuse
 🕴️	homme d’affaires en lévitation|affaires|costume|homme
 👯	personnes avec des oreilles de lapin|amies|bunny|danseuse|double|déguisement|femme|femmes|fille|filles|fête|jumelles|oreilles de lapin|synchro
 🧖	personne au hammam|bien-être|chaud|détente|hammam|personne dans un sauna|relaxation|sauna|spa|vapeur
@@ -475,6 +482,7 @@
 🌱	jeune pousse|germe|jeune plant|plante|plantule|pousser|printemps|semis
 🌲	conifère|arbre|feuilles persistantes|forêt|pin|plante|sapin|sapin de noël
 🌳	arbre à feuilles caduques|arbre|feuilles caduques|feuillu|forêt|nature|plante
+🪾	arbre sans feuille|aride|hiver|sécheresse
 🪴	plante en pot|décoration|ennuyeux|faire pousser|intérieur|nature|plante|pousser|prendre soin
 🌸	fleur de cerisier|bourgeon|fleur|plante|printemps
 💮	fleur blanche|fleur
@@ -503,6 +511,7 @@
 🏔️	montagne enneigée|froid|montagne|neige|sommet|voyage
 ⛰️	montagne|nature|sommet|voyage
 🌋	volcan|éruption|lave|nature
+🛘	éboulement|avalanche|catastrophe|coulée de boue|danger|glissement de terrain|montagne|rochers|tremblement de terre
 🗻	mont fuji|montagne|nature|sommet|voyage
 🏕️	camping|nature|tente avec un sapin|voyage
 🏖️	plage avec parasol|parasol|plage|voyage
@@ -578,6 +587,7 @@
 🦭	phoque|animal|lion de mer|océan|otarie
 🐳	baleine soufflant par son évent|animal|baleine|baleine avec évent|mer|océan|plage|souffle
 🐋	baleine|animal|mer|océan|plage
+🫍	orque|baleine|marin|océan
 🦈	requin|animal|dents de la mer|poisson
 🐊	crocodile|alligator|animal|caïman|reptile|zoo
 🐅	tigre|animal|félin|prédateur|tigresse|zoo
@@ -689,6 +699,7 @@
 🧄	ail|aromate|assaisonnement|condiment|légume|vampire
 🧅	oignon|assaisonnement|condiment|légume|ognon
 🥔	pomme de terre|légume|nourriture|patate|purée
+🫜	légume-racine|betterave|jardin|légume|navet|racine
 🍠	patate douce|nourriture|patate|patate douce au four
 🍢	brochette de poisson|brochette|fruits de mer|nourriture|restaurant
 🥐	croissant|nourriture|pain|petit-déjeuner|viennoiserie
@@ -885,6 +896,30 @@
 ⏱️	chronomètre|heure|temps
 ⏲️	horloge|heure|minuteur|temps
 🕰️	pendule|horloge|horloge posée
+🕛	midi/minuit|0 h|12 h|heure|horloge|midi|midi pile|minuit|minuit pile
+🕧	midi/minuit et demie|00 h 30|12 h 30|heure|horloge|midi et demi|minuit et demi
+🕐	une heure|1 h|13 h|heure|horloge|treize heures
+🕜	une heure et demie|1 h 30|13 h 30|heure|horloge|treize heures trente
+🕑	deux heures|14 h|2 h|heure|horloge|quatorze heures
+🕝	deux heures et demie|14 h 30|2 h 30|heure|horloge|quatorze heures trente
+🕒	trois heures|15 h|3 h|heure|horloge|quinze heures
+🕞	trois heures et demie|15 h 30|3 h 30|heure|horloge|quinze heures trente
+🕓	quatre heures|16 h|4 h|seize heures
+🕟	quatre heures et demie|16 h 30|4 h 30|heure|horloge|seize heures trente
+🕔	cinq heures|17 h|5 h|dix-sept heures|heure|horloge
+🕠	cinq heures et demie|17 h 30|5 h 30|dix-sept heures trente|heure|horloge
+🕕	six heures|18 h|6 h|dix-huit heures|heure|horloge
+🕡	six heures et demie|18 h 30|6 h 30|dix-huit heures trente|heure|horloge
+🕖	sept heures|19 h|7 h|dix-neuf heures|heure|horloge
+🕢	sept heures et demie|19 h 30|7 h 30|dix-neuf heures trente|heure|horloge
+🕗	huit heures|20 h|8 h|heure|horloge|vingt heures
+🕣	huit heures et demie|20 h 30|8 h 30|heure|horloge|vingt heures trente
+🕘	neuf heures|21 h|9 h
+🕤	neuf heures et demie|21 h 30|9 h 30|heure|horloge|vingt et une heures trente
+🕙	dix heures|10 h|22 h|heure|horloge|vingt-deux heures
+🕥	dix heures et demie|10 h 30|22 h 30|heure|horloge|vingt-deux heures trente
+🕚	onze heures|11 h|23 h|heure|horloge|vingt-trois heures
+🕦	onze heures et demie|11 h 30|23 h 30|heure|horloge|vingt-trois heures trente
 ⏳	sablier avec sable qui coule|attendre|chronomètre|minuteur|sable|sablier|temps
 ⌛	sablier|chronomètre|minuteur|sable|temps
 📡	antenne satellite|antenne|antenne parabolique|parabole|satellite|science
@@ -902,10 +937,12 @@
 📻	radio|actualités|communication|loisirs|musique|vidéo
 🎷	saxophone|instrument|musique
 🎺	trompette|instrument|musique
+🪊	trombone à coulisse|cuivre|instrument|jazz|musique
 🪗	accordéon|bandonéon|concert|concertina|instrument|musique|mélodie|piano à bretelles
 🎸	guitare|guitare électrique|instrument|musique
 🎹	piano|clavier|instrument|musique|touches
 🎻	violon|instrument|musique
+🪉	harpe|amour|cupidon|instrument|musique|orchestre
 🪕	banjo|cordes|instrument|instrument à cordes|musique
 🥁	batterie|baguette|baguettes|musique|tambour
 🪘	djembé|battement|conga|instrument|musique|percussions|rythme|tambour
@@ -1013,6 +1050,7 @@
 🔖	marque-page|marqueur|signet
 🏷️	étiquette
 🪙	pièce|argent|euro|fortune|métal|or|pièce de monnaie|riche|sou|trésor
+🪎	coffre au trésor|argent|argenterie|bijoux|butin|objets de valeur|or|pierre précieuse|richesse
 📓	carnet|cahier|écrire
 📔	carnet avec couverture|cahier|carnet|école|écrire|livre
 📕	livre fermé|apprendre|école|enseignement|lire|littérature|livre|livre rouge|manuel scolaire|savoir
@@ -1062,6 +1100,7 @@
 🔨	marteau|outil|réparer|travaux
 🪓	hache|bois|bûcheron|fendre|hachette
 ⛏️	pioche|mine|outil
+🪏	pelle|bêche|creuser|trou
 ⚒️	marteau et pioche|burin|marteau|marteau et burin|outil|outils|pioche
 ⚙️	roue dentée|engrenage|outil
 🗜️	serre-joint|compresser|comprimer|outil|serre-joints
@@ -1512,6 +1551,7 @@
 🇨🇬	drapeau : congo-brazzaville|drapeau
 🇨🇰	drapeau : îles cook|drapeau
 🇨🇵	drapeau : île clipperton|drapeau
+🇨🇶	drapeau : sercq|drapeau
 🇨🇷	drapeau : costa rica|drapeau
 🇨🇻	drapeau : cap-vert|drapeau
 🇨🇼	drapeau : curaçao|drapeau

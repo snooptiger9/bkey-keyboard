@@ -52,6 +52,7 @@
 😮‍💨	mặt thở ra|huýt sáo|kiệt sức|mệt mỏi|rên rỉ|thì thầm|thở dài|thở hắt ra|thở hổn hển|thở ra
 🤥	mặt nói dối|mặt|nói dối|pinocchio
 🫨	mặt lắc|choáng|động đất|hốt hoảng|lắc|mặt|ngạc nhiên|rung|sốc|sửng sốt|wow
+🫪	mặt méo|căng phồng|dễ tổn thương|hoảng loạn|lo lắng|ngạc nhiên|sốc
 🙂‍↔️	lắc đầu|không|lắc
 🙂‍↕️	gật đầu|có|gật
 😤	mặt có mũi đang phì hơi|chiến thắng|hân hoan|không vui|mặt|tức giận
@@ -91,6 +92,7 @@
 😴	mặt đang ngủ|không quan tâm|mặt|mệt mỏi|ngủ|ngủ ngoan|sao cũng được|zzz
 🤤	mặt chảy dãi|chảy dãi|mặt
 😪	mặt buồn ngủ|buồn|buồn ngủ|khóc|mặt
+🫩	mặt có túi mắt|buồn ngủ|kiệt sức|mệt mỏi
 😵	mặt chóng mặt|chóng mặt|mặt|mệt|ốm
 😵‍💫	mặt có đôi mắt xoắn ốc|bối rối|chóng mặt|khó hiểu|rắc rối|thôi miên|xoắn ốc
 🤐	mặt có miệng bị kéo khóa|khóa kéo|mặt|miệng
@@ -218,8 +220,10 @@
 💯	100 điểm|100|điểm|một trăm|toàn bộ
 💢	biểu tượng giận giữ|điên|hài hước|tức giận
 💥	va chạm|bom|bùng nổ|hài hước|nổ
+🫯	đám mây chiến đấu|bất đồng quan điểm|cãi nhau|cãi vã|náo loạn|tranh luận|vật lộn|đánh nhau
 💫	choáng váng|hài hước|ngôi sao
 💦	giọt mồ hôi|bắn tung tóe|giọt nước|hài hước|mồ hôi|nước|tập thể dục
+🫟	bắn tung tóe|ngày lễ|sơn|tràn|vết ố
 💨	lao đi|chạy|chớp nhoáng|hài hước|lao
 🕳️	lỗ
 💬	bong bóng lời nói|bài diễn văn|bóng|bong bóng|hài hước|thoại
@@ -278,6 +282,7 @@
 👥	các bóng tượng bán thân|bóng|tượng bán thân
 🫂	hai người ôm nhau|cảm ơn|ôm|tạm biệt|tình bạn|tình yêu|xin chào
 👣	dấu chân|các dấu chân|chân trần|in dấu|quần áo
+🫆	dấu vân tay|danh tính|pháp y|sự an toàn
 🧔	người có râu|người|người đàn ông có râu|râu
 👳	người đội khăn xếp|khăn turban|khăn xếp
 👲	người đàn ông đội mũ trung quốc|đàn ông|mũ|mũ khang hy
@@ -308,6 +313,7 @@
 🧞	thần|chà đèn thần|đèn thần|điều ước|huyền bí|kỳ ảo|ma thần|thần đèn
 🧟	xác chết sống lại|halloween|kinh dị|tận thế|xác sống|zombie
 🧌	người khổng lồ độc ác|giả tưởng|quái vật|truyện cổ tích
+🫈	sinh vật nhiều lông|chân to|khổng lồ|người rừng|người tuyết|nhiều lông|rừng|sinh vật bí ẩn|yeti
 💆	người được xoa bóp mặt|đau đầu|mặt|mát xa|thẩm mĩ viện|thư giãn|trị liệu|xoa bóp
 💇	người được cắt tóc|cắt tóc|làm đẹp|phong cách|salon|thợ cắt tóc|tỉa tóc|tiệm|tiệm cắt tóc|vẻ đẹp
 🚶	người đi bộ|dáng đi|đang đi bộ|đi bộ|đi bộ leo núi|đi lang thang|đi thong dong|tản bộ
@@ -319,6 +325,7 @@
 🏃	người chạy|chạy bộ|chạy đua maratông|chạy nhanh|đang đến|tốc độ|vội vã
 💃	người phụ nữ đang khiêu vũ|khiêu vũ|nhảy|phụ nữ
 🕺	người đàn ông đang khiêu vũ|khiêu vũ|người đàn ông
+🧑‍🩰	vũ công ba lê|ba lê|vũ công
 🕴️	người đàn ông mặc vest đang bay lên|bộ đồ|đàn ông|kinh doanh
 👯	những người đeo tai thỏ|bản sao|bạn tâm giao|bạn thân|bộ đôi|phụ nữ đeo tai thỏ|sinh đôi|tai thỏ|tiệc tùng|vũ công
 🧖	người ở trong phòng xông hơi|mát xa|người phụ nữ trong phòng xông hơi|nhà tắm hơi|phòng xông hơi|sang chảnh|spa|thư giãn
@@ -475,6 +482,7 @@
 🌱	cây non|cây giống|nảy mầm|non|thực vật
 🌲	cây thường xanh|cây|cây thông|giáng sinh|rừng
 🌳	cây rụng lá|cây|rơi|rụng lá
+🪾	cây trụi lá|cây|cây chết|cằn cỗi|gỗ|hạn hán|mùa đông|nhánh cây|thân cây|trần|trụi lá
 🪴	cây trồng trong chậu|chậu cây|mọc|nhà|nuôi dưỡng|thực vật|trang trí|trồng trong chậu
 🌸	hoa anh đào|hoa|thực vật
 💮	hoa trắng|hoa
@@ -503,6 +511,7 @@
 🏔️	đỉnh núi phủ tuyết|lạnh|núi|tuyết
 ⛰️	núi
 🌋	núi lửa|núi|phun trào|thiên nhiên
+🛘	lở đất|nguy hiểm|núi|thảm họa|tuyết lở|đá|động đất
 🗻	núi phú sĩ|núi|phú sĩ
 🏕️	cắm trại
 🏖️	bãi biển với chiếc ô|bãi biển|ô
@@ -578,6 +587,7 @@
 🦭	chó biển|đại dương|động vật|hải cẩu|sư tử biển
 🐳	cá voi đang phun nước|bãi biển|cá voi|đại dương|động vật|khuôn mặt|phun nước
 🐋	cá voi|bờ biển|đại dương|động vật
+🫍	cá voi sát thủ|biển|cá voi|đại dương
 🦈	cá mập|cá|động vật
 🐊	cá sấu|động vật|sở thú
 🐅	hổ|dã thú|động vật|sở thú
@@ -689,6 +699,7 @@
 🧄	tỏi|gia vị
 🧅	hành|gia vị
 🥔	khoai tây|thức ăn|thực vật
+🫜	rau củ|củ cải|củ cải đường|rau|rễ|vườn
 🍠	khoai lang nướng|đồ ăn|khoai|ngọt|nướng
 🍢	món oden|hải sản|kẹp|que|xiên
 🥐	bánh sừng bò|bánh móng ngựa|bánh mỳ|pháp|thức ăn
@@ -885,6 +896,30 @@
 ⏱️	đồng hồ bấm giờ|đồng hồ|thời gian
 ⏲️	đồng hồ hẹn giờ|đồng hồ
 🕰️	đồng hồ để bàn|đồng hồ|thời gian
+🕛	mười hai giờ|00|12|12:00|giờ|mười hai|đồng hồ
+🕧	mười hai giờ ba mươi phút|12|12:30|ba mươi|mười hai|mười hai giờ ba mươi|đồng hồ
+🕐	một giờ|00|1|1:00|giờ|một|đồng hồ
+🕜	một giờ ba mươi phút|1|1:30|ba mươi|một|đồng hồ
+🕑	hai giờ|00|2|2:00|giờ|đồng hồ
+🕝	hai giờ ba mươi phút|2|2:30|ba mươi|hai|đồng hồ
+🕒	ba giờ|00|3|3:00|ba|giờ|đồng hồ
+🕞	ba giờ ba mươi phút|3|3:30|ba|ba mươi|đồng hồ
+🕓	bốn giờ|00|4|4:00|bốn|giờ|đồng hồ
+🕟	bốn giờ ba mươi phút|4|4:30|ba mươi|bốn|đồng hồ
+🕔	năm giờ|00|5|5:00|giờ|năm|đồng hồ
+🕠	năm giờ ba mươi phút|5|5:30|ba mươi|năm|đồng hồ
+🕕	sáu giờ|00|6|6:00|giờ|sáu|đồng hồ
+🕡	sáu giờ ba mươi phút|6|6:30|ba mươi|sáu|đồng hồ
+🕖	bảy giờ|00|7|7:00|bảy|giờ|đồng hồ
+🕢	bảy giờ ba mươi phút|7|7:30|ba mươi|bảy|đồng hồ
+🕗	tám giờ|00|8|8:00|giờ|tám|đồng hồ
+🕣	tám giờ ba mươi phút|8|8:30|ba mươi|tám|đồng hồ
+🕘	chín giờ|00|9|9:00|chín|giờ|đồng hồ
+🕤	chín giờ ba mươi phút|9|9:30|ba mươi|chín|chín giờ ba mươi|đồng hồ
+🕙	mười giờ|00|10|10:00|giờ|mười|đồng hồ
+🕥	mười giờ ba mươi phút|10|10:30|ba mươi|mười|đồng hồ
+🕚	mười một giờ|00|11|11:00|giờ|mười một|đồng hồ
+🕦	mười một giờ ba mươi phút|11|11:30|ba mươi|mười một|đồng hồ
 ⏳	đồng hồ cát đang chảy|bộ định thời|cát|đồng hồ cát
 ⌛	đồng hồ cát đã chảy hết|bộ định thời|cát|đồng hồ cát|đồng hồ hẹn giờ
 📡	ăng-ten vệ tinh|ăng-ten|đĩa|vệ tinh
@@ -902,10 +937,12 @@
 📻	radio|video
 🎷	kèn saxophone|nhạc|nhạc cụ
 🎺	kèn trumpet|nhạc|nhạc cụ
+🪊	kèn trombone|buồn|jazz|nhạc cụ|trượt|âm nhạc|đồng
 🪗	phong cầm|accordion|âm nhạc|buổi hòa nhạc|hộp bóp|nhạc cụ
 🎸	đàn ghi-ta|nhạc|nhạc cụ
 🎹	phím đàn|bàn phím|đàn piano|nhạc|nhạc cụ
 🎻	đàn violin|nhạc|nhạc cụ
+🪉	đàn hạc|dàn nhạc|nhạc cụ|thần tình yêu|tình yêu|âm nhạc
 🪕	đàn banjo|âm nhạc|có dây|đàn
 🥁	trống|dùi trống|nhạc
 🪘	trống dài|conga|đập|nhạc cụ|nhịp|trống
@@ -1013,6 +1050,7 @@
 🔖	đánh dấu trang|đánh dấu
 🏷️	nhãn
 🪙	đồng tiền|bạc|đô la|euro|giàu|kho báu|kim loại|tiền|vàng
+🪎	rương báu|bạc|chiến lợi phẩm|giải thưởng|sự giàu có|tiền|vàng|đá quý|đồ trang sức|đồ vật có giá trị
 📓	sổ ghi chép
 📔	sổ ghi chép có bìa trang trí|bìa|sách|sổ ghi chép|trang trí
 📕	sách đóng|đóng|giáo dục|sách
@@ -1062,6 +1100,7 @@
 🔨	búa|dụng cụ|sửa chữa
 🪓	rìu|bổ|bổ đôi|chặt|chém|gỗ|rìu nhỏ
 ⛏️	búa chim|búa|dụng cụ|khai mỏ
+🪏	xẻng|lỗ|thuổng|xúc|đào
 ⚒️	búa và búa chim|búa|búa chim|dụng cụ
 ⚙️	bánh răng|dụng cụ
 🗜️	cái kẹp|cặp|dụng cụ|nén
@@ -1512,6 +1551,7 @@
 🇨🇬	cờ: congo - brazzaville|cờ
 🇨🇰	cờ: quần đảo cook|cờ
 🇨🇵	cờ: đảo clipperton|cờ
+🇨🇶	cờ: sark|cờ
 🇨🇷	cờ: costa rica|cờ
 🇨🇻	cờ: cape verde|cờ
 🇨🇼	cờ: curaçao|cờ

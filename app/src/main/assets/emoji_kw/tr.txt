@@ -52,6 +52,7 @@
 😮‍💨	nefes veren yüz|bitik|duman|fısıldama|iç çekme|ıslık|nefes verme|off|rahatlama|sızlanma|üfleme|yorgun
 🤥	yalan söyleyen yüz|pinokyo|yalan söyleme|yüz
 🫨	sallanan yüz|deprem|olamaz|panik|sallama|sallanma|sersemlik|sürpriz|titreme|titreyen yüz|titreşim|yüz|şok
+🫪	biçimsiz yüz|kaygı|panik|savunmasız|şaşkın|şaşırmış|şişkin
 🙂‍↔️	yatay olarak sallanan yüz|hayır|sallama
 🙂‍↕️	dikey olarak sallanan yüz|evet|onay
 😤	burnundan soluyan yüz|ben kazandım|ben kazandım yüzü|burnundan soluyan|kızgın|mutsuz|sinirli|yüz|zafer
@@ -91,6 +92,7 @@
 😴	uyuyan yüz|esnemek|iyi geceler|iyi uykular|şekerleme|tatlı rüyalar|uyku|uykulu|uyumak|yatak|yatmak|yorgun|zzz
 🤤	salya akıtan yüz|ağzı sulanmış|salya akıtma|yüz
 😪	uykulu yüz|ağlayan yüz|yorgun|yüz
+🫩	gözlerinin altı torbalı yüz|tükenmiş|uykulu|yorgun
 😵	sersemlemiş yüz|başı dönen|baygınlık|hasta|sersemlemiş|yüz
 😵‍💫	sarmal gözlü yüz|aklı karışık|aman tanrım|başım döndü|gülen yüz|hipnotize|inanamıyorum|kafası bulanık|kafası karışık|mide bulantısı|sersem|sıkıntı|yüz ifadesi
 🤐	ağzı fermuarlı yüz|ağız|ağzı fermuarlı|ağzım kapalı|fermuar|sır|yüz
@@ -218,8 +220,10 @@
 💯	yüz puan|100|100 puan|skor|yuz
 💢	öfke simgesi|duygu|çizgi roman|öfke|öfke işareti|öfkeli
 💥	çarpışma|bomba|bum|çarpışma işareti|çizgi roman|duygu|patlama
+🫯	dövüş bulutu|anlaşmazlık|arbede|dövüş|güreş|kavga|tartışma|çekişme
 💫	baş dönmesi|çizgi roman|dilek|duygu|gece|gökyüzü|kayan yıldız|uzay|yıldızlar|yıldızları görme
 💦	ter damlası|çizgi roman|damla|duygu|fışkır|su|ter|terli
+🫟	sıçratma|boya|dökmek|holi|leke|lekelemek|sıçratmak
 💨	hızla fırlama|çizgi roman|duygu|fırla|gaz çıkarma|hızlı|kaçma|koş|koşma|rüzgar
 🕳️	delik|çukur
 💬	konuşma balonu|balon|çizgi roman|iletişim|iletişim balonu
@@ -278,6 +282,7 @@
 👥	siluet büstler|büst|kişiler|siluet
 🫂	kucaklaşan insanlar|aşk|elveda|hoşçakal|insan|kucaklaşma|merhaba|sarılma|sağol|sevgi|teselli|teşekkür|veda
 👣	ayak izi|ayak|gövde|iz
+🫆	parmak izi|adli tıp|güvenlik|kimlik
 🧔	sakallı kişi|insan|sakal|sakallı|yüz
 👳	sarıklı kişi|başörtüsü|insan|kişi|kişiler|sarık|sarıklı erkek|türban|türbanlı kişi|vücut
 👲	çin şapkalı erkek|adam|erkek|gua pi mao|gua pi mao takan erkek|kişiler|meslek|çinli şapkası olan adam
@@ -308,6 +313,7 @@
 🧞	cin|alaaddin’in sihirli lambası|alaaddinin sihirli lambası|dilek|lamba|sihir
 🧟	zombi|hortlak|kişi|korku|korkunç|kıyamet|yaşayan ölü|yürüyen ölü|ürkünç
 🧌	trol|canavar|dev|fantezi|gerçek dışı|hayali|hulk|ork|peri masalı|yaratık|yeşil dev
+🫈	tüylü yaratık|dev|efsanevi yaratık|koca ayak|orman|tüylü|yeti
 💆	yüz masajı|baş ağrısı|gerginlik|kişi|masaj|masaj yaptıran kişi|rahatlama|salon|spa|terapi
 💇	saç kesimi|bakım|güzellik|güzellik salonu|kes|kişi|kuaför|makas|salon|saç kestirme|saç stili|tarz
 🚶	yürüyen kişi|aylak|gezinti|kişi|salınma|tempo|vücut|yaya|yürüme|yürüyen|yürüyen adam|yürüyüş
@@ -319,6 +325,7 @@
 🏃	koşan kişi|acele|çabuk|hızlı|kişi|koşu|koşucu|maraton|spor|vücut|yarış
 💃	dans eden kadın|dans|dansçı|festival|kadın dansçı|kişiler|meslek|tango
 🕺	dans eden adam|adam|dans|meslek
+🧑‍🩰	bale dansçısı|bale|dansçı
 🕴️	havalanan takım elbiseli adam|erkek|iş|işadamı|takım elbise|yukarıda süzülen takım elbiseli iş adamı
 👯	tavşan kulaklı kişiler|aynısı|dans|dansçı|ikiz|kadın|parti|ruh ikizi|tavşan kulak|tavşan kulaklar|vücut
 🧖	buhar odasındaki kişi|buhar banyosu|buhar odası|hamam|rahatlamak|sauna
@@ -475,6 +482,7 @@
 🌱	filizlenme|fide|filiz|genç|genç bitki|yeşil
 🌲	yaprak dökmeyen ağaç|ağaç|çam|noel ağacı|orman|yaprak dökmeyen|yeni yıl|yeşil
 🌳	yaprak döken ağaç|ağaç|orman|yaprak döken|yeşil ağaç
+🪾	yapraksız ağaç|kurak|kış|çorak
 🪴	saksı bitkisi|bitki|çiçek|dekor|doğa|ev|ev bitkisi|saksı|yeşil|yetiştirme
 🌸	kiraz çiçeği|bahar|çiçek|çiçek izleme|kiraz
 💮	beyaz çiçek|damga|iyi çalışma damgası|çiçek|çiçek damgası
@@ -503,6 +511,7 @@
 🏔️	karla kaplı dağ|dağ|kar|soğuk|uludağ
 ⛰️	dağ
 🌋	yanardağ|dağ|doğa|volkan|yanardağ patlaması
+🛘	heyelan|dağ|deprem|felaket|kayalar|taşlar|tehlike|toprak kayması|çığ
 🗻	fuji dağı|dağ
 🏕️	kamp|kamp yapma
 🏖️	plaj ve şemsiye|ada|kumsal|plaj|tatil|şemsiye
@@ -578,6 +587,7 @@
 🦭	fok|ayı balığı|balık|bıyıklı|deniz|deniz aslanı|denizaslanı|fok balığı|hayvan|okyanus
 🐳	su püskürten balina|balina|deniz|hayvan|mavi balina|okyanus|su püskürten
 🐋	balina|hayvan|okyanus
+🫍	orka|balina|deniz|okyanus
 🦈	köpek balığı|balık|deniz|hayvan|jaws|okyanus
 🐊	timsah|hayvan
 🐅	kaplan|büyük kedi|etobur|hayvanat bahçesi|kedigiller|vahşi
@@ -689,6 +699,7 @@
 🧄	sarımsak|baharat
 🧅	soğan|baharat|sebze|yiyecek
 🥔	patates|gıda|sebze|yiyecek
+🫜	kök sebze|bahçe|kök|pancar|sebze|turp
 🍠	fırınlanmış patates|fırınlanmış tatlı patates|gıda|restoran|tatlı|tatlı patates|tırınlanmış
 🍢	oden|gıda|kebap|restoran|çubuk|çubukta deniz ürünleri|şiş kebap
 🥐	kruvasan|ay çöreği|ekmek|fransız|gıda|pastane|yiyecek
@@ -885,6 +896,30 @@
 ⏱️	kronometre|saat
 ⏲️	alarm|saat|zamanlayıcı
 🕰️	raf saati|saat
+🕛	saat 12|12:00|on iki|saat
+🕧	on iki buçuk|12:30|on iki otuz|saat|yarım
+🕐	saat 1|1:00|bir|saat
+🕜	bir buçuk|1:30|saat
+🕑	saat 2|2:00|iki|saat
+🕝	iki buçuk|2:30|saat
+🕒	saat 3|3:00|saat|üç
+🕞	üç buçuk|3:30|saat
+🕓	saat 4|4:00|dört|saat
+🕟	dört buçuk|4:30|saat
+🕔	saat 5|5:00|beş|saat
+🕠	beş buçuk|5:30|saat
+🕕	saat 6|6:00|altı|saat
+🕡	altı buçuk|6:30|saat
+🕖	saat 7|7:00|saat|yedi
+🕢	yedi buçuk|7:30|saat
+🕗	saat 8|8:00|saat|sekiz
+🕣	sekiz buçuk|8:30|saat
+🕘	saat 9|9:00|dokuz|saat
+🕤	dokuz buçuk|9:30|saat
+🕙	saat 10|10:00|on|saat
+🕥	on buçuk|10:30|saat
+🕚	saat 11|11:00|on bir|saat
+🕦	on bir buçuk|11:30|saat
 ⏳	akan kum saati|kum akan kum saati|kum saati|sayaç|zamanlayıcı
 ⌛	kum saati|kum
 📡	uydu anteni|anten|çanak|iletişim|uydu
@@ -902,10 +937,12 @@
 📻	radyo|video
 🎷	saksafon|alet|müzik|müzik aleti
 🎺	trompet|alet|müzik|müzik aleti
+🪊	trombon|bakır|caz|enstrüman|hüzünlü|müzik|sürgü|çalgı|üzgün
 🪗	akordiyon|akordeon|armonika|enstrüman|eşya|körük|müzik|müzik aleti|tuş|çalmak
 🎸	gitar|alet|elektrik gitar|müzik|müzik aleti
 🎹	müzik klavyesi|alet|klavye|müzik|müzik aleti|piyano
 🎻	keman|alet|müzik|müzik aleti
+🪉	arp|aşk|enstrüman|eros|müzik|orkestra
 🪕	banjo|müzik|yaylı
 🥁	davul|bateri|müzik|ramazan davulu|tokmak
 🪘	uzun davul|conga|davul|davul çalmak|enstrüman|eşya|müzik aleti|perküsyon|ritim|ritm|tempo|tumba|vurmak|vuruş
@@ -1013,6 +1050,7 @@
 🔖	yer işareti|defter|işaret|kitap|not
 🏷️	etiket
 🪙	bozuk para|altın|avro|dolar|gümüş|hazine|jeton|madeni para|metal|para|sikke|zengin
+🪎	hazine sandığı|altın|değerli|ganimet|gümüş|mücevher|para|zenginlik|ödül
 📓	not defteri|defter
 📔	süslü not defteri|dekorasyonlu not defteri|kapak|not defteri
 📕	kapalı kitap|kitap|kırmızı kitap
@@ -1062,6 +1100,7 @@
 🔨	çekiç|araç
 🪓	balta|ağaç|kesme|kısa balta|odun|yarma
 ⛏️	kazma|alet|maden
+🪏	kürek|kazmak|kazı|çukur
 ⚒️	çekiç ve kazma|alet|inşaat|kazma|çekiç
 ⚙️	dişli|alet
 🗜️	mengene|alet|sıkıştırma
@@ -1512,6 +1551,7 @@
 🇨🇬	bayrak: kongo - brazavil|bayrak
 🇨🇰	bayrak: cook adaları|bayrak
 🇨🇵	bayrak: clipperton adası|bayrak
+🇨🇶	bayrak: sark|bayrak
 🇨🇷	bayrak: kosta rika|bayrak
 🇨🇻	bayrak: cabo verde|bayrak
 🇨🇼	bayrak: curaçao|bayrak

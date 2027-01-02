@@ -52,6 +52,7 @@
 😮‍💨	faccina che espira|ansimare|esausto|espirare|fischiare|fumo|soffio|sollievo|sospiro|stanco|sussurrare|tosse
 🤥	faccina bugiarda|bugia|bugiardo|dire le bugie|faccina|faccina con il naso lungo|mentire|naso lungo|pinocchio
 🫨	faccina tremante|faccina|faccina che trema|faccina scossa|scombussolato|scosso|scossone|shock|terremoto|tremante|tremare|vibrazione
+🫪	faccina stravolta|ansia|panico|scioccato|sconvolto|sorpresa|vulnerabile
 🙂‍↔️	scuotere la testa in senso orizzontale|no|scuotere
 🙂‍↕️	scuotere la testa in senso verticale|annuire|sì
 😤	faccina che sbuffa|arrabbiarsi|arrabbiato|faccina arrabbiata|faccina con il fumo|faccina frustrata|frustrato|frustrazione|rabbia|sbuffare|scontento|uffa
@@ -91,6 +92,7 @@
 😴	faccina che dorme|assonnato|buona notte|dormire|faccina|pisolino|sonno|stanco|zzz
 🤤	faccina che sbava|bava|che buono|faccina|felice|figata|sbavare
 😪	faccina assonnata|assonnato|dormire|faccina|goccia|sonno|stanco|zzz
+🫩	faccina con borse sotto gli occhi|assonnato|borse|esausto|occhiaie|sfinito|sonno|stanchezza|stanco
 😵	faccina frastornata|crocetta|crocette|emozione|faccina|frastornato|malato|occhi|occhi a croce|stanco|testa che gira
 😵‍💫	faccina con occhi a spirale|capogiro|confuso|faccina|giramento di testa|ipnotizzato|nausea|problema|stordito|vertigini
 🤐	faccina con bocca con cerniera|acqua in bocca|bocca a zip|bocca cucita|faccina con zip|no comment|non parlare|non posso parlare|segreto|silenzio|zitto
@@ -218,8 +220,10 @@
 💯	100 punti|100|cento|d’accordo|massimo|punteggio|punteggio pieno|punti|sicuro|tutto
 💢	rabbia|arrabbiato|emozione|fumetto|simbolo
 💥	collisione|bomba|boom|emozione|esplodere|esplosione|fumetto|simbolo collisione
+🫯	nuvoletta di zuffa|confusione|dibattito|disaccordo|discussione|lotta|rissa|zuffa
 💫	stella con scia|fumetto|stella cadente|vertiginoso|vorticoso
 💦	gocce di sudore|acqua|allenamento|fumetto|gocce|gocciolare|schizzo|sudata|sudato|sudore
+🫟	spruzzo|chiazza|holi|pittura|rovesciare|schizzo|vernice
 💨	nuvola di polvere|andare|correre|emozione|fuga|fumetto|fumo|scappare|soffio|vento
 🕳️	buco|fumetto|nero|tombino
 💬	fumetto|dialogo|mmm|nuvoletta|parlare|puntini|sospensione|sta scrivendo|sto scrivendo|testo
@@ -278,6 +282,7 @@
 👥	profilo di due persone|amici|due|due utenti|mistero|ombra|ombre|persona|persone|profili|profilo|silhouette
 🫂	persone che si abbracciano|abbraccio|addio|amicizia|amore|ciao|confortare|consolare|grazie|persone
 👣	impronta di piedi|camminare|corpo|impronta|impronte|passi|passo|piede|piedi|piedi nudi
+🫆	impronta digitale|identità|indizio|riconoscimento biometrico|scienza forense|sicurezza|traccia
 🧔	persona con la barba|baffi|barba|barbuto|persona|persona con barba
 👳	persona con turbante|persona|turbante
 👲	uomo con zucchetto cinese|cappello|cinese|uomo|uomo con zucchetto|zucchetto
@@ -308,6 +313,7 @@
 🧞	genio|aladino|creatura|desideri|djinn|fiaba|genietto|jinn|lampada|personaggio
 🧟	zombie|carnevale|halloween|horror|morte|morto vivente|paura|scheletro|spaventoso|urlo
 🧌	troll|fantasia|favola|fiaba|mostro
+🫈	creatura pelosa|bigfoot|criptide|foresta|gigante|peloso|sasquatch|scimmione|yeti
 💆	persona che riceve un massaggio|centro estetico|estetista|faccia|mal di testa|massaggio|massaggio facciale|relax|spa|testa
 💇	taglio di capelli|acconciatura|bellezza|capelli|parrucchiera|parrucchiere|persona|salone|salone di bellezza|tagliare|taglio
 🚶	pedone|attività|camminare|camminata|giro a piedi|passeggiare|passeggiare lentamente|passeggiata|passo tranquillo|persona
@@ -319,6 +325,7 @@
 🏃	persona che corre|correre|corsa|di corsa|gara|jogging|maratona|persona|sport
 💃	donna che balla|ballare|ballerina|ballo|donna|flamenco|lavoro|olé|salsa|tango
 🕺	uomo che balla|ballare|ballo|disco|discoteca|lavoro|uomo
+🧑‍🩰	persona che danza|ballerina|ballerino|balletto
 🕴️	uomo con completo che levita|abbigliamento|abito|business man|cravatta|giacca|lavoro|persona|uomo|uomo elegante che levita|vestito elegante
 👯	persone con orecchie da coniglio|amicizia|anima gemella|ballare|festa|orecchie da coniglio|party|uguali
 🧖	persona in sauna|bagno turco|benessere|hammam|persona|persona nella sauna|relax|sauna|spa
@@ -475,6 +482,7 @@
 🌱	germoglio|natura|pianta|piantina|primavera
 🌲	albero sempreverde|abete|albero|albero di natale|conifera|foresta|natura|pino|sempreverde
 🌳	albero deciduo|albero|albero rotondo|caduco|deciduo|natura|pianta
+🪾	albero spoglio|inverno|senza foglie|siccità
 🪴	pianta in vaso|casa|coltivare|curare|decorare|pianta|vaso|verde
 🌸	fiore di ciliegio|ciliegio|fiore|fiorito|natura|pianta|primavera|primula|rosa
 💮	fiore bianco|fiore|fiorellino|simbolo ben fatto
@@ -503,6 +511,7 @@
 🏔️	montagna innevata|cima|ghiacciaio|inverno|montagna|paesaggio
 ⛰️	montagna|arrampicata|cima|vetta
 🌋	vulcano|eruzione|etna|lava|natura|vesuvio|vulcano in eruzione
+🛘	frana|disastro|montagna|pericolo|rocce|smottamento|terremoto|valanga
 🗻	monte fuji|Fuji|Giappone|montagna|monte|natura|paesaggio
 🏕️	campeggio|lago|montagna|tenda|vacanza
 🏖️	spiaggia con ombrellone|estate|mare|ombrellone|ombrellone in spiaggia|spiaggia|vacanze
@@ -578,6 +587,7 @@
 🦭	foca|animale|leone marino|mare|oceano|otaria
 🐳	balena che spruzza acqua|animale|animali|balena|balenottera|cetaceo|mare|oceano|spruzzare
 🐋	balena|animale|animali|cetaceo|mare|oceano
+🫍	orca|animale|cetaceo|marino|oceano
 🦈	squalo|aggressività|animale|animali|pericolo|pesce
 🐊	coccodrillo|animale|lacrime di coccodrillo|rettile|selvatico
 🐅	tigre|animale|animali|felino|predatore
@@ -689,6 +699,7 @@
 🧄	aglio|alimento|cibo|condimento|insaporire|insaporitore|spicchio d’aglio
 🧅	cipolla|alimento|cibo|insaporire|insaporitore|piangere|soffritto
 🥔	patata|cibo|ortaggio|patatine|tubero|verdura
+🫜	ortaggio da radice|barbabietola|orto|radice|rapa|vegetale
 🍠	patata dolce arrosto|arrosto|cibo|dolce|ortaggio|patata|verdura
 🍢	oden giapponese|cibo|cucina|kebab|oden|pesce|ristorante|spiedino|spiedino di pesce
 🥐	croissant|bar|cibo|colazione|cornetto|dolce|francese|zucchero
@@ -885,6 +896,30 @@
 ⏱️	cronometro|cronometrare|gara|prendere il tempo
 ⏲️	timer|orologio
 🕰️	orologio da mensola|ora|orologio|sveglia|tempo
+🕛	ore dodici|12:00|mezzanotte|mezzogiorno|ora|orologio|tempo
+🕧	ore dodici e mezza|12:30|mezzanotte e mezza|mezzogiorno e mezza|ora|tempo
+🕐	ore una|13:00|1:00|ora|orologio|tempo
+🕜	ore una e mezza|13:30|1:30|ora|orologio|tempo
+🕑	ore due|14:00|2:00|orologio|tempo
+🕝	ore due e mezza|14:30|2:30|due e mezza|orologio
+🕒	ore tre|15:00|3:00|ora|orologio|tempo
+🕞	ore tre e mezza|15:00|3:30|orologio|tre e mezza
+🕓	ore quattro|16:00|4:00|ora|orologio|quattro|tempo
+🕟	ore quattro e mezza|16:30|4:30|ora|orologio|tempo
+🕔	ore cinque|17:00|5:00|ora|orologio|tempo
+🕠	ore cinque e mezza|17:30|5:30|ora|orologio|tempo
+🕕	ore sei|18:00|6:00|ora|orologio|tempo
+🕡	ore sei e mezza|18:30|6:30|ora|orologio|tempo
+🕖	ore sette|19:00|7:00|ora|orologio|tempo
+🕢	ore sette e mezza|19:30|7:30|ora|orologio|tempo
+🕗	ore otto|20:00|8:00|orologio|otto
+🕣	ore otto e mezza|20:30|8:30|ora|orologio|otto e mezza|tempo
+🕘	ore nove|21:00|9:00|ora|orologio|tempo
+🕤	ore nove e mezza|21:30|9:30|nove e mezza|ora|orologio
+🕙	ore dieci|10:00|22:00|ora|orologio|tempo
+🕥	ore dieci e mezza|10:30|22:30|ora|orologio|tempo
+🕚	ore undici|11:00|23:00|orologio|undici
+🕦	ore undici e mezza|11:30|23:30|ora|orologio|tempo
 ⏳	clessidra che scorre|clessidra|sabbia|tempo
 ⌛	clessidra|sabbia|tempo
 📡	antenna satellitare|antenna|antenna parabolica|antenne paraboliche|antenne satellitari|comunicazione|parabola|satellitare|satellite|scienza|scienze|tecnologia
@@ -902,10 +937,12 @@
 📻	radio|ascoltare|ascoltare la radio|musica|stazioni radio
 🎷	sassofono|blues|jazz|musica|sax|strumento|strumento musicale|suonare
 🎺	tromba|band|banda|blues|concerto|gruppo|jazz|musica|strumento|strumento musicale
+🪊	trombone|coulisse|jazz|musica|ottone|strumento|tiro
 🪗	fisarmonica|concertina|musica|organetto|strumento musicale
 🎸	chitarra|band|basso|corde|elettrica|musica|rock|strumento|strumento musicale|suonare
 🎹	piano|classica|comporre|jazz|musica|pianoforte|strumento|strumento musicale|suonare|tastiera
 🎻	violino|musica|orchestra|strumento|strumento musicale|suonare
+🪉	arpa|amore|cupido|musica|orchestra|strumento
 🪕	banjo|musica|strumento a corde
 🥁	tamburo|bacchette|banda|musica|percussioni|tamburello
 🪘	tamburo lungo|bongo|conga|musica|percussioni|ritmo|strumento musicale|tamburo
@@ -1013,6 +1050,7 @@
 🔖	segnalibro|etichetta|leggere|lettura|libro
 🏷️	etichetta|identificativo|prezzo|talloncino
 🪙	moneta|argento|denaro|dollaro|euro|metallo|oro|ricco|soldi|tesoro
+🪎	forziere|argento|bottino|denaro|gemme|gioielli|oro|premio|ricchezza|valori
 📓	quaderno|appunti|biblioteca|libreria|libro|libro grigio|prendere nota|taccuino|ufficio
 📔	quaderno con copertina decorata|album|album delle foto|compiti|copertina|fotoalbum|scuola|taccuino|taccuino con decorazione|taccuino copertina decorata|taccuino decorato|università
 📕	libro chiuso|biblioteca|istruzione|leggere|libreria|libro|rosso|scuola|studiare|università
@@ -1062,6 +1100,7 @@
 🔨	martello|attrezzo|bricolage|falegname|lavoro|meccanico|muratore|operaio|riparare|riparazioni|utensile
 🪓	ascia|accetta|boscaiolo|taglialegna
 ⛏️	piccone|attrezzo|miniera|picconare|scalare|scavare|utensile
+🪏	vanga|buco|pala|scavare|spalare
 ⚒️	piccone e martello|attrezzi|lavori manuali|manodopera|martello|operaio|utensili
 ⚙️	ingranaggio|componente|meccanismo|ruota dentata
 🗜️	morsetto|fissare|morsa|serrare|stringere|utensile
@@ -1512,6 +1551,7 @@
 🇨🇬	bandiera: congo-brazzaville|bandiera
 🇨🇰	bandiera: isole cook|bandiera
 🇨🇵	bandiera: isola di clipperton|bandiera
+🇨🇶	bandiera: sark|bandiera
 🇨🇷	bandiera: costa rica|bandiera
 🇨🇻	bandiera: capo verde|bandiera
 🇨🇼	bandiera: curaçao|bandiera

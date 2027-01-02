@@ -52,6 +52,7 @@
 😮‍💨	face exhaling|thakan|pareshan|bimaar|blow|blowing|exhale|exhaling|exhausted|face|gasp|groan|relief|sigh|smiley|smoke|whisper|whistle
 🤥	lying face|chehra|jhooth|jhutha|face|liar|lie|lying|pinocchio
 🫨	shaking face|chehra|dhakka|bhukamp|crazy|daze|earthquake|face|omg|panic|shaking|shock|surprise|vibrate|whoa|wow
+🫪	distorted face|anxiety|bloated|panic|shocked|surprised|vulnerable
 🙂‍↔️	head shaking horizontally|inkar|nahi|head|horizontally|no|shake|shaking
 🙂‍↕️	head shaking vertically|head|nod|shaking|vertically|yes
 😤	face with steam from nose|krodh|gussa|chehra|main jita|vijay|vijayi mudra|anger|angry|face|feels|fume|fuming|furious|fury|mad|nose|steam|triumph|unhappy|won
@@ -91,6 +92,7 @@
 😴	sleeping face|kharrate|chehra|thakan|neend|raat|bed|bedtime|face|good|goodnight|nap|night|sleep|sleeping|tired|whatever|yawn|zzz
 🤤	drooling face|chehra|drooling|face
 😪	sleepy face|udaas|chehra|neend|crying|face|good|night|sad|sleep|sleeping|sleepy|tired
+🫩	baggy under eyes wala face|bags|bored|exhausted|eyes|face|fatigued|late|sleepy|tired|weary
 😵	face with crossed-out eyes|chakkar|chehra|bimaar|crossed-out|dead|dizzy|eyes|face|feels|knocked|out|sick|tired
 😵‍💫	face with spiral eyes|uljhan|chakkar|pareshan|wah|hairan|confused|dizzy|eyes|face|hypnotized|omg|smiley|spiral|trouble|whoa|woah|woozy
 🤐	zipper-mouth face|chehra|face|keep|mouth|quiet|secret|shut|zip|zipper|zipper-mouth
@@ -218,8 +220,10 @@
 💯	hundred points|ank|poore ank|sau ank|100|a+|agree|clearly|definitely|faithful|fleek|full|hundred|keep|perfect|point|score|true|truth|yup
 💢	anger symbol|gussa|pagal|bhavna|anger|angry|comic|mad|symbol|upset
 💥	collision|takkar|bhavna|visfot|bomb|boom|collide|comic|explode
+🫯	fight cloud|argument|brawl|debate|disagreement|fight|ruckus|wrestle
 💫	dizzy|chakkar|chamak|tare|bhavna|sitaron|comic|shining|shooting|star|stars
 💦	sweat droplets|pasina|bhavna|comic|drip|droplet|droplets|drops|splashing|squirt|sweat|water|wet|work|workout
+🫟	splatter|drip|holi|ink|liquid|mess|paint|spill|stain
 💨	dashing away|bhagana|bhavna|away|cloud|comic|dash|dashing|fart|fast|go|gone|gotta|running|smoke
 🕳️	hole|gaddha|chhed
 💬	speech balloon|sanvad|balloon|bubble|comic|dialog|message|sms|speech|talk|text|typing
@@ -278,6 +282,7 @@
 👥	busts in silhouette|chaya|log|bff|bust|busts|everyone|friend|friends|people|silhouette
 🫂	people hugging|alvida|gale milna|dost|dosti|dhanyavaad|namaskar|milna|comfort|embrace|farewell|friendship|goodbye|hello|hug|hugging|love|people|thanks
 👣	footprints|chhap|pair|sharir|barefoot|clothing|footprint|omw|print|walk
+🫆	fingerprint|clue|crime|detective|forensics|identity|mystery|print|safety|trace
 🧔	person: beard|dadhi|beard|bearded|person|whiskers
 👳	person wearing turban|aadmi|purush|log|vyakti|person|turban|wearing
 👲	person with skullcap|topi|purush|log|Chinese|cap|gua|guapi|hat|mao|person|pi|skullcap
@@ -308,6 +313,7 @@
 🧞	genie|djinn|fantasy|jinn|lamp|myth|rub|wishes
 🧟	zombie|bhayanak|apocalypse|dead|halloween|horror|scary|undead|walking
 🧌	troll|kalpanik|danav|pari katha|rakshas|fairy|fantasy|monster|tale|trolling
+🫈	hairy creature|bigfoot|cryptid|forest|giant|hairy|sasquatch|woodwose|yeti
 💆	person getting massage|aaram|chehra|malish|sirdard|face|getting|headache|massage|person|relax|relaxing|salon|soothe|spa|tension|therapy|treatment
 💇	person getting haircut|baal katana|sundarta|barber|beauty|chop|cosmetology|cut|groom|hair|haircut|parlor|person|shears|style
 🚶	person walking|paidal|paidal chaal|sair|amble|gait|hike|man|pace|pedestrian|person|stride|stroll|walk|walking
@@ -319,6 +325,7 @@
 🏃	person running|khel|jaldi|fast|hurry|marathon|move|person|quick|race|racing|run|rush|speed
 💃	woman dancing|nach|nritya|mahila|ladki|log|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|salsa|tango|woman
 🕺	man dancing|aadmi|nach|nritya|purush|mahila|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|man|salsa|tango
+🧑‍🩰	ballet dancer|ballet|dancer
 🕴️	person in suit levitating|vyakti|vyavasay|business|levitating|person|suit
 👯	people with bunny ears|khargosh ladki|pakke dost|parti|mahila|log|bestie|bff|bunny|counterpart|dancer|double|ear|identical|pair|party|partying|people|soulmate|twin|twinsies
 🧖	person in steamy room|aaram karein|day|luxurious|pamper|person|relax|room|sauna|spa|steam|steambath|unwind
@@ -475,6 +482,7 @@
 🌱	seedling|yuva|plant|sapling|sprout|young
 🌲	evergreen tree|ped|vruksh|christmas|evergreen|forest|pine|tree
 🌳	deciduous tree|chaya|jangal|vruksh|deciduous|forest|green|habitat|shedding|tree
+🪾	bina leaves kaa tree|bare|barren|branches|dead|dead tree|drought|leafless|no leaf tree|tree|trunk|winter|wood
 🪴	potted plant|ped|prakriti|bekar|sajavat|decor|grow|house|nurturing|plant|pot|potted
 🌸	cherry blossom|phool|phool dekhna|blossom|cherry|flower|plant|spring|springtime
 💮	white flower|chhap|phool|flower|white
@@ -503,6 +511,7 @@
 🏔️	snow-capped mountain|barf|cold|mountain|snow|snow-capped
 ⛰️	mountain|pahad|parvat
 🌋	volcano|jwalamukhi|parvat|prakriti|visfot|eruption|mountain|nature
+🛘	landslide|avalanche|danger|disaster|earthquake|mountain|mudslide|rocks
 🗻	mount fuji|parvat|pahadi|prakriti|fuji|mount|mountain|nature
 🏕️	camping
 🏖️	beach with umbrella|beach|umbrella
@@ -578,6 +587,7 @@
 🦭	seal|sil|janvar|machhali|samudra|samudri janvar|animal|lion|ocean|sea
 🐳	spouting whale|pashu|animal|beach|face|ocean|spouting|whale
 🐋	whale|pashu|animal|beach|ocean
+🫍	orca|marine|ocean|whale
 🦈	shark|pashu|machhali|animal|fish
 🐊	crocodile|magarmaccha|pashu|animal|zoo
 🐅	tiger|sher|pashu|bagh|animal|big|cat|predator|zoo
@@ -689,6 +699,7 @@
 🧄	garlic|flavoring
 🧅	onion|flavoring
 🥔	potato|aalu|khana|bhojan|sabji|food|vegetable
+🫜	root vegetable|beet|food|garden|radish|root|salad|turnip|vegetable|vegetarian
 🍠	roasted sweet potato|khana|bhojan|meetha|food|potato|roasted|sweet
 🍢	oden|bhojan|samudri bhojan|food|kebab|restaurant|seafood|skewer|stick
 🥐	croissant|khana|bhojan|roti|bread|breakfast|crescent|food|french|roll
@@ -885,6 +896,30 @@
 ⏱️	stopwatch|ghadi|samay|clock|time
 ⏲️	timer clock|ghadi|samay|clock|timer
 🕰️	mantelpiece clock|ghadi|samay|clock|mantelpiece|time
+🕛	twelve o’ clock|00|12|12:00|clock|o’clock|time|twelve
+🕧	twelve-thirty|12|12:30|30|clock|thirty|time|twelve
+🕐	one o’clock|1|1:00|clock|one|o’clock|time
+🕜	one-thirty|1|1:30|30|clock|one|thirty|time
+🕑	two o’clock|2|2:00|clock|o’clock|time|two
+🕝	two-thirty|2|2:30|30|clock|thirty|time|two
+🕒	three o’clock|3|3:00|clock|o’clock|three|time
+🕞	three-thirty|3|30|3:30|clock|thirty|three|time
+🕓	four o’clock|4|4:00|clock|four|o’clock|time
+🕟	four-thirty|30|4|4:30|clock|four|thirty|time
+🕔	five o’clock|5|5:00|clock|five|o’clock|time
+🕠	five-thirty|30|5|5:30|clock|five|thirty|time
+🕕	six o’clock|6|6:00|clock|o’clock|six|time
+🕡	six-thirty|30|6|6:30|clock|six|thirty
+🕖	seven o’clock|0|7|7:00|clock|o’clock|seven
+🕢	seven-thirty|30|7|7:30|clock|seven|thirty
+🕗	eight o’clock|8|8:00|clock|eight|o’clock|time
+🕣	eight-thirty|30|8|8:30|clock|eight|thirty|time
+🕘	nine o’clock|9|9:00|clock|nine|o’clock|time
+🕤	nine-thirty|30|9|9:30|clock|nine|thirty|time
+🕙	ten o’clock|0|10|10:00|clock|o’clock|ten
+🕥	ten-thirty|10|10:30|30|clock|ten|thirty|time
+🕚	eleven o’clock|11|11:00|clock|eleven|o’clock|time
+🕦	eleven-thirty|11|11:30|30|clock|eleven|thirty|time
 ⏳	hourglass not done|ghanta ghadi|ret|samay|samay suchak|done|flowing|hourglass|hours|not|sand|timer|waiting|yolo
 ⌛	hourglass done|ret|samay|done|hourglass|sand|time|timer
 📡	satellite antenna|upgrah|aliens|antenna|contact|dish|satellite|science
@@ -902,10 +937,12 @@
 📻	radio|entertainment|tbt|video
 🎷	saxophone|sangeet|instrument|music|sax
 🎺	trumpet|sangeet|instrument|music
+🪊	trombone|brass|instrument|jazz|music|sad|slide
 🪗	accordion|sangeet|box|concertina|instrument|music|squeeze|squeezebox
 🎸	guitar|gitar|sangeet|instrument|music|strat
 🎹	musical keyboard|sangeet|instrument|keyboard|music|musical|piano
 🎻	violin|sangeet|sadhan|instrument|music
+🪉	harp|cupid|instrument|love|music|orchestra
 🪕	banjo|gitar|sangeet|music|stringed
 🥁	drum|sangeet|drumsticks|music
 🪘	long drum|dhol|taal|beat|conga|drum|instrument|long|rhythm
@@ -1013,6 +1050,7 @@
 🔖	bookmark|nishan|mark
 🏷️	label|naam|tag
 🪙	coin|sikka|amir|khazana|dhan|dhatu|paisa|sona|dollar|euro|gold|metal|money|rich|silver|treasure
+🪎	treasure chest|gem|gold|jewels|loot|money|prize|silver|valuables|wealth
 📓	notebook
 📔	notebook with decorative cover|avaran|kavar|kitaab|sajavat|book|cover|decorated|decorative|education|notebook|school|writing
 📕	closed book|band kitaab|pustak|book|closed|education
@@ -1062,6 +1100,7 @@
 🔨	hammer|hathauda|home|improvement|repairs|tool
 🪓	axe|kulhadi|katana|lakdi|ax|chop|hatchet|split|wood
 ⛏️	pick|kulhadi|hammer|mining|tool
+🪏	shovel|bury|dig|garden|hole|plant|scoop|snow|spade
 ⚒️	hammer and pick|hammer|pick|tool
 ⚙️	gear|upkaran|cog|cogwheel|tool
 🗜️	clamp|upkaran|compress|tool|vice
@@ -1512,6 +1551,7 @@
 🇨🇬	flag: congo - brazzaville|jhanda|flag
 🇨🇰	flag: cook islands|jhanda|flag
 🇨🇵	flag: clipperton island|jhanda|flag
+🇨🇶	flag: sark|flag
 🇨🇷	flag: costa rica|jhanda|flag
 🇨🇻	flag: cape verde|jhanda|flag
 🇨🇼	flag: curaçao|jhanda|flag

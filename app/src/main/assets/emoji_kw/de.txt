@@ -52,6 +52,7 @@
 😮‍💨	gesicht, das ausatmet|ausatmen|erleichtert|erschöpft|gesicht|husten|puh|pusten|schnaufen|seufz|seufzen|smiley
 🤥	lügendes gesicht|Gesicht|Lüge|Nase|Pinocchio|Schwindel
 🫨	zitterndes doppelgesicht|Doppelgesicht|Erdbeben|Gesicht|OMG|Panik|Schock|Smiley|verrückt|vibrieren|wow|zittern|überrascht
+🫪	verzerrtes gesicht|angst|aufgedunsen|besorgt|panik|panisch|schockiert|ängstlich|überrascht
 🙂‍↔️	kopfschütteln|Schütteln|nein
 🙂‍↕️	kopfnicken|Nicken|ja
 😤	schnaubendes gesicht|erleichtert|gesicht|gewonnen
@@ -91,6 +92,7 @@
 😴	schlafendes gesicht|dösen|einschlafen|gähnen|gesicht|gute nacht|langweilig|mittagsschlaf|müde|nickerchen|schlaf|schlafen|smiley|zzz
 🤤	sabberndes gesicht|gesicht|sabbern|smiley
 😪	schläfriges gesicht|gesicht|gute|müde|nacht|schläfrig|smiley|traurig
+🫩	gesicht mit augenringen|augenringe|erschöpft|gesicht|müde|schläfrig|smiley|übermüdet
 😵	benommenes gesicht|augen|benommen|gesicht|ko|krank|kreuze|schwindelig|schwindlig|smiley
 😵‍💫	gesicht mit spiralen als augen|augen|gesicht|höhenangst|hypnose|hypnotisiert|omg|schwindelig|schwindlig|smiley|spiralen|verwirrt|wirr
 🤐	gesicht mit reißverschlussmund|geheimnis|gesicht|halten|mund|reißverschluss|schweigen|smiley|wahren
@@ -218,8 +220,10 @@
 💯	100 punkte|100|punktestand|volle punktzahl
 💢	ärger|Comic|Wut
 💥	zusammenstoß|bombe|boom|comic|explodieren|explosion|kollidieren|kollision|zusammenstoßen
+🫯	kampfwolke|handgemenge|kampf|krawall|prügelei|rauferei|schlägerei|streit|wortgefecht
 💫	schwindlig|benommen|benommenheit|comic|komet|stern|sterne|sternschnuppe
 💦	schweißtropfen|comic|feucht|nass|schweiß|schwitzen|trainieren|training|tropfen|wasser
+🫟	spritzer|farbe|fleck|holi|klecks|tinte
 💨	staubwolke|comic|rennen|weglaufen
 🕳️	loch|schwarz
 💬	sprechblase mit drei punkten|comic|dialog|gespräch|sprechblase|unterhaltung
@@ -278,6 +282,7 @@
 👥	silhouette mehrerer büsten|Büsten|Personen
 🫂	sich umarmende personen|Abschied|Danke|Drücker|Freundschaft|Hallo|Liebe|Tschüss|Umarmung|drücken
 👣	fußabdrücke|Abdruck|Fuß|Fußabdruck|auf dem Weg
+🫆	fingerabdruck|forensik|identität|sicherheit
 🧔	person: bart|bart|bärtig|person|schnurrbart
 👳	person mit turban|bart|dreitagebart|person|turban
 👲	mann mit chinesischem hut|China|Gesicht|Hut|Kappe|Mütze|Person|chinesisch
@@ -308,6 +313,7 @@
 🧞	flaschengeist|aladdin|aladin|dschinn|lampe|person|wunderlampe|wünsche
 🧟	zombie|Apokalypse|Halloween|Horror|Person|Untoter|Walking Dead|untot|wandelnder Toter
 🧌	troll|Fantasy|Kobold|Monster|Märchen|Ork|Ungeheuer|gruslig
+🫈	haariges wesen|bigfoot|fabelwesen|gigant|haarig|kryptid|riese|sasquatch|wald|wilder mann|woodwose|yeti
 💆	person, die eine kopfmassage bekommt|Behandlung|Kopfmassage|Kopfschmerzen|Massage|Migräne|Person|Salon|Spa|Therapie|die eine Kopfmassage bekommt|entspannen
 💇	person beim haareschneiden|Friseur|Friseurin|Friseuse|Frisur|Frisör|Frisörin|Haare|Haarschnitt|Person|Schere
 🚶	fußgänger(in)|fußgänger|fußgängerin|gehen|gehend|person|schlendern|schlurfen|wandern
@@ -319,6 +325,7 @@
 🏃	laufende person|eilig|joggen|laufen|läufer|läuferin|marathon|person|rennen|schnell|sport
 💃	tanzende frau|elegant|festlich|flair|flamenco|frau|salsa|schwung|tango|tanz|tanzen|tänzerin
 🕺	tanzender mann|elegant|festlich|flair|flamenco|mann|salsa|schwung|tango|tanz|tanzen|tänzer
+🧑‍🩰	balletttänzerin|ballett|tänzerin
 🕴️	schwebender mann im anzug|Anzug|Mann|geschäftlich
 👯	personen mit hasenohren|Bunny|Bunnys|Hasenohren|Leute|Party|Person|Tanzen|Tänzerinnen|Zwillinge|doppelt|seelenverwandt
 🧖	person in dampfsauna|Dampfbad|Dampfsauna|Frau|Person|Relaxen|Sauna|Spa|abschalten|entspannen|luxuriös
@@ -475,6 +482,7 @@
 🌱	spross|junge pflanze
 🌲	nadelbaum|baum|pflanze|tannenbaum
 🌳	laubbaum|baum|blätter|grün|laub|pflanze|wald
+🪾	kahler baum|dürr|kahl|karg|trocken|winter
 🪴	topfpflanze|dekor|grünpflanze|haus|pflanze|pflegen|wachsen|zimmerpflanze
 🌸	kirschblüte|blume|blüte|kirsche|pflanze
 💮	blumenstempel|Blume
@@ -503,6 +511,7 @@
 🏔️	schneebedeckter berg|berg|gebirge|kalt|schnee
 ⛰️	berg|gebirge
 🌋	vulkan|ausbruch|berg|lava|vulkanausbruch|wetter
+🛘	erdrutsch|berg|erdbeben|felsen|gefahr|katastrophe|lawine|murenabgang|murgang|schlammlawine
 🗻	fuji|Berg|Vulkan
 🏕️	camping|campen|zelt|zelten
 🏖️	strand mit sonnenschirm|Meer|Sonnenschirm|Strand
@@ -578,6 +587,7 @@
 🦭	seehund|Meer|Ozean|Robbe|Seelöwe|Tier
 🐳	blasender wal|meer|ozean|tier|wal
 🐋	wal|ozean|tier
+🫍	orca|meer|meeressäuger|meerestier|orka|ozean|wal
 🦈	hai|fisch|haifisch|meer|tier
 🐊	krokodil|reptil|schnappi|tier
 🐅	tiger|tier
@@ -689,6 +699,7 @@
 🧄	knoblauch|essen|geschmack|lebensmittel|nahrung|würze|zutat
 🧅	zwiebel|essen|geschmack|gewürz|lebensmittel|nahrung|würze
 🥔	kartoffel|essen|gemüse
+🫜	wurzelgemüse|bete|garten|gemüse|rote bete|rübe|wurzel
 🍠	geröstete süßkartoffel|essen|gemüse|geröstet|süßkartoffel
 🍢	oden|Restaurant|japanisches Gericht
 🥐	croissant|corissant|französisch|frühstück|frühstückshörnchen
@@ -885,6 +896,30 @@
 ⏱️	stoppuhr|Uhr|Zeit
 ⏲️	zeitschaltuhr|Timer|Uhr
 🕰️	kaminuhr|Uhr|tick tack
+🕛	ziffernblatt 12:00 uhr|0 uhr|12|12:00 uhr|mittag|mitternacht|uhr|ziffernblatt 12.00 uhr|zwölf uhr
+🕧	12:30 uhr|00:30|12:30|halb eins|uhr|zeit|ziffernblatt 12.30 uhr|ziffernblatt 12:30 uhr
+🕐	1:00 uhr|01:00|1|13:00|punkt eins|uhr|zeit|ziffernblatt 1.00 uhr|ziffernblatt 1:00 uhr
+🕜	1:30 uhr|1 uhr 30|halb zwei|uhr|ziffernblatt 1.30 uhr|ziffernblatt 1:30 uhr
+🕑	2:00 uhr|2|uhr|zeit|ziffernblatt 2.00 uhr|ziffernblatt 2:00 uhr
+🕝	2:30 uhr|halb drei|uhr|zeit|ziffernblatt 2.30 uhr|ziffernblatt 2:30 uhr
+🕒	3:00 uhr|3|uhr|zeit|ziffernblatt 3.00 uhr|ziffernblatt 3:00 uhr
+🕞	3:30 uhr|halb vier|uhr|ziffernblatt 3.30 uhr|ziffernblatt 3:30 uhr
+🕓	4:00 uhr|4|uhr|zeit|ziffernblatt 4.00 uhr|ziffernblatt 4:00 uhr
+🕟	4:30 uhr|04:30|16:30|halb fünf|uhr|zeit|ziffernblatt 4.30 uhr|ziffernblatt 4:30 uhr
+🕔	5:00 uhr|05:00|17:00|5|punkt fünf|uhr|zeit|ziffernblatt 5.00 uhr|ziffernblatt 5:00 uhr
+🕠	5:30 uhr|05:30|17:30|halb sechs|uhr|ziffernblatt 5.30 uhr|ziffernblatt 5:30 uhr
+🕕	6:00 uhr|6|uhr|zeit|ziffernblatt 6.00 uhr|ziffernblatt 6:00 uhr
+🕡	6:30 uhr|halb sieben|uhr|ziffernblatt 6.30 uhr
+🕖	7:00 uhr|7|uhr|ziffernblatt 7.00 uhr|ziffernblatt 7:00 uhr
+🕢	7:30 uhr|halb acht|uhr|zeit|ziffernblatt 7.30 uhr|ziffernblatt 7:30 uhr
+🕗	8:00 uhr|8|uhr|um 8|zeit|ziffernblatt 8.00 uhr|ziffernblatt 8:00 uhr
+🕣	8:30 uhr|halb neun|uhr|ziffernblatt 8.30 uhr|ziffernblatt 8:30 uhr
+🕘	9:00 uhr|9|uhr|zeit|ziffernblatt 9.00 uhr|ziffernblatt 9:00 uhr
+🕤	9:30 uhr|halb zehn|uhr|zeit|ziffernblatt 9.30 uhr|ziffernblatt 9:30 uhr
+🕙	10:00 uhr|10|uhr|zeit|ziffernblatt 10.00 uhr|ziffernblatt 10:00 uhr
+🕥	10:30 uhr|halb elf|uhr|ziffernblatt 10.30 uhr|ziffernblatt 10:30 uhr
+🕚	11:00 uhr|11|uhr|zeit|ziffernblatt 11.00 uhr|ziffernblatt 11:00 uhr
+🕦	11:30 uhr|halb zwölf|uhr|zeit|ziffernblatt 11.30 uhr|ziffernblatt 11:30 uhr
 ⏳	laufende sanduhr|prozess|sanduhr|vorgang läuft
 ⌛	sanduhr|prozess|vorgang läuft|zeit
 📡	satellitenschüssel|antenne|sat-schüssel|satschüssel|schüssel
@@ -902,10 +937,12 @@
 📻	radio|musik
 🎷	saxofon|Instrument|Musik|Musikinstrument
 🎺	trompete|Instrument|Musik|Musikinstrument
+🪊	posaune|blasinstrument|blechblasinstrument|blechbläser|instrument|jazz|musik|schieben|traurig|ziehen
 🪗	akkordeon|Akkordeons|Concertina|Harmonika|Instrument|Musik|Musikinstrument|Quetschkommode|Quetschkommoden|Schifferklavier|Ziehharmonika|Ziehharmonikas|spielen
 🎸	gitarre|Instrument|Musik|Musikinstrument
 🎹	klaviatur|Instrument|Klavier|Musik|Musikinstrument|Piano|Tastatur|Tasten
 🎻	geige|Instrument|Musik|Musikinstrument|Violine
+🪉	harfe|amor|cupido|instrument|liebe|musik|orchester
 🪕	banjo|Instrument|Musik|Saiteninstrument|Zupfinstrument
 🥁	trommel|Drumsticks|Instrument|Musik|Schlägel|Sticks|Trommelstöcke
 🪘	afrikanische trommel|Conga|Handtrommel|Instrument|Musikinstrument|Rhythmus|Trommel|trommeln
@@ -1013,6 +1050,7 @@
 🔖	lesezeichen|Etikett|Lesen
 🏷️	etikett|Label|Marke
 🪙	münze|Dollar|Euro|Geld|Gold|Goldesel|Metall|Schatz|Silber|bezahlen|reich|sparen
+🪎	schatztruhe|beute|edelstein|geld|gold|juwelen|preis|reichtum|silber|wertgegenstände
 📓	notizbuch|notizen
 📔	notizbuch mit dekorativem einband|einband|notizbuch
 📕	geschlossenes buch|buch|geschlossen
@@ -1062,6 +1100,7 @@
 🔨	hammer|werkzeug
 🪓	axt|Beil|Holz|Werkzeug|hacken|spalten
 ⛏️	pickel|Werkzeug
+🪏	schaufel|graben|loch|schippe|spaten
 ⚒️	hammer und pickel|Arbeiter|Hammer|Pickel|Werkzeug
 ⚙️	zahnrad|werkzeug
 🗜️	schraubzwinge|Werkzeug
@@ -1512,6 +1551,7 @@
 🇨🇬	flagge: kongo-brazzaville|Flagge
 🇨🇰	flagge: cookinseln|Flagge
 🇨🇵	flagge: clipperton-insel|Flagge
+🇨🇶	flagge: sark|flagge
 🇨🇷	flagge: costa rica|Flagge
 🇨🇻	flagge: cabo verde|Flagge
 🇨🇼	flagge: curaçao|Flagge

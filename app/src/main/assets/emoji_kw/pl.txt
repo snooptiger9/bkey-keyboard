@@ -52,6 +52,7 @@
 😮‍💨	twarz wypuszczająca powietrze|buźka|dym|gwizd|ulga|westchnienie|wydech|wydmuchiwać powietrze|wykończony|wypuszczać powietrze|zmęczenie
 🤥	twarz kłamcy|buźka|długi nos|kłamać|kłamca|pinokio
 🫨	wstrząśnięta twarz|drganie|niespodzianka|omg|oszołomienie|szaleństwo|szok|trzęsienie ziemi|twarz|wibracje|wow|wstrząs|łał
+🫪	wykrzywiona twarz|bezradność|niepokój|opuchlizna|panika|szok|zaskoczenie
 🙂‍↔️	głowa kręcąca się poziomo|nie|potrząśnięcie
 🙂‍↕️	głowa kiwająca się pionowo|przytaknięcie|tak
 😤	prychająca twarz|buźka|furia|smutek|smutny|sukces|triumf|twarz|twarz z parą wylatującą z nosa|wygrana|złość|zły
@@ -91,6 +92,7 @@
 😴	śpiąca twarz|buźka|chrapanie|dobranoc|drzemka|noc|nuda|sen|spać|spanie|śpiący|twarz|ziew|zmęczenie|zzz
 🤤	śliniąca się twarz|buźka|cieknie mi ślinka|głodny|mniam|ślina|ślinka
 😪	senna twarz|buźka|sen|senność|spać|śpiąca buźka
+🫩	twarz z workami pod oczami|podkrążone oczy|senność|worki pod oczami|zmęczenie
 😵	oszołomiona twarz|buźka|chory|knock out|nokaut|oszołomiony|zawrót głowy
 😵‍💫	twarz ze spiralnymi oczami|buźka|konsternacja|mętlik|niedobrze mi|spirale|szok|wow|zahipnotyzowana twarz|zawroty głowy
 🤐	twarz z zamkiem błyskawicznym na ustach|buzia na kłódkę|buźka|nic nie powiem|tajemnica
@@ -218,8 +220,10 @@
 💯	sto punktów|100|setka|sto|stówa|stówka
 💢	symbol gniewu|gniew|komiks|złość
 💥	kolizja|komiks|wybuch|zderzenie
+🫯	chmura walki|awantura|dyskusja|kłótnia|raban|różnica zdań|walka
 💫	zawroty głowy|gwiazda|gwiazdka|kosmos|noc|orbita|spadająca gwiazda
 💦	krople potu|deszcz|krople|pot|wilgoć|woda
+🫟	rozbryzg|farba|holi|plama|rozlanie
 💨	szybkie poruszanie się|pęd|pędzić|podmuch wiatru|pogoda|szybkość|wiatr|wieje|wietrznie
 🕳️	otwór|dziura
 💬	dymek|dialog|rozmowa
@@ -278,6 +282,7 @@
 👥	sylwetki popiersi|osoby|sylwetki
 🫂	obejmujące się osoby|cześć|do widzenia|dzięki|objęcia|osoby|pocieszenie|przyjaźń|przytulenie|uścisk|wsparcie
 👣	ślady stóp|odciski stóp|stopy|ślady
+🫆	odcisk palca|bezpieczeństwo|tożsamość
 🧔	osoba z brodą|broda|osoba
 👳	osoba w turbanie|głowa|nakrycie głowy|osoba|sikh|turban|w turbanie
 👲	osoba w chińskiej czapce|Chiny|chińska czapka|czapka|gua pi mao|głowa|osoba|w chińskiej czapce
@@ -308,6 +313,7 @@
 🧞	dżin|aladyn|alladyn|bajka|baśń|lampa|życzenie
 🧟	zombie|chodzące trupy|halloween|horror|nieumarli|strach|straszny
 🧌	troll|bajka|fantazja|potwór
+🫈	włochate stworzenie|człowiek z lasu|gigant|kryptyda|las|sasquatch|wielka stopa|włochate|yeti
 💆	osoba podczas masażu|ból głowy|masaż|masaż głowy|odprężenie|osoba|podczas masażu|relaks|salon masażu|spa
 💇	osoba podczas strzyżenia|fryzjer|fryzjerka|fryzura|osoba|podczas strzyżenia|praca|strzyżenie|włosy|włosów|ścinać
 🚶	idąca osoba|chodzenie|idąca|iść|na piechotę|osoba|piechur|pieszo|spacer
@@ -319,6 +325,7 @@
 🏃	biegnąca osoba|bieg|biegacz|biegaczka|bieganie|biegnąca|maraton|osoba|pośpiech|sport|szybko|w ruchu
 💃	tańcząca kobieta|impreza|kobieta|tancerka|taniec|tańcząca|tańczyć|zabawa|zawód
 🕺	tańczący mężczyzna|impreza|mężczyzna|tancerz|taniec|tańczący|tańczyć|zabawa|zawód
+🧑‍🩰	baletnica|balet|tancerka|tancerz
 🕴️	lewitujący mężczyzna w garniturze|biznesmen|garnitur|lewitacja|lewitować|mężczyzna
 👯	osoby z uszami królika na przyjęciu|bliźniaczki|dziewczyny|impreza|kobiety|króliczki|przyjaciółki|takie same|tancerki|taniec|uszy
 🧖	osoba w zaparowanym pomieszczeniu|osoba|pomieszczenie|relaks|sauna|spa|w zaparowanym pomieszczeniu|zaparowane
@@ -475,6 +482,7 @@
 🌱	sadzonka|kiełek|młoda|pęd|roślina|roślinka
 🌲	wiecznie zielone drzewo|choinka|drzewo|iglaste|igły|las|roślina|wiecznie zielone
 🌳	drzewo liściaste|drzewo|liściaste|roślina
+🪾	drzewo bez liści|bez liści|drzewo|susza|zima
 🪴	roślina doniczkowa|doniczka|doniczkowa|doniczkowy|kwiat|roślina
 🌸	kwiat wiśni|kwiat|kwiatek|kwitnąca wiśnia|sakura|wiśnia
 💮	biały kwiat|kontury|kwiatek|pieczątka
@@ -503,6 +511,7 @@
 🏔️	góra z czapą lodową|góra|góry|śnieg|wycieczka|z czapą lodową|zima
 ⛰️	góra|góry|wycieczka
 🌋	wulkan|erupcja|góra|lawa
+🛘	osuwisko|góra|katastrofa|lawina|lawina błotna|niebezpieczeństwo|skały|trzęsienie ziemi
 🗻	góra fudżi|Fudżi|góra|natura
 🏕️	kemping|kamping|namiot|obóz|wakacje
 🏖️	parasol na plaży|lato|morze|parasol|piasek|plaża|wakacje
@@ -578,6 +587,7 @@
 🦭	foka|foczka|lew|morski|ssak|zwierzę
 🐳	wieloryb tryskający wodą|fontanna|morze|ocean|strumień|tryskający wodą|wieloryb|woda|wody|zwierzę
 🐋	wieloryb|morze|ocean|zwierzę
+🫍	orka|morski|ocean|wieloryb
 🦈	rekin|morze|ocean|ryba|zwierzę
 🐊	krokodyl|aligator|gad|jaszczur|zwierzę
 🐅	tygrys|paski|tygrysek|zwierzę
@@ -689,6 +699,7 @@
 🧄	czosnek|aromatyczny|jedzenie|warzywo
 🧅	cebula|aromatyczna|jedzenie|warzywo
 🥔	ziemniak|jedzenie|kartofel|pyra|warzywo
+🫜	warzywo korzeniowe|burak|korzeń|ogród|rzepa|warzywo
 🍠	pieczony batat|batat|jedzenie|pieczony|słodki ziemniak|ziemniak
 🍢	oden|jedzenie|na patyku|owoce morza|szaszłyk
 🥐	rogalik|croissant|francuski|jedzenie|pieczywo|rogal
@@ -885,6 +896,30 @@
 ⏱️	stoper|czasomierz
 ⏲️	minutnik|czasomierz|zegar
 🕰️	zegar kominkowy|czas|czasomierz|kominkowy|zegar
+🕛	godzina 12:00|00|12|12:00|dwunasta|godzina|południe|północ|zegar|zero
+🕧	godzina 12:30|12|12:30|30|czas|dwunasta trzydzieści|godzina|zegar|zero trzydzieści
+🕐	godzina 1:00|00|1|1:00|czas|godzina|pierwsza|trzynasta|zegar
+🕜	godzina 1:30|1|1:30|30|czas|godzina|pierwsza trzydzieści|trzynasta trzydzieści|zegar
+🕑	godzina 2:00|00|2|2:00|czas|czternasta|druga|godzina|zegar
+🕝	godzina 2:30|2|2:30|30|czas|czternasta trzydzieści|druga trzydzieści|godzina|zegar
+🕒	godzina 3:00|00|3|3:00|czas|godzina|piętnasta|trzecia|zegar
+🕞	godzina 3:30|3|30|3:30|czas|godzina|piętnasta trzydzieści|trzecia trzydzieści|zegar
+🕓	godzina 4:00|00|4|4:00|czas|czwarta|godzina|szesnasta|zegar
+🕟	godzina 4:30|30|4|4:30|czas|czwarta trzydzieści|godzina|szesnasta trzydzieści|zegar
+🕔	godzina 5:00|00|5|5:00|czas|godzina|piąta|siedemnasta|zegar
+🕠	godzina 5:30|30|5|5:30|czas|godzina|piąta trzydzieści|siedemnasta trzydzieści|zegar
+🕕	godzina 6:00|00|6|6:00|czas|godzina|osiemnasta|szósta|zegar
+🕡	godzina 6:30|30|6|6:30|czas|godzina|osiemnasta trzydzieści|szósta trzydzieści|zegar
+🕖	godzina 7:00|00|7|7:00|czas|dziewiętnasta|godzina|siódma|zegar
+🕢	godzina 7:30|30|7|7:30|czas|dziewiętnasta trzydzieści|godzina|siódma trzydzieści|zegar
+🕗	godzina 8:00|00|8|8:00|czas|dwudziesta|godzina|zegar|ósma
+🕣	godzina 8:30|30|8|8:30|czas|dwudziesta trzydzieści|godzina|zegar|ósma trzydzieści
+🕘	godzina 9:00|00|9|9:00|dwudziesta pierwsza|dziewiąta|godzina|zegar
+🕤	godzina 9:30|30|9|9:30|czas|dwudziesta pierwsza trzydzieści|dziewiąta trzydzieści|godzina|zegar
+🕙	godzina 10:00|00|10|10:00|czas|dwudziesta druga|dziesiąta|godzina|zegar
+🕥	godzina 10:30|10|10:30|30|czas|dwudziesta druga trzydzieści|dziesiąta trzydzieści|godzina|zegar
+🕚	godzina 11:00|00|11|11:00|czas|dwudziesta trzecia|godzina|jedenasta|zegar
+🕦	godzina 11:30|11|11:30|30|czas|dwudziesta trzecia trzydzieści|godzina|jedenasta trzydzieści|zegar
 ⏳	klepsydra z przesypującym się piaskiem|czas|klepsydra|odmierzać|piasek
 ⌛	klepsydra|czas|odmierzać|piasek
 📡	antena satelitarna|antena|czasza|kosmici|nauka|obcy|satelita|talerz
@@ -902,10 +937,12 @@
 📻	radio|odbiornik|radioodbiornik|radiowy
 🎷	saksofon|instrument|muzyka|orkiestra
 🎺	trąbka|grać|instrument|muzyka|orkiestra
+🪊	puzon|instrument|instrument dęty blaszany|jazz|muzyka|smutek|suwak
 🪗	akordeon|bajan|harmonia|instrument|klawisze|koncertyna|muzyka
 🎸	gitara|instrument|muzyka
 🎹	klawisze|fortepian|instrument|keyboard|klawiatura|muzyka|pianino
 🎻	skrzypce|altówka|grać|instrument|muzyczny|muzyk|muzyka|orkiestra|smyczek|strunowy
+🪉	harfa|amorek|instrument|miłość|muzyka|orkiestra
 🪕	banjo|instrument|muzyka|strunowy
 🥁	bęben|bębenek|grać|muzyka
 🪘	konga|bęben|bębenek|bębnić|instrument|muzyka|rytm|tamburyn
@@ -1013,6 +1050,7 @@
 🔖	zakładka|zaznaczenie
 🏷️	przywieszka do kluczy|breloczek|etykieta|plakietka|przywieszka
 🪙	moneta|bogactwo|dolar|euro|metalowa|pieniądze|skarb|srebrna|złota
+🪎	skrzynia skarbów|bogactwo|kamień szlachetny|klejnot|kosztowności|nagroda|pieniądze|srebro|złoto|łup
 📓	notes|notatnik|szary|zeszyt
 📔	notes z dekoracyjną okładką|książka|notatnik|notes|okładka|ozdobna
 📕	zamknięta książka|książka|zamknięta
@@ -1062,6 +1100,7 @@
 🔨	młotek|młot|naprawa|narzędzia|narzędzie
 🪓	siekiera|drewno|rozłupywać|rąbać|topór
 ⛏️	kilof|górnicze|górnik|narzędzia|narzędzie
+🪏	łopata|dziura|kopać|szpadel
 ⚒️	młoty|kilof|młot|narzędzia
 ⚙️	koło zębate|kółko|skrzynia biegów|zębate|zębatka
 🗜️	ścisk|kompresja|nacisk|narzędzia|prasa|prasowanie|presja|ściskanie
@@ -1512,6 +1551,7 @@
 🇨🇬	flaga: kongo|flaga
 🇨🇰	flaga: wyspy cooka|flaga
 🇨🇵	flaga: wyspa clippertona|flaga
+🇨🇶	flaga: sark|flaga
 🇨🇷	flaga: kostaryka|flaga
 🇨🇻	flaga: republika zielonego przylądka|flaga
 🇨🇼	flaga: curaçao|flaga

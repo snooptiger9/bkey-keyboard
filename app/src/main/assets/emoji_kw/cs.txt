@@ -52,6 +52,7 @@
 😮‍💨	vydechující obličej|foukat|kouřit|lapání po dechu|obličej|oddechnutí|povzdech|pískání|smajlík|uf|vydechnutí|vydechující|vyfukující|vyčerpaný|výdech|výraz|úleva|šepot
 🤥	obličej lháře|Pinocchio|lež|lhát|lhář|lži|lživá tvář s dlouhým nosem|obličej|pinocchio|podvodník|prolhaný|smajlík|tvář|výraz
 🫨	třesoucí se obličej|obličej|panika|překvapení|tvář|třas|třesavka|vibrace|výraz|zemětřesení|šok
+🫪	pokřivený obličej|nafouklý|obličej|panika|překvapený|smajlík|zranitelný|úzkost|šokovaný
 🙂‍↔️	kroucení hlavou ze strany na stranu|kroucení|ne|nesouhlas|vrtění
 🙂‍↕️	kývání hlavou nahoru a dolů|ano|kývnutí|kývání|přikyvování|přikývnutí|souhlas
 😤	obličej pouštějící páru nosem|funět|hněv|navztekaný|naštvaný|obličej|odfouknutí|pára|rozhněvaný|rozhořčení|rozlícený|rozzuřený|rozčilený|triumf|vyfouknutí|vztek|vítězství|výraz|zloba|zlost|zuřit
@@ -91,6 +92,7 @@
 😴	spící obličej|chrnět|chrr|dobrou|noc|obličej|ospalý|pochrupovat|postel|spánek|spát|spící|tvář|unavený|usínat|utahaný|výraz|zdřímnout|zzz|zívat|šlofík
 🤤	slintající obličej|bryndat|chutné|cintat|hlad|obličej|slina|slinit|slintající tvář|slintat|slintat blahem|slintání|sliny|smajlík|tvář|vynikající|výraz
 😪	ospalý obličej|brečet|nachlazený|obličej|ospalý výraz|plakat|rozespalý|smajlík|smutný|spánek|tvář|unavený|uplakaný|výraz
+🫩	obličej s kruhy pod očima|kruhy|obličej|ospalost|oči|pozdě|vyčerpanost|váčky|znuděnost|únava
 😵	obličej s výrazem závrati|mrtvý|nevolnost|obličej|smajlík|tvář|unavený|výraz|výraz závrati|závrať
 😵‍💫	obličej se spirálami místo očí|hypnotizovaný|motat se|no páni|obličej|potíže|páni|smajlík|spirála|spirály|spirály místo očí|výraz|zhypnotizovaný|zmatený|závrať
 🤐	obličej s pusou na zip|ani muk|držet jazyk za zuby|jako ryba|mlčet|mlčím|nepovím|neřeknu|obličej|pst|pšt|smajlík|tajemství|tvář|tvář s pusou na zip|výraz|zip|ústa
@@ -218,8 +220,10 @@
 💯	sto bodů|100|ano|na jedničku|opravdu|pecka|plný|plný počet|rozhodně|skóre|souhlas|sto|stoprocentní|že váháš
 💢	japonský symbol hněvu|hněv|komiks|komiksový|manga|naštvaný|rozzlobený|vztek|zloba|zlost|úder|žíly
 💥	srážka|bomba|bum|exploze|komiks|náraz|obrázek|rána|třesk|vybouchnout|výbuch
+🫯	oblak sršící hádkou|debata|hádka|nesouhlas|povyk|roztržka|spor|zápas
 💫	závrať|hvězda|hvězdička|hvězdičky|kometa|komiks|padající hvězda|zářivý
 💦	kapky potu|cvičení|cákat|cákání|kapat|kapičky|kapky|komiks|obrázek|odkapávat|pot|stříkající|trénink|voda|šplouchat
+🫟	skvrna|barva|inkoust|kapka|nepořádek|rozlití|tekutina
 💨	spěch|běh|komiks|kouř|letím|musím běžet|nadýmání|oblak kouře|obrázek|prdět|pšouknout|větry
 🕳️	díra|jamka|jáma|kanál|otvor
 💬	řečová bublina|SMS|bublina|bublina řeči|dialog|komiks|komiksová bublina|obrázek|odmlka|psaní|píše|rozhovor|text|textová bublina|zpráva|řeč
@@ -278,6 +282,7 @@
 👥	silueta dvojice bust|busta|bysta|hlavy|kamarád|lidé|nejlepší kamarádi|obrysy lidí|osoby|přátelé|silueta|siluety byst
 🫂	objímající se lidé|díky|loučení|náruč|objetí|osoba|pozdrav|přátelství|sbohem|vděčnost|člověk
 👣	stopy|bosky|bosý|chodidlo|chůze|jít|naboso|neobutý|oblečení|otisk|procházka|stopa|tělo|šlápota|šlépěj
+🫆	otisk prstu|bezpečnost|detektiv|identita|kriminalistika|otisk|otisky prstů|stopa|zločin|záhada
 🧔	osoba s plnovousem|brada|plnovous|vous|vousatý|vousy|vousáč|člověk|člověk s vousy
 👳	člověk s turbanem|muž|muž v turbanu|pokrývka hlavy|turban|člověk
 👲	muž s čínskou čepicí|gua pi mao|kua pchi mao|muž|čepice|člověk
@@ -308,6 +313,7 @@
 🧞	duch z lahve|aladin|duch|džin|džin z lampy|kouzelná lampa|lahev|lampa|přání
 🧟	zombie|Halloween|apokalypsa|chodící|děsivý|ghúl|mrtvola|mrtvá|mrtvý|nemrtvá|nemrtvý|strašidelný|zombík
 🧌	troll|fantasy|monstrum|nestvůra|obluda|obr|pohádka|příšera|trol|trollovat|zlobr
+🫈	chlupatý tvor|bigfoot|chlupatý|divý člověk|kryptid|les|obr|seskveč|tajemný tvor|yetti
 💆	osoba na masáži obličeje|bolest hlavy|masáž|masáž hlavy a obličeje|napětí|obličej|relaxační|salon|salón|spa|tvář|ukliňující|wellness|žena
 💇	osoba u kadeřníka|holič|kadeřnictví|kadeřník|krása|nový účes|nůžky|ostříhat|salon|salón|sestřih|stříhání|stříhání vlasů|vlasy|účes|žena u kadeřnice
 🚶	kráčející osoba|chodec|chodit|chůze|jdoucí muž|krok|kráčet|procházka|pěšky|pěší|túra|vykračovat si
@@ -319,6 +325,7 @@
 🏃	běžící osoba|běh|běžec|běžící člověk|chvátat|honem|maraton|rychlost|spěchat|tempo|závod
 💃	tanečnice|elegantní|flamenco|ples|salsa|slavnostní|smím prosit|tancovat|tanec|tango|tančící žena|člověk|žena
 🕺	tanečník|elegantní|flamenco|muž|salsa|slavnostní|smím prosit|talent|tancovat|tanec|tanečnice|tango|tančící muž|člověk|žena
+🧑‍🩰	baletní tanečník|balet|baletka|tanečník
 🕴️	levitující byznysmen|business|byznys|manažer|muž|oblek|podnikání|povolání|práce
 👯	osoby se zaječími oušky|dvojčata|holky na párty|kostým|králičí uši|králíček|playboy|párty|tanec|tanečnice|tanečník|uši|zajíček
 🧖	osoba v sauně|lázeň|lázně|parní|pára|relaxace|sauna|spa|wellness|člověk v sauně|žena v sauně
@@ -475,6 +482,7 @@
 🌱	výhonek|klíček|klíčit|klíčící|mladý|pučet|ratolest|rašit|rostlina|sazenice|semenáček
 🌲	jehličnatý strom|borovice|jedle|jedlička|jehličnan|les|neopadavý|příroda|rostlina|smrk|smrček|strom|stálezelený|vánoční stromeček
 🌳	listnatý strom|les|opadavý|příroda|rostlina|strom|zelený
+🪾	strom bez listí|bez listí|dřevo|holé|kmen|mrtvé|neplodný|strom|sucho|větve|zima
 🪴	květina v květináči|dekorace|domácí|dům|květina|květináč|kytka|nuda|nudný|pokojová|péče|rostlina|růst|zasadit
 🌸	třešňový květ|jaro|květ|květ třešně|květina|rostlina|rozkvetlá třešeň|sakura|třešeň
 💮	bílá květina|bílý|květ|květina
@@ -503,6 +511,7 @@
 🏔️	zasněžená hora|chladno|hora|sníh|studený|zima
 ⛰️	hora|horský|hory|kopec|pohoří|příroda|vrch|štít
 🌋	sopka|erupce|hora|láva|příroda|vulkán|výbuch
+🛘	sesuv půdy|hora|kamení|katastrofa|lavina|nebezpečí|padající kamení|pohroma|zemětřesení
 🗻	hora fudži|Fudži|Japonsko|fudži|fuji|hora|příroda|sopka
 🏕️	tábor|cestování|dovolená|kemp|kempování|prázdniny|příroda|stan|stanování|táboření|tábořiště
 🏖️	pláž se slunečníkem|cestování|deštník|dovolená|léto|moře|pláž|prázdniny|písek|slunečník|teplo
@@ -578,6 +587,7 @@
 🦭	tuleň|lachtan|lvoun|moře|mořský lev|mrož|oceán|zvíře|živočich
 🐳	velryba stříkající vodu|moře|obličej|oceán|odfukující|pláž|smajlík|stříkající|tvář|velryba|vodotrysk|výraz|zvíře
 🐋	velryba|kytovec|moře|oceán|plejtvák|pláž|příroda|savec|zvíře
+🫍	kosatka|mořský|oceán|velryba
 🦈	žralok|ryba|zvíře
 🐊	krokodýl|ZOO|aligátor|kajman|příroda|zvíře
 🐅	tygr|ZOO|predátor|pruhovaný|velká kočka|zvíře|šelma
@@ -689,6 +699,7 @@
 🧄	česnek|aromatický|dochutit|jídlo|koření|ochucování|příchuť|zelenina
 🧅	cibule|aromatický|cibulka|jídlo|koření|ochucování|příchuť|zelenina
 🥔	brambor|brambora|hlad|jídlo|lilek brambor|zahrada|zelenina
+🫜	kořenová zelenina|jídlo|kořen|salát|tuřín|vegetariánské|zahrada|zelenina|ředkvička|řepa
 🍠	opékaný batát|batát|brambora|jam|jídlo|opékaný|sladká brambora|sladký
 🍢	oden|japonský|jídlo|kebab|mořské plody|plody moře|restaurace|tyčka|špejle|špíz
 🥐	croissant|francouzské|francouzský|jídlo|kroasant|loupák|loupáček|pečivo|rohlík
@@ -885,6 +896,30 @@
 ⏱️	stopky|hodiny|sport|čas|časomíra|časovač
 ⏲️	minutka|budík|hodiny|kuchyňské|kuchyňský budík|měření času|stopky|čas|časomíra|časovač
 🕰️	krbové hodiny|hodiny|starožitné hodiny|stolní hodiny|čas
+🕛	dvanáct hodin|0|00|0:00|12|12:00|dvanáct|hodiny|nula|poledne|půlnoc|čas
+🕧	půl jedné|0|00:30|0:30|12|12:30|30|dvanáct|hodiny|nula|třicet|čas
+🕐	jedna hodina|00|1|13|13:00|1:00|hodiny|jedna|čas
+🕜	půl druhé|1|13|13:30|1:30|30|hodiny|jedna|třicet|čas
+🕑	dvě hodiny|00|14|14:00|2|2:00|dva|dvě|hodiny|čas
+🕝	půl třetí|14:30|2|2:30|30|dva|hodiny|třicet|čas
+🕒	tři hodiny|00|15|15:00|3|3:00|hodiny|tři|čas
+🕞	půl čtvrté|15:30|3|30|3:30|hodiny|tři|třicet|čas
+🕓	čtyři hodiny|00|16|16:00|4|4:00|hodiny|čas|čtyři
+🕟	půl páté|16:30|30|4|4:30|hodiny|třicet|čas|čtyři
+🕔	pět hodin|00|17|17:00|5|5:00|hodiny|pět|čas
+🕠	půl šesté|17|17:30|30|5|5:30|hodiny|pět|třicet|čas
+🕕	šest hodin|00|18|18:00|6|6:00|hodiny|čas|šest
+🕡	půl sedmé|18|18:30|30|6|6:30|hodiny|třicet|čas|šest
+🕖	sedm hodin|00|19|19:00|7|7:00|hodiny|sedm|čas
+🕢	půl osmé|19:30|30|7|7:30|hodiny|sedm|třicet|čas
+🕗	osm hodin|00|20|20:00|8|8:00|hodiny|osm|čas
+🕣	půl deváté|20:30|30|8|8:30|hodiny|osm|třicet|čas
+🕘	devět hodin|00|21|21:00|9|9:00|devět|hodiny|čas
+🕤	půl desáté|21:30|30|9|9:30|devět|hodiny|třicet|čas
+🕙	deset hodin|00|10|10:00|22|22:00|deset|hodiny|čas
+🕥	půl jedenácté|10|10:30|22|22:30|30|deset|hodiny|třicet|čas
+🕚	jedenáct hodin|00|11|11:00|23|23:00|hodiny|jedenáct|čas
+🕦	půl dvanácté|11|11:30|23:30|30|hodiny|jedenáct|třicet|čas
 ⏳	běžící přesýpací hodiny|hodiny|minutka|písek|přesýpací hodiny|přesýpací hodiny s pískem|čas|časomíra|časovač|čekat
 ⌛	přesýpací hodiny|minutka|počítadlo|písek|čas|časomíra|časovač
 📡	satelitní anténa|anténa|družice|kontakt|parabolická anténa|satelit|talíř|věda
@@ -902,10 +937,12 @@
 📻	rádio|hudba|muzika|radiopřijímač|retro|rozhlas|tranzistor|tranzistorové|zvuk|zábava
 🎷	saxofon|dechový|hudba|hudební nástroj|nástroj|tón|žestě|žesťový
 🎺	trubka|dechový|hudba|hudební nástroj|nástroj|trumpeta|žestě|žesťový
+🪊	pozoun|hudba|jazz|nástroj|posouvání|smutná|žesťové|žesťový
 🪗	akordeon|dršťky|harmonika|hudba|hudební|klávesy|koncertina|muzika|nástroj|tahací|zednické piano
 🎸	kytara|Fender|Stratocaster|elektrická kytara|hudba|hudební nástroj|nástroj
 🎹	klávesy|hrát|hudba|hudební nástroj|klaviatura|klavír|nástroj|piano|zvuk
 🎻	housle|hudba|hudební nástroj|nástroj|skřipky|smyčec|stradivárky
+🪉	harfa|amor|hudba|láska|nástroj|orchestr
 🪕	banjo|bendžo|brnkat|hudba|hudební|nástroj|strunný
 🥁	buben|bubenické|bubnovat|hudba|hudební nástroj|paličky
 🪘	protáhlý buben|buben|bubnování|bubínek|conga|congo|hudba|hudební|konga|kongo|nástroj|perkuse|rytmus
@@ -1013,6 +1050,7 @@
 🔖	záložka|karta|označení|poznačit|značka
 🏷️	visačka|cedulka|cenovka|jmenovka|štítek
 🪙	mince|bohatý|dolar|euro|kov|peníze|poklad|prachy|stříbro|zlato
+🪎	truhla s pokladem|bohatství|cena|cennosti|drahokam|klenoty|lup|odměna|peníze|stříbro|zlato|šperky
 📓	sešit|deník|deníček|diář|notes|poznámkový blok|psát|zápisník
 📔	zápisník v ozdobných deskách|blok|desky|kniha|notes|notýsek|obal|obálka|ozdobné|ozdobný zápisník|poznámkový|psát|přebal|sešit|učení|vzdělání|výuka|zdobené|zápisník|škola
 📕	zavřená kniha|kniha|učebnice|učení|vzdělání|výuka|zavřený|červená kniha|škola
@@ -1062,6 +1100,7 @@
 🔨	kladivo|domácí kutil|kladívko|kutil|kutit|nástroj|nářadí|opravit
 🪓	sekera|dřevo|dříví|polena|sekat|sekerka|sekyra|sekyrka|sekání|tít|štípat|štípání
 ⛏️	krumpáč|bušit|dolování|důl|hornictví|horník|nástroj|nářadí|práce|těžba
+🪏	lopata|jáma|kopat|rostlina|rýč|sníh|zahrabat|zahrada
 ⚒️	kladivo a špičák|hornictví|horník|kladivo|mlátek a želízko|nástroj|nářadí|práce|težba|zaměstnání|špičák
 ⚙️	ozubené kolo|mechanika|nástroj|nářadí|převod|přístroj
 🗜️	svěrka|komprese|nástroj|nářadí|sevřít|slisovat|svorka|svěrák|tlak
@@ -1512,6 +1551,7 @@
 🇨🇬	vlajka: kongo – brazzaville|vlajka
 🇨🇰	vlajka: cookovy ostrovy|vlajka
 🇨🇵	vlajka: clippertonův ostrov|vlajka
+🇨🇶	vlajka: sark|vlajka
 🇨🇷	vlajka: kostarika|vlajka
 🇨🇻	vlajka: kapverdy|vlajka
 🇨🇼	vlajka: curaçao|vlajka

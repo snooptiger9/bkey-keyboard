@@ -52,6 +52,7 @@
 😮‍💨	muka menghembuskan nafas|aduh|hembus|lega|letih|menghela nafas|merintih|muka|penat|siul|tarik nafas
 🤥	muka bohong|bohong|muka|pinocchio
 🫨	muka bergoyang|bergegar|bergetar|cemas|gelisah|gempa bumi|getaran|kejutan|muka|panik|terkejut
+🫪	muka herot|kebimbangan|kembung perut|panik|terdedah|terkejut
 🙂‍↔️	menggeleng kepala|menggeleng|tidak
 🙂‍↕️	mengangguk kepala|mengangguk|ya
 😤	muka bangga kemenangan|bangga|berang|berasap|geram|hidung|marah|menang|mengamuk|muka|tidak gembira
@@ -91,6 +92,7 @@
 😴	muka tidur|bosan|katil|lena|letih|muka|selamat malam|tidur|zzz
 🤤	muka meliur|meliur|muka
 😪	muka mengantuk|letih|menangis|muka|sedih|tidur
+🫩	muka dengan lingkaran gelap bawah mata|kantuk|letih|mula dengan lingkaran gelap bawah mata|penat
 😵	muka pening|letih|mata|mati|muka|penat|pening|pitam|sakit
 😵‍💫	muka dengan mata berpusar|dipukau|keliru|masalah|oh tuhan|pening|pusaran|senyum|wah
 🤐	muka mulut berzip|muka|mulut|rahsia|zip
@@ -218,8 +220,10 @@
 💯	seratus mata|100|penuh|seratus|skor
 💢	simbol marah|berang|komik|marah
 💥	pelanggaran|bom|komik|ledakan|meletup
+🫯	awan pergelutan|bergaduh|gusti|hujah|kecoh|lawan|perbahasan|perselisihan faham
 💫	pening|bintang|komik
 💦	titis peluh|komik|peluh|percikan
+🫟	percik|cat|cecair|dakwat|kotoran|pewarna|titis|tumpah
 💨	meluru|angin|awan|berlari|buang angin|komik
 🕳️	lubang
 💬	gelembung pertuturan|belon|dialog|gelembung|komik|ucapan
@@ -278,6 +282,7 @@
 👥	bayang beberapa dada|bayang|dada
 🫂	orang berpelukan|belaian|helo|keselesaan|peluk|persahabatan|sahabat|sayang|selamat tinggal|silatulrahim|terima kasih
 👣	jejak kaki|badan|cetak|jalan|jejak|pakaian
+🫆	cap jari|cetak|detektif|forensik|identiti|jejak|jenayah|keselamatan|misteri|petunjuk
 🧔	orang: janggut|berjanggut|jambang|janggut|misai|orang
 👳	orang berserban|lelaki|serban
 👲	lelaki bertopi cina|gua pi mao|lelaki|topi
@@ -308,6 +313,7 @@
 🧞	jin
 🧟	zombi|bangkai bernyawa|halloween|mati|mayat hidup|menakutkan|takut|zombie
 🧌	raksasa|fantasi|kisah dongeng
+🫈	makhluk berbulu|berbulu|bigfoot|cryptid|gergasi|hutan|sasquatch|woodwose|yeti
 💆	urut muka|berehat|kepala|muka|orang sedang diurut|pening|rawatan|sakit kepala|salun|spa|terapi|urut
 💇	gunting rambut|gunting|kecantikan|potong|salun|tukang gunting
 🚶	pejalan kaki|berjalan|berjalan perlahan|jalan|kembara jalan kaki|lelaki berjalan|mendaki|orang berjalan
@@ -319,6 +325,7 @@
 🏃	pelari|berlari|cepat|kelajuan|lari|lumba|maraton|pantas|perlumbaan
 💃	perempuan menari|menari|penari|perempuan|pesta|salsa|wanita
 🕺	lelaki menari|elegan|flamenco|lelaki|menari|penari|pesta|salsa|tango|tarian
+🧑‍🩰	penari balet|balet|penari
 🕴️	lelaki memakai sut urusan terapung-apung|manusia|perniagaan|sut
 👯	orang dengan telinga arnab|berparti|kembar|orang|penari|rakan karib|serupa|telinga arnab
 🧖	orang dalam bilik berwap|bilik berwap|mandi wap|orang|santai|sauna|spa|tenang|wap
@@ -475,6 +482,7 @@
 🌱	anak benih|muda|tumbuh|tumbuhan|tunas
 🌲	malar hijau|hutan|krismas|natal|pain|pokok|tumbuhan
 🌳	pokok daun luruh|daun luruh|gugur|habitat|hijau|hutan|kebun|pokok
+🪾	pokok tidak berdaun|batang|dahan|kayu|kemarau|mati|musim sejuk|pokok|tanpa daun|tidak berdaun|tumbuhan
 🪴	pokok dalam pasu|hiasan|membesar|pasu|pokok|rumah|semai|tanam|tumbuh
 🌸	bunga sakura|bunga|mekar|sakura|tumbuhan
 💮	bunga putih|bunga
@@ -503,6 +511,7 @@
 🏔️	gunung dengan puncak bersalji|gunung|salji|sejuk
 ⛰️	gunung
 🌋	gunung berapi|alam semula jadi|gunung|letusan|volkano
+🛘	tanah runtuh|bahaya|batu|bencana|gelongsor lumpur|gempa bumi|gunung|runtuhan salji
 🗻	gunung fuji|alam semula jadi|fuji|gunung|jepun
 🏕️	berkhemah
 🏖️	pantai dengan payung|pantai|payung
@@ -578,6 +587,7 @@
 🦭	anjing laut|Singa laut|binatang|haiwan|laut
 🐳	ikan paus memancutkan air|air|haiwan|ikan paus|laut|memancut|muka|pantai
 🐋	ikan paus|haiwan|laut|pantai
+🫍	orca|ikan paus|lautan|marin
 🦈	jerung|haiwan|ikan
 🐊	buaya|haiwan|zoo
 🐅	harimau|besar|haiwan|kucing|pemangsa|zoo
@@ -689,6 +699,7 @@
 🧄	bawang putih|perisa
 🧅	bawang|perisa
 🥔	ubi kentang|makanan|sayur
+🫜	sayur akar|akar|bit|lobak|makanan|salad|sayur|taman|vegetarian
 🍠	ubi keledek bakar|kentang|makanan|manis|panggang
 🍢	oden|kebab|lidi|makanan|makanan laut|pencucuk|restoran
 🥐	kroisan|bulan sabit|makanan|perancis|roti perancis
@@ -885,6 +896,30 @@
 ⏱️	jam randik|jam
 ⏲️	jam pemasa|jam|pemasa
 🕰️	jam para pendiang|antik|jam|masa|waktu
+🕛	pukul dua belas|12|12:00|dua belas|jam|masa|pukul
+🕧	dua belas setengah|12|12:30|30|dua belas|jam|tiga puluh
+🕐	pukul satu|1|1:00|jam|masa|pukul|satu
+🕜	satu setengah|1|1:30|30|jam|satu|tiga puluh
+🕑	pukul dua|2|2:00|dua|jam|masa|pukul
+🕝	dua setengah|2|2:30|30|dua|jam|tiga puluh
+🕒	pukul 3|3|3:00|jam|masa|pukul|tiga
+🕞	tiga setengah|3|30|3:30|jam|tiga|tiga puluh
+🕓	pukul empat|4|4:00|empat|jam|masa|pukul
+🕟	empat setengah|30|4|4:30|empat|jam|tiga puluh
+🕔	pukul lima|5|5:00|jam|lima|masa|pukul
+🕠	lima setengah|30|5|5:30|jam|lima|tiga puluh
+🕕	pukul enam|6|6:00|enam|jam|masa|pukul
+🕡	enam setengah|30|6|6:30|enam|jam|tiga puluh
+🕖	pukul tujuh|0|7|7:00|jam|pukul|tujuh
+🕢	tujuh setengah|30|7|7:30|jam|tiga puluh|tujuh
+🕗	pukul lapan|8|8:00|jam|lapan|masa|pukul
+🕣	lapan setengah|30|8|8:30|jam|lapan|tiga puluh
+🕘	pukul sembilan|9|9:00|jam|masa|pukul|sembilan
+🕤	sembilan setengah|30|9|9:30|jam|sembilan|tiga puluh
+🕙	pukul sepuluh|0|10|10:00|jam|pukul|sepuluh
+🕥	sepuluh setengah|10|10:30|30|jam|sepuluh|tiga puluh
+🕚	pukul sebelas|11|11:00|jam|masa|pukul|sebelas
+🕦	sebelas setengah|11|11:30|30|jam|sebelas|tiga puluh
 ⏳	jam pasir dengan pasir mengalir|jam pasir|pasir|pemasa
 ⌛	jam pasir|pasir|pemasa
 📡	antena satelit|antena|hubungi|makhluk asing|piring|sains|satelit
@@ -902,10 +937,12 @@
 📻	radio|hiburan|video
 🎷	saksofon|alat|muzik|saks
 🎺	trompet|alat|muzik
+🪊	trombon|alat|bras|jaz|muzik|sedih|sorong|tarik
 🪗	akordion|alat|konsertina|kotak himpit|muzik
 🎸	gitar|alat|muzik
 🎹	keyboard muzik|alat|instrumen|keyboard|muzik|papan nada|papan nada muzik|piano
 🎻	biola|alat|muzik
+🪉	hap|alat muzik|cinta|dewa asmara|kupid|muzik|orkestra
 🪕	banjo|alat muzik|bertali|muzik
 🥁	dram|kayu dram|muzik
 🪘	karatung|bongo|dram|gendang|irama|konga|rentak
@@ -1013,6 +1050,7 @@
 🔖	penanda buku|tanda
 🏷️	label
 🪙	syiling|dolar|duit|emas|euro|harta karun|kaya|logam|perak
+🪎	peti harta karun|barang berharga|emas|hadiah|kekayaan|perak|permata|rampasan|wang
 📓	buku nota
 📔	buku nota dengan kulit berhias|berhias|buku|buku nota|kulit|menulis|pendidikan|sekolah
 📕	buku tertutup|buku|pendidikan|tertutup
@@ -1062,6 +1100,7 @@
 🔨	tukul|alat|baiki|pembaikan rumah
 🪓	kapak|belah|kapak kecil|kayu|tetak
 ⛏️	beliung|alat|perlombongan|tukul
+🪏	penyodok|cedok|gali|kebun|lubang|salji|taman|tanam
 ⚒️	tukul dan beliung|alat|beliung|tukul
 ⚙️	gear|alat
 🗜️	ragum|alat|pemampatan
@@ -1512,6 +1551,7 @@
 🇨🇬	bendera: congo - brazzaville|bendera
 🇨🇰	bendera: kepulauan cook|bendera
 🇨🇵	bendera: pulau clipperton|bendera
+🇨🇶	bendera: sark|bendera
 🇨🇷	bendera: costa rica|bendera
 🇨🇻	bendera: cape verde|bendera
 🇨🇼	bendera: curacao|bendera

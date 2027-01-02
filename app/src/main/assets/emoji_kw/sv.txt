@@ -52,6 +52,7 @@
 😮‍💨	ansikte andas ut|andas ut|ansikte|ledsen|pustar|suckar
 🤥	ljugande ansikte|ansikte|ljugande|ljuger|lögn|näsa|pinocchio|växer
 🫨	skakande ansikte|ansikte|chock|förvirring|galet|jordbävning|panik|shock|skakande|vibrera|överraskad
+🫪	ansikte i närbild|chockad|förstoppad|orolig|panik|rädd|vettskrämd|överraskad
 🙂‍↔️	huvud skakar horisontellt|horisontellt|huvud|nej|skakar
 🙂‍↕️	huvud skakar vertikalt|huvud|ja|nickar|skakar|vertikalt
 😤	ansikte med ånga ur näsan|ansikte|arg|näsan|rasande|seger|triumf|vansinnig|ånga
@@ -91,6 +92,7 @@
 😴	sovande ansikte|ansikte|gäsp|snarkar|sover|sängdags|sömnig|trött|zzz
 🤤	dreglande ansikte|ansikte|dreglar
 😪	sömnigt ansikte|ansikte|gråtande|sömnig|trött
+🫩	ansikte med påsar under ögonen|ansikte|rödögd|sent|sömnig|trött|utmattad
 😵	omtumlat ansikte|ansikte|död|knockad|kryss|omtumlad|yr|ögon
 😵‍💫	ansikte med spiralögon|ansikte|fara|fundersam|förvirrad|hypnotiserad|snurrig|spiralögon|yrsel
 🤐	ansikte som tiger|ansikte|dragkedja|hemlighet|håller|mun|tiger|tyst
@@ -218,8 +220,10 @@
 💯	100 poäng|full pott
 💢	symbol för ilska|arg|ilska|symbol
 💥	explosion|kollision|serietidning|smäll
+🫯	slagsmål|brottas|bråk|fajt|fajtas|fight|slåss|våld
 💫	omtumlad|serietidning|stjärna|stjärnfall|yr
 💦	stänkande svett|droppar|serietidning|stänkande|svettig
+🫟	stänk|fläck|färg|holi|utspill
 💨	fartsymbol|borta|pust|springa|springer iväg
 🕳️	hål
 💬	pratbubbla|bubbla|dialogbubbla
@@ -278,6 +282,7 @@
 👥	figurer i silhuett|figurer|människor
 🫂	personer kramas|adjö|hej|kram|tack
 👣	fotavtryck|avtryck|fötter
+🫆	fingeravtryck|identitet|kriminalteknik|säkerhet
 🧔	man med skägg|person med skägg|skägg
 👳	man med turban|person med turban|turban
 👲	man med kinesisk hatt|hatt|kinesisk hatt|man|man med hatt
@@ -308,6 +313,7 @@
 🧞	ande|anden i flaskan|djinn
 🧟	zombie|levande död|odöd|vandöd
 🧌	troll|fantasy|monster|saga|sägen
+🫈	hårig varelse|bigfoot|hårig|jätte|sasquatch|yeti
 💆	person som blir masserad|ansiktsmassage|behandling|kvinna som blir masserad|massage
 💇	person som får håret klippt|frisyr|frisör|hårklippning|kvinna som får håret klippt|skönhet
 🚶	fotgängare|lunka|man som går|promenerar|vandra
@@ -319,6 +325,7 @@
 🏃	person som springer|löpare|löpning|maraton|person som löper
 💃	dansande kvinna|dans|människor
 🕺	dansande man|dans|man
+🧑‍🩰	balettdansare|balett|ballerina|dansare
 🕴️	svävande man i kostym|kostym|människor|svävar
 👯	personer med kaninöron|kaninöron|kvinna|kvinnor med kaninöron|människor|tjej
 🧖	person i ångbastu|bastu|slappna av|spa|ångbastu
@@ -475,6 +482,7 @@
 🌱	skott|grodd|växtskott
 🌲	barrträd|gran|träd|vintergrön
 🌳	lövträd|lövfällande|träd
+🪾	träd utan löv|kargt|torka|vinter
 🪴	krukväxt|inomhus|odla|växt
 🌸	körsbärsblomma|blomma|körsbär
 💮	vit blomma|blomma
@@ -503,6 +511,7 @@
 🏔️	snöklätt berg|berg|kallt|snö|snöklädda berg
 ⛰️	berg
 🌋	vulkan|vulkanutbrott
+🛘	jordskred|berg|fallande|fara|ras|stenar
 🗻	fuji|berg
 🏕️	camping|tält
 🏖️	strand med parasoll|parasoll|strand
@@ -578,6 +587,7 @@
 🦭	säl|sjölejon
 🐳	val som sprutar vatten|djur|val|vatten
 🐋	val|djur
+🫍	späckhuggare|hav|ocean|val
 🦈	haj|fisk
 🐊	krokodil|djur
 🐅	tiger|djur
@@ -689,6 +699,7 @@
 🧄	vitlök|smaksättning
 🧅	lök|gul lök|smaksättning
 🥔	potatis|grönsak|mat
+🫜	rotfrukt|grönsak|rova|rödbeta|trädgård
 🍠	rostad sötpotatis|mat|rostad|sötpotatis
 🍢	skaldjursspett|skaldjur|spett
 🥐	croissant|bröd|fransk|mat
@@ -885,6 +896,30 @@
 ⏱️	tidtagarur|klocka|stoppur
 ⏲️	timer|klocka|tid|tidtagarklocka
 🕰️	mantelklocka|klocka
+🕛	klockan tolv|00.00|24.00|klocka som visar tolv|tolv
+🕧	halv ett|00.30|12.30|klocka som visar halv ett
+🕐	klockan ett|01.00|13.00|ett|klocka som visar ett
+🕜	halv två|01.30|13.30|klocka som visar halv två
+🕑	klockan två|02.00|14.00|klocka som visar två|två
+🕝	halv tre|02.30|14.30|klocka som visar halv tre
+🕒	klockan tre|03.00|15.00|klocka som visar tre|tre
+🕞	halv fyra|03.30|15.30|klocka som visar halv fyra
+🕓	klockan fyra|04.00|16.00|fyra|klocka som visar fyra
+🕟	halv fem|04.30|16.30|klocka som visar halv fem
+🕔	klockan fem|05.00|17.00|fem|klocka som visar fem
+🕠	halv sex|05.30|17.30|klocka som visar halv sex
+🕕	klockan sex|06.00|18.00|klocka som visar sex|sex
+🕡	halv sju|06.30|18.30|klocka som visar halv sju
+🕖	klockan sju|07.00|19.00|klocka som visar halv sju|sju
+🕢	halv åtta|07.30|19.30|klocka som visar halv åtta
+🕗	klockan åtta|08.00|20.00|klocka som visar åtta|åtta
+🕣	halv nio|08.30|20.30|klocka som visar halv nio
+🕘	klockan nio|09.00|21.00|klocka som visar nio|nio
+🕤	halv tio|09.30|21.30|klocka som visar halv tio
+🕙	klockan tio|10.00|22.00|klocka som visar tio|tio
+🕥	halv elva|10.30|22.30|klocka som visar halv elva
+🕚	klockan elva|11.00|23.00|elva|klocka som visar elva
+🕦	halv tolv|11.30|23.30|klocka som visar halv tolv
 ⏳	timglas med rinnande sand|sand|tid|timglas
 ⌛	utrunnet timglas|sand|timglas
 📡	tv-satellit|antenn|kommunikation|satellit|tv-satellitantenn
@@ -902,10 +937,12 @@
 📻	radio|video
 🎷	saxofon|musik|musikinstrument
 🎺	trumpet|musik|musikinstrument
+🪊	trombon|bleckblås|instrument|jazz|musik|sorgen
 🪗	dragspel|ackordeon|dragharmonika
 🎸	gitarr|elgitarr|musik|musikinstrument
 🎹	klaviatur|musik|musikinstrument|piano
 🎻	fiol|fiol med stråke|musik|musikinstrument|violin
+🪉	harpa|amor|instrument|musik|orkester|romantik
 🪕	banjo|musik|sträng
 🥁	trumma|musik|trumma med trumpinnar|trumpinnar
 🪘	congatrumma|djembe|rytm|takt|trumma
@@ -1013,6 +1050,7 @@
 🔖	bokmärke|märke
 🏷️	etikett
 🪙	mynt|guld|pengar|silver|skatt
+🪎	skattkista|guld|pengar|pris|rikedom|ädelstenar
 📓	anteckningsbok|skrivbok
 📔	anteckningsbok med dekorativt omslag|anteckningsbok med snyggt omslag|skrivbok
 📕	stängd bok|bok
@@ -1062,6 +1100,7 @@
 🔨	hammare|verktyg
 🪓	yxa|hacka|hugga|klyva|ved
 ⛏️	hacka|verktyg
+🪏	spade|begrava|gräva|hål|plantera|scoop|skopa|skyffel|trädgård
 ⚒️	hammare och hacka|hacka|hammare|verktyg
 ⚙️	kugghjul|kugge
 🗜️	skruvtving|tving|verktyg
@@ -1509,6 +1548,7 @@
 🇨🇬	flagga: kongo-brazzaville|flagga
 🇨🇰	flagga: cooköarna|flagga
 🇨🇵	flagga: clippertonön|flagga
+🇨🇶	flagga: sark|flagga
 🇨🇷	flagga: costa rica|flagga
 🇨🇻	flagga: kap verde|flagga
 🇨🇼	flagga: curaçao|flagga

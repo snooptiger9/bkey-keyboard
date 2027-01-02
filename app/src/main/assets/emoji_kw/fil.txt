@@ -52,6 +52,7 @@
 😮‍💨	mukhang humihinga palabas|buntong-hininga|exhale|haay|pagod|smiley
 🤥	nagsisinungaling|liar|mukha|pinocchio|sinungaling
 🫨	nanginginig na mukha|lindol|mukha|nabigla|nanginginig|vibrate
+🫪	distorted na mukha|balisa|bloated|gulat|marupok|nasurpresa|panic
 🙂‍↔️	gumagalaw na mukha pahalang|hindi|umiiling
 🙂‍↕️	gumagalaw na mukha paayon|oo|tango
 😤	umuusok ang ilong|galit|galit na galit|inis|mukha|mukha na umuusok ang ilong|usok|yamot
@@ -91,6 +92,7 @@
 😴	natutulog|humihilik|inaantok|mukha|smiley|tulog|zzz
 🤤	naglalaway|mukha
 😪	inaantok na mukha|humihilik|inaantok|mukha|natutulog|tulog
+🫩	mukha na nangangalumata|inaantok|mukhang nangangalumata|pagod|pagod na pagod
 😵	mukhang nahihilo|hikab|inaantok|mukha|naghihikab
 😵‍💫	mukang may spiral na mata|hilo|lito|smiley|whoa
 🤐	naka-zipper ang bibig|bibig|hindi magsasalita|mukha|secret|sikreto|tahimik|tameme|zipper
@@ -218,8 +220,10 @@
 💯	sandaang puntos|100|ayos|buo|gg|iskor|marka|nays|nice|oks|puntos|sandaan
 💢	simbolo ng galit|galit|inis|pikon|yamot
 💥	banggaan|boom|kislap|komiks|pagsabog|sabog
+🫯	cloud ng away|away|bugbugan|debate|hindi pagkakasundo|pagtatalo|sapakan|suntukan
 💫	nahihilo|bituin|bulalakaw|comet|hilo|komiks|shooting star|tala|ulo|umpog
 💦	mga patak ng pawis|komiks|laway|pawis|tumatalsik
+🫟	tilamsik|holi|mantsa|natapon|pintura
 💨	nagmamadali|bilis|bye|humaharurot|komiks|layas|naglaho|tumatakbo
 🕳️	butas|manhole
 💬	speech balloon|...|balloon|dialog|komiks|type|usapan
@@ -278,6 +282,7 @@
 👥	silhouette ng mga bust|anino|bff|bust|silhouette
 🫂	tao na magkayakap|akap|kaibigan|kumusta|mahal|paalam|pag-ibig|salamat|yakap
 👣	mga bakas ng paa|bakas|disenyo|paa|yapak
+🫆	bakas ng daliri|kaligtasan|mga forensic|pagkakakilanlan
 🧔	taong may balbas|balbas|balbas-sarado|lalaki: balbas|may balbas|tao
 👳	lalaking may suot na turban|lalaki|lalaking nakaturban|turban
 👲	lalaking may suot na sombrerong chinese|chinese|gua pi mao|lalaki|sombrero
@@ -308,6 +313,7 @@
 🧞	genie|djinn|kahilingan|mistikal|pantasya|taong genie
 🧟	zombie|apocalypse|buhay na patay|halloween|horror|kakatakutan|nakakatakot|walking dead
 🧌	troll|halimaw|trolling
+🫈	mabalahibong nilalang|bigfoot|cryptid|higante|kagubatan|mabalahibo|sasquatch|woodwose|yeti
 💆	pagpapamasahe ng mukha|masahe|mukha|nakaka-relax|parlor|relax|salon|spa|therapy|treatment
 💇	pagpapagupit ng buhok|barbero|buhok|estilo|gupit|pagpapaganda|parlor|putol|salon
 🚶	taong naglalakad|lakad|naglalakad|pasyal|pedestrian|tao
@@ -319,6 +325,7 @@
 🏃	tumatakbo|bilis|karera|lalaking tumatakbo|mabilis|marathon|takbo|tao|taong tumatakbo
 💃	mananayaw|babae|dancer|elegante|salsa|sayaw|sumasayaw
 🕺	lalaking sumasayaw|flamenco|groove|lalaki|party|sayaw|sumasayaw
+🧑‍🩰	ballet dancer|ballet|dancer
 🕴️	lumulutang na lalaking nakapormal|lalaki|levitation|lumulutang|nakapormal
 👯	mga babaeng may tainga ng kuneho|babae|bestfriend|bestie|bff|bunny|dancer|kambal|magkakambal|mananayaw|mga babae na may tainga ng kuneho|nagpa-party|sis|tainga ng kuneho|twin
 🧖	tao na nasa sauna|day spa|relax|sauna|spa|steam room|unwind
@@ -475,6 +482,7 @@
 🌱	binhi|halaman|punla|seedling|tibtib
 🌲	evergreen|christmas tree|halaman|puno
 🌳	punong nalalagas ang dahon|deciduous|halaman|lagas-dahon|naglalagas ng dahon|puno
+🪾	puno na walang dahon|taglamig|tigang|tuyot
 🪴	nakapasong halaman|bahay|boring|halaman|kalikasan|pag-alaga|palakihin|walang silbi
 🌸	cherry blossom|bulaklak|halaman|sakura
 💮	white flower|bulaklak|puti
@@ -503,6 +511,7 @@
 🏔️	bundok na may niyebe sa tuktok|bundok|bundok na may niyebe|bundok na may snow|malamig|niyebe|taglamig
 ⛰️	bundok|tuktok
 🌋	bulkan|aktibidad ng bulkan|bundok|kalikasan|pagputok|pagsabog|putok
+🛘	landslide|avalanche|bundok|delubyo|lindol|mga bato|mudslide|panganib
 🗻	bundok fuji|bundok|fuji|hapon|japan|mount fuji|mt fuji
 🏕️	camping|scout|tent
 🏖️	beach na may payong|bakasyon|beach|dagat|payong|summer
@@ -578,6 +587,7 @@
 🦭	seal|dagat|hayop|karagatan|sea Lion
 🐳	balyenang bumubuga ng tubig|balyena|beach|hayop|isda|karagatan
 🐋	balyena|hayop|isda|willy
+🫍	orca|balyena|dagat|marine
 🦈	pating|hayop|isda
 🐊	buwaya|hayop
 🐅	tigre|hayop|malaking pusa|zoo
@@ -689,6 +699,7 @@
 🧄	bawang|pampalasa
 🧅	sibuyas|pampalasa
 🥔	patatas|gulay|pagkain
+🫜	ugat na gulay|beet|gulay|hardin|turnip|ugat
 🍠	inihaw na kamote|inihaw|kamote|pagkain
 🍢	oden|fishball|kikiam|nakatuhog|pagkain|seafood|tuhog
 🥐	croissant|french|pagkain|tinapay
@@ -885,6 +896,30 @@
 ⏱️	stopwatch|oras|orasan|timer
 ⏲️	timer|orasan
 🕰️	mantel clock|mantelpiece clock|orasan
+🕛	a las dose|00|12|12:00|alas dose|oras|orasan|twelve
+🕧	a las dose y medya|12|12:30|30|alas dose y media|alas dose y medya|oras|orasan|twelve-thirty
+🕐	a la una|00|1|1:00|one|oras|orasan
+🕜	a la una y medya|1|1:30|30|ala una y medya|one-thirty|oras|orasan
+🕑	a las dos|00|2|2:00|orasan|two
+🕝	a las dos y medya|2|2:30|30|oras
+🕒	a las tres|00|3|3:00|alas tres|oras|orasan
+🕞	a las tres y medya|3|30|3:30|alas tres y medya|oras
+🕓	a las quatro|00|4|4:00|oras
+🕟	a las quatro y medya|30|4|4:30|alas quatro y medya|orasan
+🕔	a las singko|00|5|5:00|orasan
+🕠	a las singko y medya|30|5|5:30|orasan
+🕕	a las sais|00|6|6:00|orasan
+🕡	a las sais y medya|30|6|6:30|orasan
+🕖	a las siyete|00|7|7:00|orasan
+🕢	a las siyete y medya|30|7|7:30|orasan
+🕗	a las otso|00|8|8:00|alas otso|orasan
+🕣	a las otso y medya|30|8|8:30|orasan
+🕘	a las nuwebe|00|9|9:00|alas nuwebe|alas nwebe|oras|orasan
+🕤	a las nuwebe y medya|30|9|9:30|orasan
+🕙	a las dies|00|10|10:00|alas diyes|oras|orasan
+🕥	a las dies y medya|10|10:30|30|orasan
+🕚	a las onse|00|11|11:00|alas onse|oras|orasan
+🕦	a las onse y medya|11|11:30|30|orasan
 ⏳	hourglass na may bumabagsak na buhangin|buhangin|hourglass|orasan|sandglass|timer
 ⌛	hourglass|buhangin|orasan|sandglass|timer
 📡	satellite antenna|antenna|dish|satellite
@@ -902,10 +937,12 @@
 📻	radyo|tbt|video
 🎷	saxophone|instrumento|musika|sax
 🎺	trumpeta|instrumento|musika
+🪊	trombone|brass|instrumento|jazz|malungkot|musika|slide
 🪗	accordion|instrumento|musika
 🎸	gitara|instrumento|musika|pangtugtog|stratocaster
 🎹	keyboard na pangmusika|instrumento|keyboard|musika|piano
 🎻	biyulin|instrumento|musika|stradivarius|violin
+🪉	alpa|instrumento|kupido|musika|orkestra|pag-ibig
 🪕	banjo|kwerdas|musika|stringed
 🥁	drum|drumsticks|musika
 🪘	mahabang drum|conga|drum|instrumento|tunog
@@ -1013,6 +1050,7 @@
 🔖	bookmark|palatandaan
 🏷️	label|etiketa|tatak
 🪙	barya|bakal|ginto|kayamanan|pera|pilak
+🪎	kaban ng kayamanan|alahas|dyamanete|ginto|kayamanan|loot|mahahalaga|pera|pilak|premyo
 📓	notebook
 📔	notebook na may disenyo ang pabalat|aklat|libro|may disenyo|notebook|pabalat
 📕	nakasarang aklat|aklat|libro|nakasara|nakasarang libro
@@ -1062,6 +1100,7 @@
 🔨	martilyo|kagamitan|karpintero|pag-aayos|paggawa|pagkakarpintero|tool
 🪓	palakol|biyakin|kahoy|magsibak|maliit na palakol|pamputol|pansibak
 ⛏️	piko|kagamitan|martilyo|pagmimina|pagmina|pick|tool
+🪏	pala|butas|dakot|humukay
 ⚒️	martilyo at piko|kagamitan|martilyo|piko
 ⚙️	gear|kagamitan|kogwil|makinarya|tool
 🗜️	compression|clamp|gato|i-compress|kagamitan|salansan
@@ -1509,6 +1548,7 @@
 🇨🇬	bandila: congo - brazzaville|bandila
 🇨🇰	bandila: cook islands|bandila
 🇨🇵	bandila: clipperton island|bandila
+🇨🇶	bandila: sark|bandila
 🇨🇷	bandila: costa rica|bandila
 🇨🇻	bandila: cape verde|bandila
 🇨🇼	bandila: curaçao|bandila

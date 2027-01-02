@@ -721,17 +721,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             "😝", "😜", "🤪", "🤨", "🧐", "🤓", "😎", "🥸",
             "🤩", "🥳", "😏", "😒", "😞", "😔", "😟", "😕",
             "🫤", "🙁", "☹️", "😣", "😖", "😫", "😩", "🥺",
-            "🥹", "😢", "😭", "😮‍💨", "🤥", "🫨", "🙂‍↔️", "🙂‍↕️",
-            "😤", "😠", "😡", "🤬", "🤯", "😳", "🥵", "🥶",
-            "😱", "😨", "😰", "😥", "😓", "🤗", "🤔", "🤭",
-            "🫢", "🫣", "🤫", "🫡", "🫠", "😶", "🫥", "😶‍🌫️",
-            "😐", "😑", "😬", "🙄", "😯", "😦", "😧", "😮",
-            "😲", "🥱", "😴", "🤤", "😪", "😵", "😵‍💫", "🤐",
-            "🥴", "🤢", "🤮", "🤧", "😷", "🤒", "🤕", "🤑",
-            "🤠", "😈", "👿", "👹", "👺", "🤡", "💩", "👻",
-            "💀", "☠️", "👽", "👾", "🤖", "🎃", "😺", "😸",
-            "😹", "😻", "😼", "😽", "🙀", "😿", "😾", "🙈",
-            "🙉", "🙊"
+            "🥹", "😢", "😭", "😮‍💨", "🤥", "🫨", "🫪", "🙂‍↔️",
+            "🙂‍↕️", "😤", "😠", "😡", "🤬", "🤯", "😳", "🥵",
+            "🥶", "😱", "😨", "😰", "😥", "😓", "🤗", "🤔",
+            "🤭", "🫢", "🫣", "🤫", "🫡", "🫠", "😶", "🫥",
+            "😶‍🌫️", "😐", "😑", "😬", "🙄", "😯", "😦", "😧",
+            "😮", "😲", "🥱", "😴", "🤤", "😪", "🫩", "😵",
+            "😵‍💫", "🤐", "🥴", "🤢", "🤮", "🤧", "😷", "🤒",
+            "🤕", "🤑", "🤠", "😈", "👿", "👹", "👺", "🤡",
+            "💩", "👻", "💀", "☠️", "👽", "👾", "🤖", "🎃",
+            "😺", "😸", "😹", "😻", "😼", "😽", "🙀", "😿",
+            "😾", "🙈", "🙉", "🙊"
         },
         new String[]{
             "❤️", "🩷", "🧡", "💛", "💚", "💙", "🩵", "💜",
@@ -745,23 +745,24 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             "🤞", "🫰", "🤟", "🤘", "🤙", "👈", "👉", "👆",
             "🖕", "👇", "☝️", "🫵", "👋", "🤚", "🖐️", "✋",
             "🖖", "🫱", "🫲", "🫳", "🫴", "🫷", "🫸", "💯",
-            "💢", "💥", "💫", "💦", "💨", "🕳️", "💬", "👁️‍🗨️",
-            "🗨️", "🗯️", "💭", "💤", "👶", "🧒", "👦", "👧",
-            "🧑", "👱", "👨", "👩", "🧑‍🦰", "🧑‍🦱", "🧑‍🦳", "🧑‍🦲",
-            "🧓", "👴", "👵", "🙍", "🙎", "🙅", "🙆", "💁",
-            "🙋", "🧏", "🙇", "🤦", "🤷", "🧑‍⚕️", "🧑‍🎓", "🧑‍🏫",
-            "🧑‍⚖️", "🧑‍🌾", "🧑‍🍳", "🧑‍🔧", "🧑‍🏭", "🧑‍💼", "🧑‍🔬", "🧑‍💻",
-            "🧑‍🎤", "🧑‍🎨", "🧑‍✈️", "🧑‍🚀", "🧑‍🚒", "👮", "🕵️", "💂",
-            "👨‍👩‍👧‍👦", "🗣️", "👤", "👥", "🫂", "👣", "🧔", "👳",
-            "👲", "🧕", "🤵", "👰", "🤰", "🫃", "🫄", "🤱",
-            "🧑‍🍼", "👼", "🎅", "🤶", "🧑‍🎄", "🥷", "👷", "🫅",
-            "🤴", "👸", "🦸", "🦹", "🧙", "🧚", "🧛", "🧜",
-            "🧝", "🧞", "🧟", "🧌", "💆", "💇", "🚶", "🧍",
-            "🧎", "🧑‍🦯", "🧑‍🦼", "🧑‍🦽", "🏃", "💃", "🕺", "🕴️",
-            "👯", "🧖", "🧗", "🤺", "🏇", "⛷️", "🏂", "🏌️",
-            "🏄", "🚣", "🏊", "⛹️", "🏋️", "🚴", "🚵", "🤸",
-            "🤼", "🤽", "🤾", "🤹", "🧘", "🛀", "🛌", "🧑‍🤝‍🧑",
-            "👭", "👫", "👬", "💏", "💑"
+            "💢", "💥", "🫯", "💫", "💦", "🫟", "💨", "🕳️",
+            "💬", "👁️‍🗨️", "🗨️", "🗯️", "💭", "💤", "👶", "🧒",
+            "👦", "👧", "🧑", "👱", "👨", "👩", "🧑‍🦰", "🧑‍🦱",
+            "🧑‍🦳", "🧑‍🦲", "🧓", "👴", "👵", "🙍", "🙎", "🙅",
+            "🙆", "💁", "🙋", "🧏", "🙇", "🤦", "🤷", "🧑‍⚕️",
+            "🧑‍🎓", "🧑‍🏫", "🧑‍⚖️", "🧑‍🌾", "🧑‍🍳", "🧑‍🔧", "🧑‍🏭", "🧑‍💼",
+            "🧑‍🔬", "🧑‍💻", "🧑‍🎤", "🧑‍🎨", "🧑‍✈️", "🧑‍🚀", "🧑‍🚒", "👮",
+            "🕵️", "💂", "👨‍👩‍👧‍👦", "🗣️", "👤", "👥", "🫂", "👣",
+            "🫆", "🧔", "👳", "👲", "🧕", "🤵", "👰", "🤰",
+            "🫃", "🫄", "🤱", "🧑‍🍼", "👼", "🎅", "🤶", "🧑‍🎄",
+            "🥷", "👷", "🫅", "🤴", "👸", "🦸", "🦹", "🧙",
+            "🧚", "🧛", "🧜", "🧝", "🧞", "🧟", "🧌", "🫈",
+            "💆", "💇", "🚶", "🧍", "🧎", "🧑‍🦯", "🧑‍🦼", "🧑‍🦽",
+            "🏃", "💃", "🕺", "🧑‍🩰", "🕴️", "👯", "🧖", "🧗",
+            "🤺", "🏇", "⛷️", "🏂", "🏌️", "🏄", "🚣", "🏊",
+            "⛹️", "🏋️", "🚴", "🚵", "🤸", "🤼", "🤽", "🤾",
+            "🤹", "🧘", "🛀", "🛌", "🧑‍🤝‍🧑", "👭", "👫", "👬",
+            "💏", "💑"
         },
         new String[]{
             "🌙", "🌚", "🌛", "🌜", "🌡️", "🌝", "🌞", "🌕",
@@ -773,17 +774,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             "🪐", "🌠", "🌌", "🕌", "🛕", "🕍", "⛩️", "🕋",
             "⛲", "⛺", "🌁", "🌃", "🏙️", "🌄", "🌅", "🌆",
             "🌇", "🌉", "♨️", "🎠", "🛝", "🎡", "🎢", "💈",
-            "🎪", "🚂", "🚃", "🚄", "🚅", "📿", "🤲", "🕯️",
-            "🪔", "🎉", "🎊", "🎋", "🎍", "🎎", "🎏", "🎐",
-            "🎑", "🧧", "🎈", "🎁", "🎗️", "🎟️", "🎫", "🎂",
-            "🎀", "🎄", "🎆", "🎇", "🧨", "🏆", "🥇", "🥈",
-            "🥉", "🏅", "🎖️", "👑", "💎", "🔔", "🎵", "🎶",
-            "🌴", "🌵", "🌾", "🌿", "☘️", "🍀", "🍁", "🍂",
-            "🍃", "🪹", "🪺", "🍄", "🌱", "🌲", "🌳", "🪴",
-            "🌸", "💮", "🪷", "🏵️", "🌹", "🥀", "🌺", "🌻",
-            "🌼", "🌷", "🪻", "💐", "🏜️", "🏝️", "🏞️", "🏟️",
-            "🏛️", "🏗️", "🧱", "🪨", "🪵", "🛖", "🏘️", "🏚️",
-            "🏔️", "⛰️", "🌋", "🗻", "🏕️", "🏖️"
+            "🎪", "🚂", "🚃", "🚄", "🚅", "📿", "🕯️", "🪔",
+            "🎉", "🎊", "🎋", "🎍", "🎎", "🎏", "🎐", "🎑",
+            "🧧", "🎈", "🎁", "🎗️", "🎟️", "🎫", "🎀", "🎄",
+            "🎆", "🎇", "🧨", "🏆", "🥇", "🥈", "🥉", "🏅",
+            "🎖️", "👑", "💎", "🔔", "🎵", "🎶", "🌴", "🌵",
+            "🌾", "🌿", "☘️", "🍀", "🍁", "🍂", "🍃", "🪹",
+            "🪺", "🍄", "🌱", "🌲", "🌳", "🪾", "🪴", "🌸",
+            "💮", "🪷", "🏵️", "🌹", "🥀", "🌺", "🌻", "🌼",
+            "🌷", "🪻", "💐", "🏜️", "🏝️", "🏞️", "🏟️", "🏛️",
+            "🏗️", "🧱", "🪨", "🪵", "🛖", "🏘️", "🏚️", "🏔️",
+            "⛰️", "🌋", "🛘", "🗻", "🏕️", "🏖️"
         },
         new String[]{
             "🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼",
@@ -795,14 +796,14 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             "🕷️", "🕸️", "🦂", "🐢", "🐍", "🦎", "🦖", "🦕",
             "🐙", "🐚", "🪸", "🪼", "🦑", "🦪", "🦐", "🦞",
             "🦀", "🐡", "🐠", "🐟", "🐬", "🦭", "🐳", "🐋",
-            "🦈", "🐊", "🐅", "🐆", "🦓", "🦍", "🦧", "🐘",
-            "🦣", "🦛", "🦏", "🐪", "🐫", "🦒", "🦘", "🐃",
-            "🐂", "🐄", "🐎", "🐖", "🐏", "🐑", "🦙", "🐐",
-            "🦌", "🦬", "🐕", "🦮", "🐕‍🦺", "🐩", "🐈", "🐈‍⬛",
-            "🐓", "🐣", "🦃", "🦚", "🦜", "🪽", "🐦‍⬛", "🪿",
-            "🐦‍🔥", "🦢", "🦩", "🕊️", "🐇", "🦝", "🦨", "🦡",
-            "🦫", "🦦", "🦥", "🐁", "🐀", "🐿️", "🦔", "🐾",
-            "🐉", "🐲"
+            "🫍", "🦈", "🐊", "🐅", "🐆", "🦓", "🦍", "🦧",
+            "🐘", "🦣", "🦛", "🦏", "🐪", "🐫", "🦒", "🦘",
+            "🐃", "🐂", "🐄", "🐎", "🐖", "🐏", "🐑", "🦙",
+            "🐐", "🦌", "🦬", "🐕", "🦮", "🐕‍🦺", "🐩", "🐈",
+            "🐈‍⬛", "🐓", "🐣", "🦃", "🦚", "🦜", "🪽", "🐦‍⬛",
+            "🪿", "🐦‍🔥", "🦢", "🦩", "🕊️", "🐇", "🦝", "🦨",
+            "🦡", "🦫", "🦦", "🦥", "🐁", "🐀", "🐿️", "🦔",
+            "🐾", "🐉", "🐲"
         },
         new String[]{
             "☕", "🫖", "🍵", "🧃", "🧉", "🥤", "🧋", "🍶",
@@ -811,17 +812,17 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             "🍊", "🍋", "🍋‍🟩", "🍌", "🍉", "🍇", "🍓", "🫐",
             "🍈", "🍒", "🍑", "🥭", "🍍", "🥥", "🥝", "🍅",
             "🫒", "🍆", "🥑", "🥦", "🥬", "🥒", "🌶️", "🫑",
-            "🌽", "🥕", "🧄", "🧅", "🥔", "🍠", "🍢", "🥐",
-            "🥯", "🍞", "🥖", "🫓", "🥨", "🧀", "🥚", "🍳",
-            "🧈", "🧂", "🥫", "🥞", "🧇", "🥓", "🥩", "🍗",
-            "🍖", "🌭", "🍔", "🍟", "🍕", "🥪", "🥙", "🧆",
-            "🌮", "🌯", "🫔", "🥗", "🥘", "🍲", "🫕", "🍝",
-            "🍜", "🍛", "🍚", "🍙", "🍘", "🍥", "🥮", "🍡",
-            "🍣", "🍤", "🍱", "🥟", "🥠", "🥡", "🍦", "🍧",
-            "🍨", "🍩", "🍪", "🎂", "🍰", "🧁", "🥧", "🍫",
-            "🍬", "🍭", "🍮", "🍿", "🥜", "🫘", "🌰", "🫚",
-            "🫛", "🍄‍🟫", "🥣", "🍴", "🥄", "🔪", "🫙", "🏺",
-            "🥢", "🍽️"
+            "🌽", "🥕", "🧄", "🧅", "🥔", "🫜", "🍠", "🍢",
+            "🥐", "🥯", "🍞", "🥖", "🫓", "🥨", "🧀", "🥚",
+            "🍳", "🧈", "🧂", "🥫", "🥞", "🧇", "🥓", "🥩",
+            "🍗", "🍖", "🌭", "🍔", "🍟", "🍕", "🥪", "🥙",
+            "🧆", "🌮", "🌯", "🫔", "🥗", "🥘", "🍲", "🫕",
+            "🍝", "🍜", "🍛", "🍚", "🍙", "🍘", "🍥", "🥮",
+            "🍡", "🍣", "🍤", "🍱", "🥟", "🥠", "🥡", "🍦",
+            "🍧", "🍨", "🍩", "🍪", "🎂", "🍰", "🧁", "🥧",
+            "🍫", "🍬", "🍭", "🍮", "🍿", "🥜", "🫘", "🌰",
+            "🫚", "🫛", "🍄‍🟫", "🥣", "🍴", "🥄", "🔪", "🫙",
+            "🏺", "🥢", "🍽️"
         },
         new String[]{
             "🚗", "🚕", "🚙", "🚌", "🚎", "🏎️", "🚓", "🚑",
@@ -839,43 +840,46 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             "📠", "☎️", "💻", "🖥️", "⌨️", "🖨️", "🖱️", "🖲️",
             "💽", "💾", "💿", "📀", "🧮", "🔋", "🪫", "🔌",
             "💡", "🔦", "🏮", "⌚", "⏰", "⏱️", "⏲️", "🕰️",
+            "🕛", "🕧", "🕐", "🕜", "🕑", "🕝", "🕒", "🕞",
+            "🕓", "🕟", "🕔", "🕠", "🕕", "🕡", "🕖", "🕢",
+            "🕗", "🕣", "🕘", "🕤", "🕙", "🕥", "🕚", "🕦",
             "⏳", "⌛", "📡", "📷", "📸", "📹", "📼", "🔍",
             "🔎", "🎥", "🎞️", "📽️", "🎬", "📺", "📻", "🎷",
-            "🎺", "🪗", "🎸", "🎹", "🎻", "🪕", "🥁", "🪘",
-            "🪇", "🪈", "🎙️", "🎚️", "🎛️", "🎧", "🎤", "🎮",
-            "🕹️", "🎰", "🎯", "🪀", "🪁", "🔫", "🎲", "🧩",
-            "🧸", "🪅", "🪩", "🪆", "♠️", "♥️", "♦️", "♣️",
-            "♟️", "🃏", "🀄", "🎴", "🎭", "🖼️", "🎨", "🧵",
-            "🪡", "🧶", "🪢", "⚽", "🏀", "🏈", "⚾", "🥎",
-            "🎾", "🥏", "🎳", "🏏", "🏑", "🏒", "🥍", "🏐",
-            "🏉", "🎱", "🔮", "🪄", "🏓", "🏸", "🥊", "🥋",
-            "🥅", "⛳", "⛸️", "🏹", "🛡️", "🪚", "🎣", "🤿",
-            "🎽", "🎿", "🛷", "🥌", "🔑", "🗝️", "🔒", "🔓",
-            "🔏", "🔐", "📌", "📍", "📎", "🖇️", "📏", "📐",
-            "✂️", "🗃️", "🗄️", "🗑️", "✏️", "✒️", "🖊️", "🖌️",
-            "🖍️", "🖋️", "📝", "💼", "📚", "📖", "📒", "📃",
-            "📜", "📄", "📰", "🗞️", "📑", "🔖", "🏷️", "🪙",
-            "📓", "📔", "📕", "📗", "📘", "📙", "📂", "🗂️",
-            "📁", "📅", "📆", "🗒️", "🗓️", "📇", "📈", "📉",
-            "📊", "📋", "💰", "💵", "💴", "💶", "💷", "💸",
-            "💳", "🧾", "💹", "✉️", "📧", "📨", "📩", "📤",
-            "📥", "📦", "📫", "📪", "📬", "📭", "📮", "🗳️",
-            "🛠️", "🗡️", "⚔️", "🔧", "🪛", "🔩", "🔨", "🪓",
-            "⛏️", "⚒️", "⚙️", "🗜️", "⚖️", "🦯", "🔗", "⛓️‍💥",
-            "⛓️", "🪝", "🧰", "🧲", "🪜", "⚗️", "💣", "🪃",
-            "🧪", "🧫", "💊", "🩹", "🩼", "💉", "🩸", "🩺",
-            "🩻", "🧬", "🔬", "🔭", "🛒", "🚬", "⚰️", "🪦",
-            "⚱️", "🧿", "🪬", "🗿", "🪧", "🪪", "🛍️", "🎒",
-            "🩴", "👞", "👜", "👝", "👛", "👓", "🕶️", "🥽",
-            "🥼", "🦺", "👔", "👕", "👖", "🧣", "🧤", "🧥",
-            "🧦", "👗", "👘", "🥻", "🩱", "🩲", "🩳", "👙",
-            "👚", "🪭", "👟", "🥾", "🥿", "👠", "👡", "🩰",
-            "👢", "🪮", "🧢", "🪖", "⛑️", "💄", "👒", "🎩",
-            "🎓", "💍", "🔇", "🔈", "🔉", "🔊", "📢", "📣",
-            "📯", "🔕", "🎼", "🌂", "🧹", "🧺", "🧻", "🪣",
-            "🛏️", "🛋️", "🚪", "🛗", "🪞", "🪟", "🪑", "🚽",
-            "🪠", "🚿", "🛁", "🪤", "🪒", "🧴", "🧷", "🧼",
-            "🫧", "🪥", "🧽", "🧯"
+            "🎺", "🪊", "🪗", "🎸", "🎹", "🎻", "🪉", "🪕",
+            "🥁", "🪘", "🪇", "🪈", "🎙️", "🎚️", "🎛️", "🎧",
+            "🎤", "🎮", "🕹️", "🎰", "🎯", "🪀", "🪁", "🔫",
+            "🎲", "🧩", "🧸", "🪅", "🪩", "🪆", "♠️", "♥️",
+            "♦️", "♣️", "♟️", "🃏", "🀄", "🎴", "🎭", "🖼️",
+            "🎨", "🧵", "🪡", "🧶", "🪢", "⚽", "🏀", "🏈",
+            "⚾", "🥎", "🎾", "🥏", "🎳", "🏏", "🏑", "🏒",
+            "🥍", "🏐", "🏉", "🎱", "🔮", "🪄", "🏓", "🏸",
+            "🥊", "🥋", "🥅", "⛳", "⛸️", "🏹", "🛡️", "🪚",
+            "🎣", "🤿", "🎽", "🎿", "🛷", "🥌", "🔑", "🗝️",
+            "🔒", "🔓", "🔏", "🔐", "📌", "📍", "📎", "🖇️",
+            "📏", "📐", "✂️", "🗃️", "🗄️", "🗑️", "✏️", "✒️",
+            "🖊️", "🖌️", "🖍️", "🖋️", "📝", "💼", "📚", "📖",
+            "📒", "📃", "📜", "📄", "📰", "🗞️", "📑", "🔖",
+            "🏷️", "🪙", "🪎", "📓", "📔", "📕", "📗", "📘",
+            "📙", "📂", "🗂️", "📁", "📅", "📆", "🗒️", "🗓️",
+            "📇", "📈", "📉", "📊", "📋", "💰", "💵", "💴",
+            "💶", "💷", "💸", "💳", "🧾", "💹", "✉️", "📧",
+            "📨", "📩", "📤", "📥", "📦", "📫", "📪", "📬",
+            "📭", "📮", "🗳️", "🛠️", "🗡️", "⚔️", "🔧", "🪛",
+            "🔩", "🔨", "🪓", "⛏️", "🪏", "⚒️", "⚙️", "🗜️",
+            "⚖️", "🦯", "🔗", "⛓️‍💥", "⛓️", "🪝", "🧰", "🧲",
+            "🪜", "⚗️", "💣", "🪃", "🧪", "🧫", "💊", "🩹",
+            "🩼", "💉", "🩸", "🩺", "🩻", "🧬", "🔬", "🔭",
+            "🛒", "🚬", "⚰️", "🪦", "⚱️", "🧿", "🪬", "🗿",
+            "🪧", "🪪", "🛍️", "🎒", "🩴", "👞", "👜", "👝",
+            "👛", "👓", "🕶️", "🥽", "🥼", "🦺", "👔", "👕",
+            "👖", "🧣", "🧤", "🧥", "🧦", "👗", "👘", "🥻",
+            "🩱", "🩲", "🩳", "👙", "👚", "🪭", "👟", "🥾",
+            "🥿", "👠", "👡", "🩰", "👢", "🪮", "🧢", "🪖",
+            "⛑️", "💄", "👒", "🎩", "🎓", "💍", "🔇", "🔈",
+            "🔉", "🔊", "📢", "📣", "📯", "🔕", "🎼", "🌂",
+            "🧹", "🧺", "🧻", "🪣", "🛏️", "🛋️", "🚪", "🛗",
+            "🪞", "🪟", "🪑", "🚽", "🪠", "🚿", "🛁", "🪤",
+            "🪒", "🧴", "🧷", "🧼", "🫧", "🪥", "🧽", "🧯"
         },
         new String[]{
             "✅", "❌", "❎", "➰", "➿", "〽️", "✳️", "✴️",
@@ -919,25 +923,25 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             "🇦🇬", "🇦🇮", "🇦🇱", "🇦🇴", "🇦🇶", "🇦🇸", "🇦🇼", "🇦🇽",
             "🇧🇦", "🇧🇧", "🇧🇫", "🇧🇬", "🇧🇮", "🇧🇯", "🇧🇱", "🇧🇲",
             "🇧🇳", "🇧🇴", "🇧🇶", "🇧🇸", "🇧🇹", "🇧🇻", "🇧🇼", "🇧🇾",
-            "🇧🇿", "🇨🇨", "🇨🇩", "🇨🇫", "🇨🇬", "🇨🇰", "🇨🇵", "🇨🇷",
-            "🇨🇻", "🇨🇼", "🇨🇽", "🇨🇾", "🇩🇬", "🇩🇯", "🇩🇲", "🇩🇴",
-            "🇪🇦", "🇪🇨", "🇪🇪", "🇪🇭", "🇪🇷", "🇪🇺", "🇫🇯", "🇫🇰",
-            "🇫🇲", "🇫🇴", "🇬🇦", "🇬🇩", "🇬🇫", "🇬🇬", "🇬🇮", "🇬🇱",
-            "🇬🇲", "🇬🇳", "🇬🇵", "🇬🇶", "🇬🇸", "🇬🇹", "🇬🇺", "🇬🇼",
-            "🇬🇾", "🇭🇰", "🇭🇲", "🇭🇳", "🇭🇷", "🇭🇹", "🇮🇨", "🇮🇱",
-            "🇮🇲", "🇮🇴", "🇮🇸", "🇯🇪", "🇯🇲", "🇰🇬", "🇰🇭", "🇰🇮",
-            "🇰🇲", "🇰🇳", "🇰🇵", "🇰🇾", "🇱🇦", "🇱🇨", "🇱🇮", "🇱🇷",
-            "🇱🇸", "🇱🇹", "🇱🇺", "🇱🇻", "🇲🇨", "🇲🇩", "🇲🇪", "🇲🇫",
-            "🇲🇬", "🇲🇭", "🇲🇰", "🇲🇱", "🇲🇲", "🇲🇳", "🇲🇴", "🇲🇵",
-            "🇲🇶", "🇲🇸", "🇲🇹", "🇲🇺", "🇲🇻", "🇲🇼", "🇲🇿", "🇳🇦",
-            "🇳🇨", "🇳🇪", "🇳🇫", "🇳🇮", "🇳🇷", "🇳🇺", "🇵🇦", "🇵🇫",
-            "🇵🇬", "🇵🇲", "🇵🇳", "🇵🇷", "🇵🇼", "🇵🇾", "🇷🇪", "🇷🇸",
-            "🇷🇼", "🇸🇧", "🇸🇨", "🇸🇭", "🇸🇮", "🇸🇯", "🇸🇰", "🇸🇱",
-            "🇸🇲", "🇸🇷", "🇸🇸", "🇸🇹", "🇸🇻", "🇸🇽", "🇸🇿", "🇹🇦",
-            "🇹🇨", "🇹🇩", "🇹🇫", "🇹🇬", "🇹🇯", "🇹🇰", "🇹🇱", "🇹🇲",
-            "🇹🇴", "🇹🇹", "🇹🇻", "🇹🇼", "🇺🇲", "🇺🇾", "🇻🇦", "🇻🇨",
-            "🇻🇬", "🇻🇮", "🇻🇺", "🇼🇫", "🇼🇸", "🇽🇰", "🇾🇹", "🇿🇲",
-            "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "🏴󠁧󠁢󠁷󠁬󠁳󠁿"
+            "🇧🇿", "🇨🇨", "🇨🇩", "🇨🇫", "🇨🇬", "🇨🇰", "🇨🇵", "🇨🇶",
+            "🇨🇷", "🇨🇻", "🇨🇼", "🇨🇽", "🇨🇾", "🇩🇬", "🇩🇯", "🇩🇲",
+            "🇩🇴", "🇪🇦", "🇪🇨", "🇪🇪", "🇪🇭", "🇪🇷", "🇪🇺", "🇫🇯",
+            "🇫🇰", "🇫🇲", "🇫🇴", "🇬🇦", "🇬🇩", "🇬🇫", "🇬🇬", "🇬🇮",
+            "🇬🇱", "🇬🇲", "🇬🇳", "🇬🇵", "🇬🇶", "🇬🇸", "🇬🇹", "🇬🇺",
+            "🇬🇼", "🇬🇾", "🇭🇰", "🇭🇲", "🇭🇳", "🇭🇷", "🇭🇹", "🇮🇨",
+            "🇮🇱", "🇮🇲", "🇮🇴", "🇮🇸", "🇯🇪", "🇯🇲", "🇰🇬", "🇰🇭",
+            "🇰🇮", "🇰🇲", "🇰🇳", "🇰🇵", "🇰🇾", "🇱🇦", "🇱🇨", "🇱🇮",
+            "🇱🇷", "🇱🇸", "🇱🇹", "🇱🇺", "🇱🇻", "🇲🇨", "🇲🇩", "🇲🇪",
+            "🇲🇫", "🇲🇬", "🇲🇭", "🇲🇰", "🇲🇱", "🇲🇲", "🇲🇳", "🇲🇴",
+            "🇲🇵", "🇲🇶", "🇲🇸", "🇲🇹", "🇲🇺", "🇲🇻", "🇲🇼", "🇲🇿",
+            "🇳🇦", "🇳🇨", "🇳🇪", "🇳🇫", "🇳🇮", "🇳🇷", "🇳🇺", "🇵🇦",
+            "🇵🇫", "🇵🇬", "🇵🇲", "🇵🇳", "🇵🇷", "🇵🇼", "🇵🇾", "🇷🇪",
+            "🇷🇸", "🇷🇼", "🇸🇧", "🇸🇨", "🇸🇭", "🇸🇮", "🇸🇯", "🇸🇰",
+            "🇸🇱", "🇸🇲", "🇸🇷", "🇸🇸", "🇸🇹", "🇸🇻", "🇸🇽", "🇸🇿",
+            "🇹🇦", "🇹🇨", "🇹🇩", "🇹🇫", "🇹🇬", "🇹🇯", "🇹🇰", "🇹🇱",
+            "🇹🇲", "🇹🇴", "🇹🇹", "🇹🇻", "🇹🇼", "🇺🇲", "🇺🇾", "🇻🇦",
+            "🇻🇨", "🇻🇬", "🇻🇮", "🇻🇺", "🇼🇫", "🇼🇸", "🇽🇰", "🇾🇹",
+            "🇿🇲", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "🏴󠁧󠁢󠁷󠁬󠁳󠁿"
         }
     };
 
@@ -7436,11 +7440,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         markPaint.setColor(subC());
         final android.graphics.Path markPath = new android.graphics.Path();
         for (final String em : emojis) {
-            final boolean toned = !recent && supportsSkinTone(em) && EmojiGlyphs.canDraw(withSkinTone(em, SKIN_MEDIUM));
+            final boolean toned = !recent && hasVariants(em);
             TextView tv = !toned ? new TextView(this) : new TextView(this) {
                 @Override protected void onDraw(android.graphics.Canvas canvas) {
                     super.onDraw(canvas);
-                    // Tiny corner triangle: this emoji has skin tones (long-press).
+                    // Tiny corner triangle: this emoji has skin tones or man and woman versions (long-press).
                     float s = dp(6), r = getWidth() - dp(5), b = getHeight() - dp(5);
                     markPath.reset();
                     markPath.moveTo(r, b - s);
@@ -7476,7 +7480,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                 });
             } else if (toned) {
                 tv.setOnLongClickListener(v -> {
-                    showSkinTonePopup(tv, em);
+                    showVariantPopup(tv, em);
                     return true;
                 });
             }
@@ -7484,7 +7488,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         }
     }
 
-    // ---- Skin tones: long-press an emoji that has tones to pick medium (wheat) or dark.
+    // ---- Long-press an emoji to pick light, medium (wheat) or dark skin, and its woman or man version.
     private static final int[][] SKIN_BASES = {
         {0x261D,0x261D},{0x26F9,0x26F9},{0x270A,0x270D},{0x1F385,0x1F385},{0x1F3C2,0x1F3C4},
         {0x1F3C7,0x1F3C7},{0x1F3CA,0x1F3CC},{0x1F442,0x1F443},{0x1F446,0x1F450},{0x1F466,0x1F469},
@@ -7495,8 +7499,58 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         {0x1F930,0x1F939},{0x1F93C,0x1F93E},{0x1F977,0x1F977},{0x1F9B5,0x1F9B6},{0x1F9B8,0x1F9B9},
         {0x1F9BB,0x1F9BB},{0x1F9CD,0x1F9CF},{0x1F9D1,0x1F9DD},{0x1FAC3,0x1FAC5},{0x1FAF0,0x1FAF8}
     };
+    private static final int SKIN_LIGHT = 0x1F3FB;
     private static final int SKIN_MEDIUM = 0x1F3FD; // wheat
     private static final int SKIN_DARK = 0x1F3FF;
+    private static final int[] SKIN_TONES = {SKIN_LIGHT, SKIN_MEDIUM, SKIN_DARK};
+
+    /** People and sports that become a woman or a man with the ♀ or ♂ sign after them. */
+    private static final int[][] GENDER_BASES = {
+        {0x26F9,0x26F9},{0x1F3C3,0x1F3C4},{0x1F3CA,0x1F3CC},{0x1F46E,0x1F471},{0x1F473,0x1F473},
+        {0x1F477,0x1F477},{0x1F481,0x1F482},{0x1F486,0x1F487},{0x1F575,0x1F575},{0x1F645,0x1F647},
+        {0x1F64B,0x1F64B},{0x1F64D,0x1F64E},{0x1F6A3,0x1F6A3},{0x1F6B4,0x1F6B6},{0x1F926,0x1F926},
+        {0x1F935,0x1F935},{0x1F937,0x1F939},{0x1F93C,0x1F93E},{0x1F9B8,0x1F9B9},{0x1F9CD,0x1F9CF},
+        {0x1F9D4,0x1F9D4},{0x1F9D6,0x1F9DF}
+    };
+
+    /** The woman or man version, or null where there is none. Jobs and hair styles swap the
+     *  person for a woman or a man; the rest take the sign. */
+    static String genderVersion(String em, boolean woman) {
+        int first = em.codePointAt(0);
+        if (first == 0x1F9D1) {
+            if (em.length() < 4 || em.charAt(2) != 0x200D) return null;
+            int with = em.codePointAt(3);
+            // Holding hands, the festive person and the ballet dancer come only as a person.
+            if (with == 0x1F91D || with == 0x1F384 || with == 0x1FA70) return null;
+            return (woman ? "\uD83D\uDC69" : "\uD83D\uDC68") + em.substring(2);
+        }
+        for (int[] r : GENDER_BASES) {
+            if (first >= r[0] && first <= r[1]) return em + (woman ? "\u200D\u2640\uFE0F" : "\u200D\u2642\uFE0F");
+        }
+        return null;
+    }
+
+    private static boolean hasVariants(String em) {
+        if (supportsSkinTone(em) && EmojiGlyphs.canDraw(withSkinTone(em, SKIN_MEDIUM))) return true;
+        String woman = genderVersion(em, true);
+        return woman != null && EmojiGlyphs.canDraw(woman);
+    }
+
+    /** What the long-press window offers: a row for the emoji, then its woman and man versions,
+     *  each with the skin tones this phone can draw. */
+    static List<List<String>> variantRows(String em) {
+        List<List<String>> rows = new ArrayList<>();
+        for (String base : new String[]{em, genderVersion(em, true), genderVersion(em, false)}) {
+            if (base == null || !EmojiGlyphs.canDraw(base)) continue;
+            List<String> row = new ArrayList<>();
+            row.add(base);
+            for (int tone : SKIN_TONES) {
+                if (supportsSkinTone(base) && EmojiGlyphs.canDraw(withSkinTone(base, tone))) row.add(withSkinTone(base, tone));
+            }
+            rows.add(row);
+        }
+        return rows;
+    }
 
     private static boolean isSkinBase(int cp) {
         for (int[] r : SKIN_BASES) if (cp >= r[0] && cp <= r[1]) return true;
@@ -7531,44 +7585,56 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         return sb.toString();
     }
 
-    private void showSkinTonePopup(final View anchor, final String em) {
+    /** The skin tone in an emoji, 0 for the yellow one. */
+    private static int skinToneOf(String em) {
+        for (int tone : SKIN_TONES) {
+            if (em.contains(new String(Character.toChars(tone)))) return tone;
+        }
+        return 0;
+    }
+
+    private void showVariantPopup(final View anchor, final String em) {
         try {
             final android.widget.PopupWindow[] pw = new android.widget.PopupWindow[1];
             LinearLayout box = new LinearLayout(this);
-            box.setOrientation(LinearLayout.HORIZONTAL);
+            box.setOrientation(LinearLayout.VERTICAL);
             box.setPadding(dp(6), dp(4), dp(6), dp(4));
             box.setBackground(roundedBg(keyboardView != null && keyboardView.isGradientTheme() ? popupC() : pressedC(), 16));
-            String[] options = {em, withSkinTone(em, SKIN_MEDIUM), withSkinTone(em, SKIN_DARK)};
-            final int[] tones = {0, SKIN_MEDIUM, SKIN_DARK};
-            for (int oi = 0; oi < options.length; oi++) {
-                final String opt = options[oi];
-                final int optTone = tones[oi];
-                TextView t = new TextView(this);
-                t.setText(opt);
-                t.setGravity(Gravity.CENTER);
-                t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f);
-                t.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
-                t.setOnClickListener(v -> {
-                    InputConnection ic = getCurrentInputConnection();
-                    if (ic != null) {
-                        finishBanglaComposing();
-                        ic.commitText(opt, 1);
-                    }
-                    soundController.playKeyClick();
-                    keyboardPrefs.recordUsedEmoji(opt);
-                    keyboardPrefs.setEmojiSkinTone(optTone);
-                    if (pw[0] != null) pw[0].dismiss();
-                });
-                box.addView(t);
+            final List<List<String>> rows = variantRows(em);
+            int columns = 1;
+            for (final List<String> options : rows) {
+                columns = Math.max(columns, options.size());
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                box.addView(row);
+                for (final String opt : options) {
+                    TextView t = new TextView(this);
+                    t.setText(opt);
+                    t.setGravity(Gravity.CENTER);
+                    t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f);
+                    t.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(48)));
+                    t.setOnClickListener(v -> {
+                        InputConnection ic = getCurrentInputConnection();
+                        if (ic != null) {
+                            finishBanglaComposing();
+                            ic.commitText(opt, 1);
+                        }
+                        soundController.playKeyClick();
+                        keyboardPrefs.recordUsedEmoji(opt);
+                        if (options.size() > 1) keyboardPrefs.setEmojiSkinTone(skinToneOf(opt));
+                        if (pw[0] != null) pw[0].dismiss();
+                    });
+                    row.addView(t);
+                }
             }
-            int w = dp(48) * 3 + dp(12), h = dp(56);
+            int w = dp(48) * columns + dp(12), h = dp(48) * rows.size() + dp(8);
             pw[0] = new android.widget.PopupWindow(box, w, h, false);
             pw[0].setOutsideTouchable(true);
             pw[0].setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
             pw[0].setElevation(dp(8));
             pw[0].showAsDropDown(anchor, (anchor.getWidth() - w) / 2, -(anchor.getHeight() + h));
         } catch (Exception e) {
-            AppLogger.log("BlackBerryImeService", "showSkinTonePopup()", e);
+            AppLogger.log("BlackBerryImeService", "showVariantPopup()", e);
         }
     }
 

@@ -52,6 +52,7 @@
 😮‍💨	uso unaopumua|binja|farijika|kite|kuchoka|kukamata|kupuliza|moshi|nong’ona|puliza|pumua|shusha pumzi|tabasamu
 🤥	uso unaodanganya|kudanganya|pinocchio|uwongo
 🫨	uso unaotikisika|Tabasamu na Hisia|ajabu|butwaa|hofu|jamani!|kutikisika|mshituko|mtetemeko|shangaza|shindo|tetema|tetemeka|tetemeko la ardhi|uso|uuwii|wow
+🫪	uso ulioumbuka|babaika|kiwewe|mshangao|staajabu|vimbiwa|wasiwasi
 🙂‍↔️	kutikisa kichwa kimlalo|hapana, tikisa
 🙂‍↕️	kutikisa kichwa juu chini|kuitika, ndiyo
 😤	uso wenye mvuke unaotoka puani|hakuna furaha|hasira|hisia|kuzira|shinda|ushindi|uso
@@ -91,6 +92,7 @@
 😴	uso unaoonyesha usingizi|kusinzia|lala|usiku|usingizi|uso
 🤤	kutema mate|uso
 😪	uso unaosinzia|usingizi|uso
+🫩	uso wenye macho yaliyovimba|kuchoka|uchovu|usingizi
 😵	uso unaoonyesha kuwa na kizunguzungu|kizunguzungu|kuchoka|uso
 😵‍💫	uso wenye macho yanayozunguka|duwaa|hiponozi|kilevilevi|kodoa|kuchanganyikiwa|kusinzia|kuzunguka|omg|tabasamu|tatizo|whoa
 🤐	uso uliofungwa mdomo kwa zipu|funga mdomo|kimya|mdomo|nyamaza|siri|uso|zipu
@@ -218,8 +220,10 @@
 💯	pointi mia moja|100|alama|hakika|kamili|mia moja
 💢	alama ya hasira|ghadhabu|hasira|kasirika|kibonzo
 💥	mgongano|bomu|kibonzo|lipua|mlio
+🫯	wingu la vita|fujo|kutofautiana|mapigano|miereka|mjadala|vita|vurugu
 💫	kizunguzungu|kibonzo|nyota
 💦	matone ya jasho|jasho|kibonzo|kuchoka|maji|matone
+🫟	mtawanyiko|chafua|holi|mwaga|rangi|tawanya
 💨	kuharakisha|dashi|kibonzo|kukimbia
 🕳️	shimo
 💬	kitufe cha usemi|ishara|kibonzo|mazungumzo|povu|puto|usemi
@@ -278,6 +282,7 @@
 👥	vivuli vya vichwa na mabega ya watu|kivuli|marafiki|rafiki|sanamu ya kichwa na mabega ya mtu|sanamu za kichwa na mabega ya mtu katika kivuli
 🫂	watu wanaokumbatiana|asante|hujambo|kumbatia|kwaheri|mapenzi|pambaja|urafiki
 👣	nyayo|alama|mavazi|miguu tupu|mwili|tembea
+🫆	alama ya kidole|mahakama|usalama|utambulisho
 🧔	mtu mwenye ndevu|mtu|mtu: ndevu|mwanamume mwenye ndevu|ndevu|ndevu za mwanamumu
 👳	mwanaume aliyefunga kilemba|kilemba|mwanamume|mwanamume aliyefunga kkilemba
 👲	mwanamume aliyevaa kofia ya kichina|gua pi mao|kofia|mwanamume
@@ -308,6 +313,7 @@
 🧞	jini|pepo jini
 🧟	dubwana|mazimwi|zimwi
 🧌	jitu|hekaya|mtu|njozi|zimwi
+🫈	mnyama mwenye manyoya|dubwana|jitu|mwitu|mzuka|pepo
 💆	kukanda uso|kukanda|kusinga|mahali panapotoa huduma zinazohusiana na mitindo|saluni ya kike
 💇	kukata nywele|kinyozi|ukumbi|urembo
 🚶	mtu anayetembea|kutembea|kutembea umbali mrefu|matembezi|natoka|tembea
@@ -319,6 +325,7 @@
 🏃	mkimbiaji|kukimbia|marathoni|mbio za masafa marefu
 💃	mwanamke anayecheza|cheza|densi|furahia|mwanamke anayecheza dansi|ngoma
 🕺	kusakata rumba|kucheza|sakata|sakati rumba
+🧑‍🩰	mcheza bale|bale|mchezaji
 🕴️	mwanaume aliyevaa suti anayeelea hewani|biashara|mwanamume|suti
 👯	watu wanaosherehekea|mapacha|mcheza dansi|msichana|mwanamke|sikio|sungura|wacheza dansi|washereheshaji|wasichana washereheshaji
 🧖	mtu katika bafu la mvuke|chumba cha mvuke|kujifukiza|sauna
@@ -475,6 +482,7 @@
 🌱	mche|mmea|mmea mchanga
 🌲	mmea wenye majani mwaka mzima|mmea|mti|mti wa krismasi
 🌳	mti unaopukutika majani yake|kupuputika|mmea|mti|puputika majani
+🪾	mti bila majani|baridi|kavu|kiangazi
 🪴	mmea ndani ya mkebe|bila faida|chungu|kutunza|mea|mmea|mtungi|nyumba|pambo|uchoshi
 🌸	ua la mcheri|chanua|cheri|mmea|ua|uzuri
 💮	ua jeupe|ua
@@ -503,6 +511,7 @@
 🏔️	mlima wenye theluji|baridi|mlima|theluji
 ⛰️	mlima
 🌋	volkano|hali ya hewa|kulipuka|mlima
+🛘	maporomoko ya ardhi|hatari|janga|maporomoko|miamba|mlima|tetemeko la ardhi|tope
 🗻	mlima fuji|fuji|mazingira ya asili|mlima
 🏕️	kupiga kambi|hema|tenti
 🏖️	ufuo na mwavuli|mwavuli|ufuo
@@ -578,6 +587,7 @@
 🦭	sili|bahari|mnyama|sili mkubwa
 🐳	nyangumi anayerusha maji|kurusha|nyangumi|uso
 🐋	nyangumi|bahari
+🫍	chengo|bahari|majini|nyangumi
 🦈	papa|pweza|samaki
 🐊	mamba|mnyama
 🐅	chui mkubwa mwenye milia|chui mwenye milia|mnyama|taiga
@@ -689,6 +699,7 @@
 🧄	kitunguu saumu|ladha
 🧅	kitunguu|kiungo|ladha
 🥔	viazi|chakula|kiazi|mboga
+🫜	mzizi mboga|kiazisukari|mboga|mzizi|shamba|tanipu
 🍠	kiazi kitamu kilichochomwa|kiazi|kuchoma|tamu
 🍢	odeni|chakula cha majini|kebabu|kibaniko|kijiti
 🥐	mahamri|chakula|maandazi|mkate|vitumbua
@@ -885,6 +896,30 @@
 ⏱️	saa ya michezo|saa
 ⏲️	saa ya kupima muda|kipima muda|saa
 🕰️	saa ya mezani|majira|mda|saa|wakati
+🕛	saa sita|00|12|12:00|saa|sita
+🕧	saa sita na nusu|12|12:30|30|nusu|saa|sita
+🕐	saa saba|00|1|1:00|saa|saba
+🕜	saa saba na nusu|1|1:30|30|moja|muda|nusu|saa|saba
+🕑	saa nane|00|2|2:00|nane|saa
+🕝	saa nane na nusu|2|2:30|30|mbili|nane|nusu|saa
+🕒	saa tisa|00|3|3:00|saa|tisa
+🕞	saa tisa na nusu|3|30|3:30|nusu|saa|tisa
+🕓	saa kumi|00|4|4:00|kumi|saa
+🕟	saa kumi na nusu|30|4|4:30|kumi|nusu|saa
+🕔	saa kumi na moja|00|5|5:00|kumi na moja|saa
+🕠	saa kumi na moja na nusu|30|5|5:30|kumi na moja|nusu|saa
+🕕	saa kumi na mbili|00|6|6:00|kumi na mbili|saa
+🕡	sa kumi na mbili na nusu|30|6|6:30|kumi na mbili|nusu|saa|saa kumi na mbili na nusu
+🕖	saa moja|00|7|7:00|moja|saa
+🕢	saa moja na nusu|30|7|7:30|moja|nusu|saa
+🕗	saa mbili|00|8|8:00|mbili|saa
+🕣	saa mbili na nusu|30|8|8:30|mbili|nusu|saa
+🕘	saa tatu|00|9|9:00|muda|saa|saa tisa|tatu
+🕤	saa tatu na nusu|30|9|9:30|nusu|saa|tatu
+🕙	saa nne|00|10|10:00|nne|saa
+🕥	saa nne na nusu|10|10:30|30|nne|nusu|saa
+🕚	saa tano|00|11|11:00|saa|tano
+🕦	saa tano na nusu|11|11:30|30|nusu|saa|tano
 ⏳	shisha inayotiririsha mchanga|kipima muda|mchanga|shisha
 ⌛	shisha|kipima muda|mchanga
 📡	antena ya setilaiti|antena|dishi|setilaiti|ungo
@@ -902,10 +937,12 @@
 📻	redio|video
 🎷	saksafoni|ala|muziki|zeze
 🎺	tarumbeta|ala|muziki
+🪊	tromboni|ala|braso|huzuni|jazz|muziki|sukuma
 🪗	kodiani|ala|harimuni|konsertina|muziki
 🎸	gita|ala|muziki
 🎹	kinanda|ala|muziki|piano
 🎻	fidla|ala|muziki
+🪉	kinubi|ala|alama ya mapenzi|mapenzi|muziki|okestra
 🪕	gambusi|muziki|nyuzi|zeze
 🥁	ngoma|muziki|piga ngoma
 🪘	ngoma refu|ala|mapigo|mdundo|ngoma
@@ -1013,6 +1050,7 @@
 🔖	alamisho|weka alama
 🏷️	lebo
 🪙	sarafu|chuma|dhahabu|hazina|hela|pesa|shaba|shilingi
+🪎	kasha|dhahabu|fedha|mali|mapambo|pesa|thamani|utajiri|vito|zawadi
 📓	daftari
 📔	daftari lenye jalada lililopambwa|daftari|elimu|jalada|kitabu|kuandika|lililopambwa|shule
 📕	kitabu kilichofungwa|kitabu|kufungwa
@@ -1062,6 +1100,7 @@
 🔨	nyundo|zana
 🪓	shoka|kishoka|kukata|kukatika|kuni|pasua
 ⛏️	sululu|kuchimba mgodi|nyundo|zana
+🪏	sepetu|beleshi|chimba|chota|koleo|shimo
 ⚒️	nyundo na sululu|nyundo|sululu|zana
 ⚙️	gia|zana
 🗜️	kubana|jiliwa ya seremala|zana
@@ -1512,6 +1551,7 @@
 🇨🇬	bendera: kongo - brazzaville|bendera
 🇨🇰	bendera: visiwa vya cook|bendera
 🇨🇵	bendera: kisiwa cha clipperton|bendera
+🇨🇶	bendera: sark|bendera
 🇨🇷	bendera: kostarika|bendera
 🇨🇻	bendera: cape verde|bendera
 🇨🇼	bendera: curacao|bendera

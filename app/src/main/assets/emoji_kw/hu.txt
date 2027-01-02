@@ -52,6 +52,7 @@
 😮‍💨	levegőt kifújó arc|arc|fáradt|füst|fütty|kifúj|kilégzés|kimerült|megkönnyebbülés|sóhaj|sóhajtás|suttogás|zihálás
 🤥	hazudó arc|arc|hazudik|hazudó|hazudó fej|hazudós|hazug|hosszú orr|orr|pinokkió|Pinokkió|szmájli
 🫨	rázkódó arc|arc|földrengés|meglepődés|rázkódó|rezeg
+🫪	eltorzult arc|aggodalmas|felpuffadt|lesokkolt|meglepődött|pánikoló|sebezhető
 🙂‍↔️	vízszintes fejrázás|fej|fejcsóválás|fejrázás|nem|vízszintes
 🙂‍↕️	függőleges fejrázás|bólintás|fej|függőleges|igen
 😤	orrából gőzt fújtató arc|arc|dühös|gőz|győzelem|mérges|siker|szmájli
@@ -91,6 +92,7 @@
 😴	alvó arc|álmos|alszik|alvás|arc|fáradt|jó éjszakát|jó éjt|lefekvés|lefekvés ideje|szmájli|szundi|zzz
 🤤	nyáladzó fej|arc|fej|folyik a nyála|nyál|nyáladzó|szmájli
 😪	álmos arc|álmos|arc|ásít|fáradt|sír|szmájli|szomorú
+🫩	arc táskás szemekkel|arc|elnyűtt|fáradt|kifáradt|kimerült|késő|szemek|táskás|unatkozik|álmos
 😵	szédülő arc|arc|beteg|fáradt|szédülés|szmájli
 😵‍💫	spirálszemű arc|arc|baj|hipnotizált|húha|omg|spirál|spirálszemű|szédül|szédülő|zavar|zavarodott
 🤐	arc összecipzározott szájjal|arc|cipzár|nem mond el|száj|szmájli|titok
@@ -218,8 +220,10 @@
 💯	száz pont|100|a+|aha|egyértelműen|egyetértés|hűséges|IGAZ|igazság|megtartás|mindenképpen|mutatás|remek|száz|találat|teljes|tökéletes
 💢	a düh szimbóluma|dühös|képregény|mérges
 💥	ütközés|bumm|csattanás|képregény|robbanás
+🫯	verekedésfelhő|birkózás|csetepaté|dulakodás|egyet nem értés|verekedés|vita
 💫	szédülés|csillag|csillagokat lát|fényes|hullócsillag|képregény
 💦	izzadságcseppek|csepp|cseppek|csobbanás|edzés|fröccsenés|izzadság|képregény|víz
+🫟	fröccsenés|csepp|festék|folt|folyadék|kiömlik|rendetlenség|tinta
 💨	rohanás|elillan|ereget|ereszt|felhő|füst|futás|gyors|képregény|puki|pukizik|púzik|szellent
 🕳️	lyuk
 💬	szövegbuborék|beszéd|buborék|gépel|képregény|párbeszéd|sms|üzenet
@@ -278,6 +282,7 @@
 👥	két ember sziluettje melltől felfelé|ember|emberek|mellszobor|sziluett
 🫂	egymást ölelő emberek|barátság|helló|köszönet|ölel|ölelés|ölelkezés|ölelkező emberek|szerelem|üdv|viszlát
 👣	lábnyomok|lábnyom|mezítláb|nyom|nyomok|úton
+🫆	ujjlenyomat|biztonság|bűncselekmény|lenyomat|nyom|nyomozó|nyomravezető jel|rejtély|személyazonosság|törvényszék
 🧔	szakállas ember|szakáll|szakállas
 👳	turbános ember|ember|turbán
 👲	kínai sapkás ember|ember|sapka
@@ -308,6 +313,7 @@
 🧞	dzsinn|Dzsini|kívánság|lámpa|lámpás|lámpás szelleme|mese|olajlámpás|szellem|varázslámpás
 🧟	zombi|csontváz|élőhalott|élőholt|félelmetes|horror|ijesztő|sétáló halott
 🧌	troll|képzelet|szörny|tündérmese
+🫈	szőrös lény|erdő|jeti|nagyláb|sasquatch|vadember|óriás
 💆	arcmasszázs|arc|fejfájás|feszültség|kozmetika|masszázs|masszíroz|relaxáció|relaxál|szalon|szépségszalon
 💇	hajvágás|fodrász|fodrászat|haj|hajnyírás|nő fodrásznál|szépségápolás
 🚶	gyalogos|férfi|gyaloglás|séta|sétáló|túra
@@ -319,6 +325,7 @@
 🏃	futó|fut|futás|gyors|maraton|siet|sport
 💃	táncoló nő|nő|salsa|tánc|táncol|táncoló|táncos|táncosnő|tangó
 🕺	táncoló férfi|férfi|flamenco|salsa|tánc|táncol|táncos|tangó
+🧑‍🩰	balett-táncos|balett|táncos
 🕴️	öltönyös, lebegő ember|lebegő ember|öltöny|öltönyös|üzletember
 👯	bulizó emberek|buli|lányok|nő|nyuszi|nyuszifül|parti
 🧖	ember a gőzfürdőben|gőz|gőzfürdő|gőzszoba|nő szaunázik|szauna|szaunázás|szaunázik
@@ -475,6 +482,7 @@
 🌱	palánta|hajtás|kihajt|növény
 🌲	örökzöld|fa|fenyő|fenyőfa|karácsonyfa|növény
 🌳	lombhullató fa|erdő|fa|lombhullató|növény|zöld
+🪾	levél nélküli fa|csupasz|fa|faanyag|halott|kiszáradt|levél nélküli|terméketlen|tél|törzs|ágak
 🪴	cserepes növény|cserepes virág|gondozás|hasztalan|növény|szoba|szobanövény|unalmas
 🌸	cseresznyevirág|cseresznye|növény|virág
 💮	fehér virág|növény|virág
@@ -503,6 +511,7 @@
 🏔️	hegy hótakaróval|hegy|hideg|hó
 ⛰️	hegy|hegység
 🌋	vulkán|katasztrófa|kitörés|természet|tűzhányó|vulkánkitörés
+🛘	földcsuszamlás|földrengés|hegy|katasztrófa|lavina|sziklák|sárlavina|veszély
 🗻	Fudzsi-hegy|fudzsi|Fudzsi|hegy
 🏕️	sátorozás|kemping|kempingezés|sátor
 🏖️	strand napernyővel|homok|napernyő|strand|tengerpart
@@ -578,6 +587,7 @@
 🦭	fóka|állat|oroszlánfóka|tenger
 🐳	fröcskölő bálna|állat|bálna|fej|fröcskölés
 🐋	bálna|állat|óceán|tengerpart
+🫍	kardszárnyú delfin|bálna|tengeri állat|óceán
 🦈	cápa|állat|hal
 🐊	krokodil|állat
 🐅	tigris|állat|nagymacska|ragadozó
@@ -689,6 +699,7 @@
 🧄	fokhagyma|ízesítés
 🧅	hagyma|ízesítés|vöröshagyma
 🥔	krumpli|burgonya|étel|zöldség
+🫜	gyökérzöldség|cékla|fehérrépa|gyökér|kert|retek|saláta|vegetáriánus|zöldség|étel
 🍠	sült édesburgonya|burgonya|édesburgonya|étel|krumpli
 🍢	oden|étel|grillezés|japán kebab|nyárs|saslik
 🥐	croissant|étel|francia|kifli|péksütemény|péksüti|reggeli
@@ -885,6 +896,30 @@
 ⏱️	stopperóra|óra|stopper
 ⏲️	visszaszámláló óra|időzítő|óra|visszaszámlálás
 🕰️	régies óra|óra
+🕛	tizenkét óra|00|12|12:00|dél|egész óra|tizenkettő|éjfél|óra
+🕧	fél egy|12|12:30|30|harminc|idő|tizenkettő|óra
+🕐	egy óra|00|1|1:00|egy|egész óra|idő|óra
+🕜	fél kettő|1|1:30|30|egy|harminc|idő|óra
+🕑	két óra|00|2|2:00|egész óra|idő|kettő|óra
+🕝	fél három|2|2:30|30|harminc|idő|kettő|óra
+🕒	három óra|00|3|3:00|egész óra|három|idő|óra
+🕞	fél négy|3|30|3:30|harminc|három|idő|óra
+🕓	négy óra|00|4|4:00|egész óra|idő|négy|óra
+🕟	fél öt|30|4|4:30|harminc|idő|négy|óra
+🕔	öt óra|00|5|5:00|egész óra|idő|óra|öt
+🕠	fél hat|30|5|5:30|harminc|idő|óra|öt
+🕕	hat óra|00|6|6:00|egész óra|hat|idő|óra
+🕡	fél hét|30|6|6:30|harminc|hat|idő|óra
+🕖	hét óra|00|7|7:00|egész óra|hét|óra
+🕢	fél nyolc|30|7|7:30|harminc|hét|idő|óra
+🕗	nyolc óra|00|8|8:00|egész óra|idő|nyolc|óra
+🕣	fél kilenc|30|8|8:30|harminc|idő|nyolc|óra
+🕘	kilenc óra|00|9|9:00|egész óra|kilenc|óra
+🕤	fél tíz|30|9|9:30|harminc|idő|kilenc|óra
+🕙	tíz óra|00|10|10:00|egész óra|idő|tíz|óra
+🕥	fél tizenegy|10|10:30|30|harminc|idő|tíz|óra
+🕚	tizenegy óra|00|11|11:00|egész óra|tizenegy|óra
+🕦	fél tizenkettő|11|11:30|30|harminc|idő|tizenegy|óra
 ⏳	nem lejárt homokóra|homok|homokóra|homokóra csordogáló homokkal|idő|lejár|letelik|telik|várakozás
 ⌛	lejárt homokóra|homok|homokóra|idő|letelt|óra
 📡	parabolaantenna|antenna|műhold|parabola antenna|tányér
@@ -902,10 +937,12 @@
 📻	rádió|rádiókészülék
 🎷	szaxofon|hangszer|szaxi|zene
 🎺	trombita|hangszer|zene
+🪊	harsona|hangszer|jazz|rézfúvós|szomorú|zene
 🪗	harmonika|hangszer|tangóharmonika|zene
 🎸	gitár|elektromos gitár|hangszer|zene
 🎹	zenei billentyűzet|billentyűzet|hangszer|szintetizátor|zene|zongora
 🎻	hegedű|hangszer|zene
+🪉	hárfa|hangszer|szerelem|zene|zenekar|ámor
 🪕	bendzsó|húros|zene
 🥁	dob|dobol|dobverő|hangszer|zene
 🪘	hosszú dob|dob|hangszer|konga|ritmus|ütem
@@ -1013,6 +1050,7 @@
 🔖	könyvjelző
 🏷️	címke|árcédula|cédula
 🪙	érme|arany|dollár|euró|ezüst|fém|kincs|pénz
+🪎	kincsesláda|arany|drágakő|ezüst|gazdagság|jutalom|pénz|zsákmány|ékszerek|érték
 📓	jegyzetfüzet|füzet|jegyzetek
 📔	jegyzetfüzet díszkötésben|borító|díszes|díszkötés|egyetem|füzet|iskola|jegyzet|jegyzetfüzet|könyv|oktatás|olvas|olvasás|tanul|tanulás
 📕	becsukott könyv|csukott|egyetem|iskola|könyv|oktatás|olvas|olvasás|piros könyv|tanul|tanulás|tudás
@@ -1062,6 +1100,7 @@
 🔨	kalapács|javít|szerel|szerszám
 🪓	balta|fa|favágás|fejsze|szekerce|vágás
 ⛏️	csákány|bányász|bányászat|szerszám
+🪏	ásó|elás|hó|kert|lapát|lyuk|ás|ültet
 ⚒️	kalapács és csákány|csákány|kalapács|szerszám
 ⚙️	fogaskerék|beállítások|szerszám
 🗜️	satu|szerszám
@@ -1512,6 +1551,7 @@
 🇨🇬	zászló: Kongó – Brazzaville|zászló
 🇨🇰	zászló: Cook-szigetek|zászló
 🇨🇵	zászló: Clipperton-sziget|zászló
+🇨🇶	zászló: sark|zászló
 🇨🇷	zászló: Costa Rica|zászló
 🇨🇻	zászló: Zöld-foki Köztársaság|zászló
 🇨🇼	zászló: Curaçao|zászló

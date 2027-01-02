@@ -52,6 +52,7 @@
 😮‍💨	cara exhalando|alivio|bocanada|exhalar|jadear|resoplido|silbar
 🤥	cara de mentiroso|cara|mentiroso|nariz|pinocho
 🫨	cara temblorosa|shock|temblar|terremoto|vibrar
+🫪	cara deformada|ansiedad|conmocionado|hinchado|pánico|sorprendido|vulnerable
 🙂‍↔️	cabeza negando|cabeza moviéndose horizontalmente|negar|no
 🙂‍↕️	cabeza asintiendo|asentir|cabeza moviéndose verticalmente|sí
 😤	cara resoplando|cabreo|cara|enfado
@@ -91,6 +92,7 @@
 😴	cara durmiendo|cara|dormido|sueño|zzz
 🤤	cara babeando|baba|babeando|cara
 😪	cara de sueño|cara|dormir|sueño
+🫩	cara con ojeras|agotado|agotamiento|cansado|cansancio|cara|extenuación|extenuado|ojeras|ojos|sueño
 😵	cara mareada|cara|mareo
 😵‍💫	cara con ojos en espiral|espiral|hipnotizado|indispuesto|mareado|mareo|problema
 🤐	cara con la boca cerrada con cremallera|boca|cara|cremallera
@@ -218,8 +220,10 @@
 💯	cien puntos|100|pleno|puntos
 💢	símbolo de enfado|cómic|enfadado|enfado
 💥	colisión|cómic
+🫯	nube de pelea|alboroto|altercado|bronca|desacuerdo|discusión|lucha|pelea
 💫	símbolo de mareo|cómic|emoción|estrella|mareo
 💦	gotas de sudor|cómic|emoción|sudor
+🫟	salpicadura|gotear|líquido|mancha|manchar|pintura|salpicar|tinta
 💨	salir corriendo|carrera|cómic|correr|humo
 🕳️	agujero|orificio
 💬	bocadillo de diálogo|bocadillo|cómic|conversación|diálogo
@@ -278,6 +282,7 @@
 👥	dos siluetas de bustos|bustos|siluetas
 🫂	personas abrazándose|abrazo|adiós|despedida|gracias|saludo
 👣	huellas de pies|huellas|pies
+🫆	huella dactilar|delito|detective|forense|huella|huella digital|identidad|misterio|rastro|seguridad
 🧔	persona con barba|barbas|barbudo|persona
 👳	persona con turbante|turbante
 👲	persona con gorro chino|gorro|gua|gua pi mao|mao|persona
@@ -308,6 +313,7 @@
 🧞	genio|lámpara
 🧟	zombi|muerto viviente|no muerto
 🧌	trol|cuento de hadas|fantasía|monstruo
+🫈	criatura peluda|bigfoot|bosque|críptido|gigante|monstruo|peludo|sasquatch|yeti
 💆	persona recibiendo masaje|cara|facial|masaje|salón
 💇	persona cortándose el pelo|belleza|corte|pelo|peluquero
 🚶	persona caminando|andar|caminando|caminar
@@ -319,6 +325,7 @@
 🏃	persona corriendo|carrera|deporte|maratón
 💃	mujer bailando|bailar|mujer
 🕺	hombre bailando|bailar|hombre
+🧑‍🩰	bailarina de ballet|bailarina|bailarín|ballet
 🕴️	persona trajeada levitando|levitar|negocios|persona|traje
 👯	personas con orejas de conejo|bailar|fiesta|orejas de conejo|personas
 🧖	persona en una sauna|sauna|vapor
@@ -475,6 +482,7 @@
 🌱	planta joven|plantón
 🌲	árbol de hoja perenne|árbol|hoja perenne|perenne
 🌳	árbol de hoja caduca|árbol|caducifolio|hoja caduca
+🪾	árbol sin hojas|deshojado|estéril|invierno|madera|muerto|ramas|sequía|sin hojas|tronco|árbol
 🪴	planta de maceta|crecer|maceta|planta|tiesto
 🌸	flor de cerezo|cerezo|flor
 💮	flor blanca|blanca|flor
@@ -503,6 +511,7 @@
 🏔️	montaña con nieve|frío|montaña|nieve
 ⛰️	montaña|monte
 🌋	volcán|erupción|erupción volcánica
+🛘	desprendimiento|alud|avalancha|desastre|montaña|peligro|rocas|terremoto
 🗻	monte fuji|Fuji|montaña|monte|naturaleza
 🏕️	camping|acampada|campamento|vacaciones
 🏖️	playa y sombrilla|playa|sombrilla
@@ -578,6 +587,7 @@
 🦭	foca|león marino
 🐳	ballena soltando un chorro|ballena|chorro de agua
 🐋	ballena|cachalote|cetáceo
+🫍	orca|ballena|mar|marino|océano
 🦈	tiburón|pez
 🐊	cocodrilo|caimán
 🐅	tigre|felino
@@ -689,6 +699,7 @@
 🧄	ajo|condimento|vampiro
 🧅	cebolla|condimento|llorar
 🥔	patata|comida|papa|verdura
+🫜	túberculo comestible|chirivía|comida|ensalada|huerto|nabo|raíz|remolacha|rábano|vegetariano|verdura
 🍠	patata asada|asada|papa asada|patata|restaurante
 🍢	brocheta|japonés|marisco|oden|pincho
 🥐	cruasán|bollo|comida|croissant|francés
@@ -885,6 +896,30 @@
 ⏱️	cronómetro|reloj
 ⏲️	temporizador|reloj
 🕰️	reloj de sobremesa|reloj|sobremesa
+🕛	12 en punto|12:00|doce|reloj
+🕧	doce y media|12:30|reloj
+🕐	1 en punto|1:00|reloj|una
+🕜	una y media|1:30|reloj
+🕑	2 en punto|2:00|dos|reloj
+🕝	dos y media|2:30|reloj
+🕒	3 en punto|3:00|reloj|tres
+🕞	tres y media|3:30|reloj
+🕓	4 en punto|4:00|cuatro|reloj
+🕟	cuatro y media|4:30|reloj
+🕔	5 en punto|5:00|cinco|reloj
+🕠	cinco y media|5:30|reloj
+🕕	6 en punto|6:00|reloj|seis
+🕡	seis y media|6:30|reloj
+🕖	7 en punto|7:00|reloj|siete
+🕢	siete y media|7:30|reloj
+🕗	8 en punto|8:00|ocho|reloj
+🕣	ocho y media|8:30|reloj
+🕘	9 en punto|9:00|nueve|reloj
+🕤	nueve y media|9:30|reloj
+🕙	10 en punto|10:00|diez|reloj
+🕥	diez y media|10:30|reloj
+🕚	11 en punto|11:00|once|reloj
+🕦	once y media|11:30|reloj
 ⏳	reloj de arena con tiempo|reloj con arena cayendo|temporizador
 ⌛	reloj de arena sin tiempo|arena|reloj|temporizador
 📡	antena de satélite|antena|comunicación|satélite
@@ -902,10 +937,12 @@
 📻	radio
 🎷	saxofón|instrumento|instrumento musical|música|saxo
 🎺	trompeta|instrumento|instrumento musical|música
+🪊	trombón|instrumento|jazz|metal|música|triste|viento
 🪗	acordeón|concertina
 🎸	guitarra|instrumento|instrumento musical|música
 🎹	teclado musical|instrumento|instrumento musical|música|piano|teclado
 🎻	violín|instrumento|instrumento musical|música
+🪉	arpa|amor|cupido|harpa|instrumento|música|orquesta
 🪕	banjo|banyo|cuerda|instrumento|música
 🥁	tambor|baquetas|música
 🪘	tamboril|conga|ritmo|tambor
@@ -1013,6 +1050,7 @@
 🔖	marcapáginas|marcador
 🏷️	etiqueta
 🪙	moneda|dinero|metal|oro|plata|tesoro
+🪎	cofre de tesoro|botín|dinero|joyas|objetos de valor|oro|piedras preciosas|plata|premio|riqueza
 📓	cuaderno|libreta
 📔	cuaderno con tapa decorativa|cuaderno|decoración|tapa
 📕	libro cerrado|cerrado|libro
@@ -1062,6 +1100,7 @@
 🔨	martillo|herramienta
 🪓	hacha|cortar|dividir|hachuela|madera|talar
 ⛏️	pico|herramienta|mina
+🪏	pala|agujero|cavar|enterrar|excavar|hoyo|huerto|nieve|planta
 ⚒️	martillo y pico|herramienta|martillo|pico
 ⚙️	engranaje|herramienta
 🗜️	tornillo de banco|herramienta|tornillo
@@ -1512,6 +1551,7 @@
 🇨🇬	bandera: congo|Bandera
 🇨🇰	bandera: islas cook|Bandera
 🇨🇵	bandera: isla clipperton|Bandera
+🇨🇶	bandera: sark|bandera
 🇨🇷	bandera: costa rica|Bandera
 🇨🇻	bandera: cabo verde|Bandera
 🇨🇼	bandera: curazao|Bandera
