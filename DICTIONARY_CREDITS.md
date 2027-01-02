@@ -513,3 +513,7 @@ only known (extra_ar.txt) are suggested now too, by how common they are in the s
 The order of dict_en.txt and dict_ar.txt now also counts everyday use: wordfreq (data CC-BY-SA-4.0) for
 English and the same mC4 pages with spoken Arabic (ODC-BY) for Arabic. 166 dated or odd English words
 moved to extra_en.txt, known but no longer suggested.
+
+About 1,300 common English, Arabic, Spanish and French words, names and brands that auto-correct used to
+change into another word were added to extra_xx.txt, known but not suggested. They were found with
+wordfreq, FrequencyWords and mC4 (licenses above) and read one by one.
