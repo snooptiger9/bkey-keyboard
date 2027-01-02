@@ -1872,7 +1872,7 @@ public class BlackBerryKeyboardView extends View {
     }
 
     /** The corners of a Material key. */
-    static final float MATERIAL_KEY_RADIUS_DP = 8f;
+    static final float MATERIAL_KEY_RADIUS_DP = 8.5f;
     /** Half the gap between two Material keys. */
     private static final float MATERIAL_KEY_INSET_X_DP = 2.5f;
     /** The same on a phone's letter rows with eleven keys or more: 4.4dp between keys. */
