@@ -504,3 +504,8 @@ forms in Czech, Polish, Russian and Ukrainian. In Arabic, English and French the
 of these countries were added too. Words that are almost never used (checked against wordfreq, the
 subtitle lists and, for the smaller languages, a sample of web text) are no longer suggested: they
 moved to the extra lists, or were removed from the Hindi and Vietnamese ones.
+
+pairs_ar.txt now holds about 9,000 pairs: how often two words meet was counted in the Arabic part of the
+mC4 web text (https://huggingface.co/datasets/allenai/c4, ODC-BY), pages with spoken Arabic weighing more;
+for some 35 everyday words the pairs are everyday phrases written by hand. Everyday spoken words that were
+only known (extra_ar.txt) are suggested now too, by how common they are in the same text and in wordfreq.

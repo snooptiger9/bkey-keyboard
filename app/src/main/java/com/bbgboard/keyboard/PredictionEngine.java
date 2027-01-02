@@ -2841,7 +2841,7 @@ public class PredictionEngine {
             String target = phoneShortcutTarget(prefix);
             if (target != null && !ordered.contains(target)) ordered.add(Math.min(1, ordered.size()), target);
             if (sideEmail != null) ordered.add(Math.min(2, ordered.size()), sideEmail);
-            return formatToThreeSlots(ordered, isArabic);
+            return formatToThreeSlots(ordered, isArabic, false);
         } else if (!lastWord.isEmpty() && keyboardPrefs.isNextWordPredictionEnabled()) {
             String prevKey = fold(lastWord);
             String lastWord2 = normalize(lastCompletedWord2Raw);
@@ -2906,10 +2906,10 @@ public class PredictionEngine {
 
             List<String> sorted = sortKeysByScoreDesc(scored);
             keepExtras(sorted);
-            return formatToThreeSlots(sorted, isArabic);
+            return formatToThreeSlots(sorted, isArabic, lastWord.isEmpty());
         }
 
-        return formatToThreeSlots(Collections.<String>emptyList(), isArabic);
+        return formatToThreeSlots(Collections.<String>emptyList(), isArabic, lastWord.isEmpty());
     }
 
     /** Whether a word may be offered after the one before it: typed there twice (once is often
@@ -4335,7 +4335,11 @@ public class PredictionEngine {
         return Arrays.asList("", "", "");
     }
 
-    private List<String> formatToThreeSlots(List<String> candidates, boolean isArabic) {
+    /** What goes with almost any Arabic word before it. The top of the list is greetings, which
+     *  suit the start of a message only. */
+    private static final List<String> ARABIC_FILL = Arrays.asList("من", "في", "ما", "على", "لا");
+
+    private List<String> formatToThreeSlots(List<String> candidates, boolean isArabic, boolean atStart) {
         List<String> combined = new ArrayList<>();
         java.util.Set<String> seenFolded = new java.util.HashSet<>();
         for (String c : candidates) {
@@ -4344,7 +4348,8 @@ public class PredictionEngine {
 
         // Empty slots are filled with the language's most common words (the, and, to ...), not
         // with the user's most-typed words, which showed up where they made no sense.
-        for (String t : (noSlotPadding ? java.util.Collections.<String>emptyList() : getTopBaseWords(isArabic, 8))) {
+        for (String t : (noSlotPadding ? java.util.Collections.<String>emptyList()
+                : isArabic && !atStart ? ARABIC_FILL : getTopBaseWords(isArabic, 8))) {
             if (combined.size() >= 3) break;
             if (seenFolded.add(fold(t))) combined.add(t);
         }

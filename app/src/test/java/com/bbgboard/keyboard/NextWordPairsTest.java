@@ -50,7 +50,8 @@ public class NextWordPairsTest {
                     assertTrue(lang + " " + row, pairs.add(halves[0] + " " + next[i]));
                 }
             }
-            assertEquals(lang, KeyboardPreferences.LANG_VI.equals(lang) ? 5000 : 500, pairs.size());
+            if (KeyboardPreferences.LANG_AR.equals(lang)) assertTrue(lang + " " + pairs.size(), pairs.size() > 8000 && pairs.size() < 10000);
+            else assertEquals(lang, KeyboardPreferences.LANG_VI.equals(lang) ? 5000 : 500, pairs.size());
         }
     }
 
@@ -73,5 +74,16 @@ public class NextWordPairsTest {
             List<String> bar = after(c[0], c[1]);
             assertTrue(c[0] + " " + c[1] + " " + bar, bar.contains(c[2]));
         }
+    }
+
+    @Test
+    public void spokenArabicIsSuggestedToo() {
+        assertTrue(after("ar", "ابغى").contains("أعرف"));
+        assertTrue(after("ar", "وش").contains("رأيك"));
+        for (String w : new String[]{"زين", "عيوني", "عشان", "الحين", "هات", "كلمةغريبة"}) {
+            List<String> bar = after("ar", w);
+            assertTrue(w + " " + bar, !bar.contains("السلام") && !bar.contains("عليكم") && !bar.contains(""));
+        }
+        assertTrue(after("ar", "").contains("السلام"));
     }
 }

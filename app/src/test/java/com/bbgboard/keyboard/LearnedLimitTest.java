@@ -30,14 +30,14 @@ public class LearnedLimitTest {
     public void onlyTheUsersOwnSureWordsAreShown() throws Exception {
         Context ctx = RuntimeEnvironment.getApplication();
         JSONObject words = new JSONObject().put("oncewordx", 1).put("twicewordx", 2).put("oftenwordx", 7)
-                .put("house", 40).put("هذا", 60).put("اجازه", 9).put("ناشي", 8).put("عشان", 5).put("شوي", 1);
+                .put("house", 40).put("هذا", 60).put("اجازه", 9).put("ناشي", 8).put("تدللي", 5).put("شوي", 1);
         ctx.getSharedPreferences("bb_keyboard_learned_prefs", Context.MODE_PRIVATE).edit()
                 .putString("words_v1", words.toString()).commit();
         KeyboardPreferences prefs = new KeyboardPreferences(ctx);
         prefs.setEnabledLanguages(Arrays.asList("en", "ar"));
         PredictionEngine e = new PredictionEngine(ctx, prefs);
         e.setActiveLatinLanguage("en");
-        assertEquals(Arrays.asList("oftenwordx", "عشان", "twicewordx"), shown(e, "ناشي"));
+        assertEquals(Arrays.asList("oftenwordx", "تدللي", "twicewordx"), shown(e, "ناشي"));
         assertEquals(e.getLearnedEntries().size(), e.getLearnedWordCount());
 
         // A backup keeps how often everyday words are used, and leaves out what was typed once.
