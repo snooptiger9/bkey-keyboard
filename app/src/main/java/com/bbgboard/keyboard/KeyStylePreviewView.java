@@ -44,7 +44,7 @@ final class KeyStylePreviewView extends View {
             label = dc[DynamicTheme.LABEL];
         } else if (themeMode == KeyboardPreferences.THEME_NEO) {
             // Dark navy keys with the neon blue rim as their outline.
-            shell = BlackBerryKeyboardView.NEO_SHELL; keyBg = BlackBerryKeyboardView.NEO_KEY_BG; special = col("#1B2034");
+            shell = BlackBerryKeyboardView.NEO_SHELL; keyBg = BlackBerryKeyboardView.NEO_KEY_BG; special = col("#191E30");
             shadow = col("#040508"); divider = col("#181D2E"); outline = BlackBerryKeyboardView.NEO_COLOR; label = Color.WHITE;
         } else if (gradient) {
             // See-through keys over the navy-to-plum background, a little stronger for this small tile.
@@ -58,18 +58,18 @@ final class KeyStylePreviewView extends View {
             shadow = col("#C5CDD8"); divider = col("#DCE2EA"); outline = col("#94A3B8"); label = BlackBerryKeyboardView.LETTERS_ON_LIGHT;
         } else if (themeMode == KeyboardPreferences.THEME_MIDNIGHT_SLATE) {
             // Lighter than the real keyboard so the navy shows in this small tile.
-            shell = col("#1B2747"); keyBg = col("#33446E"); special = col("#3C507F");
+            shell = col("#1B2747"); keyBg = col("#33446E"); special = col("#3A4D7B");
             shadow = col("#111A30"); divider = col("#2A3858"); outline = col("#475569"); label = Color.WHITE;
         } else if (themeMode == KeyboardPreferences.THEME_FOREST_GREEN) {
             // Lighter than the real keyboard so the green shows in this small tile.
-            shell = col("#17301F"); keyBg = col("#2F5340"); special = col("#37604A");
+            shell = col("#17301F"); keyBg = col("#2F5340"); special = col("#355D48");
             shadow = col("#0F2016"); divider = col("#26442F"); outline = col("#3F6B52"); label = Color.WHITE;
         } else {
-            // Deliberately lighter (#3B3B3B/#464646) than the real keyboard's Matte black
-            // (#313131/#3C3C3C, see BlackBerryKeyboardView.applyThemeColors): this small preview
+            // Deliberately lighter (#3B3B3B/#444444) than the real keyboard's Matte black
+            // (#313131/#3A3A3A, see BlackBerryKeyboardView.applyThemeColors): this small preview
             // tile needs stronger contrast so the key shapes stay legible at this size, even
             // though the real keyboard keeps its original, truer-to-black colors.
-            shell = col("#181818"); keyBg = col("#3B3B3B"); special = col("#464646");
+            shell = col("#181818"); keyBg = col("#3B3B3B"); special = col("#444444");
             shadow = col("#090909"); divider = col("#363636"); outline = col("#525B6C"); label = Color.WHITE;
         }
     }
