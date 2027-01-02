@@ -1,33 +1,33 @@
-<!-- versionCode: 349 -->
-### Release v349.0
+<!-- versionCode: 350 -->
+### Release v350.0
 
 #### What's New
 
-- **Hungarian:** A new typing language with its own dictionary, auto-correction, spell checker and next words. QWERTZ or QWERTY, with á é í ó ö ő ú ü ű on long press.
-- **Voice typing screen:** The mic opens a calm listening screen. Tap to pause, tap again to continue.
-- **Symbols on long press:** A new option for Latin letters: hold a key for its number or symbol. In English, it also adds accented letters such as é and ñ.
-- **Long-press delay:** Choose how long you hold a key before its options show.
+- **Cream theme:** A new light theme with warm colors.
+- **New emoji:** 16 new emoji and 24 clocks. If your phone cannot show one, it is hidden ([#24](https://github.com/snooptiger9/bkey-keyboard/issues/24)).
+- **Woman and man emoji:** Hold a person emoji to choose a woman or a man.
+- **Light skin color:** Added to the skin colors when you hold an emoji.
+- **Words after a dot:** You now get suggestions right after a dot. Website and file names do not change.
+- **Settings on tablets:** The list is on one side and the page is on the other. Settings also turn with the tablet ([#27](https://github.com/snooptiger9/bkey-keyboard/issues/27)).
 
 #### Improvements
 
-- **Key popup:** Wider, with a larger letter, and it sits a little above the key. Choose large or small in settings.
-- **One-handed mode:** The buttons to switch sides or go back to full width now show beside emoji, clipboard, text editing and tools too.
-- **Next word:** Offered after you use two words together twice. A pair used only once is forgotten after 14 days.
-- **Learned words:** The list in settings shows only your own words, typed more than once.
-- **Email suggestions:** A saved address shows after five characters.
-- **Keyboard height:** New installs start with a height made for the screen. If you update, yours stays the same.
-- **Wide phones:** Keys sit a little further apart.
-- **Key letters:** Slightly larger.
-- **Settings:** Themes and Size & height now have their own pages.
-- **Search on its side:** Search windows take less room when the phone is held sideways.
-- **Lighter:** Dictionaries use 40% less memory, and learned words save only what changed.
+- **Typing with two thumbs:** When you type fast, every key you press shows its letter.
+- **Space bar:** If you hold it a little long, it still adds a space. Before, it did not.
+- **Less work on every key:** This helps slower phones.
+- **Dark themes:** Shift, delete and emoji keys are now lighter and easier to see.
+- **Default key shape:** The corners are a little less round.
+- **Space between keys:** Changes with the number of keys in a row, so each language looks better.
+- **Persian:** The half-space key is wider.
+- **Learned words:** The app asks you before it deletes them.
+- **Space options in settings:** Each one now has a short text that explains it.
 
 #### Fixes
 
-- Brackets and quotes around a word stay when you pick a suggestion.
-- Bangla letters no longer touch the small letters in the key corners.
-- The resize icon on the toolbar matches the size of the others.
-
-**bkey Plus and Google Play**
-
-- **GIF and sticker search:** Results show while you type.
+- The dot you type after a suggested word now stays.
+- Suggestions now show after a question mark.
+- Two spaces after a mark such as ? or ! now work correctly.
+- Automatic spaces now work with Arabic, Urdu and Hindi marks (، ۔ ।).
+- French: the space before ? now stays ([#26](https://github.com/snooptiger9/bkey-keyboard/issues/26)).
+- Gradient theme: the small windows for emoji and clipboard are not transparent now.
+- Settings pages now fit small phones.

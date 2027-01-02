@@ -1,0 +1,9 @@
+- New theme: Cream
+- 16 new emoji and 24 clocks
+- Hold a person emoji to choose woman, man or skin color
+- Word suggestions right after a dot
+- Tablets: settings open in two parts, side by side
+- Two thumbs: every key you press shows its letter
+- Space bar: hold it a little long and it still adds a space
+- Dark themes: side keys are easier to see
+- Fixed: transparent windows in the Gradient theme, and dots and spaces after a suggested word
