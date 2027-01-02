@@ -195,6 +195,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private static final java.util.Set<String> APPEARANCE_PREF_KEYS = new java.util.HashSet<>(java.util.Arrays.asList(
             "theme_mode", "theme_follow_system", "keyboard_style", "key_font", "enter_color",
             "key_font_scale", "keyboard_scale", "bottom_space_dp", "suggestion_bar_scale", "suggestion_text_level"));
+    /** Of those, the ones picked from a list: the new look fades in. The sizes come from sliders,
+     *  which change many times in one drag, so the keyboard follows them with no fade. */
+    private static final java.util.Set<String> FADE_PREF_KEYS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "theme_mode", "theme_follow_system", "keyboard_style", "key_font", "enter_color"));
+    private static final long LOOK_FADE_MS = 160L;
     /** Settings that change which keys, tabs or buttons the keyboard is built with. */
     private static final java.util.Set<String> RELOAD_VIEW_PREF_KEYS = new java.util.HashSet<>(java.util.Arrays.asList(
             "number_row_enabled", "number_row_for_passwords", "symbol_hints", "letter_symbols", "show_number_hints",
@@ -278,11 +283,11 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         if (keyboardView != null) {
             keyboardView.reloadAppearanceFromPrefs();
             keyboardView.invalidate();
-            try {
+            if (FADE_PREF_KEYS.contains(key)) {
                 keyboardView.animate().cancel();
                 keyboardView.setAlpha(0.55f);
-                keyboardView.animate().alpha(1f).setDuration(220).start();
-            } catch (Exception ignored) {}
+                keyboardView.animate().alpha(1f).setDuration(LOOK_FADE_MS).start();
+            }
         }
         rebuildDrawersIfThemeChanged();
         // Repaint the area around the keyboard and the one-hand buttons right away.
