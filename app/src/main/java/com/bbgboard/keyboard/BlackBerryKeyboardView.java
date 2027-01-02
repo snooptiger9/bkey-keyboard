@@ -915,6 +915,7 @@ public class BlackBerryKeyboardView extends View {
         // The gradient theme's own Enter is pink when no color is picked.
         if (c == 0 && themeMode == KeyboardPreferences.THEME_GRADIENT) c = GRADIENT_ENTER;
         if (c == 0 && themeMode == KeyboardPreferences.THEME_NEO) c = NEO_COLOR;
+        if (c == 0 && themeMode == KeyboardPreferences.THEME_CREAM) c = CREAM_ENTER;
         if (c == 0 && isDynamicTheme()) c = DynamicTheme.colors(getContext(), prefs.systemIsNight())[DynamicTheme.ENTER];
         enterCustom = c != 0;
         if (enterCustom) {
@@ -933,6 +934,9 @@ public class BlackBerryKeyboardView extends View {
     public boolean isGradientTheme() {
         return themeMode == KeyboardPreferences.THEME_GRADIENT;
     }
+
+    // Cream theme: its own Enter is a soft olive when no color is picked.
+    static final int CREAM_ENTER = 0xFF8A7D43;
 
     // Silver theme: light grey at the top to slate at the bottom, white keys with a soft shadow.
     static final int SILVER_TOP = 0xFFD8DBE0;
@@ -1300,6 +1304,31 @@ public class BlackBerryKeyboardView extends View {
             iconStrokePaint.setColor(mainTextPaint.getColor());
             toolbarIconColor = iconStrokePaint.getColor();
             enterArrowPaint.setColor(mainTextPaint.getColor());
+        } else if (themeMode == KeyboardPreferences.THEME_CREAM) {
+            bgShellPaint.setColor(Color.parseColor("#F1E8D1"));
+            sugBarPaint.setColor(bgShellPaint.getColor());
+            sugCenterHighlightPaint.setColor(Color.parseColor("#F7F0DE"));
+            sugFlashPaint.setColor(Color.parseColor("#F6E7B4"));
+            keyBgPaint.setColor(Color.parseColor("#FFFBF0"));
+            keyShadowPaint.setColor(Color.parseColor("#D6CAAA"));
+            keySpecialBgPaint.setColor(Color.parseColor("#E5D8AD"));
+            keyPressedPaint.setColor(Color.parseColor("#DCCFA4"));
+            fretLinePaint.setColor(Color.parseColor("#E0D5B8"));
+            keyDividerPaint.setColor(Color.parseColor("#E5DBC1"));
+            mainTextPaint.setColor(LETTERS_ON_LIGHT);
+            subTextPaint.setColor(Color.parseColor("#756B4F"));
+            sugTextPaint.setColor(mainTextPaint.getColor());
+            sugPrimaryTextPaint.setColor(mainTextPaint.getColor());
+            flyingWordPaint.setColor(mainTextPaint.getColor());
+            flyingBadgeBgPaint.setColor(keyBgPaint.getColor());
+            flyingBadgeBorderPaint.setColor(CREAM_ENTER);
+            popupCardBgPaint.setColor(keyBgPaint.getColor());
+            popupCardBorderPaint.setColor(Color.parseColor("#B5A983"));
+            popupTextPaint.setColor(mainTextPaint.getColor());
+            popupEdgePaint.setColor(Color.parseColor("#D6CAAA"));
+            iconStrokePaint.setColor(mainTextPaint.getColor());
+            toolbarIconColor = iconStrokePaint.getColor();
+            enterArrowPaint.setColor(mainTextPaint.getColor());
         } else if (themeMode == KeyboardPreferences.THEME_MIDNIGHT_SLATE) {
             bgShellPaint.setColor(Color.parseColor("#0B1120"));
             sugBarPaint.setColor(Color.parseColor("#111827"));
@@ -1387,6 +1416,7 @@ public class BlackBerryKeyboardView extends View {
 
     public boolean isLightTheme() {
         return themeMode == KeyboardPreferences.THEME_GBOARD_WHITE || isSilverTheme()
+                || themeMode == KeyboardPreferences.THEME_CREAM
                 || (isDynamicTheme() && !prefs.systemIsNight());
     }
 
@@ -1771,6 +1801,11 @@ public class BlackBerryKeyboardView extends View {
 
     public int getKeyBgColor() {
         return keyBgPaint.getColor();
+    }
+
+    /** The fill of the long-press window: solid on every theme, also where the keys are see-through. */
+    public int getPopupColor() {
+        return popupCardBgPaint.getColor();
     }
 
     public int getKeyPressedColor() {
@@ -5409,7 +5444,8 @@ public class BlackBerryKeyboardView extends View {
             canvas.drawRoundRect(r, radius, radius, stylePaint);
             stylePaint.setStyle(Paint.Style.STROKE);
             stylePaint.setStrokeWidth(1f * density);
-            stylePaint.setColor(isLightTheme() ? Color.parseColor("#94A3B8") : Color.WHITE);
+            stylePaint.setColor(themeMode == KeyboardPreferences.THEME_CREAM ? popupCardBorderPaint.getColor()
+                    : isLightTheme() ? Color.parseColor("#94A3B8") : Color.WHITE);
             stylePaint.setAlpha(isLightTheme() ? 150 : 70);
             canvas.drawRoundRect(r, radius, radius, stylePaint);
             stylePaint.setStrokeCap(Paint.Cap.ROUND);

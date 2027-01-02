@@ -2020,6 +2020,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
                     case KeyboardPreferences.THEME_GBOARD_WHITE:
                     case KeyboardPreferences.THEME_SILVER:
                         fbBg = Color.parseColor("#FFFFFF"); fbText = Color.parseColor("#1E293B"); break;
+                    case KeyboardPreferences.THEME_CREAM:
+                        fbBg = Color.parseColor("#FFFBF0"); fbText = BlackBerryKeyboardView.LETTERS_ON_LIGHT; break;
                     case KeyboardPreferences.THEME_MIDNIGHT_SLATE:
                         fbBg = Color.parseColor("#1E293B"); fbText = Color.parseColor("#F8FAFC"); break;
                     case KeyboardPreferences.THEME_FOREST_GREEN:
@@ -6088,6 +6090,8 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
     private int subC()       { return (labelC() & 0x00FFFFFF) | 0xA0000000; }
     private int pillC()      { return (labelC() & 0x00FFFFFF) | 0x33000000; }
 
+    /** For windows over other content, which must not show through. */
+    private int popupC()      { return keyboardView != null ? keyboardView.getPopupColor() : Color.parseColor("#313131"); }
     private int pressedC()    { return keyboardView != null ? keyboardView.getKeyPressedColor() : Color.parseColor("#323846"); }
     private int keyDividerC() { return keyboardView != null ? keyboardView.getKeyDividerColor() : Color.parseColor("#363636"); }
     private int keyOutlineC() { return keyboardView != null ? keyboardView.getKeyOutlineColor() : Color.parseColor("#525B6C"); }
@@ -6587,7 +6591,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
         // keep a tint of the label, since on silver that grey can't be told from the panel.
         int theme = keyboardPrefs.getThemeMode();
         boolean keyGrey = theme == KeyboardPreferences.THEME_GBOARD_WHITE || theme == KeyboardPreferences.THEME_BLACKBERRY_DARK
-                || theme == KeyboardPreferences.THEME_DYNAMIC;
+                || theme == KeyboardPreferences.THEME_DYNAMIC || theme == KeyboardPreferences.THEME_CREAM;
         int sideC = keyGrey && keyboardView != null ? keyboardView.getKeySpecialBgColor() : (labelC() & 0x00FFFFFF) | 0x26000000;
 
         LinearLayout panel = new LinearLayout(this);
@@ -6984,7 +6988,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
 
         final LinearLayout menu = new LinearLayout(this);
         menu.setOrientation(LinearLayout.VERTICAL);
-        GradientDrawable menuBg = roundedBg(keyBgC(), 14);
+        GradientDrawable menuBg = roundedBg(popupC(), 14);
         menuBg.setStroke(dp(1), keyDividerC());
         menu.setBackground(menuBg);
         menu.setElevation(dp(6));
@@ -7533,7 +7537,7 @@ public class BlackBerryImeService extends InputMethodService implements BlackBer
             LinearLayout box = new LinearLayout(this);
             box.setOrientation(LinearLayout.HORIZONTAL);
             box.setPadding(dp(6), dp(4), dp(6), dp(4));
-            box.setBackground(roundedBg(pressedC(), 16));
+            box.setBackground(roundedBg(keyboardView != null && keyboardView.isGradientTheme() ? popupC() : pressedC(), 16));
             String[] options = {em, withSkinTone(em, SKIN_MEDIUM), withSkinTone(em, SKIN_DARK)};
             final int[] tones = {0, SKIN_MEDIUM, SKIN_DARK};
             for (int oi = 0; oi < options.length; oi++) {

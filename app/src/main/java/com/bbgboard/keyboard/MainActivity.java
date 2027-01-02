@@ -1434,6 +1434,7 @@ public class MainActivity extends Activity {
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_NEO ? tr("ثيم النيون", "Neon theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_DYNAMIC ? tr("الثيم الديناميكي", "Dynamic theme")
                 : prefs.getThemeMode() == KeyboardPreferences.THEME_SILVER ? tr("الثيم الفضي", "Silver theme")
+                : prefs.getThemeMode() == KeyboardPreferences.THEME_CREAM ? tr("الثيم الكريمي", "Cream theme")
                 : tr("ثيم bkey الأسود", "bkey black theme");
         String[] styleSummariesAr = {"شكل bkey الكلاسيكي", "شكل bkey الحديث", "شكل كبسولات عصرية",
                 "الشكل الافتراضي", "شكل bkey بدون إطار", "شكل كبسولات عصرية", "شكل بإطار خفيف", "شكل أزرار ثلاثية الأبعاد",
@@ -3643,8 +3644,8 @@ public class MainActivity extends Activity {
         themeCard.addView(sectionHeader(tr("لون الثيم", "Theme color")));
 
         String[] themeNames = tr(
-                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج", "نيون", "ديناميكي", "فضي"},
-                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient", "Neon", "Dynamic", "Silver"});
+                new String[]{"أسود مطفي", "افتراضي", "كحلي داكن", "أخضر غابة", "تلقائي", "متدرج", "نيون", "ديناميكي", "فضي", "كريمي"},
+                new String[]{"Matte black", "Default", "Midnight slate", "Forest green", "Auto", "Gradient", "Neon", "Dynamic", "Silver", "Cream"});
         // Each tile is a tiny keyboard (like Gboard's): the theme's background, its space bar and
         // the chosen Enter color. Colors match the keyboard's own theme colors.
         final int curEnter = prefs.getEnterColor();
@@ -3653,8 +3654,8 @@ public class MainActivity extends Activity {
         // Dynamic (wallpaper colors) needs Android 12, so older phones don't list it.
         int[] themeOrder = DynamicTheme.available()
                 ? new int[]{KeyboardPreferences.THEME_AUTO, KeyboardPreferences.THEME_DYNAMIC, 1,
-                        KeyboardPreferences.THEME_SILVER, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT, KeyboardPreferences.THEME_NEO}
-                : new int[]{KeyboardPreferences.THEME_AUTO, 1, KeyboardPreferences.THEME_SILVER, 0, 2, 3,
+                        KeyboardPreferences.THEME_SILVER, KeyboardPreferences.THEME_CREAM, 0, 2, 3, KeyboardPreferences.THEME_GRADIENT, KeyboardPreferences.THEME_NEO}
+                : new int[]{KeyboardPreferences.THEME_AUTO, 1, KeyboardPreferences.THEME_SILVER, KeyboardPreferences.THEME_CREAM, 0, 2, 3,
                         KeyboardPreferences.THEME_GRADIENT, KeyboardPreferences.THEME_NEO};
         for (int oi = 0; oi < themeOrder.length; oi++) {
             final int i = themeOrder[oi];
@@ -3664,10 +3665,10 @@ public class MainActivity extends Activity {
                     prefs.getRawThemeMode() == i,
                     v -> {
                         prefs.setThemeMode(idx);
-                        // Gradient, Neon and Dynamic come with their own Enter color; the other
+                        // Gradient, Neon, Dynamic and Cream come with their own Enter color; the other
                         // themes use the usual blue unless another color was picked.
                         if (idx == KeyboardPreferences.THEME_GRADIENT || idx == KeyboardPreferences.THEME_NEO
-                                || idx == KeyboardPreferences.THEME_DYNAMIC) {
+                                || idx == KeyboardPreferences.THEME_DYNAMIC || idx == KeyboardPreferences.THEME_CREAM) {
                             prefs.setEnterColor(0);
                         } else if (prefs.getEnterColor() == 0) {
                             prefs.setEnterColor(0xFF8AB4F8);
@@ -4098,9 +4099,9 @@ public class MainActivity extends Activity {
 
     // Keyboard background and space-bar colors per theme (same values as the keyboard view,
     // except Midnight slate and Forest green: lighter here so their color shows in a small tile).
-    private static final String[] SWATCH_BG = {"#181818", "#EAEEF3", "#1B2747", "#17301F"};
-    private static final String[] SWATCH_KEY = {"#313131", "#FBFCFE", "#33446E", "#2F5340"};
-    private static final String[] SWATCH_SPECIAL = {"#3C3C3C", "#D8DEE7", "#3C507F", "#37604A"};
+    private static final String[] SWATCH_BG = {"#181818", "#EAEEF3", "#1B2747", "#17301F", "#F1E8D1"};
+    private static final String[] SWATCH_KEY = {"#313131", "#FBFCFE", "#33446E", "#2F5340", "#FFFBF0"};
+    private static final String[] SWATCH_SPECIAL = {"#3C3C3C", "#D8DEE7", "#3C507F", "#37604A", "#E5D8AD"};
 
     /** The Dynamic theme's colors as the keyboard shows them now (light or dark with the system). */
     private int[] dynamicSwatch() {
@@ -4110,13 +4111,15 @@ public class MainActivity extends Activity {
     private static int swatchTheme(int theme) {
         // Silver has the white theme's keys.
         if (theme == KeyboardPreferences.THEME_SILVER) return KeyboardPreferences.THEME_GBOARD_WHITE;
-        return theme >= 0 && theme < SWATCH_BG.length ? theme : 0;
+        if (theme == KeyboardPreferences.THEME_CREAM) return SWATCH_BG.length - 1;
+        return theme >= 0 && theme <= KeyboardPreferences.THEME_FOREST_GREEN ? theme : 0;
     }
 
     /** The default Enter key (the theme's special-key color), nudged a little so it shows in a small tile. */
     private int swatchDefaultEnter(int theme) {
         if (theme == KeyboardPreferences.THEME_GRADIENT) return BlackBerryKeyboardView.GRADIENT_ENTER;
         if (theme == KeyboardPreferences.THEME_NEO) return BlackBerryKeyboardView.NEO_COLOR;
+        if (theme == KeyboardPreferences.THEME_CREAM) return BlackBerryKeyboardView.CREAM_ENTER;
         if (theme == KeyboardPreferences.THEME_DYNAMIC) return dynamicSwatch()[DynamicTheme.ENTER];
         int t = swatchTheme(theme);
         int c = Color.parseColor(SWATCH_SPECIAL[t]);

@@ -15,6 +15,7 @@ final class KeyStylePreviewView extends View {
     private final boolean gradient;
     private final boolean neo;
     private final boolean silver;
+    private final boolean cream;
     private final float d;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF r = new RectF();
@@ -26,13 +27,15 @@ final class KeyStylePreviewView extends View {
         this.gradient = themeMode == KeyboardPreferences.THEME_GRADIENT;
         this.neo = themeMode == KeyboardPreferences.THEME_NEO;
         this.silver = themeMode == KeyboardPreferences.THEME_SILVER;
+        this.cream = themeMode == KeyboardPreferences.THEME_CREAM;
         boolean night = KeyboardPreferences.isNight(c);
         this.enterColor = enterColor == 0 && gradient ? BlackBerryKeyboardView.GRADIENT_ENTER
                 : enterColor == 0 && themeMode == KeyboardPreferences.THEME_NEO ? BlackBerryKeyboardView.NEO_COLOR
+                : enterColor == 0 && themeMode == KeyboardPreferences.THEME_CREAM ? BlackBerryKeyboardView.CREAM_ENTER
                 : enterColor == 0 && themeMode == KeyboardPreferences.THEME_DYNAMIC
                         ? DynamicTheme.colors(c, night)[DynamicTheme.ENTER] : enterColor;
         this.d = c.getResources().getDisplayMetrics().density;
-        light = themeMode == KeyboardPreferences.THEME_GBOARD_WHITE || silver
+        light = themeMode == KeyboardPreferences.THEME_GBOARD_WHITE || silver || themeMode == KeyboardPreferences.THEME_CREAM
                 || (themeMode == KeyboardPreferences.THEME_DYNAMIC && !night);
         if (themeMode == KeyboardPreferences.THEME_DYNAMIC) {
             int[] dc = DynamicTheme.colors(c, night);
@@ -47,6 +50,9 @@ final class KeyStylePreviewView extends View {
             // See-through keys over the navy-to-plum background, a little stronger for this small tile.
             shell = BlackBerryKeyboardView.GRADIENT_MID; keyBg = 0x33FFFFFF; special = 0x4DFFFFFF;
             shadow = 0x00000000; divider = 0x2EFFFFFF; outline = 0x80FFFFFF; label = Color.WHITE;
+        } else if (themeMode == KeyboardPreferences.THEME_CREAM) {
+            shell = col("#F1E8D1"); keyBg = col("#FFFBF0"); special = col("#E5D8AD");
+            shadow = col("#D6CAAA"); divider = col("#E5DBC1"); outline = col("#B5A983"); label = BlackBerryKeyboardView.LETTERS_ON_LIGHT;
         } else if (light) {
             shell = col("#EAEEF3"); keyBg = col(silver ? "#FAFBFC" : "#FBFCFE"); special = col(silver ? "#DCE2EA" : "#D8DEE7");
             shadow = col("#C5CDD8"); divider = col("#DCE2EA"); outline = col("#94A3B8"); label = BlackBerryKeyboardView.LETTERS_ON_LIGHT;
@@ -157,7 +163,7 @@ final class KeyStylePreviewView extends View {
                 inset(raw, 2.8f * d * s, 3.8f * d * s); radius = 10f * d * s;
                 p.setColor(fill); p.setAlpha(Color.alpha(fill) * 190 / 255); c.drawRoundRect(r, radius, radius, p);
                 p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(Math.max(1f, d * s));
-                p.setColor(light ? col("#94A3B8") : Color.WHITE); p.setAlpha(light ? 150 : 90); c.drawRoundRect(r, radius, radius, p);
+                p.setColor(cream ? outline : light ? col("#94A3B8") : Color.WHITE); p.setAlpha(light ? 150 : 90); c.drawRoundRect(r, radius, radius, p);
                 p.setStrokeCap(Paint.Cap.ROUND); p.setColor(Color.WHITE); p.setAlpha(light ? 230 : 110);
                 c.drawLine(r.left + radius * 0.8f, r.top + 1.6f * d * s, r.right - radius * 0.8f, r.top + 1.6f * d * s, p); p.setAlpha(255); break;
             }
